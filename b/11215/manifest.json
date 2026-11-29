@@ -1,0 +1,9 @@
+{
+  "name": "광진구 3D 지도 (Seoul Gwangjin 3D Map)",
+  "short_name": "광진 3D",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b111e",
+  "theme_color": "#0b111e",
+  "icons": []
+}

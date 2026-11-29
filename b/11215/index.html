@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="../../manifest.json">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b111e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -799,14 +799,14 @@
 let POI_DATA = [], BLOCK = null, OFFICE = null, ROUTES = [], FACTS = [], HISTORY = [];
 const PERF = { start: performance.now(), blockMs: 0, tilesMs: 0, firstFrameMs: 0, expandMs: 0 };
 
-const VIEW = { initialKm: 0.7, fullKm: 2.2, expandIdleMs: 1000, initialLod: 'lod2' };
+const VIEW = { initialKm: 2.0, fullKm: 3.5, expandIdleMs: 300, initialLod: 'lod1' };
 let viewExpanded = false;
 const KIND_LABEL = { office:'행정', landmark:'역사', market:'전통시장', local:'골목', healing:'힐링' };
 const LON = 88000, LAT = 111000;
-const CENTER = [126.9794, 37.573];
+let CENTER = [127.075, 37.542];
 let isOrbiting = false, currentTab = 'basic', radiusOn = true, selectedPoiId = null;
 let targetCamPos = null, targetLookAt = null, angle = 0;
-let orbitHeight = 1600, orbitRadius = 2480, lastBuildingCount = 0, lastTileCount = 0;
+let orbitHeight = 1200, orbitRadius = 1800, lastBuildingCount = 0, lastTileCount = 0;
 const scene = new THREE.Scene();
 window.userOverlayGroup = new THREE.Group();
 scene.add(window.userOverlayGroup);
@@ -814,7 +814,7 @@ scene.add(window.userOverlayGroup);
 scene.background = new THREE.Color(0x8ba4b2);
 scene.fog = new THREE.Fog(0x8ba4b2, 3000, 25000);
 const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 1, 150000);
-camera.position.set(0, 2600, 4200);
+camera.position.set(0, 1200, 1800);
 camera.lookAt(0, 0, 0);
 const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
 renderer.setSize(innerWidth, innerHeight);
@@ -1096,59 +1096,7 @@ function boxOf(ring){
   if (!(w>0 && d>0)) return null;
   return {x:(a[0]+b[0])/2, z:(a[1]+b[1])/2, w:w, d:d};
 }
-const LEGO_EXCLUSIONS = [
-  {lon:126.9769, lat:37.5786, r:36}, // 근정전
-  {lon:126.9755, lat:37.5797, r:55}, // 경회루
-  {lon:126.9782, lat:37.5694, r:30}, // 청계천
-  {lon:126.963428, lat:37.581512, r:30}, // 인왕산 수성동계곡
-  {lon:126.960812, lat:37.581524, r:30}, // 인왕산 치마바위
-  {lon:126.981845, lat:37.595812, r:30}, // 북악산 백악마루
-  {lon:126.970514, lat:37.580841, r:30}, // 통인시장
-  {lon:126.969842, lat:37.580215, r:30}, // 서촌 이상의집
-  {lon:126.97689, lat:37.57599, r:28},  // 경복궁 광화문 (D-02 오렌지 띠 완전 차단)
-  {lon:126.977232, lat:37.582845, r:30}, // 향원정
-  {lon:126.974954, lat:37.586608, r:30}, // 청와대
-  {lon:126.9868, lat:37.5812, r:25},    // 북촌 계동
-  {lon:126.9854, lat:37.5828, r:25},    // 북촌 가회동
-  {lon:126.984, lat:37.5818, r:25},     // 북촌 백인제가옥
-  {lon:126.991008, lat:37.579617, r:30}, // 창덕궁 인정전
-  {lon:126.992812, lat:37.580451, r:30}, // 창덕궁 후원 부용정
-  {lon:126.992258, lat:37.578652, r:30}, // 창덕궁 낙선재
-  {lon:126.994781, lat:37.575028, r:30}, // 종묘 정전
-  {lon:126.994215, lat:37.575841, r:30}, // 종묘 영녕전
-  {lon:126.975412, lat:37.572815, r:30}, // 세종문화회관
-  {lon:126.976815, lat:37.575812, r:30}, // 광화문 월대
-  {lon:126.977824, lat:37.575612, r:30}, // 의정부지
-  {lon:127.002814, lat:37.582415, r:30}, // 대학로 소극장
-  {lon:127.002815, lat:37.580812, r:30}, // 마로니에공원
-  {lon:127.007812, lat:37.580415, r:30}, // 낙산공원
-  {lon:127.012541, lat:37.578912, r:30}, // 동망봉
-  {lon:127.009845, lat:37.572412, r:30}, // 흥인지문공원
-  {lon:126.9918, lat:37.5716, r:25},    // 종로3가역
-  {lon:126.989712, lat:37.574421, r:30}, // 익선동
-  {lon:126.985612, lat:37.574182, r:30}, // 인사동 쌈지길
-  {lon:126.988215, lat:37.571412, r:30}, // 탑골공원
-  {lon:126.988214, lat:37.572841, r:30}, // 낙원악기상가
-  {lon:126.993415, lat:37.574218, r:30}, // 서순라길
-  {lon:126.982145, lat:37.571025, r:30}, // 피맛골
-  {lon:126.982412, lat:37.574615, r:30}, // 조계사
-  {lon:126.9768, lat:37.5714, r:25},    // 이순신동상
-  {lon:126.9768, lat:37.5728, r:25},    // 세종대왕동상
-  {lon:126.981452, lat:37.571248, r:30}, // 종로 가로등
-  {lon:126.992521, lat:37.570189, r:30}, // 종로대로
-  {lon:126.993108, lat:37.570412, r:30}, // 간선버스
-  {lon:126.982145, lat:37.584512, r:30}, // 삼청동천
-  {lon:126.969845, lat:37.586212, r:30}, // 백운동천
-  {lon:126.9882, lat:37.5694, r:25},    // 청계천 수변산책로
-  {lon:126.968214, lat:37.581245, r:30}, // 옥류동천
-  {lon:126.9822, lat:37.5691, r:25},    // 광통교
-  {lon:126.977821, lat:37.569145, r:30}, // 벽천분수
-  {lon:126.993949, lat:37.568436, r:30}, // 청계천 v2
-  {lon:126.991814, lat:37.571441, r:30}, // 종로3가 귀금속
-  {lon:126.991814, lat:37.571441, r:30}, // 출입구 캐노피
-  {lon:127.000312, lat:37.570114, r:30}, // 광장시장
-  {lon:126.995812, lat:37.568415, r:30}  // 세운상가
-];
+const LEGO_EXCLUSIONS = [];
 let LEGO_EXCLUSIONS_XZ = null;
 function isBuildingExcludedByLego(ring){
   if (!LEGO_EXCLUSIONS_XZ){
@@ -1284,6 +1232,7 @@ function buildMarkers(){
   while(markerGroup.children.length){ const c=markerGroup.children.pop(); disposeObj(c); }
   markerObjects.length=0;
   POI_DATA.forEach(function(poi){
+    if(!poi || !poi.coords) return;
     const xz=toXZ(poi.coords[0], poi.coords[1]), x=xz[0], z=xz[1];
     const color=new THREE.Color(poi.color);
     const grp=new THREE.Group(); let hit;
@@ -1341,8 +1290,9 @@ function normBlock(b){
   FACTS=(b.basic&&b.basic.facts)||[];
   HISTORY=(b.basic&&b.basic.history)||[];
   const office=(b.basic&&b.basic.office)||{};
+  const officeCoords = office.coords || b.center || CENTER;
   OFFICE={
-    id:'office', name:office.name||'구청', coords:office.coords,
+    id:'office', name:office.name||(b.name?b.name+'청':'구청'), coords:officeCoords,
     tab:'basic', color:'#f59e0b', kind:'office', radius:0,
     story:'광진구의 행정 중심지입니다. '+FACTS.map(function(f){return f.label+' '+f.value;}).join(' · ')+(FACTS.length?' (기준일 '+FACTS[0].as_of+')':''),
     source:FACTS.length?FACTS[0].source:null
@@ -1703,16 +1653,13 @@ function updateWeather(){
   a.needsUpdate = true;
 }
 async function loadWeather(){
-  let cond = new URLSearchParams(location.search).get('weather');
-  if(!cond){
-    try{ const j = await fetch('weather.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }); cond = j.condition; }
-    catch(e){ cond = 'clear'; }
-  }
+  let cond = new URLSearchParams(location.search).get('weather') || 'clear';
   applyWeather(cond);
 }
 async function addHierarchyLabels(){
+  return;
   try{
-    const j = await fetch('labels_hierarchy.json', {cache:'no-store'}).then(function(r){ return r.json(); });
+    const j = null;
     (j.labels||[]).forEach(function(L){
       const p = toXZ(L.lon, L.lat);
       const hh = L.level===1 ? 260 : (L.level===2 ? 150 : 100);
@@ -1735,8 +1682,9 @@ function updateHierarchyLabels(){
 }
 
 async function addWaterLayer(){
+  return;
   try{
-    const W = await fetch('water_meshes.json', {cache:'no-store'}).then(function(r){ return r.json(); });
+    const W = null;
     (W.water_bodies||[]).forEach(function(wb){
       let pts = wb.polygon||[];
       if(!pts.length && wb.linestring && wb.linestring.length>1){
@@ -2698,7 +2646,7 @@ function updateIntroInfo(){
     <button class="cat-pill active" data-cat="all" onclick="selectSpatialCat('all')">✨ <span class="lbl">전체 공간</span> <span class="cat-cnt">30</span></button>
     <button class="cat-pill" data-cat="heritage" onclick="selectSpatialCat('heritage')">🏛️ <span class="lbl">궁궐·명소·성곽</span> <span class="cat-cnt">8</span></button>
     <button class="cat-pill" data-cat="transit" onclick="selectSpatialCat('transit')">🚇 <span class="lbl">실시간 3D 교통·EV</span> <span class="cat-cnt">8</span></button>
-    <button class="cat-pill" data-cat="night" onclick="selectSpatialCat('night')">🏮 <span class="lbl">청계천·야경·축제</span> <span class="cat-cnt">6</span></button>
+    <button class="cat-pill" data-cat="night" onclick="selectSpatialCat('night')">🏮 <span class="lbl">한강·야경·일감호</span> <span class="cat-cnt">6</span></button>
     <button class="cat-pill" data-cat="street" onclick="selectSpatialCat('street')">🚶 <span class="lbl">거리뷰·맛집·시장</span> <span class="cat-cnt">7</span></button>
     <button class="cat-pill" data-cat="safety" onclick="selectSpatialCat('safety')">🛡️ <span class="lbl">안심귀가·대피·행정</span> <span class="cat-cnt">7</span></button>
   </div>
@@ -2806,7 +2754,7 @@ function updateIntroInfo(){
   <div class="indoor-modal-dialog">
     <div class="indoor-modal-head">
       <div class="indoor-modal-title">
-        🏢 <span id="indoor-building-title">경복궁·국립고궁박물관</span> 실내 3D 층별 단면
+        🏢 <span id="indoor-building-title">광진구 3D 공간 분석</span> 실내 3D 층별 단면
       </div>
       <button class="share-modal-close" onclick="closeIndoorFloorViewer()">✕</button>
     </div>
@@ -2879,7 +2827,7 @@ function updateIntroInfo(){
           <span class="sheet-cat-badge" id="sh-cat">🏛️ 궁궐·명소</span>
           <span class="sheet-live-badge" id="sh-badge">🟢 실시간 공간 연동</span>
         </div>
-        <div class="sheet-title" id="sh-title">경복궁 근정전·광화문</div>
+        <div class="sheet-title" id="sh-title">광진구 주요 거점</div>
       </div>
       <button class="sheet-close" onclick="closeSpatialSheet()">✕</button>
     </div>
@@ -2919,7 +2867,7 @@ function updateIntroInfo(){
       <span class="d-ico">🚇</span><span class="d-txt">실시간 3D교통</span>
     </button>
     <button class="dock-btn" id="dock-night" onclick="runDockExperience('night')">
-      <span class="d-ico">🏮</span><span class="d-txt">청계천·야경</span>
+      <span class="d-ico">🏮</span><span class="d-txt">한강·야경</span>
     </button>
   </div>
   <div id="spatial-license-bar">
@@ -2960,406 +2908,45 @@ function updateIntroInfo(){
   };
 
   var SPATIAL_NODES = [
-
     {
-      id: 'p_gyeongbokgung', cat: 'heritage', icon: '🏛️', color: '#eab308',
-      short: '경복궁', short_en: 'Gyeongbokgung',
-      name: '경복궁 근정전·광화문', name_en: 'Gyeongbokgung Palace',
-      coords: [126.9770, 37.5796], alt: 115,
-      badge: '♿무장애', badge_en: '♿Accessible',
-      specs: ['♿ 경사로·휠체어대여·점자블록', '☀️ 하지 남중 75.8° 일조', '🏛️ 조선 왕조 제1법궁'],
-      story: '1395년 창건된 조선 왕조의 법궁입니다. 근정전·경회루 권역 전체에 무장애 경사로와 전용 엘리베이터, 점자 안내판이 완비되어 있습니다.',
-      story_en: 'Main royal palace of Joseon Dynasty (1395), fully equipped with barrier-free ramps, tactile paving, and audio guides.',
-      hours: '확인 필요 (공식 관람시간 실측 재검증 중)', source: '확인 필요 (1차 출처 실측 영수증 재검증 중)'
+      id: 'p_achasan', cat: 'heritage', icon: '⛰️', color: '#10b981',
+      short: '아차산', short_en: 'Achasan',
+      name: '아차산 생태공원', name_en: 'Achasan Eco Park',
+      coords: [127.0988, 37.5518], alt: 60,
+      badge: '🌿생태공원', badge_en: '🌿Eco Park',
+      specs: ['⛰️ 광진구 대표 명산', '🌿 생태탐방로 및 전망대', '🛡️ 안전 산책로'],
+      story: '광진구와 구리시에 걸쳐 있는 서울의 명산으로 삼국시대 보루군과 한강 조망이 뛰어난 생태공원입니다.',
+      story_en: 'Historical mountain in Gwangjin-gu offering scenic Han River views and fort ruins.'
     },
     {
-      id: 'p_changdeokgung', cat: 'heritage', icon: '🏯', color: '#f59e0b',
-      short: '창덕궁·후원', short_en: 'Changdeokgung',
-      name: '창덕궁 및 후원 (세계유산)', name_en: 'Changdeokgung & Secret Garden',
-      coords: [126.9910, 37.5794], alt: 110,
-      badge: '🌿세계유산', badge_en: '🌿UNESCO',
-      specs: ['♿ 무장애 관람동선 1.8km', '🏮 달빛기행 야간개장', '🌳 자연지형 조화 궁궐'],
-      story: '북악산 왼쪽 봉우리 기슭에 자연 지형과 조화를 이루며 지어진 유네스코 세계문화유산으로, 주간 산책과 달빛기행 야경이 모두 뛰어납니다.',
-      story_en: 'UNESCO World Heritage palace renowned for its harmony with natural topography and the Secret Garden.',
-      hours: '09:00 - 18:00 (월요일 휴궁)', source: '공공 공간데이터 Phase 1·8 광진구 랜드마크 데이터'
+      id: 'p_children_grand_park', cat: 'heritage', icon: '🎠', color: '#f59e0b',
+      short: '어린이대공원', short_en: 'Children Grand Park',
+      name: '서울어린이대공원', name_en: 'Seoul Children Grand Park',
+      coords: [127.0815, 37.5482], alt: 35,
+      badge: '🎡가족명소', badge_en: '🎡Park',
+      specs: ['🎠 동물원·식물원·놀이시설', '🌿 53만㎡ 도심 녹지공간', '♿ 무장애 관람로'],
+      story: '1973년 개장한 53만㎡ 규모의 가족 공원으로 도심 속 풍부한 녹지와 문화 체험을 제공합니다.',
+      story_en: 'Historic 530,000 sqm urban park featuring botanical gardens, zoo, and family leisure.'
     },
     {
-      id: 'p_gwanghwamun_sq', cat: 'heritage', icon: '🗽', color: '#38bdf8',
-      short: '광화문광장', short_en: 'Gwanghwamun Sq',
-      name: '광화문광장 (세종·이순신 동상)', name_en: 'Gwanghwamun Square',
-      coords: [126.9768, 37.5728], alt: 95,
-      badge: '🌳시민광장', badge_en: '🌳Civic Plaza',
-      specs: ['♿ 지하보도 엘리베이터 완비', '🏮 미디어파사드 야경', '⛲ 명량분수·역사수길'],
-      story: '북악산과 경복궁의 스카이라인을 한눈에 조망하는 대한민국 대표 국가 상징 광장입니다. 광장 숲과 미디어파사드가 연중 운영됩니다.',
-      story_en: 'National symbolic plaza offering unobstructed views of Gyeongbokgung and Bugaksan Mountain.',
-      hours: '24시간 상시 개방', source: '공공 공간데이터 Phase 1·6·8 통합 데이터'
+      id: 'p_konkuk_univ', cat: 'night', icon: '🎓', color: '#3b82f6',
+      short: '건국대·일감호', short_en: 'Konkuk Univ',
+      name: '건국대학교 & 일감호', name_en: 'Konkuk University & Lake',
+      coords: [127.0768, 37.5425], alt: 28,
+      badge: '🌊수변캠퍼스', badge_en: '🌊Lake',
+      specs: ['🎓 상허기념도서관·일감호', '🚶 수변 산책로', '🌃 야간 경관'],
+      story: '광진구의 중심 거점이자 서울 시내 대학 최대 호수인 일감호를 품은 캠퍼스입니다.',
+      story_en: 'Major university hub in Gwangjin-gu centered around the iconic Ilgam Lake.'
     },
     {
-      id: 'p_bukchon', cat: 'heritage', icon: '🏘️', color: '#fbbf24',
-      short: '북촌한옥마을', short_en: 'Bukchon Hanok',
-      name: '북촌 한옥마을 (가회동 8경)', name_en: 'Bukchon Hanok Village',
-      coords: [126.9850, 37.5826], alt: 105,
-      badge: '🏮한옥밀집', badge_en: '🏮Hanok Town',
-      specs: ['🏘️ 전통한옥 900여 채 밀집', '🏮 야간 골목 조도 개선', '📸 도심 파노라마 전망'],
-      story: '경복궁과 창덕궁 사이 600년 역사 도심 한옥 주거지입니다. 지형 고도를 따라 계단식으로 펼쳐진 기와지붕과 서울 도심 전망이 어우러집니다.',
-      story_en: 'Historic residential quarter featuring over 900 traditional Korean houses (Hanok) between two palaces.',
-      hours: '10:00 - 17:00 (정숙 관람시간)', source: '공공 공간데이터 Phase 1·6 종로문화관광 데이터'
-    },
-    {
-      id: 'p_insadong', cat: 'heritage', icon: '🎨', color: '#f97316',
-      short: '인사동거리', short_en: 'Insadong St',
-      name: '인사동 문화거리 & 쌈지길', name_en: 'Insadong Cultural Street',
-      coords: [126.9858, 37.5744], alt: 90,
-      badge: '🍵전통문화', badge_en: '🍵Craft & Tea',
-      specs: ['♿ 경사로·장애인화장실', '🍽️ 안심식당·전통찻집 밀집', '🚶 주말 차없는 보행전용'],
-      story: '고미술품, 화랑, 필방, 전통 찻집이 골목마다 살아 숨 쉬는 한국 전통문화의 중심 거리입니다.',
-      story_en: 'Vibrant pedestrian street lined with traditional tea houses, art galleries, and craft shops.',
-      hours: '10:00 - 22:00', source: '공공 공간데이터 Phase 1·8·16 공인 데이터'
-    },
-    {
-      id: 'p_citywall_baegak', cat: 'heritage', icon: '⛰️', color: '#facc15',
-      short: '백악성곽길', short_en: 'Baegak Wall',
-      name: '한양도성 백악(북악산) 성곽길', name_en: 'Hanyangdoseong Baegak Trail',
-      coords: [126.9831, 37.5926], alt: 135,
-      badge: '🧱3D성곽', badge_en: '🧱3D Wall',
-      specs: ['🧱 OSM 실측 성곽 3D 메쉬', '🥾 도성 스카이 트레킹 4.7km', '🏔️ 고도 342m 능선 조망'],
-      story: '1396년 축조된 서울 한양도성의 핵심 산악 성곽 구간입니다. 3D 지형 능선을 따라 이어지는 적갈색 성곽 라인을 입체적으로 확인할 수 있습니다.',
-      story_en: 'Mountain ridge fortress wall built in 1396 along Bugaksan, rendered directly on the 3D DEM terrain.',
-      hours: '09:00 - 17:00', source: '공공 공간데이터 Phase 1·9 한양도성 데이터'
-    },
-    {
-      id: 'p_bosingak', cat: 'heritage', icon: '🔔', color: '#fb923c',
-      short: '보신각종루', short_en: 'Bosingak Bell',
-      name: '보신각 터 & 종각 파빌리온', name_en: 'Bosingak Bell Pavilion',
-      coords: [126.9830, 37.5700], alt: 85,
-      badge: '🔔도성중심', badge_en: '🔔City Bell',
-      specs: ['🔔 매년 제야의 종 타종지', '🚇 1호선 종각역 직결', '🚶 관철동 200m 보행존 기점'],
-      story: '조선 시대 한양 도성 중앙에서 시각을 알리고 사대문 개폐를 주관하던 종루로, 종로 보행 상권의 상징적 출발점입니다.',
-      story_en: 'Historic bell pavilion at the center of old Seoul, marking the gateway to Gwancheol-dong Youth Street.',
-      hours: '상시 관람 (타종체험 화요일)', source: '공공 공간데이터 Phase 1 종로 역사문화 데이터'
-    },
-    {
-      id: 'p_marronnier', cat: 'heritage', icon: '🎭', color: '#a855f7',
-      short: '마로니에공원', short_en: 'Marronnier Pk',
-      name: '대학로 마로니에공원 (공연예술)', name_en: 'Daehakro Marronnier Park',
-      coords: [127.0028, 37.5804], alt: 95,
-      badge: '🎭대학로공연', badge_en: '🎭Theater Hub',
-      specs: ['🎭 야외공연장·아르코예술극장', '🌳 마로니에 수목 산책로', '🚇 4호선 혜화역 환승거점'],
-      story: '옛 서울대학교 문리대 터에 조성된 문화예술 공원으로 주변에 150여 개 연극 소극장이 밀집해 있습니다.',
-      story_en: 'Heart of Korean performing arts surrounded by over 150 small theaters and cultural venues.',
-      hours: '24시간 개방', source: '공공 공간데이터 Phase 1·9 도시공원 데이터'
-    },
-
-    {
-      id: 'p_stn_gyeongbok', cat: 'transit', icon: '🚇', color: '#f97316',
-      short: '경복궁역(3)', short_en: 'Gyeongbok Stn',
-      name: '경복궁역 (3호선·환승거점)', name_en: 'Gyeongbokgung Stn (Line 3)',
-      coords: [126.9735, 37.5758], alt: 85,
-      badge: '🚇3호선주행', badge_en: '🚇Line 3 Live',
-      specs: ['🚇 3호선 구파발·오금 양방향', '♿ 엘리베이터 3기·리프트', '🚌 서촌·청와대 환승버스 18개'],
-      story: '3호선 주황색 3D 열차가 실시간으로 주행하는 궁궐 서측 핵심 지하철 환승역입니다. 메트로 미술관과 무장애 엘리베이터가 운영됩니다.',
-      story_en: 'Line 3 subway hub with live 3D train movement visualization and direct palace access.',
-      hours: '05:30 - 24:40', source: '공공 공간데이터 Phase 4 대중교통·환승 데이터'
-    },
-    {
-      id: 'p_stn_anguk', cat: 'transit', icon: '🚇', color: '#f97316',
-      short: '안국역(3)', short_en: 'Anguk Stn',
-      name: '안국역 (3호선 스마트스테이션)', name_en: 'Anguk Stn (Line 3)',
-      coords: [126.9854, 37.5765], alt: 85,
-      badge: '🚇열차진입', badge_en: '🚇Approaching',
-      specs: ['🚇 북촌·인사동·창덕궁 연결', '♿ 4번출구 무장애 엘리베이터', '📦 스마트 안심보관함 설치'],
-      story: '북촌 한옥마을과 인사동, 창덕궁을 잇는 3호선 중심역으로 지능형 CCTV와 무장애 환승 동선이 구축되어 있습니다.',
-      story_en: 'Smart subway station connecting Bukchon, Insadong, and Changdeokgung Palace.',
-      hours: '05:30 - 24:42', source: '공공 공간데이터 Phase 4 대중교통 데이터'
-    },
-    {
-      id: 'p_stn_gwanghwamun', cat: 'transit', icon: '🚇', color: '#a855f7',
-      short: '광화문역(5)', short_en: 'Gwanghwa Stn',
-      name: '광화문역 (5호선·세종문화회관)', name_en: 'Gwanghwamun Stn (Line 5)',
-      coords: [126.9765, 37.5716], alt: 82,
-      badge: '🚇5호선연동', badge_en: '🚇Line 5 Live',
-      specs: ['🚇 5호선 보라색 3D 열차 주행', '♿ 해치마당 무장애 경사로', '🚌 광화문 중앙버스차로 직결'],
-      story: '광화문광장 해치마당과 지하로 직결되는 5호선 핵심 역으로 세종대로 중앙버스전용차로와 입체 환승됩니다.',
-      story_en: 'Line 5 underground hub directly connected to Gwanghwamun Square Haechi Madang.',
-      hours: '05:35 - 24:38', source: '공공 공간데이터 Phase 4 대중교통 데이터'
-    },
-    {
-      id: 'p_stn_jongno3', cat: 'transit', icon: '🚉', color: '#06b6d4',
-      short: '종로3가역', short_en: 'Jongno 3-ga',
-      name: '종로3가역 (1·3·5호선 트리플환승)', name_en: 'Jongno 3-ga Triple Transfer Stn',
-      coords: [126.9918, 37.5716], alt: 92,
-      badge: '🚉3노선환승', badge_en: '🚉3-Line Hub',
-      specs: ['🚇 1·3·5호선 3D 입체교차', '🚶 익선동·묘동·인사동 직결', '♿ 환승 엘리베이터 5기 가동'],
-      story: '수도권 전철 1호선, 3호선, 5호선이 입체 교차하는 종로 최대의 대중교통 허브입니다.',
-      story_en: 'Major triple-line subway transfer hub intersecting Lines 1, 3, and 5.',
-      hours: '05:25 - 24:50', source: '공공 공간데이터 Phase 4 대중교통 데이터'
-    },
-    {
-      id: 'p_bus_jongno_corridor', cat: 'transit', icon: '🚌', color: '#3b82f6',
-      short: '종로버스차로', short_en: 'Jongno BRT',
-      name: '종로 중앙버스전용차로 (종로2가)', name_en: 'Jongno Median Bus Corridor',
-      coords: [126.9862, 37.5703], alt: 78,
-      badge: '🚌실시간주행', badge_en: '🚌Live Bus',
-      specs: ['🚌 간선 470·101·150·721 실시간', '🌡️ 스마트 온열의자·공기청정쉘터', '♿ 저상버스 100% 정차 정류소'],
-      story: '세종대로에서 동대문까지 종로를 동서로 관통하는 중앙버스전용차로입니다. 3D 버스 캡슐이 도로를 따라 실시간 주행합니다.',
-      story_en: 'Median bus rapid transit corridor along Jongno with live 3D bus flow visualization.',
-      hours: '24시간 (심야 올빼미버스 N15·N26 운행)', source: '공공 공간데이터 Phase 4 & 쓰레드 REF #BAT8R078eF'
-    },
-    {
-      id: 'p_ev_jongno_office', cat: 'transit', icon: '⚡', color: '#10b981',
-      short: '구청EV급속', short_en: 'Office EV Hub',
-      name: '광진구청 공영주차장 EV 급속허브', name_en: 'Jongno Office EV Fast Charging Hub',
-      coords: [126.9815, 37.5725], alt: 84,
-      badge: '⚡급속8기', badge_en: '⚡8 Chargers',
-      specs: ['⚡ DC콤보·차데모 초급속 8기', '🟢 현재 충전가능 6면 여유', '🅿️ 친환경차 주차료 50% 감면'],
-      story: '광진구청사 공영주차장 내 구축된 환경부 공인 무공해차 급속충전 거점으로 24시간 개방됩니다.',
-      story_en: '24-hour public EV fast-charging hub equipped with 8 DC Combo & CHAdeMO chargers.',
-      hours: '24시간 연중무휴', source: '공공 공간데이터 Phase 15 환경부 EV 급속충전 데이터'
-    },
-    {
-      id: 'p_ev_sejong_parking', cat: 'transit', icon: '🅿️', color: '#0ea5e9',
-      short: '세종로주차장', short_en: 'Sejong Parking',
-      name: '세종로 공영주차장 & EV 스테이션', name_en: 'Sejong-ro Parking & EV Station',
-      coords: [126.9760, 37.5708], alt: 80,
-      badge: '🅿️잔여48면', badge_en: '🅿️48 Open',
-      specs: ['🅿️ 총 1,260면 대규모 지하주차', '⚡ EV 급속·완속 충전소 완비', '♿ 장애인 전용주차 42면'],
-      story: '광화문광장과 세종문화회관 방문객을 위한 도심 최대 규모 스마트 공영주차장 및 전기차 충전 거점입니다.',
-      story_en: 'Large-scale underground smart parking facility and EV charging station next to Gwanghwamun.',
-      hours: '24시간 운영', source: '공공 공간데이터 Phase 4·15 주차·충전 통합 데이터'
-    },
-    {
-      id: 'p_ev_insadong', cat: 'transit', icon: '⚡', color: '#22d3ee',
-      short: '인사동EV소', short_en: 'Insadong EV',
-      name: '인사동·관훈동 공영 EV 충전소', name_en: 'Insadong Public EV Charging',
-      coords: [126.9845, 37.5738], alt: 78,
-      badge: '⚡급속4기', badge_en: '⚡4 Chargers',
-      specs: ['⚡ 100kW 듀얼 급속충전기', '🚶 인사동·조계사 도보 2분', '📱 QR 스마트 간편결제'],
-      story: '인사동 문화거리와 조계사 인접 공영주차장에 설치된 도심형 급속충전 스테이션입니다.',
-      story_en: 'Fast EV charging station serving visitors to Insadong Cultural Street and Jogyesa Temple.',
-      hours: '08:00 - 23:00', source: '공공 공간데이터 Phase 15 EV 급속충전 데이터'
-    },
-
-    {
-      id: 'p_cheonggye_lantern', cat: 'night', icon: '🏮', color: '#38bdf8',
-      short: '청계천유등존', short_en: 'Cheonggye Stream',
-      name: '청계천 수변 물결 & 빛초롱 유등존', name_en: 'Cheonggyecheon Stream & Lanterns',
-      coords: [126.9788, 37.5693], alt: 88,
-      badge: '🏮수면·유등', badge_en: '🏮Water·Lantern',
-      specs: ['🌊 실시간 수면 파동 셰이더', '🏮 소원 등불 160개 부유 연출', '♿ 수변 경사로·징검다리 산책로'],
-      story: '청계광장 폭포에서 광통교·장통교로 이어지는 도심 수변 생태 축입니다. 에메랄드빛 물결 셰이더와 밤하늘로 떠오르는 소원 등불을 감상할 수 있습니다.',
-      story_en: 'Urban stream corridor featuring animated water ripple shaders and glowing floating wish lanterns.',
-      hours: '24시간 개방 (야간 유등 조명 18:00~23:00)', source: '서울시설공단 청계천·문화관광 (공공누리 제1유형) & OpenStreetMap(ODbL)'
-    },
-    {
-      id: 'p_bukchon_night', cat: 'night', icon: '🌙', color: '#fbbf24',
-      short: '북촌달빛야경', short_en: 'Bukchon Night',
-      name: '북촌 달빛 한옥야경 & 소원등불', name_en: 'Bukchon Moonlight Night View',
-      coords: [126.9858, 37.5824], alt: 108,
-      badge: '🌙달빛처마', badge_en: '🌙Moonlight',
-      specs: ['🏮 한옥 처마 황금빛 야간조명', '☀️ 사계절 일조 남중 29°~75.8°', '📸 서울 도심 야경 베스트 포토존'],
-      story: '해 질 녘 북촌 언덕 위 한옥 창호마다 따뜻한 불빛이 켜지며 고즈넉한 달빛 정취를 자아내는 야간 경관 거점입니다.',
-      story_en: 'Warm golden lantern glow over traditional tiled roofs overlooking downtown Seoul at night.',
-      hours: '일몰 후 ~ 22:00', source: '공공 공간데이터 Phase 6·18 계절·야경 데이터'
-    },
-    {
-      id: 'p_hanbok_festival', cat: 'night', icon: '🎎', color: '#f43f5e',
-      short: '종로한복축제', short_en: 'Hanbok Fest',
-      name: '종로 한복축제 (광화문·의정부지)', name_en: 'Jongno Hanbok Festival Venue',
-      coords: [126.9782, 37.5752], alt: 95,
-      badge: '🎎10월축제', badge_en: '🎎Oct Fest',
-      specs: ['🎎 고궁 한복 패션쇼·퍼레이드', '🏮 전통 청사초롱 야간 거리', '🎶 국악·미디어아트 융합공연'],
-      story: '매년 가을 경복궁과 광화문광장, 의정부지 역사유적광장 일대에서 열리는 광진구 대표 전통문화 축제입니다.',
-      story_en: 'Jongno signature autumn cultural festival featuring royal court Hanbok parades and lantern nights.',
-      hours: '매년 10월 주간·야간 특별개최', source: '공공 공간데이터 Phase 11 문체부 공인 대표축제 데이터'
-    },
-    {
-      id: 'p_naksan_night', cat: 'night', icon: '✨', color: '#c084fc',
-      short: '낙산성곽야경', short_en: 'Naksan Trail',
-      name: '낙산공원 성곽 야경 트레일 (2.5km)', name_en: 'Naksan Park Fortress Night Trail',
-      coords: [127.0075, 37.5806], alt: 120,
-      badge: '✨성곽조명', badge_en: '✨Lit Wall',
-      specs: ['🧱 성곽 은하수 야간 경관조명', '🥾 완만한 데크 산책로 2.5km', '🌆 서울 일몰·야경 1위 전망대'],
-      story: '혜화문에서 낙산 정상, 흥인지문으로 이어지는 2.5km 성곽 산책로로 밤이면 성벽을 따라 황금빛 조명이 켜집니다.',
-      story_en: '2.5km illuminated fortress trail atop Naksan Mountain offering panoramic night views of Seoul.',
-      hours: '24시간 상시 개방', source: '공공 공간데이터 Phase 6·12 도시공원·트레일 데이터'
-    },
-    {
-      id: 'p_jogyesa_lotus', cat: 'night', icon: '🪷', color: '#fb7185',
-      short: '조계사연등', short_en: 'Jogyesa Lotus',
-      name: '조계사 연등회 & 산사 야경', name_en: 'Jogyesa Temple Lotus Lanterns',
-      coords: [126.9818, 37.5739], alt: 88,
-      badge: '🪷오색연등', badge_en: '🪷Lanterns',
-      specs: ['🪷 오색 연등 하늘 터널 연출', '🌳 500년 백송·회화나무 천연기념물', '♿ 경내 전 구간 무장애 평지'],
-      story: '도심 한가운데 자리한 한국 불교의 중심 사찰로, 대웅전 앞마당을 수놓는 수만 개의 오색 연등과 소원 등불이 장관을 이룹니다.',
-      story_en: 'Head temple of Korean Buddhism famous for its vibrant canopy of thousands of colorful lotus lanterns.',
-      hours: '04:00 - 21:00', source: '공공 공간데이터 Phase 6·11 & 쓰레드 REF #sunstation.dev'
-    },
-    {
-      id: 'p_sunlight_observatory', cat: 'night', icon: '☀️', color: '#fde047',
-      short: '사계절일조점', short_en: 'Solar Anchor',
-      name: '세종대로 사계절 일조·천문 기준점', name_en: 'Four-Season Solar Trajectory Anchor',
-      coords: [126.9794, 37.5730], alt: 96,
-      badge: '☀️일조궤적', badge_en: '☀️Solar Arc',
-      specs: ['☀️ 하지 남중고도 75.8° 실측', '🍂 춘·추분 52.4° / 동지 29.0°', '🏙️ 3D 빌딩 그림자·파사드 연동'],
-      story: '공공 공간데이터 Phase 18 천문 일조 프로파일이 적용된 기준점으로 상단 조명 버튼으로 사계절 태양 고도와 건물 창문 야간 불빛을 즉시 전환할 수 있습니다.',
-      story_en: 'Astronomical solar trajectory anchor simulating real seasonal sun angles and building facade lighting.',
-      hours: '실시간 천문 연동', source: '공공 공간데이터 Phase 18 천문 일조궤적 데이터'
-    },
-
-    {
-      id: 'p_gwancheol_micro', cat: 'street', icon: '🚶', color: '#06b6d4',
-      short: '관철동200m뷰', short_en: 'Gwancheol 200m',
-      name: '관철동 젊음의 거리 (200m 거리뷰)', name_en: 'Gwancheol-dong 200m Street Zone',
-      coords: [126.9832, 37.5713], alt: 75,
-      badge: '🚶거리다이빙', badge_en: '🚶Street Dive',
-      specs: ['🚶 반경 200m 보행자 시점 강하', '🏮 청계천 수변·네온 상가 연결', '🛡️ 안심귀가 네온패스 중심축'],
-      story: '종각역과 청계천 광통교 사이 활기찬 보행 전용 상업지구입니다. [1인칭 거리뷰 강하]를 누르면 거리 협곡 속으로 카메라가 즉시 다이빙합니다.',
-      story_en: 'Bustling 200m pedestrian commercial district between Jonggak and Cheonggyecheon with 3D street-level dive.',
-      hours: '10:00 - 02:00', source: '공공 공간데이터 Phase 20 마이크로 보행존 앵커'
-    },
-    {
-      id: 'p_cheongjinok', cat: 'street', icon: '🍲', color: '#f97316',
-      short: '청진옥(1937)', short_en: 'Cheongjinok',
-      name: '청진옥 (1937년 개업 해장국 노포)', name_en: 'Cheongjinok (Est. 1937)',
-      coords: [126.9806, 37.5718], alt: 76,
-      badge: '🍲89년노포', badge_en: '🍲Est.1937',
-      specs: ['🍲 1937년 개업 서울미래유산', '🏅 식약처 위생등급 우수 업소', '♿ 1층 무장애 출입·엘리베이터'],
-      story: '옛 청진동 해장국 골목의 역사를 간직한 1937년 개업 노포로 깊고 맑은 한우 선지 해장국과 수육으로 유명합니다.',
-      story_en: 'Iconic Seoul Future Heritage restaurant serving traditional beef hangover soup since 1937.',
-      hours: '06:00 - 22:00', source: '공공 공간데이터 Phase 3 종로 대표 미식 데이터'
-    },
-    {
-      id: 'p_imun', cat: 'street', icon: '🥣', color: '#fb923c',
-      short: '이문설농탕', short_en: 'Imun Soup',
-      name: '이문설농탕 (1902년 대한민국 최고령 식당)', name_en: 'Imun Seolleongtang (Est. 1902)',
-      coords: [126.9839, 37.5729], alt: 76,
-      badge: '🥣1902개업', badge_en: '🥣Est.1902',
-      specs: ['🏅 1902년 개업 국내 최고령 식당', 'ミシュラン 미쉐린 빕구르망 선정', '🍲 100% 한우 사골 17시간 우려냄'],
-      story: '1902년 문을 열어 120년 넘게 한자리를 지켜온 대한민국 공식 최고령 식당이자 백년가게입니다.',
-      story_en: 'Korea oldest registered restaurant (opened in 1902), renowned for rich ox-bone soup.',
-      hours: '08:00 - 21:00', source: '중소벤처기업부 백년가게·광진구 (공공누리 제1유형)'
-    },
-    {
-      id: 'p_bukchon_mandu', cat: 'street', icon: '🥟', color: '#f59e0b',
-      short: '북촌손만두', short_en: 'Bukchon Mandu',
-      name: '북촌손만두 인사동 본점', name_en: 'Bukchon Son Mandu Flagship',
-      coords: [126.9854, 37.5755], alt: 76,
-      badge: '🥟수제만두', badge_en: '🥟Dumplings',
-      specs: ['🥟 매일 아침 수제 만두 빚기', '🍽️ 광진구 안심식당 위생인증', '🚶 인사동 쌈지길 바로 옆'],
-      story: '인사동 골목에서 시작해 전국적인 명물이 된 수제 만두 전문점으로 튀김만두와 피냉면이 대표 메뉴입니다.',
-      story_en: 'Famous handmade dumpling eatery nestled in the heart of Insadong Cultural Street.',
-      hours: '11:00 - 20:30', source: '농림축산식품부·광진구 안심식당 (공공누리 제1유형)'
-    },
-    {
-      id: 'p_insadong_tea', cat: 'street', icon: '🍵', color: '#10b981',
-      short: '인사동찻집골목', short_en: 'Insadong Tea',
-      name: '인사동 전통찻집 골목 (공인 안심식당)', name_en: 'Insadong Traditional Tea Alley',
-      coords: [126.9864, 37.5717], alt: 78,
-      badge: '🏅모범안심', badge_en: '🏅Certified',
-      specs: ['🏅 식약처 공인 모범음식점 등급', '🍵 전통 대추차·오미자차·한과', '🏡 한옥 중정 정원 찻집'],
-      story: '고즈넉한 한옥 마당에서 수제 쌍화차, 대추차와 다식·한과를 즐길 수 있는 광진구 지정 모범 안심식당 골목입니다.',
-      story_en: 'Certified model hygiene dining alley featuring serene Hanok courtyard tea houses.',
-      hours: '10:00 - 22:00', source: '식약처·광진구 모범음식점 공인 데이터 (공공누리 제1유형)'
-    },
-    {
-      id: 'p_gwangjang_food', cat: 'street', icon: '🥞', color: '#ef4444',
-      short: '광장시장먹자', short_en: 'Gwangjang Mkt',
-      name: '광장시장 빈대떡·먹자골목', name_en: 'Gwangjang Market Food Alley',
-      coords: [126.9989, 37.5701], alt: 88,
-      badge: '🥞100년시장', badge_en: '🥞100-Yr Mkt',
-      specs: ['🥞 녹두빈대떡·육회·마약김밥', '🌐 넷플릭스 글로벌 스트리트푸드', '🚇 종로5가역·을지로4가역 직결'],
-      story: '1905년 개설된 대한민국 최초의 상설시장으로 고소한 녹두빈대떡과 육회 골목이 전 세계 여행객의 발길을 사로잡습니다.',
-      story_en: 'Korea first permanent market (1905), globally famous for mung-bean pancakes and street food.',
-      hours: '09:00 - 23:00', source: '소상공인시장진흥공단 전통시장 (공공누리 제1유형)'
-    },
-    {
-      id: 'p_ikseondong', cat: 'street', icon: '☕', color: '#ec4899',
-      short: '익선동한옥골목', short_en: 'Ikseon Alley',
-      name: '익선동 한옥거리 카페·미식골목', name_en: 'Ikseon-dong Hanok Cafe Alley',
-      coords: [126.9902, 37.5743], alt: 82,
-      badge: '☕한옥카페', badge_en: '☕Hanok Cafe',
-      specs: ['🏡 1920년 정세권 선생 도시한옥', '☕ 플랜테리어 카페·베이커리 80곳', '🚶 보행 전용 아케이드 골목'],
-      story: '1920년대 서민을 위해 지어진 최초의 근대 도시한옥 단지가 감각적인 카페와 레스토랑 골목으로 재탄생한 명소입니다.',
-      story_en: '1920s urban Hanok cluster transformed into Seoul trendiest narrow alley of cafes and bistros.',
-      hours: '11:00 - 22:30', source: '광진구 골목상권·보행환경 (공공누리 제1유형) & OpenStreetMap(ODbL)'
-    },
-
-    {
-      id: 'p_jongno_office', cat: 'safety', icon: '🏛️', color: '#3b82f6',
-      short: '광진구청민원실', short_en: 'Jongno Office',
-      name: '광진구청 통합민원실 & 스마트청사', name_en: 'Jongno-gu Office Civic Center',
-      coords: [126.9789, 37.5732], alt: 95,
-      badge: '🏛️24시무인발급', badge_en: '🏛️24h Civic',
-      specs: ['🏛️ 평일 09:00~18:00 통합민원실', '📄 24시간 무인민원발급기 상시운영', '☎️ 대표전화 02-2148-1114'],
-      story: '광진구 행정의 중심 거점으로 여권·가족관계·세무 통합 민원실과 24시간 무인민원발급기, 전기차 급속충전소가 운영됩니다.',
-      story_en: 'Administrative headquarters of Jongno-gu offering integrated civil services and 24-hour kiosks.',
-      hours: '09:00 - 18:00 (무인발급기 24시간)', source: '행정안전부·광진구청 민원행정 (공공누리 제1유형)'
-    },
-    {
-      id: 'p_safe_neon_hub', cat: 'safety', icon: '🛡️', color: '#06b6d4',
-      short: '안심귀가네온길', short_en: 'Safe Neon Path',
-      name: '종로 중심상업지역 안심귀가 네온패스', name_en: 'Jongno Safe-Return Neon Path',
-      coords: [126.9848, 37.5762], alt: 82,
-      badge: '🛡️CCTV326대', badge_en: '🛡️326 CCTVs',
-      specs: ['🛡️ 3D 시안(Cyan) 네온 안심경로', '🚨 경찰서 직통 SOS 비상벨 연동', '📹 관내 지능형 CCTV 326개소'],
-      story: '야간 보행자의 안전한 귀가를 위해 노면 로고젝터, LED 보안등, SOS 비상벨, 326개 CCTV가 3D 네온 패스로 연결된 안심귀갓길입니다.',
-      story_en: 'Illuminated safe-return pedestrian corridor linked with SOS emergency bells and 326 smart CCTVs.',
-      hours: '24시간 통합관제센터 실시간 모니터링', source: '서울시·광진구 안심귀갓길 공공데이터 (공공누리 제1유형)'
-    },
-    {
-      id: 'p_safe_kiosk', cat: 'safety', icon: '📦', color: '#8b5cf6',
-      short: '안심무인택배함', short_en: 'Safe Locker #1',
-      name: '종로 안심무인택배보관함 1호점', name_en: 'Smart Safe Parcel Locker #1',
-      coords: [126.9845, 37.5742], alt: 78,
-      badge: '📦24시무료', badge_en: '📦24h Locker',
-      specs: ['📦 1인 가구·여성 안심 무인수령', '🕒 48시간 무료 보관·CCTV 녹화', '📱 휴대폰 인증번호 원터치 개방'],
-      story: '1인 가구와 구민이 대면 없이 24시간 안전하게 택배를 수령할 수 있는 지자체 스마트 안심무인택배함입니다.',
-      story_en: '24-hour smart public parcel locker ensuring safe, contactless delivery pickup for residents.',
-      hours: '24시간 연중무휴', source: '서울시 안심무인택배함 공공데이터 (공공누리 제1유형)'
-    },
-    {
-      id: 'p_shelter_school', cat: 'safety', icon: '⛺', color: '#10b981',
-      short: '종로초대피소', short_en: 'Elem. Shelter',
-      name: '종로초등학교 지진옥외대피소', name_en: 'Jongno Elem. Earthquake Shelter',
-      coords: [126.9831, 37.5808], alt: 85,
-      badge: '⛺1,500명수용', badge_en: '⛺Cap 1,500',
-      specs: ['⛺ 지진·재난 공인 옥외대피소', '👥 최대 수용인원 1,500명', '🚑 응급구호함·비상급수시설 구비'],
-      story: '지진 및 도심 재난 발생 시 북촌·가회동·인사동 권역 시민과 관광객이 즉시 대피할 수 있는 공인 옥외대피소입니다.',
-      story_en: 'Designated outdoor earthquake evacuation shelter with a capacity of 1,500 people.',
-      hours: '비상시 즉시 개방', source: '행정안전부 국민재난안전포털 대피소 (공공누리 제1유형)'
-    },
-    {
-      id: 'p_shelter_park', cat: 'safety', icon: '⛺', color: '#22c55e',
-      short: '중앙공원대피소', short_en: 'Park Shelter',
-      name: '종로중앙공원 재난안전대피소', name_en: 'Jongno Central Park Safety Shelter',
-      coords: [126.9797, 37.5721], alt: 82,
-      badge: '⛺2,200명수용', badge_en: '⛺Cap 2,200',
-      specs: ['⛺ 도심 중심부 열린 광장 대피소', '👥 최대 수용인원 2,200명', '📡 재난 예·경보 방송시스템'],
-      story: '광진구청 및 광화문 업무지구 인접 개방형 공원 대피소로 최대 2,200명을 수용할 수 있는 안전 거점입니다.',
-      story_en: 'Central open-air disaster evacuation point accommodating up to 2,200 citizens.',
-      hours: '24시간 상시 개방', source: '행정안전부 지진옥외대피소 공공데이터 (공공누리 제1유형)'
-    },
-    {
-      id: 'p_shelter_gym', cat: 'safety', icon: '🏟️', color: '#14b8a6',
-      short: '실내체육관구호소', short_en: 'Gym Shelter',
-      name: '종로실내체육관 광역구호대피소', name_en: 'Jongno Indoor Gym Relief Shelter',
-      coords: [126.9936, 37.5717], alt: 86,
-      badge: '🏟️3,000명구호', badge_en: '🏟️Cap 3,000',
-      specs: ['🏟️ 내진설계 특등급 실내체육관', '👥 최대 수용인원 3,000명', '⚡ 비상자가발전·구호물자 비축'],
-      story: '기상 악화나 대규모 재난 시 최대 3,000명이 실내에서 안전하게 머물 수 있는 광역 구호 대피시설입니다.',
-      story_en: 'Seismic-reinforced indoor gymnasium serving as a 3,000-person emergency relief shelter.',
-      hours: '06:00 - 22:00 (재난시 24시간)', source: '행정안전부 지진옥외대피소 공공데이터 (공공누리 제1유형)'
-    },
-    {
-      id: 'p_sports_center', cat: 'safety', icon: '⚽', color: '#34d399',
-      short: '광진구민회관', short_en: 'Sports Hub',
-      name: '광진구민회관 공공체육센터', name_en: 'Jongno Community Sports Center',
-      coords: [126.9790, 37.5738], alt: 80,
-      badge: '⚽생활체육', badge_en: '⚽Sports Hub',
-      specs: ['🏸 다목적 체육관·탁구장·피트니스', '♿ 장애인 겸용 샤워실·엘리베이터', '💻 광진구 시설관리공단 온라인예약'],
-      story: '광진구민과 직장인의 건강 증진을 위한 공공 체육시설로 배드민턴, 탁구, 헬스 프로그램이 상시 운영됩니다.',
-      story_en: 'Public sports complex offering badminton, table tennis, and fitness facilities.',
-      hours: '06:00 - 22:00', source: '공공 공간데이터 Phase 13 공공체육시설 데이터'
+      id: 'p_ttukseom_hangang', cat: 'night', icon: '⛵', color: '#06b6d4',
+      short: '뚝섬한강공원', short_en: 'Ttukseom Park',
+      name: '뚝섬한강공원 & 자벌레', name_en: 'Ttukseom Hangang Park',
+      coords: [127.0664, 37.5295], alt: 20,
+      badge: '⛵수변레저', badge_en: '⛵Hangang',
+      specs: ['⛵ 윈드서핑장·자벌레전망대', '🚴 자전거도로·수변무대', '🌃 한강 야경'],
+      story: '한강 수변 레저와 문화 콤플렉스 자벌레가 위치한 서울 대표 수변 시민 공원입니다.',
+      story_en: 'Iconic riverside park featuring water sports, bicycle tracks, and J-Bug cultural complex.'
     }
   ];
 
@@ -3757,6 +3344,8 @@ function updateIntroInfo(){
   }
 
   function buildLandmark3DArchitecture(){
+    return;
+
     while(landmarkArchGroup.children.length) landmarkArchGroup.remove(landmarkArchGroup.children[0]);
 
     addPalaceWallSegment(landmarkArchGroup, 126.9746, 37.5759, 126.9764, 37.5759);
@@ -3916,6 +3505,8 @@ function updateIntroInfo(){
   }
 
   function buildSafeReturnNeonCorridors(){
+    return;
+
     var corridors = [
       [
         [126.9830, 37.5700], [126.9832, 37.5713], [126.9845, 37.5742],
@@ -3960,6 +3551,8 @@ function updateIntroInfo(){
 
   var TRANSIT_VEHICLES = []; window.__transit = TRANSIT_VEHICLES;
   function buildLive3DTransitStreams(){
+    return;
+
     var routes = [
       // 1호선 (진남색 0x1d4ed8) - 청량리행(동) & 인천행(서) [3편성씩 운행]
       {
@@ -4062,6 +3655,8 @@ function updateIntroInfo(){
   var LANTERN_ITEMS = [];
   var cheonggyeRibbon = null;
   function buildCheonggyeAndLanterns(){
+    return;
+
     // [A2] 청계천 실제 OSM 정밀 중심선 (51개 WGS84 정점 모전교~다산교 2.7km)
     var cgCoords = [
       [126.9785975, 37.5691438], [126.979219, 37.5691184], [126.9798405, 37.5690884],
@@ -4349,7 +3944,7 @@ function updateIntroInfo(){
     var catMeta = {
       heritage: { ko: '🏛️ 궁궐·명소·성곽', en: '🏛️ Royal Heritage' },
       transit:  { ko: '🚇 실시간 교통·EV', en: '🚇 Live Transit & EV' },
-      night:    { ko: '🏮 청계천·야경·축제', en: '🏮 Night & Lanterns' },
+      night:    { ko: '🏮 한강·야경·일감호', en: '🏮 Night & Lanterns' },
       street:   { ko: '🚶 거리뷰·맛집·시장', en: '🚶 Street & Dining' },
       safety:   { ko: '🛡️ 안심·무장애·행정', en: '🛡️ Safety & Civic' }
     }[nd.cat] || { ko: '📍 공간거점', en: '📍 Spatial Node' };
@@ -4518,7 +4113,7 @@ function updateIntroInfo(){
       var xz3 = toXZ(126.9825, 37.5735);
       targetLookAt = new THREE.Vector3(xz3[0], 35, xz3[1]);
       targetCamPos = new THREE.Vector3(xz3[0] - 180, 620, xz3[1] + 920);
-      showSpatialToast('🏮 청계천 수변 물결 & 소원 등불 160개 야간 감성 모드');
+      showSpatialToast('🏮 한강 및 일감호 야간 감성 모드');
     } else if(cat === 'street'){
       applySpatialAtmosphereMode(1);
       var xz4 = toXZ(126.9845, 37.5725);
@@ -4703,7 +4298,7 @@ function updateIntroInfo(){
       all:      { ko: '전체 공간', en: 'All Spaces' },
       heritage: { ko: '궁궐·명소·성곽', en: 'Heritage & Wall' },
       transit:  { ko: '실시간 3D 교통·EV', en: '3D Transit & EV' },
-      night:    { ko: '청계천·야경·축제', en: 'Night & Stream' },
+      night:    { ko: '한강·야경·일감호', en: 'Night & Stream' },
       street:   { ko: '거리뷰·맛집·시장', en: 'Street & Dining' },
       safety:   { ko: '안심귀가·대피·행정', en: 'Safety & Civic' }
     };
@@ -4748,7 +4343,7 @@ function updateIntroInfo(){
   });
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){
-      navigator.serviceWorker.register('../../service-worker.js').catch(function(){});
+      // serviceWorker disabled.catch(function(){});
     });
   }
   window.triggerSpatialPWA = function(){
@@ -5070,17 +4665,11 @@ function updateIntroInfo(){
     window.__cityBuildingsVisible = show;
     if(typeof MESH !== 'undefined' && MESH) MESH.visible = show;
     if(typeof INST !== 'undefined' && INST) INST.visible = show;
-    showSpatialToast(show ? '🏢 주변 도심 건물 표시' : '🌊 청계천 단독 보기');
+    showSpatialToast(show ? '🏢 주변 도심 건물 표시' : '🌊 수변 뷰');
   };
 
-  var LEGO_BLOCKS = [
-    { key: 'gj', label: '🏯 경복궁 근정전', dir: 'lego_blocks/03045_HERO_p01_경복궁_근정전/', fwdDeg: 180, lookUp: 14, camBack: 95, camUp: 48 },
-    { key: 'ghr', label: '🏛️ 경복궁 경회루', dir: 'lego_blocks/03045_HERO_p02_경복궁_경회루/', fwdDeg: 180, lookUp: 12, camBack: 140, camUp: 60 },
-    { key: 'cgc', label: '🌊 청계천', dir: 'lego_blocks/03188_WATER_p21_청계천_단면음각_수로/', fwdDeg: 90, lookUp: 0, camBack: 110, camUp: 75 }
-  ];
-  var EXTRA_BLOCKS = [{"key": "x0", "label": "인왕산 수성동계곡 기린교", "dir": "lego_blocks/03031_NATURE_p25_인왕산_수성동계곡_기린교/"}, {"key": "x1", "label": "인왕산 치마바위 범바위", "dir": "lego_blocks/03031_NATURE_p26_인왕산_치마바위_범바위/"}, {"key": "x2", "label": "북악산 백악마루 부아암", "dir": "lego_blocks/03031_NATURE_p27_북악산_백악마루_부아암/"}, {"key": "x3", "label": "통인시장 엽전도시락", "dir": "lego_blocks/03036_FAÇADE_p46_통인시장_엽전도시락_가맹점/"}, {"key": "x4", "label": "서촌 이상의집 박노수가옥", "dir": "lego_blocks/03036_HERO_p19_서촌_이상의집_박노수가옥/"}, {"key": "x7", "label": "경복궁 광화문", "dir": "lego_blocks/03045_HERO_p02_경복궁_광화문/"}, {"key": "x8", "label": "경복궁 향원정", "dir": "lego_blocks/03045_HERO_p04_경복궁_향원정/"}, {"key": "x9", "label": "청와대 본관 영빈관", "dir": "lego_blocks/03045_HERO_p05_청와대_본관_영빈관/"}, {"key": "x10", "label": "북촌 계동 한옥골목", "dir": "lego_blocks/03053_TRAD_p11_북촌_계동_한옥골목/"}, {"key": "x11", "label": "북촌 가회동 한옥마을", "dir": "lego_blocks/03053_TRAD_p12_북촌_가회동31번지/"}, {"key": "x12", "label": "북촌 백인제가옥", "dir": "lego_blocks/03053_TRAD_p13_북촌_백인제가옥/"}, {"key": "x13", "label": "창덕궁 인정전", "dir": "lego_blocks/03058_HERO_p06_창덕궁_인정전/"}, {"key": "x14", "label": "창덕궁 후원 부용정", "dir": "lego_blocks/03058_HERO_p07_창덕궁_후원_부용정/"}, {"key": "x15", "label": "창덕궁 낙선재", "dir": "lego_blocks/03058_HERO_p08_창덕궁_낙선재/"}, {"key": "x16", "label": "종묘 정전", "dir": "lego_blocks/03072_HERO_p09_종묘_정전/"}, {"key": "x17", "label": "종묘 영녕전", "dir": "lego_blocks/03072_HERO_p10_종묘_영녕전/"}, {"key": "x18", "label": "세종문화회관", "dir": "lego_blocks/03072_HERO_p32_세종문화회관_열주파사드/"}, {"key": "x19", "label": "광화문 월대 해태상", "dir": "lego_blocks/03072_HERO_p33_광화문_월대_해태상/"}, {"key": "x20", "label": "의정부지 발굴유구 터", "dir": "lego_blocks/03072_HERO_p34_의정부지_발굴유구_터/"}, {"key": "x21", "label": "대학로 소극장 거리", "dir": "lego_blocks/03086_FAÇADE_p36_대학로_150개소극장_부스/"}, {"key": "x22", "label": "마로니에공원 예술극장", "dir": "lego_blocks/03086_HERO_p35_마로니에공원_붉은벽돌/"}, {"key": "x23", "label": "낙산공원 성곽조망대", "dir": "lego_blocks/03086_NATURE_p28_낙산공원_성곽조망대/"}, {"key": "x24", "label": "낙산 동망봉 자주동샘", "dir": "lego_blocks/03086_NATURE_p29_낙산_동망봉_자주동샘/"}, {"key": "x25", "label": "흥인지문공원 성곽언덕", "dir": "lego_blocks/03086_NATURE_p30_흥인지문공원_성곽잔디언덕/"}, {"key": "x26", "label": "종로3가역 환승역사", "dir": "lego_blocks/03139_TRANS_p41_종로3가역_입체환승/"}, {"key": "x27", "label": "익선동 한옥 골목길", "dir": "lego_blocks/03140_FAÇADE_p17_익선동_미로골목_파사드/"}, {"key": "x28", "label": "인사동 쌈지길", "dir": "lego_blocks/03140_HERO_p38_인사동_쌈지길_나선램프/"}, {"key": "x29", "label": "탑골공원 팔각정 원각사탑", "dir": "lego_blocks/03140_HERO_p39_탑골공원_팔각정_원각사탑/"}, {"key": "x30", "label": "낙원악기상가", "dir": "lego_blocks/03140_HERO_p47_낙원악기상가_필로티도로/"}, {"key": "x31", "label": "서순라길 돌담길", "dir": "lego_blocks/03140_ROAD_p18_서순라길_800m_돌담길/"}, {"key": "x32", "label": "피맛골 옛골목길", "dir": "lego_blocks/03140_ROAD_p20_피맛골_옛골목_흔적오버레이/"}, {"key": "x33", "label": "조계사 대웅전", "dir": "lego_blocks/03144_HERO_p40_조계사_대웅전_진신사리탑/"}, {"key": "x34", "label": "광화문광장 이순신동상", "dir": "lego_blocks/03172_PLAZA_p31_광화문광장_이순신동상/"}, {"key": "x35", "label": "광화문광장 세종대왕동상", "dir": "lego_blocks/03172_PLAZA_p32_광화문광장_세종대왕동상/"}, {"key": "x36", "label": "종로 야간 조명 가로등", "dir": "lego_blocks/03188_LIGHT_p49_종로가로등_9500개_조명맵/"}, {"key": "x37", "label": "종로대로", "dir": "lego_blocks/03188_ROAD_p48_종로대로_8차선_아스팔트/"}, {"key": "x38", "label": "간선버스 따릉이 정류소", "dir": "lego_blocks/03188_TRANSIT_p50_간선버스_따릉이_모빌리티/"}, {"key": "x39", "label": "삼청동천 유로", "dir": "lego_blocks/03188_WATER_p21_삼청동천_복개구간_유로/"}, {"key": "x41", "label": "백운동천 상류", "dir": "lego_blocks/03188_WATER_p22_백운동천_자하문로_상류/"}, {"key": "x42", "label": "청계천 수변산책로", "dir": "lego_blocks/03188_WATER_p22_청계천_수변산책로/"}, {"key": "x43", "label": "옥류동천 인왕산 합류부", "dir": "lego_blocks/03188_WATER_p23_옥류동천_인왕산_합류부/"}, {"key": "x44", "label": "청계천 광통교", "dir": "lego_blocks/03188_WATER_p23_청계천_광통교_역사복원/"}, {"key": "x45", "label": "청계천 징검다리", "dir": "lego_blocks/03188_WATER_p24_청계천_징검다리_벽천분수/"}, {"key": "x46", "label": "청계천 청계광장", "dir": "lego_blocks/03188_cheonggye_v2/"}, {"key": "x47", "label": "종로3가 귀금속 거리", "dir": "lego_blocks/03190_FAÇADE_p45_종로3가_귀금속_쇼윈도/"}, {"key": "x48", "label": "종로 지하철 출입구 캐노피", "dir": "lego_blocks/03190_HERO_p42_지하철15개역사_출입구캐노피/"}, {"key": "x49", "label": "광장시장 아케이드", "dir": "lego_blocks/03190_HERO_p43_광장시장_먹거리_아케이드/"}, {"key": "x50", "label": "세운상가 공중보행데크", "dir": "lego_blocks/03190_HERO_p44_세운상가_공중보행데크/"}];
-  EXTRA_BLOCKS.forEach(function(e){ e.fwdDeg=180; e.lookUp=10; e.camBack=120; e.camUp=55; });
-  LEGO_BLOCKS = LEGO_BLOCKS.concat(EXTRA_BLOCKS);
+  var LEGO_BLOCKS = [];
+  var EXTRA_BLOCKS = [];
   function legoLL(man){ // 좌표 형식 통일: [lng,lat] 배열 또는 {lng,lat} 객체 모두 허용
     var c = man.coordinates || man.anchor || {};
     if(Array.isArray(c)) return [Number(c[0]), Number(c[1])];
@@ -5352,7 +4941,7 @@ function updateIntroInfo(){
   setTimeout(function(){
     dismissIntroImmediately();
     applySpatialAtmosphereMode(0);
-    var centerXZ = toXZ(126.9790, 37.5758);
+    var centerXZ = toXZ(127.075, 37.542);
     targetLookAt = new THREE.Vector3(centerXZ[0], 25, centerXZ[1]);
     targetCamPos = new THREE.Vector3(centerXZ[0] + 90, 920, centerXZ[1] + 1280);
   }, 450);
