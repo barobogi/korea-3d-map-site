@@ -4,104 +4,304 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<script>
-// DEF-001 (T-P0-001): 모바일 접속 시 3D 공간 지도 직통 자동 라우팅
-(function(){
-  try {
-    var p = new URLSearchParams(window.location.search);
-    if (p.get('nomobile') !== '1') {
-      var ua = navigator.userAgent || '';
-      var isMob = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua) || (window.innerWidth <= 768 && ('ontouchstart' in window || navigator.maxTouchPoints > 0));
-      if (isMob) {
-        var target = 'b/11110/' + window.location.search + window.location.hash;
-        window.location.replace(target);
-      }
-    }
-  } catch(e) {}
-})();
-</script>
 <title>대한민국 3D 지도 · 비공개 베타</title>
 <style>
-:root{--bg:#0b111e;--panel:#111a2e;--line:#24324f;--fg:#f1f5f9;--sub:#94a3b8;--open:#38bdf8;--wait:#475569}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Noto Sans KR",sans-serif}
-header{padding:20px 16px 8px;max-width:720px;margin:0 auto}h1{font-size:1.3rem;margin:0 0 6px}p.sub{color:var(--sub);margin:0;font-size:.9rem}
-main{max-width:720px;margin:0 auto;padding:8px 16px 80px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:1rem;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-a.block,div.block{display:block;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none;min-height:84px}
-a.block{border-color:var(--open)}a.block:focus-visible{outline:3px solid #fff}
-.tag{font-size:.75rem;color:var(--sub)}.open .tag{color:var(--open)}
-#mapwrap{position:relative;margin:8px 0 4px}#map{width:100%;height:auto;max-height:62vh;background:#0e1626;border:1px solid var(--line);border-radius:14px}#map path{fill:#243049;stroke:#0b111e;stroke-width:.5;cursor:default}#map path.open{fill:#38bdf8;stroke:#e0f2fe;stroke-width:1.2;cursor:pointer}#map path.open:hover{fill:#7dd3fc}#map path.soon:hover{fill:#2f3d5c}#tip{min-height:1.2em;margin-top:6px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#0b111ee6;border-top:1px solid var(--line);padding:10px 16px;font-size:.75rem;color:var(--sub);text-align:center}
-footer a{color:var(--open)}
+:root{--bg:#0b111e;--panel:#111a2e;--line:#24324f;--fg:#f1f5f9;--sub:#94a3b8;--open:#38bdf8;--wait:#64748b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.5}
+header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
+h1{font-size:1.35rem;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:6px;background:#1e293b;color:var(--open);border:1px solid var(--line)}
+p.sub{color:var(--sub);margin:0;font-size:.9rem}
+main{max-width:760px;margin:0 auto;padding:8px 16px 90px}
+#mapwrap{position:relative;margin:12px 0 8px}
+#map{width:100%;height:auto;max-height:60vh;background:#0e1626;border:1px solid var(--line);border-radius:14px}
+#map path{fill:#243049;stroke:#0b111e;stroke-width:.5;cursor:default}
+#map path.open{fill:#38bdf8;stroke:#e0f2fe;stroke-width:1.2;cursor:pointer}
+#map path.open:hover{fill:#7dd3fc}
+#map path.soon:hover{fill:#2f3d5c}
+#tip{min-height:1.4em;margin-top:6px;font-size:.85rem;color:var(--sub)}
+
+/* Controls & Filter Chips */
+.control-panel{margin:14px 0 10px}
+label.tag{font-size:.8rem;color:var(--sub);display:block;margin-bottom:6px}
+input[type="search"]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:1rem;margin:0 0 10px;min-height:48px}
+input[type="search"]:focus{outline:2px solid var(--open);border-color:transparent}
+.filter-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--sub);padding:8px 14px;border-radius:20px;font-size:.85rem;cursor:pointer;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;transition:all .15s}
+.chip:hover{border-color:var(--open);color:var(--fg)}
+.chip.active{background:#0369a1;border-color:var(--open);color:#fff;font-weight:700}
+.chip:focus-visible{outline:3px solid #fff}
+
+/* Card Lists */
+.section-title{font-size:1rem;font-weight:700;color:var(--fg);margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.section-title .count{color:var(--open);font-size:.85rem;font-weight:600}
+.grid-2col{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:480px){.grid-2col{grid-template-columns:repeat(2,1fr);gap:8px}}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+
+a.block, div.block{display:flex;flex-direction:column;justify-content:space-between;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none;min-height:84px;transition:border-color .15s}
+a.block:hover{border-color:var(--open)}
+a.block:focus-visible{outline:3px solid #fff}
+a.block.open{border-color:#0284c7;background:#0f1d36}
+a.block.open:hover{border-color:var(--open);background:#132647}
+.card-name{font-size:1rem;font-weight:700;margin-bottom:4px;word-break:keep-all}
+.card-sub{font-size:.78rem;color:var(--sub)}
+.open .card-sub{color:var(--open);font-weight:600}
+
+/* Today Feature */
+#today{display:none;margin:12px 0;padding:16px;border-radius:14px;border:1px solid var(--open);background:linear-gradient(135deg,#0e2240,#111a2e);text-decoration:none;color:var(--fg)}
+#today:focus-visible{outline:3px solid #fff}
+.today-tag{font-size:.75rem;color:var(--open);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+
+/* Folded 230 SGG */
+details.folded-sgg{margin-top:16px;background:transparent}
+details.folded-sgg summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:.9rem;color:var(--sub);display:flex;justify-content:space-between;align-items:center;min-height:48px}
+details.folded-sgg summary::-webkit-details-marker{display:none}
+details.folded-sgg summary:hover{border-color:var(--sub);color:var(--fg)}
+details.folded-sgg summary:focus-visible{outline:3px solid #fff}
+details.folded-sgg[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:var(--open);color:var(--fg)}
+.folded-content{padding:12px;border:1px solid var(--open);border-top:none;border-bottom-left-radius:12px;border-bottom-right-radius:12px;background:#0b1424}
+
+#status{font-size:.85rem;color:var(--sub);margin:14px 0}
+
+/* Fixed Footer with required links */
+footer{position:fixed;bottom:0;left:0;right:0;background:#0b111ee6;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 16px;font-size:.78rem;color:var(--sub);text-align:center;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;z-index:100}
+footer a{color:var(--open);text-decoration:none;display:inline-flex;align-items:center;padding:8px;min-height:44px;min-width:44px}
+footer a:focus-visible{outline:3px solid #fff;border-radius:6px}
 </style>
 </head>
 <body>
 <header>
-<h1>대한민국 3D 지도 <span class="tag">비공개 베타</span></h1>
+<h1>대한민국 3D 지도 <span class="badge">비공개 베타</span></h1>
 <p class="sub">동네를 눌러 입체 지도로 들어갑니다. 열린 동네는 단계적으로 늘어납니다.</p>
 </header>
 <main>
-<a id="today" class="block open" href="#" style="display:none;margin:10px 0"><span class="tag">오늘의 한 장면</span><br><b id="todayName"></b><div class="tag">눌러서 3D로 바로 보기</div></a>
-<div id="mapwrap"><svg id="map" viewBox="0 0 600 700" role="img" aria-label="대한민국 시군구 지도. 열린 동네는 하늘색"></svg><div id="tip" class="tag"></div></div>
-<label for="q" class="tag">동네 검색</label>
-<input id="q" type="search" placeholder="예: 종로구" autocomplete="off">
-<div class="grid" id="grid"></div>
-<p class="tag" id="status"></p>
-</main>
-<footer><a href="ATTRIBUTION.md">출처·라이선스</a> · <a href="https://github.com/barobogi/korea-3d-map/issues/new?template=error_report.yml">오류 신고</a> · 데이터 확인일은 각 동네 화면에 표시됩니다</footer>
-<script>
-fetch('data/regions.json',{cache:'no-store'}).then(r=>r.json()).then(function(d){
- var grid=document.getElementById('grid'),q=document.getElementById('q'),st=document.getElementById('status');
- function draw(){var t=q.value.trim();grid.innerHTML='';var n=0;
-  d.regions.forEach(function(r){if(t&&r.name.indexOf(t)<0)return;n++;
-   var open=r.status==='open',el=document.createElement(open?'a':'div');
-   el.className='block'+(open?' open':'');if(open)el.href='b/'+r.code+'/';
-   var b=document.createElement('b');b.textContent=r.name;
-   var s=document.createElement('div');s.className='tag';s.textContent=open?'열림 · '+r.blocks+'개 랜드마크':'준비중';
-   el.appendChild(b);el.appendChild(s);grid.appendChild(el);});
-  st.textContent='열린 동네 '+d.regions.filter(function(r){return r.status==='open'}).length+' · 나머지 시군구는 순차 공개'+(n?'':' · 검색 결과 없음');}
- q.addEventListener('input',draw);draw();
-}).catch(function(){document.getElementById('status').textContent='동네 목록을 불러오지 못했습니다. 새로고침해 주세요.';});
+<a id="today" href="#">
+  <div class="today-tag">★ 오늘의 한 장면</div>
+  <b id="todayName" style="font-size:1.05rem;display:block;margin:4px 0"></b>
+  <div class="card-sub" style="color:var(--open)">눌러서 3D로 바로 보기 →</div>
+</a>
 
-fetch('data/sgg.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
- var svg=document.getElementById('map'),tip=document.getElementById('tip'),NS='http://www.w3.org/2000/svg';
- var k=95,cx=Math.cos(36*Math.PI/180);
- function X(lng){return (lng-124.5)*cx*k+10}function Y(lat){return (38.7-lat)*k+10}
- var openG=document.createDocumentFragment();
- d.regions.forEach(function(r){var p=document.createElementNS(NS,'path');
-  p.setAttribute('d',r.rings.map(function(g){return 'M'+g.map(function(q){return X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1)}).join('L')+'Z'}).join(''));
-  p.setAttribute('class',r.status==='open'?'open':'soon');
-  var t=document.createElementNS(NS,'title');t.textContent=r.province+' '+r.name+(r.status==='open'?' · 열림':' · 준비중');p.appendChild(t);
-  p.addEventListener('mouseenter',function(){tip.textContent=r.province+' '+r.name+(r.status==='open'?' · 열림':' · 준비중')});
-  p.addEventListener('click',function(){if(r.status==='open'){location.href='b/'+r.code+'/'}else{tip.innerHTML=r.name+': 아직 준비중입니다. <a href="b/11110/" style="color:#38bdf8;font-weight:bold;text-decoration:underline;margin-left:8px;">현재 열린 종로구 3D 지도 보러가기 →</a>'}});
-  if(r.status==='open')openG.appendChild(p);else svg.appendChild(p)});
- svg.appendChild(openG);
- d.regions.filter(function(r){return r.status==='open'}).forEach(function(r){
-  var xs=[],ys=[];r.rings.forEach(function(g){g.forEach(function(q){xs.push(X(q[0]));ys.push(Y(q[1]))})});
-  var mx=(Math.min.apply(null,xs)+Math.max.apply(null,xs))/2,my=(Math.min.apply(null,ys)+Math.max.apply(null,ys))/2;
-  var g=document.createElementNS(NS,'g');g.setAttribute('style','cursor:pointer');
-  var c=document.createElementNS(NS,'circle');c.setAttribute('cx',mx);c.setAttribute('cy',my);c.setAttribute('r',3.5);c.setAttribute('fill','#38bdf8');c.setAttribute('stroke','#0f172a');c.setAttribute('stroke-width','1');
-  g.appendChild(c);
-  if(r.code==='11110'){
-    var cOuter=document.createElementNS(NS,'circle');cOuter.setAttribute('cx',mx);cOuter.setAttribute('cy',my);cOuter.setAttribute('r',8);cOuter.setAttribute('fill','none');cOuter.setAttribute('stroke','#38bdf8');cOuter.setAttribute('stroke-width','2');
-    var t=document.createElementNS(NS,'text');t.setAttribute('x',mx+12);t.setAttribute('y',my+4);t.setAttribute('fill','#38bdf8');t.setAttribute('font-size','12');t.setAttribute('font-weight','bold');t.textContent='종로구 3D 지도 →';
-    g.appendChild(cOuter);g.appendChild(t);
+<div id="mapwrap">
+  <svg id="map" viewBox="0 0 600 700" role="img" aria-label="대한민국 시군구 지도. 열린 동네는 하늘색"></svg>
+  <div id="tip">지도 위의 열린 동네를 터치하면 바로 이동합니다.</div>
+</div>
+
+<div class="control-panel">
+  <label for="q" class="tag">동네 검색</label>
+  <input id="q" type="search" placeholder="동네 이름 검색 (예: 종로구, 해운대구)" autocomplete="off">
+  <div class="filter-chips" role="group" aria-label="동네 상태 필터">
+    <button class="chip active" id="chip-all" onclick="setFilter('all')">전체 (256)</button>
+    <button class="chip" id="chip-open" onclick="setFilter('open')">열린 곳 (26)</button>
+    <button class="chip" id="chip-soon" onclick="setFilter('soon')">준비 중 (230)</button>
+  </div>
+</div>
+
+<!-- 1. Open 26 Districts (2-Column Priority Display) -->
+<div id="openSection">
+  <div class="section-title">
+    <span>열린 동네 (바로보기 가능)</span>
+    <span class="count" id="openCount">26곳</span>
+  </div>
+  <div class="grid-2col" id="openGrid"></div>
+</div>
+
+<!-- 2. Soon 230 Districts (Folded by Default) -->
+<div id="soonSection" style="margin-top:20px">
+  <details class="folded-sgg" id="foldedDetails">
+    <summary>
+      <span id="foldedSummaryText">준비 중인 시군구 (230곳 접힘)</span>
+      <span style="font-size:1.1rem">▾</span>
+    </summary>
+    <div class="folded-content">
+      <div class="grid-auto" id="soonGrid"></div>
+    </div>
+  </details>
+</div>
+
+<p id="status"></p>
+</main>
+
+<footer>
+<a href="terms.html">이용약관</a> · 
+<a href="privacy.html">개인정보처리방침</a> · 
+<a href="ATTRIBUTION.md">출처·라이선스</a> · 
+<button class="nav-btn" onclick="toggleReportMsg()" style="background:none;border:none;color:var(--open);padding:8px;font-size:inherit;font-family:inherit;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center">오류 제보</button>
+<div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+</footer>
+
+<script>
+var currentFilter = 'all';
+var allRegions = [];
+
+function setFilter(mode){
+  currentFilter = mode;
+  document.getElementById('chip-all').className = 'chip' + (mode === 'all' ? ' active' : '');
+  document.getElementById('chip-open').className = 'chip' + (mode === 'open' ? ' active' : '');
+  document.getElementById('chip-soon').className = 'chip' + (mode === 'soon' ? ' active' : '');
+  render();
+}
+
+function render(){
+  var q = document.getElementById('q').value.trim();
+  var openGrid = document.getElementById('openGrid');
+  var soonGrid = document.getElementById('soonGrid');
+  var openSec = document.getElementById('openSection');
+  var soonSec = document.getElementById('soonSection');
+  var details = document.getElementById('foldedDetails');
+  var st = document.getElementById('status');
+
+  openGrid.innerHTML = '';
+  soonGrid.innerHTML = '';
+
+  var openList = [];
+  var soonList = [];
+
+  allRegions.forEach(function(r){
+    if(q && r.name.indexOf(q) < 0 && (r.province || '').indexOf(q) < 0) return;
+    if(r.status === 'open'){
+      openList.push(r);
+    } else {
+      soonList.push(r);
+    }
+  });
+
+  // Filter application
+  var showOpen = (currentFilter === 'all' || currentFilter === 'open');
+  var showSoon = (currentFilter === 'all' || currentFilter === 'soon');
+
+  openSec.style.display = showOpen && openList.length > 0 ? 'block' : 'none';
+  soonSec.style.display = showSoon && soonList.length > 0 ? 'block' : 'none';
+
+  // If searching, unfold automatically
+  if(q){
+    details.open = true;
   }
-  g.addEventListener('mouseenter',function(){tip.textContent=r.province+' '+r.name+' (열림 · 클릭 시 3D 지도 이동)'});
-  g.addEventListener('click',function(){location.href='b/'+r.code+'/'});
-  svg.appendChild(g);
- });
+
+  // Draw open items (2-column)
+  openList.forEach(function(r){
+    var el = document.createElement('a');
+    el.className = 'block open';
+    el.href = 'b/' + r.code + '/';
+    el.setAttribute('aria-label', r.name + ' 입체 지도 열기');
+    var b = document.createElement('div');
+    b.className = 'card-name';
+    b.textContent = r.name;
+    var s = document.createElement('div');
+    s.className = 'card-sub';
+    s.textContent = '열림 · ' + (r.blocks || 0) + '개 랜드마크';
+    el.appendChild(b);
+    el.appendChild(s);
+    openGrid.appendChild(el);
+  });
+
+  // Draw soon items
+  soonList.forEach(function(r){
+    var el = document.createElement('div');
+    el.className = 'block soon';
+    el.setAttribute('aria-label', r.name + ' 준비 중');
+    var b = document.createElement('div');
+    b.className = 'card-name';
+    b.textContent = r.name;
+    var s = document.createElement('div');
+    s.className = 'card-sub';
+    s.textContent = (r.province || '') + ' · 준비중';
+    el.appendChild(b);
+    el.appendChild(s);
+    soonGrid.appendChild(el);
+  });
+
+  document.getElementById('openCount').textContent = openList.length + '곳';
+  document.getElementById('foldedSummaryText').textContent = '준비 중인 시군구 (' + soonList.length + '곳' + (details.open ? ' 펼침' : ' 접힘') + ')';
+
+  if(!openList.length && !soonList.length){
+    st.textContent = '검색 결과가 없습니다: "' + q + '"';
+  } else {
+    st.textContent = '';
+  }
+}
+
+document.getElementById('q').addEventListener('input', render);
+
+// 1. Fetch Regions
+fetch('data/regions.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  allRegions = d.regions || [];
+  var openTotal = allRegions.filter(function(r){return r.status==='open'}).length;
+  var soonTotal = allRegions.length - openTotal;
+  document.getElementById('chip-all').textContent = '전체 (' + allRegions.length + ')';
+  document.getElementById('chip-open').textContent = '열린 곳 (' + openTotal + ')';
+  document.getElementById('chip-soon').textContent = '준비 중 (' + soonTotal + ')';
+  render();
+}).catch(function(){
+  document.getElementById('status').textContent = '동네 목록을 불러오지 못했습니다. 새로고침해 주세요.';
 });
 
-fetch('data/blocks.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
- var base={'03045_HERO_p01_경복궁_근정전':1,'03045_HERO_p02_경복궁_경회루':1,'03188_WATER_p21_청계천_단면음각_수로':1};
- var pool=[];d.blocks.forEach(function(b,i){ if(!base[b.id] && b.id.indexOf('cheonggye_v2')<0) pool.push({i:i,label:b.label}); });
- if(!pool.length) return;
- var day=Math.floor((Date.now()+9*3600e3)/864e5), pick=pool[day%pool.length];
- var a=document.getElementById('today'); document.getElementById('todayName').textContent='종로 · '+pick.label.replace(/^#\d+\s*/,'');
- a.href='b/11110/#lego=x'+pick.i; a.style.display='block';
+// 2. Fetch SGG Vector Map
+fetch('data/sgg.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var svg = document.getElementById('map'), tip = document.getElementById('tip'), NS = 'http://www.w3.org/2000/svg';
+  var k = 95, cx = Math.cos(36 * Math.PI / 180);
+  function X(lng){ return (lng - 124.5) * cx * k + 10; }
+  function Y(lat){ return (38.7 - lat) * k + 10; }
+  var openG = document.createDocumentFragment();
+
+  d.regions.forEach(function(r){
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', r.rings.map(function(g){return 'M' + g.map(function(q){return X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1);}).join('L') + 'Z';}).join(''));
+    p.setAttribute('class', r.status === 'open' ? 'open' : 'soon');
+    var t = document.createElementNS(NS, 'title');
+    t.textContent = r.province + ' ' + r.name + (r.status === 'open' ? ' · 열림' : ' · 준비중');
+    p.appendChild(t);
+    p.addEventListener('mouseenter', function(){ tip.textContent = r.province + ' ' + r.name + (r.status === 'open' ? ' · 열림' : ' · 준비중'); });
+    p.addEventListener('click', function(){
+      if(r.status === 'open'){ location.href = 'b/' + r.code + '/'; }
+      else { tip.textContent = r.name + ': 순차 오픈 준비 중인 동네입니다.'; }
+    });
+    if(r.status === 'open') openG.appendChild(p); else svg.appendChild(p);
+  });
+  svg.appendChild(openG);
+
+  d.regions.filter(function(r){return r.status === 'open';}).forEach(function(r){
+    var xs = [], ys = [];
+    r.rings.forEach(function(g){g.forEach(function(q){xs.push(X(q[0])); ys.push(Y(q[1]));});});
+    var mx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
+    var my = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('style', 'cursor:pointer');
+    var c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', mx); c.setAttribute('cy', my); c.setAttribute('r', 9);
+    c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#38bdf8'); c.setAttribute('stroke-width', '2.5');
+    var c2 = document.createElementNS(NS, 'circle');
+    c2.setAttribute('cx', mx); c2.setAttribute('cy', my); c2.setAttribute('r', 3.5); c2.setAttribute('fill', '#38bdf8');
+    var t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', mx + 13); t.setAttribute('y', my + 4);
+    t.setAttribute('fill', '#e0f2fe'); t.setAttribute('font-size', '13'); t.setAttribute('font-weight', '700');
+    t.textContent = r.name;
+    g.appendChild(c); g.appendChild(c2); g.appendChild(t);
+    g.addEventListener('click', function(){ location.href = 'b/' + r.code + '/'; });
+    svg.appendChild(g);
+  });
+});
+
+// 3. Today Landmark
+fetch('data/blocks.json', {cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+  var base = {'03045_HERO_p01_경복궁_근정전':1, '03045_HERO_p02_경복궁_경회루':1, '03188_WATER_p21_청계천_단면음각_수로':1};
+  var pool = [];
+  d.blocks.forEach(function(b, i){ if(!base[b.id] && b.id.indexOf('cheonggye_v2') < 0) pool.push({i:i, label:b.label}); });
+  if(!pool.length) return;
+  var day = Math.floor((Date.now() + 9 * 3600e3) / 864e5);
+  var pick = pool[day % pool.length];
+  var a = document.getElementById('today');
+  document.getElementById('todayName').textContent = '종로 · ' + pick.label.replace(/^#\d+\s*/, '');
+  a.href = 'b/11110/#lego=x' + pick.i;
+  a.style.display = 'block';
 }).catch(function(){});
+</script>
+<script>
+function toggleReportMsg(){
+  var el = document.getElementById('reportNotice');
+  if(el) el.style.display = (el.style.display === 'none' ? 'block' : 'none');
+}
 </script>
 </body>
 </html>
