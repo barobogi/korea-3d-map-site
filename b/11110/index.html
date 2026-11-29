@@ -3,14 +3,14 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="../../manifest.json">
 <meta name="theme-color" content="#0b111e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="종로 3D 지도">
 <link rel="icon" href="data:,">
-<title>서울특별시 종로구 v3 · block.json 6탭</title>
+<title>종로구 3D 지도 · 대한민국 3D 지도</title>
 <style>
 
   html, body { margin:0; height:100%; overflow:hidden; background:#0b111e; color:#e2e8f0; font-family:'Malgun Gothic', -apple-system, sans-serif; }
@@ -717,6 +717,25 @@
     cursor: pointer;
   }
 
+
+@media (max-width: 640px) {
+  #panel-footer {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 8px)) !important;
+  }
+  #tile-stat {
+    bottom: calc(72px + env(safe-area-inset-bottom, 16px)) !important;
+  }
+  #lego-block-bar {
+    bottom: calc(72px + env(safe-area-inset-bottom, 16px)) !important;
+  }
+  .spatial-toast {
+    bottom: calc(80px + env(safe-area-inset-bottom, 16px)) !important;
+  }
+  #sidebar {
+    max-height: calc(55vh - env(safe-area-inset-bottom, 16px)) !important;
+  }
+}
+
 </style>
 <script src="../../vendor/three.min.js"></script>
 <script>
@@ -747,7 +766,7 @@
     <div class="intro-title">서울특별시 종로구 <span>실제 건물</span></div>
     <div class="intro-desc">손가락으로 밀어서 이동하고, 두 손가락으로 확대·축소할 수 있습니다.<br>화면 아래 패널에서 장소 정보를 보고, 오른쪽 버튼으로 낮·밤 조명을 바꿀 수 있습니다.<br>처음에는 지도 데이터를 받느라 몇 초 걸립니다.</div>
     <div class="intro-grid-status">
-      <div class="status-item"><span>데이터</span><span class="status-val" id="intro-data">block.json</span></div>
+      <div class="status-item"><span>데이터</span><span class="status-val" id="intro-data">공간 데이터</span></div>
       <div class="status-item"><span>장소</span><span class="status-val unlocked" id="intro-poi">…</span></div>
       <div class="status-item"><span>첫 화면</span><span class="status-val" id="intro-perf">측정 중…</span></div>
     </div>
@@ -774,8 +793,8 @@
   <div class="sidebar-header">
     <div class="sidebar-title"><span id="sidebar-category-name">기본정보</span><span class="sidebar-count" id="sidebar-poi-count">…</span></div>
   </div>
-  <div class="panel-body" id="panel-body">block.json 로딩 중…</div>
-  <div class="panel-footer" id="panel-footer">데이터: block.json · three.js 로컬 번들 · 외부요청 0</div>
+  <div class="panel-body" id="panel-body">입체 지도 불러오는 중…</div>
+  <div class="panel-footer" id="panel-footer">3D 공간 지도 · 안전한 로컬 렌더링 · 외부요청 0</div>
 </div>
 <div id="tile-stat">타일 로딩 중…</div>
 <div id="controls">
@@ -793,7 +812,7 @@
   <div id="modal-extra"></div>
   <div class="modal-source" id="modal-source"><span id="modal-source-name"></span><a id="modal-source-url" href="#" target="_blank" rel="noopener">원문 열기 ↗</a></div>
 </div>
-<div id="ext-badge">외부 요청 0 · three.js 로컬 번들 · 데이터 block.json(동일 폴더)</div>
+<div id="ext-badge">안전한 로컬 렌더링 · 외부요청 0 · 최신 공간 데이터</div>
 <script>
 
 let POI_DATA = [], BLOCK = null, OFFICE = null, ROUTES = [], FACTS = [], HISTORY = [];
@@ -1447,11 +1466,11 @@ function stopOrbit(){
 function setOrbitAltitude(v){ startOrbit(v); }
 function toggleOrbit(){ isOrbiting ? stopOrbit() : startOrbit(); }
 const TAB_META={
-  basic:{name:'기본정보', sub:'block.json basic · 인구·세대·면적·연혁'},
-  heritage:{name:'역사 명소', sub:'block.json landmarks · 성곽·유적'},
-  market:{name:'전통시장·골목', sub:'block.json markets + extra_tabs'},
-  healing:{name:'휴식·힐링', sub:'block.json healing · 공원·수변'},
-  roadmap:{name:'추천 동선', sub:'block.json routes · 1일/2일'},
+  basic:{name:'기본정보', sub:'기본 정보 · 인구·세대·면적·연혁'},
+  heritage:{name:'역사 명소', sub:'역사 명소 · 성곽·유적'},
+  market:{name:'전통시장·골목', sub:'전통시장 및 골목 탐방'},
+  healing:{name:'휴식·힐링', sub:'휴식·힐링 명소'},
+  roadmap:{name:'추천 동선', sub:'추천 탐방 동선'},
   drone:{name:'드론 360', sub:'궤도 자동 회전 · 로컬 타일'}
 };
 function srcLink(s){
@@ -1488,7 +1507,7 @@ function switchTab(tabKey){
   closeModal();
   const meta=TAB_META[tabKey]||{name:tabKey,sub:''};
   document.getElementById('sidebar-category-name').innerText=meta.name;
-  document.getElementById('panel-footer').innerText=meta.sub+' · 데이터 block.json · 외부요청 0';
+  document.getElementById('panel-footer').innerText=meta.sub+' · 데이터: 입체 건물 정보 · 외부요청 0';
   const cnt=document.getElementById('sidebar-poi-count');
   if(tabKey==='roadmap') cnt.innerText=ROUTES.length+'개 코스';
   else if(tabKey==='basic') cnt.innerText=(FACTS.length+HISTORY.length)+'항목';
@@ -1506,7 +1525,7 @@ function switchTab(tabKey){
   if(sb&&innerWidth<=860) sb.classList.add('collapsed');
 }
 function renderBasic(){
-  let h='<div class="panel-note">block.json의 <b>basic</b> 블록을 가공 없이 그대로 표시합니다.</div>';
+  let h='<div class="panel-note">해당 지역의 기본 통계 및 연혁 정보를 표시합니다.</div>';
   h+='<div class="fact-grid">';
   FACTS.forEach(function(f){
     var fv=String(f.value==null?'':f.value), fnote='';
@@ -1556,7 +1575,7 @@ function poiCard(p, badges){
 }
 function renderHeritage(){
   const list=POI_DATA.filter(function(p){return p.tab==='heritage';});
-  let h='<div class="panel-note">성곽·유적 <b>'+list.length+'곳</b>. 바닥 원은 block.json의 <b>highlight_radius_m</b> 값 그대로이며, 직선 반경입니다(보행 반경 아님).</div>';
+  let h='<div class="panel-note">성곽·유적 <b>'+list.length+'곳</b>. 바닥 원은 명소 안내 반경이며, 직선 반경입니다(보행 반경 아님).</div>';
   h+='<div class="toolbar"><span>반경 원 '+(radiusOn?'표시 중':'숨김')+'</span>'+
      '<button class="route-toggle'+(radiusOn?'':' off')+'" onclick="toggleRadius()">'+(radiusOn?'끄기':'켜기')+'</button></div>';
   h+='<div class="sec-title">명소 목록 <span class="asof">클릭 = 이동 + 설명</span></div>';
@@ -1585,7 +1604,7 @@ window.addEventListener('click',(e)=>{
 function renderMarket(){
   const markets=POI_DATA.filter(function(p){return p.kind==='market';});
   const locals=POI_DATA.filter(function(p){return p.kind==='local';});
-  let h='<div class="panel-note">전통시장 <b>'+markets.length+'곳</b> + 골목 <b>'+locals.length+'곳</b>. 모든 항목은 block.json의 markets / extra_tabs에서 왔습니다.</div>';
+  let h='<div class="panel-note">전통시장 <b>'+markets.length+'곳</b> + 골목 <b>'+locals.length+'곳</b>. 전통시장 및 주요 골목 상권 데이터입니다.</div>';
   h+='<div class="sec-title">전통시장 <span class="asof">구청에서 직선거리</span></div>';
   markets.forEach(function(p){
     h+=poiCard(p,[{text:fmtM(haversineM(OFFICE.coords,p.coords))+' (직선)',gold:true}]);
@@ -1603,7 +1622,7 @@ function renderMarket(){
 }
 function renderHealing(){
   const list=POI_DATA.filter(function(p){return p.tab==='healing';});
-  let h='<div class="panel-note">공원·수변 <b>'+list.length+'곳</b>. 유형(type)은 block.json 값을 그대로 표기합니다.</div>';
+  let h='<div class="panel-note">공원·수변 <b>'+list.length+'곳</b>. 명소 유형은 공공 공간정보 분류를 따릅니다.</div>';
   h+='<div class="sec-title">휴식 명소 <span class="asof">'+list.length+'곳</span></div>';
   list.forEach(function(p){
     h+=poiCard(p,[{text:p.subtype||'휴식',gold:true},{text:fmtM(haversineM(OFFICE.coords,p.coords))}]);
@@ -1803,7 +1822,7 @@ function animate(){
   renderer.render(scene,camera);
 }
 function renderRoadmap(){
-  let h='<div class="panel-note">block.json <b>routes</b>의 stops 순서를 그대로 사용합니다. 구간 거리는 좌표 간 <b>직선거리</b>(하버사인)이고, walk_km는 원본에 적힌 값입니다.</div>';
+  let h='<div class="panel-note">추천 탐방 동선의 경로 순서를 안내합니다. 구간 거리는 좌표 간 <b>직선거리</b>(하버사인)이고, walk_km는 원본에 적힌 값입니다.</div>';
   ROUTES.forEach(function(r, i){
     h+='<div class="route-card"><div class="route-head">'+
        '<div class="route-title">'+esc(routeLabel(r))+'</div>'+
@@ -1958,7 +1977,7 @@ function renderDrone(){
      factCard('명소', Math.max(0,POI_DATA.length-1)+'곳')+
      factCard('첫 프레임', Math.round(PERF.firstFrameMs)+'ms')+
      '</div>';
-  h+='<div class="src-note">건물·타일 수치는 로컬 타일에서 센 값이고, 명소·좌표는 block.json에서 읽습니다.</div>';
+  h+='<div class="src-note">건물·타일 수치는 로컬 타일에서 센 값이고, 명소와 좌표는 공공 공간정보 데이터를 기반으로 표시합니다.</div>';
   document.getElementById('panel-body').innerHTML=h;
 }
 
@@ -2028,7 +2047,7 @@ window.addEventListener('resize',()=>{
 });
 function updateIntroInfo(){
   const d=document.getElementById('intro-data');
-  if(d) d.textContent=(BLOCK&&BLOCK.name?BLOCK.name:'block.json')+' · '+(BLOCK&&BLOCK.version?('v'+BLOCK.version+' · '):'')+Math.round(PERF.blockMs)+'ms';
+  if(d) d.textContent=(BLOCK&&BLOCK.name?BLOCK.name:'공간데이터')+' · '+(BLOCK&&BLOCK.version?('v'+BLOCK.version+' · '):'')+Math.round(PERF.blockMs)+'ms';
   const p=document.getElementById('intro-poi');
   if(p) p.textContent='명소 '+Math.max(0,POI_DATA.length-1)+'곳 · 코스 '+ROUTES.length+'개 · 연혁 '+HISTORY.length+'건';
   const f=document.getElementById('intro-perf');
@@ -2043,13 +2062,13 @@ function updateIntroInfo(){
     PERF.blockMs=performance.now()-tb;
   }catch(err){
     PERF.blockMs=performance.now()-tb;
-    document.getElementById('panel-body').innerHTML='<div class="panel-note">block.json을 읽지 못했습니다: '+esc(err.message)+'<br>HTML과 같은 폴더에 block.json을 두고 실행하세요. (file:// 로 열면 fetch가 차단됩니다 → run_paldal_showcase_real_v3.bat 사용)</div>';
+    document.getElementById('panel-body').innerHTML='<div class="panel-note">입체 지도 데이터를 불러오지 못했습니다: '+esc(err.message)+'<br>새로고침을 시도하시거나 로컬 웹 서버 환경에서 접속해 주세요.</div>';
     document.getElementById('sidebar-poi-count').innerText='0';
-    console.error('[v3] block.json load failed', err);
+    console.error('[Viewer] Data load failed', err);
     return;
   }
-  document.getElementById('panel-footer').innerText='데이터 block.json · 명소 '+Math.max(0,POI_DATA.length-1)+'곳 · 코스 '+ROUTES.length+'개 · 외부요청 0';
-  MAN=await (await fetch('tiles_1000m/tiles_manifest.json')).json();
+  document.getElementById('panel-footer').innerText='데이터: 입체 건물 정보 · 명소 '+Math.max(0,POI_DATA.length-1)+'곳 · 코스 '+ROUTES.length+'개 · 외부요청 0';
+  try { const _mr = await fetch('tiles_1000m/tiles_manifest.json'); MAN = _mr.ok ? await _mr.json() : null; } catch(e) { MAN = null; }
   try { const r=await fetch('tiles_1000m/ground_manifest.json'); GMAN=r.ok?await r.json():null; } catch(e){ GMAN=null; }
   buildMarkers();
   ensureBaseGround(); 
@@ -2667,6 +2686,25 @@ function updateIntroInfo(){
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+@media (max-width: 640px) {
+  #panel-footer {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 8px)) !important;
+  }
+  #tile-stat {
+    bottom: calc(72px + env(safe-area-inset-bottom, 16px)) !important;
+  }
+  #lego-block-bar {
+    bottom: calc(72px + env(safe-area-inset-bottom, 16px)) !important;
+  }
+  .spatial-toast {
+    bottom: calc(80px + env(safe-area-inset-bottom, 16px)) !important;
+  }
+  #sidebar {
+    max-height: calc(55vh - env(safe-area-inset-bottom, 16px)) !important;
+  }
+}
+
 </style>
 
 

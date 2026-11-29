@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>페이지를 찾을 수 없습니다 · 대한민국 3D 지도</title>
+<style>
+:root{--bg:#0b111e;--panel:#111a2e;--line:#24324f;--fg:#f1f5f9;--sub:#94a3b8;--open:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;display:flex;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:36px 24px;max-width:480px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,0.5)}
+.code{font-size:3.5rem;font-weight:800;color:var(--open);margin:0 0 10px;line-height:1}
+h1{font-size:1.35rem;margin:0 0 12px;font-weight:700}
+p{color:var(--sub);margin:0 0 24px;font-size:.95rem;line-height:1.6}
+.btn-group{display:flex;flex-direction:column;gap:10px}
+@media(min-width:400px){.btn-group{flex-direction:row;justify-content:center}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem;cursor:pointer;transition:all .15s}
+.btn-primary{background:var(--open);color:#0b111e;border:none}
+.btn-primary:hover{opacity:0.9}
+.btn-secondary{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn-secondary:hover{background:#1e293b;border-color:var(--open)}
+.btn:focus-visible{outline:3px solid #fff}
+footer{margin-top:28px;font-size:.8rem;color:var(--sub)}
+footer a{color:var(--open);text-decoration:none;display:inline-block;padding:8px;min-height:44px;min-width:44px;line-height:28px}
+footer a:focus-visible{outline:3px solid #fff;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="code">404</div>
+<h1>페이지를 찾을 수 없습니다</h1>
+<p>요청하신 페이지가 존재하지 않거나 주소가 변경되었습니다.<br>순차 오픈 준비 중인 동네이거나 잘못된 경로입니다.</p>
+<div class="btn-group">
+<button class="btn btn-secondary" onclick="goBack()">이전 페이지</button>
+<a href="index.html" class="btn btn-primary">지도 홈으로 가기</a>
+</div>
+</div>
+<footer>
+<a href="index.html">지도 홈</a> · 
+<a href="ATTRIBUTION.md">출처·라이선스</a> · 
+<a href="https://github.com/barobogi/korea-3d-map-site/issues/new?template=error_report.yml">오류 신고</a>
+</footer>
+<script>
+function goBack(){
+  if(window.history.length > 1){
+    window.history.back();
+  } else {
+    window.location.href = 'index.html';
+  }
+}
+</script>
+</body>
+</html>

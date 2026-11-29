@@ -13,7 +13,7 @@ header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
 h1{font-size:1.35rem;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .badge{font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:6px;background:#1e293b;color:var(--open);border:1px solid var(--line)}
 p.sub{color:var(--sub);margin:0;font-size:.9rem}
-main{max-width:760px;margin:0 auto;padding:8px 16px 90px}
+main{max-width:760px;margin:0 auto;padding:8px 16px calc(110px + env(safe-area-inset-bottom, 16px))}
 #mapwrap{position:relative;margin:12px 0 8px}
 #map{width:100%;height:auto;max-height:60vh;background:#0e1626;border:1px solid var(--line);border-radius:14px}
 #map path{fill:#243049;stroke:#0b111e;stroke-width:.5;cursor:default}
@@ -127,8 +127,7 @@ footer a:focus-visible{outline:3px solid #fff;border-radius:6px}
 <a href="terms.html">이용약관</a> · 
 <a href="privacy.html">개인정보처리방침</a> · 
 <a href="ATTRIBUTION.md">출처·라이선스</a> · 
-<button class="nav-btn" onclick="toggleReportMsg()" style="background:none;border:none;color:var(--open);padding:8px;font-size:inherit;font-family:inherit;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center">오류 제보</button>
-<div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+<a href="https://github.com/barobogi/korea-3d-map-site/issues/new?template=error_report.yml" target="_blank" rel="noopener">오류 신고</a>
 </footer>
 
 <script>
