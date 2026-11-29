@@ -254,7 +254,7 @@
   "rendering_profile": {
     "theme": "daylight_hybrid",
     "target_quality_refs": [
-      "#2_vworld_osm_hybrid",
+      "#2_clean_osm_hub_hybrid",
       "#4_busan_digitaltwin_water_labels"
     ],
     "color_palette": {
@@ -288,5 +288,5 @@
     "서울특별시 공식 관광정보 웹사이트 (Visit Seoul 공인 POI)",
     "지형 고도: Open-Meteo/Copernicus DEM 90m 또는 AWS Terrain Tiles(Tilezen 오픈 DEM) · 성곽선: OpenStreetMap contributors (ODbL)"
   ],
-  "_notes": "종로구 1호 공인 표준 블럭 v1.3 최종본. 바로보기님 #2/#4 레퍼런스 및 만복 21:50 감사 기준에 맞춰 rendering_profile(용도별 컬러+축척바+미니맵), water_features(청계천 수면), attributions(VWorld/OSM/서울시) 표준 수납 완료."
+  "_notes": "종로구 1호 공인 표준 블럭 v1.3 최종본. 바로보기님 #2/#4 레퍼런스 및 만복 21:50 감사 기준에 맞춰 rendering_profile(용도별 컬러+축척바+미니맵), water_features(청계천 수면), attributions(OSM/국토부건축정보/서울시) 표준 수납 완료."
 }
