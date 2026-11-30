@@ -1,5 +1,4 @@
 {
-  "_status": "정본 (2026-11-29 검증 완료)",
   "block_id": "11110",
   "name": "서울특별시 종로구",
   "version": "1.0",
@@ -287,6 +286,5 @@
     "OpenStreetMap (도로망 및 수계 인프라)",
     "서울특별시 공식 관광정보 웹사이트 (Visit Seoul 공인 POI)",
     "지형 고도: Open-Meteo/Copernicus DEM 90m 또는 AWS Terrain Tiles(Tilezen 오픈 DEM) · 성곽선: OpenStreetMap contributors (ODbL)"
-  ],
-  "_notes": "종로구 1호 공인 표준 블럭 v1.3 최종본. 바로보기님 #2/#4 레퍼런스 및 만복 21:50 감사 기준에 맞춰 rendering_profile(용도별 컬러+축척바+미니맵), water_features(청계천 수면), attributions(OSM/국토부건축정보/서울시) 표준 수납 완료."
+  ]
 }

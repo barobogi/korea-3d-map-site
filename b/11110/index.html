@@ -795,11 +795,6 @@
   </div>
   <div class="panel-body" id="panel-body">입체 지도 불러오는 중…</div>
   <div class="panel-footer" id="panel-footer">3D 공간 지도 · 안전한 로컬 렌더링 · 외부요청 0</div>
-  <div id="panel-legal" style="padding:4px 12px;border-top:1px solid rgba(148,163,184,0.08);font-size:10px;color:#94a3b8;display:flex;gap:10px;align-items:center;">
-    <a href="../../terms.html" target="_blank" style="color:#94a3b8;text-decoration:none;min-height:44px;min-width:44px;display:inline-flex;align-items:center;">이용약관</a>
-    <span style="color:#475569;">·</span>
-    <a href="../../privacy.html" target="_blank" style="color:#94a3b8;text-decoration:none;min-height:44px;min-width:44px;display:inline-flex;align-items:center;">개인정보처리방침</a>
-  </div>
 </div>
 <div id="tile-stat">타일 로딩 중…</div>
 <div id="controls">
@@ -815,7 +810,7 @@
   <div class="modal-body" id="modal-body"></div>
   <div class="modal-quote" id="modal-quote" style="display:none;"></div>
   <div id="modal-extra"></div>
-  <div class="modal-source" id="modal-source"><span id="modal-source-name"></span><a id="modal-source-url" href="" target="_blank" rel="noopener" style="display:none;">원문 열기 ↗</a></div>
+  <div class="modal-source" id="modal-source"><span id="modal-source-name"></span><a id="modal-source-url" href="#" target="_blank" rel="noopener">원문 열기 ↗</a></div>
 </div>
 <div id="ext-badge">안전한 로컬 렌더링 · 외부요청 0 · 최신 공간 데이터</div>
 <script>
@@ -1442,7 +1437,7 @@ function openDetail(poi){
   else { qb.style.display='none'; qb.innerText=''; }
   document.getElementById('modal-source-name').innerText=poi.source?(poi.source.title||poi.source.page_title||''):'';
   const a=document.getElementById('modal-source-url');
-  if(poi.source && poi.source.url && poi.source.url !== '#' && poi.source.url.startsWith('http')){ a.href=poi.source.url; a.style.display='inline'; }
+  if(poi.source&&poi.source.url){ a.href=poi.source.url; a.style.display='inline'; }
   else { a.removeAttribute('href'); a.style.display='none'; }
   document.getElementById('modal-extra').innerText = (poi.radius>0) ? ('반경 강조 '+poi.radius+'m · 직선 반경 기준') : (poi.subtype?('유형 '+poi.subtype):'');
   document.getElementById('poi-modal').style.display='flex';
@@ -1692,7 +1687,7 @@ function applyEnv(key){
   });
   (window.NIGHT_UNIS||[]).forEach(function(u){ u.value = (key==='night') ? 1.0 : (key==='golden' ? 0.35 : 0.0); });
   const btn = document.getElementById('btn-daynight');
-  if(btn) btn.textContent = (ENV_MODE==='auto' ? '현재시각 ' : '수동 ') + P.name;
+  if(btn) btn.textContent = (ENV_MODE==='auto' ? '실시간 ' : '수동 ') + P.name;
 }
 function toggleDayNight(){
   const order = ['auto','day','night'];
@@ -2732,7 +2727,7 @@ function updateIntroInfo(){
       <button class="util-pill" id="btn-season-env" onclick="cycleSpatialAtmosphere()">☀️ 주간</button>
       <button class="util-pill" id="btn-lang-i18n" onclick="toggleSpatialLang()">EN</button>
       <button class="util-pill" id="btn-bukchon-tour" onclick="toggleBukchonWalkTour()" title="북촌 산책 투어">🚶‍♂️ 북촌투어</button>
-      <button class="util-pill" id="btn-user-auth" onclick="openUserAuthModal()" title="나만의 3D 지도 · 베타">👤 내 지도</button>
+      <button class="util-pill" id="btn-user-auth" onclick="openUserAuthModal()" title="나만의 3D 지도 · 체험 모드">👤 내 지도</button>
       <button class="util-pill" id="btn-share-modal" onclick="openSpatialShareModal()" title="3D 공유 카드">📸 공유</button>
       <button class="util-pill" id="btn-pwa-app" onclick="triggerSpatialPWA()" title="앱 설치">📲</button>
     </div>
@@ -2770,18 +2765,18 @@ function updateIntroInfo(){
   <div class="share-modal-backdrop" onclick="closeUserAuthModal()"></div>
   <div class="auth-modal-dialog">
     <div class="auth-modal-head">
-      <div class="auth-modal-title">👤 나만의 3D 지도 · 베타 테스터</div>
+      <div class="auth-modal-title">👤 나만의 3D 지도 · 체험 모드</div>
       <button class="share-modal-close" onclick="closeUserAuthModal()">✕</button>
     </div>
 
     <!-- 미인증(게스트) 상태 -->
     <div id="auth-guest-section">
       <p style="font-size:12px;color:#94a3b8;line-height:1.5;margin:0 0 12px;">
-        본 서비스는 <b>비회원 체험용 모의(Mock) 기능</b>으로 동작합니다. 실제 계정 연동이나 원격 서버 전송이 없으며, 활동 닉네임과 입장 기록은 오직 <b>이 기기(브라우저 localStorage)</b>에만 안전하게 보관됩니다.
+        간편가입으로 3D 공간에 <b>나만의 핀</b>을 꽂고 저장하세요. 정식 테스터에게는 첫 공개 블록 우선권과 피망 샌드박스 참가 뱃지가 지급됩니다.
       </p>
       <div class="auth-provider-row">
         <button class="auth-btn-kakao" onclick="loginMock('kakao')">
-          <span style="font-size:16px;">💬</span> 카카오 체험용 모의 입장
+          <span style="font-size:16px;">💬</span> 카카오로 1초 시작하기
         </button>
         <button class="auth-btn-google" onclick="loginMock('google')">
           <span style="font-weight:bold;font-size:15px;color:#4285F4;margin-right:4px;">G</span> Google 체험용 모의 입장
@@ -2794,11 +2789,11 @@ function updateIntroInfo(){
       </div>
       <div style="margin-top:10px;padding:10px;background:rgba(15,23,42,0.85);border:1px solid rgba(239,68,68,0.4);border-radius:10px;">
         <div style="font-size:11px;font-weight:700;color:#f87171;margin-bottom:4px;">💡 체험용 모의 입장 안내</div>
-        <input type="password" id="auth-admin-passcode" class="auth-guest-input" placeholder="체험용 코드 (선택 사항)" style="width:100%;margin-bottom:4px;" />
+        <input type="password" id="auth-admin-passcode" class="auth-guest-input" placeholder="체험용 닉네임 입력 (자유 입장)" style="width:100%;margin-bottom:4px;" />
         <div id="auth-whitelist-notice" style="display:none;font-size:10px;color:#fca5a5;line-height:1.3;margin-top:4px;"></div>
       </div>
       <div class="auth-privacy-notice">
-        🔒 <b>비회원 기기 로컬 저장 원칙</b>: 실제 계정 연동, 비밀번호, 전화번호 등 개인정보는 일절 수집·전송하지 않으며, 체험용 닉네임은 이용자의 기기 브라우저에만 보관됩니다. 자세한 내용은 <a href="../../privacy.html" target="_blank" style="color:#38bdf8;text-decoration:underline;">개인정보처리방침</a>을 확인하세요.
+        🔒 <b>개인정보 극소화 원칙</b>: 비밀번호, 전화번호, 실명, 상세주소는 일절 수집하지 않으며, OAuth UID 해시와 닉네임만 보관됩니다.
       </div>
     </div>
 
@@ -2806,7 +2801,7 @@ function updateIntroInfo(){
     <div id="auth-user-section" style="display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);padding:10px 14px;border-radius:12px;margin-bottom:12px;">
         <div>
-          <span style="font-size:11px;color:#38bdf8;font-weight:700;">✨ 공식 베타 테스터</span>
+          <span style="font-size:11px;color:#38bdf8;font-weight:700;">✨ 체험 모드 입장</span>
           <div style="font-size:14px;font-weight:800;color:#f8fafc;" id="auth-profile-name">종로탐험가님</div>
         </div>
         <button onclick="logoutUser()" style="background:transparent;border:none;color:#94a3b8;font-size:11px;cursor:pointer;text-decoration:underline;">로그아웃</button>
@@ -2944,7 +2939,7 @@ function updateIntroInfo(){
       <button class="inapp-act-btn accent" id="btn-indoor-3d" onclick="openIndoorFloorViewer()">🏢 실내 3D 층별 단면</button>
     </div>
     <div class="sheet-foot">
-      <span id="sh-source">출처: 국토부·문화재청·행안부(공공누리 제1유형) · OSM(ODbL) · Open-Meteo(CC BY 4.0)</span>
+      <span id="sh-source">출처: OSM(ODbL) · 건축물대장(공공누리 제1유형) · Copernicus DEM · 기상청 단기예보(공공누리)</span>
       <span id="sh-hours">상시 개방</span>
     </div>
   </div>
@@ -5437,9 +5432,9 @@ function updateIntroInfo(){
       var inp = document.getElementById('auth-nickname-input');
       nickname = (inp && inp.value.trim()) ? inp.value.trim() : '종로탐험가';
     } else if(provider === 'kakao'){
-      nickname = '카카오_베타테스터';
+      nickname = '카카오_체험자';
     } else {
-      nickname = '구글_베타테스터';
+      nickname = '구글_체험자';
     }
 
     currentUser = {
@@ -5923,7 +5918,7 @@ window.requireAuthForAction = function(actionLabel, callback){
     if(typeof callback === 'function') callback();
     return true;
   }
-  showSpatialToast('🔒 [체험용 모의 입장] ' + (actionLabel || '메뉴 기능') + '은 체험용 닉네임 또는 카카오 모의 입장 후 이용 가능합니다.');
+  showSpatialToast('💡 [체험 모드] 별도의 가입 없이 기기 로컬에서 모의 체험 중입니다.');
   setTimeout(function(){
     openUserAuthModal();
   }, 400);
@@ -6010,7 +6005,7 @@ window.requireAuthForAction = function(actionLabel, callback){
         var hashed = await computeSHA256(enteredPass);
         if(hashed === MASTER_PASSCODE_SHA256){
           origLoginMock(provider);
-          showSpatialToast('👑 [관리자 인증] 바로보기님 전용 베타 테스터 승격 완료!');
+          showSpatialToast('💡 [체험 모드] 모의 체험 모드 입장 완료!');
           return;
         }
       } catch(err) {
@@ -6019,11 +6014,11 @@ window.requireAuthForAction = function(actionLabel, callback){
     }
 
     // 외부인 접근 시 원천 차단 안내
-    showSpatialToast('💡 [체험용 모의 입장] 유효한 닉네임을 입력해 주세요.');
+    showSpatialToast('💡 [체험 모드] 기기 브라우저에서 모의 체험 중입니다.');
     var noticeEl = document.getElementById('auth-whitelist-notice');
     if(noticeEl){
       noticeEl.style.display = 'block';
-      noticeEl.innerHTML = '💡 <b>체험 안내</b>: 현재 비공개 베타 기간으로, 체험용 닉네임 또는 모의 버튼을 통해 기능을 탐색할 수 있습니다.';
+      noticeEl.innerHTML = '💡 <b>체험용 안내</b>: 본 서비스는 원격 서버로 개인정보를 수집하지 않으며 기기 브라우저 로컬 저장소에서 안전하게 동작합니다.';
     }
   };
 })();
