@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>대한민국 3D 지도 · 비공개 베타</title>
+<title>대한민국 3D 지도</title>
 <style>
 :root{--bg:#0b111e;--panel:#111a2e;--line:#24324f;--fg:#f1f5f9;--sub:#94a3b8;--open:#38bdf8;--wait:#64748b}
 *{box-sizing:border-box}
@@ -32,6 +32,7 @@ input[type="search"]:focus{outline:2px solid var(--open);border-color:transparen
 .chip:hover{border-color:var(--open);color:var(--fg)}
 .chip.active{background:#0369a1;border-color:var(--open);color:#fff;font-weight:700}
 .chip:focus-visible{outline:3px solid #fff}
+.chip-count{margin-left:4px;font-size:.8rem;font-weight:500;opacity:.9}
 
 /* Card Lists */
 .section-title{font-size:1rem;font-weight:700;color:var(--fg);margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center}
@@ -92,9 +93,9 @@ footer a:focus-visible{outline:3px solid #fff;border-radius:6px}
   <label for="q" class="tag">동네 검색</label>
   <input id="q" type="search" placeholder="동네 이름 검색 (예: 종로구, 해운대구)" autocomplete="off">
   <div class="filter-chips" role="group" aria-label="동네 상태 필터">
-    <button class="chip active" id="chip-all" onclick="setFilter('all')">전체 (256)</button>
-    <button class="chip" id="chip-open" onclick="setFilter('open')">열린 곳 (26)</button>
-    <button class="chip" id="chip-soon" onclick="setFilter('soon')">준비 중 (230)</button>
+    <button class="chip active" id="chip-all" onclick="setFilter('all')">전체 <span class="chip-count" id="count-all"></span></button>
+    <button class="chip" id="chip-open" onclick="setFilter('open')">열린 곳 <span class="chip-count" id="count-open"></span></button>
+    <button class="chip" id="chip-soon" onclick="setFilter('soon')">준비 중 <span class="chip-count" id="count-soon"></span></button>
   </div>
 </div>
 
@@ -228,9 +229,9 @@ fetch('data/regions.json', {cache:'no-store'}).then(function(r){return r.json()}
   allRegions = d.regions || [];
   var openTotal = allRegions.filter(function(r){return r.status==='open'}).length;
   var soonTotal = allRegions.length - openTotal;
-  document.getElementById('chip-all').textContent = '전체 (' + allRegions.length + ')';
-  document.getElementById('chip-open').textContent = '열린 곳 (' + openTotal + ')';
-  document.getElementById('chip-soon').textContent = '준비 중 (' + soonTotal + ')';
+  var elAll = document.getElementById('count-all'); if(elAll) elAll.textContent = '(' + allRegions.length + ')';
+  var elOpen = document.getElementById('count-open'); if(elOpen) elOpen.textContent = '(' + openTotal + ')';
+  var elSoon = document.getElementById('count-soon'); if(elSoon) elSoon.textContent = '(' + soonTotal + ')';
   render();
 }).catch(function(){
   document.getElementById('status').textContent = '동네 목록을 불러오지 못했습니다. 새로고침해 주세요.';
