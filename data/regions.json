@@ -925,6 +925,126 @@
         129.19,
         35.3254
       ]
+    },
+    {
+      "code": "41192",
+      "name": "부천시 원미구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 23,
+      "center": [
+        126.7812,
+        37.4871
+      ]
+    },
+    {
+      "code": "41194",
+      "name": "부천시 소사구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 17,
+      "center": [
+        126.8073,
+        37.4851
+      ]
+    },
+    {
+      "code": "41196",
+      "name": "부천시 오정구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 23,
+      "center": [
+        126.8076,
+        37.525
+      ]
+    },
+    {
+      "code": "41171",
+      "name": "안양시 만안구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 32,
+      "center": [
+        126.9101,
+        37.4121
+      ]
+    },
+    {
+      "code": "41173",
+      "name": "안양시 동안구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 24,
+      "center": [
+        126.9603,
+        37.3802
+      ]
+    },
+    {
+      "code": "41271",
+      "name": "안산시 상록구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 54,
+      "center": [
+        126.8505,
+        37.3343
+      ]
+    },
+    {
+      "code": "41273",
+      "name": "안산시 단원구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 125,
+      "center": [
+        126.8276,
+        37.3375
+      ]
+    },
+    {
+      "code": "41210",
+      "name": "광명시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 29,
+      "center": [
+        126.851,
+        37.4735
+      ]
+    },
+    {
+      "code": "41450",
+      "name": "하남시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 72,
+      "center": [
+        127.2063,
+        37.54
+      ]
+    },
+    {
+      "code": "41290",
+      "name": "과천시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 30,
+      "center": [
+        126.9994,
+        37.4271
+      ]
     }
   ]
 }
