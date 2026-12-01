@@ -184,7 +184,7 @@
     #fallback-banner { top:46px; font-size:11px; padding:4px 8px; }
   }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
 </head>
 <body>
 
@@ -447,7 +447,7 @@ function addPolygonToBuffer(ring, h, base, pos, norm, col) {
 async function loadTiles() {
   const banner = document.getElementById('fallback-banner');
   try {
-    const res = await fetch('tiles_500m/tiles_manifest.json');
+    const res = await fetch('tiles_1000m/tiles_manifest.json');
     if (!res.ok) {
       if (banner) banner.style.display = 'flex';
       return;
@@ -458,6 +458,11 @@ async function loadTiles() {
       return;
     }
 
+    // 1km 타일 매니페스트(ti,tj,bbox) 호환: 파일명·중심 좌표를 보강
+    manifest.tiles.forEach(function (t) {
+      if (!t.file) t.file = 'tile_' + t.ti + '_' + t.tj + '_lod1.json';
+      if (!t.center_m && t.bbox) { const c = toXZ((t.bbox[0] + t.bbox[2]) / 2, (t.bbox[1] + t.bbox[3]) / 2); t.center_m = [c[0], c[1]]; }
+    });
     const sortedTiles = manifest.tiles.slice().sort((a, b) => {
       const distA = Math.hypot(a.center_m[0], a.center_m[1]);
       const distB = Math.hypot(b.center_m[0], b.center_m[1]);
@@ -470,6 +475,7 @@ async function loadTiles() {
       window.buildingGroup = buildingGroup;
       scene.add(buildingGroup);
     }
+    if (buildingGroup.parent !== scene) scene.add(buildingGroup);
 
     let loadedCount = 0;
     const pos = [], norm = [], col = [];
@@ -479,13 +485,13 @@ async function loadTiles() {
 
     for (const t of priorityTiles) {
       try {
-        const tRes = await fetch('tiles_500m/' + t.file);
+        const tRes = await fetch('tiles_1000m/' + t.file);
         if (!tRes.ok) continue;
         const data = await tRes.json();
         if (!data.features) continue;
         for (const f of data.features) {
           if (!f.geometry || !f.geometry.coordinates) continue;
-          let h = (f.properties && f.properties.height) || (f.properties && f.properties.floors ? f.properties.floors * 3.3 : 12);
+          let h = (f.properties && (f.properties.height || f.properties.h)) || (f.properties && f.properties.floors ? f.properties.floors * 3.3 : 12);
           if (h < 3) h = 3;
           if (h > 150) h = 150;
           
@@ -493,7 +499,7 @@ async function loadTiles() {
           if (h > 35) bColor = hiCol;
           else if (h < 10) bColor = lowCol;
 
-          const geomType = f.geometry.type;
+          const geomType = f.geometry.type || 'Polygon';
           if (geomType === 'Polygon') {
             const rings = f.geometry.coordinates;
             if (rings && rings.length > 0) {
@@ -532,7 +538,7 @@ async function loadTiles() {
       window.tilesLoaded = true;
 
       if (banner) {
-        banner.innerHTML = `<span>✨ 3D 건물 ${loadedCount.toLocaleString()}동 렌더링 완료 · 500m 타일 스트리밍</span>`;
+        banner.innerHTML = `<span>✨ 3D 건물 ${loadedCount.toLocaleString()}동 렌더링 완료 · 1km 타일 스트리밍</span>`;
         setTimeout(() => { banner.style.display = 'none'; }, 4000);
       }
     } else {
