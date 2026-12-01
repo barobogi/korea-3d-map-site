@@ -59,14 +59,14 @@ async function jget(u){var r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.sta
 
 function initGL(){
   scene=new THREE.Scene();
-  scene.background=new THREE.Color(0xbcdcf2);scene.fog=new THREE.Fog(0xd5e9f6,2800,9000);
+  scene.background=new THREE.Color(0xa6cdea);scene.fog=new THREE.Fog(0xbcd9ee,3000,9500);
   camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,5,20000);
   renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);
   $('gl').appendChild(renderer.domElement);
   renderer.domElement.addEventListener('webglcontextlost',function(e){e.preventDefault();setState('화면을 복구하고 있어요. 잠시만 기다려 주세요.');},false);
   renderer.domElement.addEventListener('webglcontextrestored',function(){setState('');},false);
-    var g=new THREE.Mesh(new THREE.PlaneGeometry(30000,30000),new THREE.MeshBasicMaterial({color:0xc9ddb9}));
+    var g=new THREE.Mesh(new THREE.PlaneGeometry(30000,30000),new THREE.MeshBasicMaterial({color:0x98b98a}));
   g.rotation.x=-Math.PI/2;g.position.y=-0.5;scene.add(g);
   bindTouch(renderer.domElement);
   addEventListener('resize',function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
@@ -96,13 +96,13 @@ function poly(ring,h,col,pos,nor,cl){
   var sg=A>=0?1:-1;
   for(i=0;i<c.length;i++){var a2=c[i],b2=c[(i+1)%c.length],dx=b2.x-a2.x,dz=b2.y-a2.y,L=Math.hypot(dx,dz)||1,nx=sg*dz/L,nz=-sg*dx/L;
     pos.push(a2.x,0,a2.y,b2.x,0,b2.y,b2.x,h,b2.y,a2.x,0,a2.y,b2.x,h,b2.y,a2.x,h,a2.y);
-    var sh=0.72+0.28*Math.max(0,nx*-0.6+nz*0.8);for(var k=0;k<6;k++){nor.push(nx,0,nz);cl.push(col.r*sh,col.g*sh,col.b*Math.min(1,sh+0.03));}}
+    var sh=0.55+0.45*Math.max(0,nx*-0.6+nz*0.8);for(var k=0;k<6;k++){nor.push(nx,0,nz);cl.push(col.r*sh,col.g*sh,col.b*Math.min(1,sh+0.03));}}
 }
 async function loadTiles(){
   var base='../b/'+CODE+'/tiles_1000m/',m;
   try{m=await jget(base+'tiles_manifest.json');}catch(e){return 0;}
   var ts=(m.tiles||[]).map(function(t){if(!t.file)t.file='tile_'+t.ti+'_'+t.tj+'_lod1.json';var b=t.bbox||[CLON,CLAT,CLON,CLAT],c=xz((b[0]+b[2])/2,(b[1]+b[3])/2);t.d=Math.hypot(c[0],c[1]);return t;}).sort(function(a,b){return a.d-b.d;});
-  var pos=[],nor=[],cl=[],n=0,warm=new THREE.Color(0xf3d2b6),mid=new THREE.Color(0xf7e0cb),tall=new THREE.Color(0xc4d8ee);
+  var pos=[],nor=[],cl=[],n=0,warm=new THREE.Color(0xe3b08c),mid=new THREE.Color(0xeabf9f),tall=new THREE.Color(0x92b4de);
   var mesh=null;
   function flush(){if(!pos.length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(cl),3));
     if(mesh){scene.remove(mesh);mesh.geometry.dispose();}mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));scene.add(mesh);}
