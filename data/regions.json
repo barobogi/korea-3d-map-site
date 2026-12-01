@@ -1401,6 +1401,118 @@
       ],
       "terrain": "newtown",
       "buildings": 3958
+    },
+    {
+      "code": "41150",
+      "name": "의정부시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 64,
+      "center": [
+        127.0398,
+        37.7362
+      ],
+      "terrain": "city",
+      "buildings": 9670
+    },
+    {
+      "code": "41250",
+      "name": "동두천시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 40,
+      "center": [
+        127.0772,
+        37.9243
+      ],
+      "terrain": "city",
+      "buildings": 757
+    },
+    {
+      "code": "41310",
+      "name": "구리시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 30,
+      "center": [
+        127.1331,
+        37.5953
+      ],
+      "terrain": "newtown",
+      "buildings": 2302
+    },
+    {
+      "code": "41370",
+      "name": "오산시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 43,
+      "center": [
+        127.0533,
+        37.1574
+      ],
+      "terrain": "newtown",
+      "buildings": 2230
+    },
+    {
+      "code": "41390",
+      "name": "시흥시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 124,
+      "center": [
+        126.7459,
+        37.3509
+      ],
+      "terrain": "newtown",
+      "buildings": 12846
+    },
+    {
+      "code": "41410",
+      "name": "군포시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 39,
+      "center": [
+        126.9373,
+        37.3703
+      ],
+      "terrain": "newtown",
+      "buildings": 6865
+    },
+    {
+      "code": "41430",
+      "name": "의왕시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 36,
+      "center": [
+        126.9531,
+        37.3181
+      ],
+      "terrain": "newtown",
+      "buildings": 2094
+    },
+    {
+      "code": "41550",
+      "name": "안성시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 145,
+      "center": [
+        127.2727,
+        36.9448
+      ],
+      "terrain": "farmland",
+      "buildings": 2514
     }
   ]
 }
