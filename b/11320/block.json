@@ -1,372 +1,443 @@
 {
   "code": "11320",
   "name": "도봉구",
+  "province": "서울특별시",
   "center": [
-    127.047,
-    37.668
+    127.032,
+    37.6663
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 23,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 23,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11320_B01",
-      "name": "도봉",
-      "category": "교통/역",
-      "address": "서울특별시 도봉구 도봉로170길 2",
+      "no": 1,
+      "name": "도봉산",
+      "category": "자연/산",
       "coords": [
-        127.045547,
-        37.679208
+        127.013117,
+        37.697841
       ],
-      "osm_ref": "node/5273298572"
+      "address": "서울특별시 도봉구 신선대 일원",
+      "source_url": "https://www.openstreetmap.org/node/5515194416",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "도봉산주봉",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 2,
       "id": "11320_B02",
-      "name": "둘리뮤지엄",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구 시루봉로1길 6",
+      "no": 2,
+      "name": "도봉산역",
+      "category": "교통/환승역",
       "coords": [
-        127.027657,
-        37.652438
+        127.046078,
+        37.689836
       ],
-      "osm_ref": "node/4642426680"
+      "address": "서울특별시 도봉구 도봉로 964-33",
+      "source_url": "https://www.openstreetmap.org/node/5814312742",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "도봉산",
+      "osm_version": 22,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "도봉로 964-33"
     },
     {
-      "no": 3,
       "id": "11320_B03",
-      "name": "함석헌기념관",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구 도봉로123길 33-6",
+      "no": 3,
+      "name": "천축사",
+      "category": "문화/사찰",
       "coords": [
-        127.034825,
-        37.65293
+        127.01977,
+        37.69441
       ],
-      "osm_ref": "node/4637478432"
+      "address": "서울특별시 도봉구 도봉1동 일원",
+      "source_url": "https://www.openstreetmap.org/way/530407415",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "천축사",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 4,
       "id": "11320_B04",
-      "name": "방학",
-      "category": "교통/역",
-      "address": "서울특별시 도봉구",
+      "no": 4,
+      "name": "서울창포원",
+      "category": "공원/식물원",
       "coords": [
-        127.044303,
-        37.66769
+        127.047828,
+        37.689372
       ],
-      "osm_ref": "node/355172784"
+      "address": "서울특별시 도봉구 도봉2동 일원",
+      "source_url": "https://www.openstreetmap.org/way/303964376",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서울창포원",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 5,
       "id": "11320_B05",
-      "name": "쌍문",
-      "category": "교통/역",
-      "address": "서울특별시 도봉구",
+      "no": 5,
+      "name": "쌍문역",
+      "category": "교통/지하철역",
       "coords": [
         127.034579,
         37.648403
       ],
-      "osm_ref": "node/6036160301"
+      "address": "서울특별시 도봉구 도봉로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6036160301",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "쌍문",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 6,
       "id": "11320_B06",
-      "name": "창동",
-      "category": "교통/역",
-      "address": "서울특별시 도봉구",
+      "no": 6,
+      "name": "방학역",
+      "category": "교통/지하철역",
+      "coords": [
+        127.044303,
+        37.66769
+      ],
+      "address": "서울특별시 도봉구 도봉로150다길 일원",
+      "source_url": "https://www.openstreetmap.org/node/355172784",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "방학",
+      "osm_version": 24,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B07",
+      "no": 7,
+      "name": "창동역",
+      "category": "교통/환승역",
       "coords": [
         127.047978,
         37.652598
       ],
-      "osm_ref": "node/355172782"
+      "address": "서울특별시 도봉구 마들로11길 77",
+      "source_url": "https://www.openstreetmap.org/node/355172782",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "창동",
+      "osm_version": 38,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 7,
-      "id": "11320_B07",
-      "name": "도봉구민회관",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구 도봉로 552",
-      "coords": [
-        127.038758,
-        37.654143
-      ],
-      "osm_ref": "way/902880151"
-    },
-    {
-      "no": 8,
       "id": "11320_B08",
-      "name": "마당바위",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구",
+      "no": 8,
+      "name": "도봉구청",
+      "category": "공공/행정",
       "coords": [
-        127.017131,
-        37.694101
+        127.046491,
+        37.668769
       ],
-      "osm_ref": "node/444246094"
+      "address": "서울특별시 도봉구 마들로 656",
+      "source_url": "https://www.openstreetmap.org/node/1968205541",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "도봉구청",
+      "osm_version": 7,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "마들로 656"
     },
     {
-      "no": 9,
       "id": "11320_B09",
-      "name": "서울둘레길8코스북한산6스탬프",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구",
+      "no": 9,
+      "name": "도봉구민회관",
+      "category": "문화/공연장",
+      "coords": [
+        127.038692,
+        37.654003
+      ],
+      "address": "서울특별시 도봉구 도봉로 552",
+      "source_url": "https://www.openstreetmap.org/way/902880151",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "도봉구민회관",
+      "osm_version": 4,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "도봉로 552"
+    },
+    {
+      "id": "11320_B10",
+      "no": 10,
+      "name": "방학천",
+      "category": "자연/하천",
+      "coords": [
+        127.028598,
+        37.65912
+      ],
+      "address": "서울특별시 도봉구 시루봉로6길 13",
+      "source_url": "https://www.openstreetmap.org/way/473685483",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "방학천",
+      "osm_version": 10,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B11",
+      "no": 11,
+      "name": "연산군묘",
+      "category": "역사/묘역",
+      "coords": [
+        127.02253,
+        37.661504
+      ],
+      "address": "서울특별시 도봉구 방학로17길 45",
+      "source_url": "https://www.openstreetmap.org/way/876415025",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "연산군묘",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B12",
+      "no": 12,
+      "name": "평화문화진지",
+      "category": "문화/문화공간",
+      "coords": [
+        127.047687,
+        37.69085
+      ],
+      "address": "서울특별시 도봉구 창포원로 일원",
+      "source_url": "https://www.openstreetmap.org/way/986892843",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "평화문화진지",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B13",
+      "no": 13,
+      "name": "도봉문화정보도서관",
+      "category": "문화/도서관",
+      "coords": [
+        127.044038,
+        37.644472
+      ],
+      "address": "서울특별시 도봉구 덕릉로 일원",
+      "source_url": "https://www.openstreetmap.org/way/469072816",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "도봉문화정보도서관",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B14",
+      "no": 14,
+      "name": "쌍문동",
+      "category": "마을/주거",
+      "coords": [
+        127.02715,
+        37.65347
+      ],
+      "address": "서울특별시 도봉구 시루봉로 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154133",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "쌍문동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B15",
+      "no": 15,
+      "name": "방학동",
+      "category": "마을/주거",
+      "coords": [
+        127.03333,
+        37.66442
+      ],
+      "address": "서울특별시 도봉구 방학로10길 35",
+      "source_url": "https://www.openstreetmap.org/node/415154135",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "방학동",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B16",
+      "no": 16,
+      "name": "도봉동",
+      "category": "마을/주거",
+      "coords": [
+        127.042541,
+        37.682606
+      ],
+      "address": "서울특별시 도봉구 도봉로175길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154138",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "도봉동",
+      "osm_version": 13,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B17",
+      "no": 17,
+      "name": "북한산",
+      "category": "자연/국립공원",
       "coords": [
         127.036394,
         37.686094
       ],
-      "osm_ref": "node/11664400297"
+      "address": "서울특별시 도봉구 도봉산길 일원",
+      "source_url": "https://www.openstreetmap.org/node/11664400297",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "서울둘레길8코스북한산6스탬프",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 10,
-      "id": "11320_B10",
-      "name": "쌍둥이전망대",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구",
+      "id": "11320_B20",
+      "no": 20,
+      "name": "옹기민속박물관",
+      "category": "문화/박물관",
       "coords": [
-        127.029275,
-        37.673848
+        127.014639,
+        37.654535
       ],
-      "osm_ref": "node/7875104138"
+      "address": "서울특별시 도봉구 삼양로154길 일원",
+      "source_url": "https://www.openstreetmap.org/node/368733875",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "옹기민속박물관",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 11,
-      "id": "11320_B11",
+      "id": "11320_B21",
+      "no": 21,
+      "name": "거창군부인 신씨묘",
+      "category": "역사/왕릉",
+      "coords": [
+        127.022592,
+        37.661509
+      ],
+      "address": "서울특별시 도봉구 방학로17길 일원",
+      "source_url": "https://www.openstreetmap.org/way/876415026",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "거창군부인 신씨묘",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B22",
+      "no": 22,
+      "name": "덕성여자대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        127.016908,
+        37.650931
+      ],
+      "address": "서울특별시 도봉구 우이천로 일원",
+      "source_url": "https://www.openstreetmap.org/node/368652451",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "덕성여자대학교",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B23",
+      "no": 23,
+      "name": "시루봉",
+      "category": "자연/산",
+      "coords": [
+        127.024447,
+        37.66565
+      ],
+      "address": "서울특별시 도봉구 비법정탐방로 일원",
+      "source_url": "https://www.openstreetmap.org/node/5515194663",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "시루봉",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11320_B24",
+      "no": 24,
       "name": "김수영 시비",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구",
+      "category": "역사/기념물",
       "coords": [
         127.029527,
         37.687799
       ],
-      "osm_ref": "node/8095056142"
+      "address": "서울특별시 도봉구 도봉동 일원",
+      "source_url": "https://www.openstreetmap.org/node/8095056142",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "김수영 시비",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 12,
-      "id": "11320_B12",
+      "id": "11320_B25",
+      "no": 25,
       "name": "김수영문학관",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구",
+      "category": "역사/기념물",
       "coords": [
         127.023899,
         37.660308
       ],
-      "osm_ref": "node/4642472929"
-    },
-    {
-      "no": 13,
-      "id": "11320_B13",
-      "name": "정의공주묘",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.02398,
-        37.662026
-      ],
-      "osm_ref": "way/381304861"
-    },
-    {
-      "no": 14,
-      "id": "11320_B14",
-      "name": "Gim Collection",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.035087,
-        37.645959
-      ],
-      "osm_ref": "node/10299525923"
-    },
-    {
-      "no": 15,
-      "id": "11320_B15",
-      "name": "도봉구민회관 하모니홀",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉로 552",
-      "coords": [
-        127.038679,
-        37.654105
-      ],
-      "osm_ref": "node/13805210129"
-    },
-    {
-      "no": 16,
-      "id": "11320_B16",
-      "name": "산악박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.034874,
-        37.687616
-      ],
-      "osm_ref": "node/11664427585"
-    },
-    {
-      "no": 17,
-      "id": "11320_B17",
-      "name": "서울시립사진미술관",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.048873,
-        37.655534
-      ],
-      "osm_ref": "way/474937197"
-    },
-    {
-      "no": 18,
-      "id": "11320_B18",
-      "name": "한국SGI도봉문화회관",
-      "category": "역사/문화",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.03424,
-        37.662122
-      ],
-      "osm_ref": "node/368874340"
-    },
-    {
-      "no": 19,
-      "id": "11320_B19",
-      "name": "금성윗들 소공원",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구 도봉로150마길",
-      "coords": [
-        127.04472,
-        37.667688
-      ],
-      "osm_ref": "way/783108859"
-    },
-    {
-      "no": 20,
-      "id": "11320_B20",
-      "name": "I'PARK 공원",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.045418,
-        37.660224
-      ],
-      "osm_ref": "way/470211696"
-    },
-    {
-      "no": 21,
-      "id": "11320_B21",
-      "name": "방학3동 주민센터",
-      "category": "문화/공공",
-      "address": "서울특별시 도봉구 시루봉로 94",
-      "coords": [
-        127.028044,
-        37.659162
-      ],
-      "osm_ref": "way/475226597"
-    },
-    {
-      "no": 22,
-      "id": "11320_B22",
-      "name": "갈대밭 어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.045842,
-        37.674314
-      ],
-      "osm_ref": "way/714753840"
-    },
-    {
-      "no": 23,
-      "id": "11320_B23",
-      "name": "개나리어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.037133,
-        37.667347
-      ],
-      "osm_ref": "way/1208481106"
-    },
-    {
-      "no": 24,
-      "id": "11320_B24",
-      "name": "꽃동네놀이터",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.022886,
-        37.650603
-      ],
-      "osm_ref": "way/504904772"
-    },
-    {
-      "no": 25,
-      "id": "11320_B25",
-      "name": "꿈동산어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.036794,
-        37.650077
-      ],
-      "osm_ref": "way/701304224"
-    },
-    {
-      "no": 26,
-      "id": "11320_B26",
-      "name": "노해어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.039749,
-        37.660897
-      ],
-      "osm_ref": "way/484698270"
-    },
-    {
-      "no": 27,
-      "id": "11320_B27",
-      "name": "다람쥐어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.034895,
-        37.64523
-      ],
-      "osm_ref": "way/701304222"
-    },
-    {
-      "no": 28,
-      "id": "11320_B28",
-      "name": "달내어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.035307,
-        37.642735
-      ],
-      "osm_ref": "way/701304220"
-    },
-    {
-      "no": 29,
-      "id": "11320_B29",
-      "name": "둥근달 공원",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.030136,
-        37.649693
-      ],
-      "osm_ref": "way/471310812"
-    },
-    {
-      "no": 30,
-      "id": "11320_B30",
-      "name": "뒷마을어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 도봉구",
-      "coords": [
-        127.033556,
-        37.66373
-      ],
-      "osm_ref": "way/697320259"
+      "address": "서울특별시 도봉구 방학로15길 일원",
+      "source_url": "https://www.openstreetmap.org/node/4642472929",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "김수영문학관",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }

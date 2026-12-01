@@ -1,372 +1,463 @@
 {
   "code": "11305",
   "name": "강북구",
+  "province": "서울특별시",
   "center": [
-    127.0175,
-    37.6365
+    127.0148,
+    37.6473
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 24,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 24,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11305_B01",
-      "name": "옹기민속박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 강북구",
+      "no": 1,
+      "name": "북한산",
+      "category": "자연/국립공원",
       "coords": [
-        127.014639,
-        37.654535
+        127.012664,
+        37.618313
       ],
-      "osm_ref": "node/368733875"
+      "address": "서울특별시 강북구 솔샘로 174",
+      "source_url": "https://www.openstreetmap.org/way/468752433",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "SK북한산시티 중앙광장",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 2,
       "id": "11305_B02",
-      "name": "4.19민주묘지",
-      "category": "교통/역",
-      "address": "서울특별시 강북구",
+      "no": 2,
+      "name": "도선사",
+      "category": "문화/사찰",
       "coords": [
-        127.013686,
-        37.649341
+        126.989726,
+        37.65517
       ],
-      "osm_ref": "node/9459739623"
+      "address": "서울특별시 강북구 삼양로173길 일원",
+      "source_url": "https://www.openstreetmap.org/way/690219824",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "도선사",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 3,
       "id": "11305_B03",
-      "name": "가오리",
-      "category": "교통/역",
-      "address": "서울특별시 강북구",
+      "no": 3,
+      "name": "화계사",
+      "category": "문화/사찰",
       "coords": [
-        127.016571,
-        37.641974
+        127.007246,
+        37.632804
       ],
-      "osm_ref": "node/9459739618"
+      "address": "서울특별시 강북구 화계사길 117",
+      "source_url": "https://www.openstreetmap.org/node/442882362",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "화계사",
+      "osm_version": 8,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "화계사길 117"
     },
     {
-      "no": 4,
       "id": "11305_B04",
-      "name": "미아",
-      "category": "교통/역",
-      "address": "서울특별시 강북구",
+      "no": 4,
+      "name": "우이동",
+      "category": "마을/주거",
+      "coords": [
+        126.999106,
+        37.66338
+      ],
+      "address": "서울특별시 강북구 우이동 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3883106",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "우이동",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11305_B05",
+      "no": 5,
+      "name": "강북구청",
+      "category": "공공/행정",
+      "coords": [
+        127.025688,
+        37.63972
+      ],
+      "address": "서울특별시 강북구 한천로139가길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1968205544",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "강북구청",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11305_B06",
+      "no": 6,
+      "name": "수유역",
+      "category": "교통/지하철역",
+      "coords": [
+        127.025723,
+        37.637993
+      ],
+      "address": "서울특별시 강북구 도봉로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6036160306",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "수유",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11305_B07",
+      "no": 7,
+      "name": "미아역",
+      "category": "교통/지하철역",
       "coords": [
         127.026109,
         37.626494
       ],
-      "osm_ref": "node/6036160315"
+      "address": "서울특별시 강북구 도봉로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6036160315",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "미아",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 5,
-      "id": "11305_B05",
-      "name": "북한산우이",
-      "category": "교통/역",
-      "address": "서울특별시 강북구",
-      "coords": [
-        127.012412,
-        37.663324
-      ],
-      "osm_ref": "node/9459739627"
-    },
-    {
-      "no": 6,
-      "id": "11305_B06",
-      "name": "삼양",
-      "category": "교통/역",
-      "address": "서울특별시 강북구",
-      "coords": [
-        127.018176,
-        37.626923
-      ],
-      "osm_ref": "node/9459739614"
-    },
-    {
-      "no": 7,
-      "id": "11305_B07",
-      "name": "삼양사거리",
-      "category": "교통/역",
-      "address": "서울특별시 강북구",
-      "coords": [
-        127.020492,
-        37.621199
-      ],
-      "osm_ref": "node/9459739612"
-    },
-    {
-      "no": 8,
       "id": "11305_B08",
-      "name": "솔밭공원",
-      "category": "교통/역",
-      "address": "서울특별시 강북구",
+      "no": 8,
+      "name": "번동",
+      "category": "마을/주거",
       "coords": [
-        127.013249,
-        37.65607
+        127.03684,
+        37.62929
       ],
-      "osm_ref": "node/9459739626"
+      "address": "서울특별시 강북구 오현로 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154112",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "번동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 9,
       "id": "11305_B09",
-      "name": "솔샘",
-      "category": "교통/역",
-      "address": "서울특별시 강북구",
+      "no": 9,
+      "name": "한신대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        127.013841,
-        37.620166
+        127.011915,
+        37.634448
       ],
-      "osm_ref": "node/9459739609"
+      "address": "서울특별시 강북구 인수봉로 159",
+      "source_url": "https://www.openstreetmap.org/way/791577016",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "한신대학교",
+      "osm_version": 3,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "인수봉로 159"
     },
     {
-      "no": 10,
       "id": "11305_B10",
-      "name": "화계",
-      "category": "교통/역",
-      "address": "서울특별시 강북구",
+      "no": 10,
+      "name": "근현대사기념관",
+      "category": "역사/기념관",
       "coords": [
-        127.017489,
-        37.634027
+        127.002817,
+        37.643458
       ],
-      "osm_ref": "node/9459739616"
+      "address": "서울특별시 강북구 4.19로 일원",
+      "source_url": "https://www.openstreetmap.org/way/1120558500",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "근현대사기념관",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 11,
       "id": "11305_B11",
-      "name": "덕성여자대학교 박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 강북구",
+      "no": 11,
+      "name": "미아사거리역",
+      "category": "교통/지하철역",
       "coords": [
-        127.016839,
-        37.650993
+        127.030091,
+        37.613185
       ],
-      "osm_ref": "node/368735018"
+      "address": "서울특별시 강북구 도봉로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6036160316",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "미아사거리",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 12,
       "id": "11305_B12",
+      "no": 12,
+      "name": "삼양동",
+      "category": "마을/주거",
+      "coords": [
+        127.01508,
+        37.6245
+      ],
+      "address": "서울특별시 강북구 솔매로22길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3883112",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "삼양동",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11305_B13",
+      "no": 13,
+      "name": "수유동",
+      "category": "마을/주거",
+      "coords": [
+        127.009064,
+        37.635221
+      ],
+      "address": "서울특별시 강북구 인수봉로55가길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154131",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "수유동",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11305_B14",
+      "no": 14,
+      "name": "우이신설선",
+      "category": "교통/경전철",
+      "coords": [
+        127.01308,
+        37.659647
+      ],
+      "address": "서울특별시 강북구 삼양로163가길 일원",
+      "source_url": "https://www.openstreetmap.org/way/1026020335",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "우이신설선",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11305_B15",
+      "no": 15,
+      "name": "북서울 꿈의 숲",
+      "category": "공원/도시공원",
+      "coords": [
+        127.041158,
+        37.620938
+      ],
+      "address": "서울특별시 강북구 월계로 일원",
+      "source_url": "https://www.openstreetmap.org/way/485047329",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "북서울 꿈의 숲",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11305_B16",
+      "no": 16,
       "name": "박을복자수박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 강북구",
+      "category": "문화/박물관",
       "coords": [
         127.008514,
         37.653815
       ],
-      "osm_ref": "node/368735908"
+      "address": "서울특별시 강북구 삼양로149가길 일원",
+      "source_url": "https://www.openstreetmap.org/node/368735908",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "박을복자수박물관",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 13,
-      "id": "11305_B13",
-      "name": "코끼리 바위",
-      "category": "역사/문화",
-      "address": "서울특별시 강북구",
+      "id": "11305_B17",
+      "no": 17,
+      "name": "강북문화회관",
+      "category": "문화/공연장",
       "coords": [
-        126.993812,
-        37.662315
+        127.013352,
+        37.640748
       ],
-      "osm_ref": "node/6137065291"
+      "address": "서울특별시 강북구 삼각산로 85",
+      "source_url": "https://www.openstreetmap.org/way/415151453",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "강북문화회관",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 14,
-      "id": "11305_B14",
-      "name": "근현대사기념관",
-      "category": "역사/문화",
-      "address": "서울특별시 강북구",
+      "id": "11305_B18",
+      "no": 18,
+      "name": "강북북부시장",
+      "category": "상권/시장",
       "coords": [
-        127.002861,
-        37.643481
+        127.030361,
+        37.636245
       ],
-      "osm_ref": "way/1120558500"
+      "address": "서울특별시 강북구 한천로123길 일원",
+      "source_url": "https://www.openstreetmap.org/node/4646474319",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "강북북부시장",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 15,
-      "id": "11305_B15",
-      "name": "윤극영 가옥",
-      "category": "역사/문화",
-      "address": "서울특별시 강북구",
-      "coords": [
-        127.010891,
-        37.646475
-      ],
-      "osm_ref": "node/10248827003"
-    },
-    {
-      "no": 16,
-      "id": "11305_B16",
+      "id": "11305_B19",
+      "no": 19,
       "name": "강북솔밭국악당",
-      "category": "역사/문화",
-      "address": "서울특별시 삼양로 579",
+      "category": "문화/공연장",
       "coords": [
         127.01273,
         37.654693
       ],
-      "osm_ref": "node/13805210134"
+      "address": "서울특별시 강북구 삼양로 579",
+      "source_url": "https://www.openstreetmap.org/node/13805210134",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "강북솔밭국악당",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "삼양로 579"
     },
     {
-      "no": 17,
-      "id": "11305_B17",
+      "id": "11305_B20",
+      "no": 20,
+      "name": "강북종합시장",
+      "category": "상권/시장",
+      "coords": [
+        127.025379,
+        37.641334
+      ],
+      "address": "서울특별시 강북구 한천로144길 일원",
+      "source_url": "https://www.openstreetmap.org/node/8355681117",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "강북종합시장",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11305_B21",
+      "no": 21,
       "name": "강북진달래홀",
-      "category": "역사/문화",
-      "address": "서울특별시 삼각산로 85",
+      "category": "문화/공연장",
       "coords": [
         127.013424,
         37.640787
       ],
-      "osm_ref": "node/13805210133"
+      "address": "서울특별시 강북구 삼각산로 85",
+      "source_url": "https://www.openstreetmap.org/node/13805210133",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "강북진달래홀",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "삼각산로 85"
     },
     {
-      "no": 18,
-      "id": "11305_B18",
-      "name": "명아락아트홀",
-      "category": "역사/문화",
-      "address": "서울특별시 노해로15길 5",
-      "coords": [
-        127.022193,
-        37.640049
-      ],
-      "osm_ref": "node/13805210132"
-    },
-    {
-      "no": 19,
-      "id": "11305_B19",
-      "name": "서울둘레길인증스탬프(화계사일주문)",
-      "category": "역사/문화",
-      "address": "서울특별시 강북구",
-      "coords": [
-        127.009332,
-        37.633087
-      ],
-      "osm_ref": "node/13988449646"
-    },
-    {
-      "no": 20,
-      "id": "11305_B20",
-      "name": "이후갤러리",
-      "category": "역사/문화",
-      "address": "서울특별시 강북구",
-      "coords": [
-        127.008594,
-        37.647366
-      ],
-      "osm_ref": "node/10248535384"
-    },
-    {
-      "no": 21,
-      "id": "11305_B21",
-      "name": "한국SGI수유문화회관",
-      "category": "역사/문화",
-      "address": "서울특별시 강북구",
-      "coords": [
-        127.025819,
-        37.632487
-      ],
-      "osm_ref": "node/368874357"
-    },
-    {
-      "no": 22,
       "id": "11305_B22",
-      "name": "색동어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 강북구 삼양로80나길 48",
+      "no": 22,
+      "name": "개신대학원대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        127.020698,
-        37.63336
+        127.024407,
+        37.629564
       ],
-      "osm_ref": "way/472458009"
+      "address": "서울특별시 강북구 도봉로65길 일원",
+      "source_url": "https://www.openstreetmap.org/node/368652333",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "개신대학원대학교",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 23,
       "id": "11305_B23",
-      "name": "강북문화회관",
-      "category": "역사/문화",
-      "address": "서울특별시 강북구",
+      "no": 23,
+      "name": "기룡봉",
+      "category": "자연/산",
       "coords": [
-        127.013495,
-        37.640829
+        126.985699,
+        37.646256
       ],
-      "osm_ref": "way/415151453"
+      "address": "서울특별시 강북구 비법정탐방로 일원",
+      "source_url": "https://www.openstreetmap.org/node/5515194642",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "기룡봉",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 24,
       "id": "11305_B24",
-      "name": "(주)수목원",
-      "category": "공원/자연",
-      "address": "서울특별시 강북구",
+      "no": 24,
+      "name": "꿈의숲 퍼포먼스홀",
+      "category": "문화/공연장",
       "coords": [
-        127.025151,
-        37.626344
+        127.041171,
+        37.621608
       ],
-      "osm_ref": "node/368866543"
-    },
-    {
-      "no": 25,
-      "id": "11305_B25",
-      "name": "미아동 주민센터",
-      "category": "문화/공공",
-      "address": "서울특별시 강북구 솔매로49길 14",
-      "coords": [
-        127.027068,
-        37.627085
-      ],
-      "osm_ref": "node/368898818"
-    },
-    {
-      "no": 26,
-      "id": "11305_B26",
-      "name": "송천동 주민센터",
-      "category": "문화/공공",
-      "address": "서울특별시 강북구 솔샘로 284",
-      "coords": [
-        127.023865,
-        37.618308
-      ],
-      "osm_ref": "node/368899734"
-    },
-    {
-      "no": 27,
-      "id": "11305_B27",
-      "name": "인수동 주민센터",
-      "category": "문화/공공",
-      "address": "서울특별시 강북구 인수봉로 255",
-      "coords": [
-        127.01063,
-        37.64148
-      ],
-      "osm_ref": "node/368899754"
-    },
-    {
-      "no": 28,
-      "id": "11305_B28",
-      "name": "SK북한산시티 중앙광장",
-      "category": "공원/자연",
-      "address": "서울특별시 강북구",
-      "coords": [
-        127.012758,
-        37.618267
-      ],
-      "osm_ref": "way/468752433"
-    },
-    {
-      "no": 29,
-      "id": "11305_B29",
-      "name": "고갯마루어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 강북구",
-      "coords": [
-        127.017138,
-        37.616457
-      ],
-      "osm_ref": "way/1280090749"
-    },
-    {
-      "no": 30,
-      "id": "11305_B30",
-      "name": "소광장",
-      "category": "공원/자연",
-      "address": "서울특별시 강북구",
-      "coords": [
-        127.014217,
-        37.618068
-      ],
-      "osm_ref": "way/1186698186"
+      "address": "서울특별시 강북구 월계로 173",
+      "source_url": "https://www.openstreetmap.org/node/13805210131",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "꿈의숲 퍼포먼스홀",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "월계로 173"
     }
   ]
 }

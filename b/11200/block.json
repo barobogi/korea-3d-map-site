@@ -1,372 +1,449 @@
 {
   "code": "11200",
   "name": "성동구",
+  "province": "서울특별시",
   "center": [
-    127.036,
-    37.563
+    127.041,
+    37.5516
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 23,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 23,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11200_B01",
-      "name": "상왕십리",
-      "category": "교통/역",
-      "address": "서울특별시 성동구 왕십리로 지하374",
-      "coords": [
-        127.029251,
-        37.564391
-      ],
-      "osm_ref": "node/5935738290"
-    },
-    {
-      "no": 2,
-      "id": "11200_B02",
-      "name": "한양대",
-      "category": "교통/역",
-      "address": "서울특별시 성동구 왕십리로 206",
-      "coords": [
-        127.043664,
-        37.555727
-      ],
-      "osm_ref": "node/5935554444"
-    },
-    {
-      "no": 3,
-      "id": "11200_B03",
-      "name": "마장",
-      "category": "교통/역",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.042881,
-        37.566098
-      ],
-      "osm_ref": "node/6039313633"
-    },
-    {
-      "no": 4,
-      "id": "11200_B04",
+      "no": 1,
       "name": "서울숲",
-      "category": "교통/역",
-      "address": "서울특별시 성동구",
+      "category": "공원/도시공원",
       "coords": [
-        127.04474,
-        37.543592
+        127.037377,
+        37.54463
       ],
-      "osm_ref": "node/6312484234"
+      "address": "서울특별시 성동구 숲 남산길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/17338887",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "서울숲",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 5,
+      "id": "11200_B02",
+      "no": 2,
+      "name": "응봉산",
+      "category": "자연/산",
+      "coords": [
+        127.02986,
+        37.547632
+      ],
+      "address": "서울특별시 성동구 숲 남산길 일원",
+      "source_url": "https://www.openstreetmap.org/node/2668327734",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "응봉산",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11200_B03",
+      "no": 3,
+      "name": "중랑천",
+      "category": "자연/하천",
+      "coords": [
+        127.048388,
+        37.550473
+      ],
+      "address": "서울특별시 성동구 상원12길 6",
+      "source_url": "https://www.openstreetmap.org/way/26084930",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "중랑천",
+      "osm_version": 23,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11200_B04",
+      "no": 4,
+      "name": "한양대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        127.046193,
+        37.556944
+      ],
+      "address": "서울특별시 성동구 왕십리로 222",
+      "source_url": "https://www.openstreetmap.org/way/187645257",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "한양대학교 서울캠퍼스",
+      "osm_version": 25,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "왕십리로 222"
+    },
+    {
       "id": "11200_B05",
-      "name": "신금호",
-      "category": "교통/역",
-      "address": "서울특별시 성동구",
+      "no": 5,
+      "name": "성동구청",
+      "category": "공공/행정",
       "coords": [
-        127.020248,
-        37.554429
+        127.036905,
+        37.563404
       ],
-      "osm_ref": "node/6039313638"
+      "address": "서울특별시 성동구 고산자로 270",
+      "source_url": "https://www.openstreetmap.org/way/473243419",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "성동구청",
+      "osm_version": 7,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "고산자로 270"
     },
     {
-      "no": 6,
       "id": "11200_B06",
-      "name": "옥수",
-      "category": "교통/역",
-      "address": "서울특별시 성동구",
+      "no": 6,
+      "name": "왕십리역",
+      "category": "교통/환승역",
       "coords": [
-        127.018359,
-        37.540264
+        127.038415,
+        37.56145
       ],
-      "osm_ref": "node/5933896994"
+      "address": "서울특별시 성동구 왕십리광장로 17",
+      "source_url": "https://www.openstreetmap.org/way/159603684",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "왕십리역",
+      "osm_version": 15,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 7,
       "id": "11200_B07",
-      "name": "왕십리",
-      "category": "교통/역",
-      "address": "서울특별시 성동구",
+      "no": 7,
+      "name": "왕십리광장",
+      "category": "공원/광장",
       "coords": [
-        127.038579,
-        37.561486
+        127.037287,
+        37.561302
       ],
-      "osm_ref": "node/5225311374"
+      "address": "서울특별시 성동구 왕십리광장로 일원",
+      "source_url": "https://www.openstreetmap.org/way/471832319",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "왕십리광장",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 8,
       "id": "11200_B08",
-      "name": "응봉",
-      "category": "교통/역",
-      "address": "서울특별시 성동구",
+      "no": 8,
+      "name": "대림창고",
+      "category": "상권/문화공간",
+      "coords": [
+        127.056459,
+        37.541825
+      ],
+      "address": "서울특별시 성동구 성수이로 78",
+      "source_url": "https://www.openstreetmap.org/node/6333764786",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "대림창고",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "성수이로 78"
+    },
+    {
+      "id": "11200_B09",
+      "no": 9,
+      "name": "옥수역",
+      "category": "교통/지하철역",
+      "coords": [
+        127.018741,
+        37.540489
+      ],
+      "address": "서울특별시 성동구 3호선-경원선 연결통로 일원",
+      "source_url": "https://www.openstreetmap.org/way/407871381",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "옥수역",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11200_B10",
+      "no": 10,
+      "name": "뚝섬역",
+      "category": "교통/지하철역",
+      "coords": [
+        127.04741,
+        37.547235
+      ],
+      "address": "서울특별시 성동구 아차산로 18",
+      "source_url": "https://www.openstreetmap.org/node/12969391184",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "뚝섬",
+      "osm_version": 5,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "아차산로 18"
+    },
+    {
+      "id": "11200_B11",
+      "no": 11,
+      "name": "성수역",
+      "category": "교통/지하철역",
+      "coords": [
+        127.056102,
+        37.544569
+      ],
+      "address": "서울특별시 성동구 아차산로 100",
+      "source_url": "https://www.openstreetmap.org/node/5935554450",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "성수",
+      "osm_version": 10,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "아차산로 100"
+    },
+    {
+      "id": "11200_B12",
+      "no": 12,
+      "name": "독서당공원",
+      "category": "공원/근린공원",
+      "coords": [
+        127.028829,
+        37.550606
+      ],
+      "address": "서울특별시 성동구 독서당로57가길 일원",
+      "source_url": "https://www.openstreetmap.org/way/158653405",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "독서당공원",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11200_B13",
+      "no": 13,
+      "name": "성동구립도서관",
+      "category": "문화/도서관",
+      "coords": [
+        127.035013,
+        37.559142
+      ],
+      "address": "서울특별시 성동구 고산자로12길 일원",
+      "source_url": "https://www.openstreetmap.org/way/473231576",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "성동구립도서관",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11200_B14",
+      "no": 14,
+      "name": "금호역",
+      "category": "교통/지하철역",
+      "coords": [
+        127.015925,
+        37.547973
+      ],
+      "address": "서울특별시 성동구 동호로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6033544412",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "금호",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11200_B15",
+      "no": 15,
+      "name": "서울교통공사",
+      "category": "공공/공기업",
+      "coords": [
+        127.057196,
+        37.562571
+      ],
+      "address": "서울특별시 성동구 천호대로 346",
+      "source_url": "https://www.openstreetmap.org/way/509789908",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서울교통공사",
+      "osm_version": 8,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "천호대로 346"
+    },
+    {
+      "id": "11200_B16",
+      "no": 16,
+      "name": "응봉역",
+      "category": "교통/지하철역",
       "coords": [
         127.034728,
         37.550276
       ],
-      "osm_ref": "node/5273293497"
+      "address": "서울특별시 성동구 고산자로 일원",
+      "source_url": "https://www.openstreetmap.org/node/5273293497",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "응봉",
+      "osm_version": 19,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 9,
-      "id": "11200_B09",
-      "name": "행당",
-      "category": "교통/역",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.029993,
-        37.557606
-      ],
-      "osm_ref": "node/6039313637"
-    },
-    {
-      "no": 10,
-      "id": "11200_B10",
-      "name": "언더스탠드에비뉴",
-      "category": "역사/문화",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.043805,
-        37.543558
-      ],
-      "osm_ref": "node/4398376389"
-    },
-    {
-      "no": 11,
-      "id": "11200_B11",
-      "name": "갤러리결",
-      "category": "역사/문화",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.043596,
-        37.54755
-      ],
-      "osm_ref": "node/9415257190"
-    },
-    {
-      "no": 12,
-      "id": "11200_B12",
-      "name": "갤러리소소단상",
-      "category": "역사/문화",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.0449,
-        37.546418
-      ],
-      "osm_ref": "node/9415229859"
-    },
-    {
-      "no": 13,
-      "id": "11200_B13",
-      "name": "달맞이공원 포토아일랜드 A",
-      "category": "역사/문화",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.020962,
-        37.543004
-      ],
-      "osm_ref": "node/14081770122"
-    },
-    {
-      "no": 14,
-      "id": "11200_B14",
-      "name": "달맞이공원 포토아일랜드 B",
-      "category": "역사/문화",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.021042,
-        37.542755
-      ],
-      "osm_ref": "node/14081770124"
-    },
-    {
-      "no": 15,
-      "id": "11200_B15",
-      "name": "더페이지갤러리",
-      "category": "역사/문화",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.04276,
-        37.545529
-      ],
-      "osm_ref": "node/9415243904"
-    },
-    {
-      "no": 16,
-      "id": "11200_B16",
-      "name": "디뮤지엄",
-      "category": "역사/문화",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.044226,
-        37.543887
-      ],
-      "osm_ref": "way/871884983"
-    },
-    {
-      "no": 17,
       "id": "11200_B17",
-      "name": "본다빈치뮤지엄서울숲",
-      "category": "역사/문화",
-      "address": "서울특별시 성동구",
+      "no": 17,
+      "name": "살곶이다리 (전곡교)",
+      "category": "관광/명소",
       "coords": [
-        127.042452,
-        37.545691
+        127.04633,
+        37.553362
       ],
-      "osm_ref": "node/9415246533"
+      "address": "서울특별시 성동구 살곶이다리(전곡교) 일원",
+      "source_url": "https://www.openstreetmap.org/node/5926453878",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "살곶이다리（전곡교）",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 18,
       "id": "11200_B18",
-      "name": "서울숲씨어터1관",
-      "category": "역사/문화",
-      "address": "서울특별시 서울숲2길 32-14",
+      "no": 18,
+      "name": "한양여자대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        127.042188,
-        37.545739
+        127.049386,
+        37.558487
       ],
-      "osm_ref": "node/13805210179"
+      "address": "서울특별시 성동구 살곶이길 200",
+      "source_url": "https://www.openstreetmap.org/way/187354397",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "한양여자대학교",
+      "osm_version": 18,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "살곶이길 200"
     },
     {
-      "no": 19,
       "id": "11200_B19",
-      "name": "소월아트홀",
-      "category": "역사/문화",
-      "address": "서울특별시 왕십리로 281",
+      "no": 19,
+      "name": "한양사이버대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        127.036005,
-        37.559259
+        127.047528,
+        37.557176
       ],
-      "osm_ref": "node/13805210176"
+      "address": "서울특별시 성동구 왕십리로 222",
+      "source_url": "https://www.openstreetmap.org/way/187178758",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "한양사이버대학교",
+      "osm_version": 10,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 20,
       "id": "11200_B20",
+      "no": 20,
+      "name": "용비교",
+      "category": "교량/하천",
+      "coords": [
+        127.030579,
+        37.545599
+      ],
+      "address": "서울특별시 성동구 한강 자전거길 일원",
+      "source_url": "https://www.openstreetmap.org/way/1314775928",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "용비교",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11200_B21",
+      "no": 21,
+      "name": "서울하수도과학관",
+      "category": "문화/박물관",
+      "coords": [
+        127.05785,
+        37.557485
+      ],
+      "address": "서울특별시 성동구 자동차시장3길 64",
+      "source_url": "https://www.openstreetmap.org/way/894634598",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서울하수도과학관",
+      "osm_version": 7,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "자동차시장3길 64"
+    },
+    {
+      "id": "11200_B22",
+      "no": 22,
       "name": "수도박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 성동구",
+      "category": "문화/박물관",
       "coords": [
         127.042815,
         37.538437
       ],
-      "osm_ref": "node/2669763121"
+      "address": "서울특별시 성동구 강변북로 일원",
+      "source_url": "https://www.openstreetmap.org/node/2669763121",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "수도박물관",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 21,
-      "id": "11200_B21",
-      "name": "언더스탠드에비뉴 아트스탠드",
-      "category": "역사/문화",
-      "address": "서울특별시 왕십리로 63",
-      "coords": [
-        127.043642,
-        37.543607
-      ],
-      "osm_ref": "node/13805210173"
-    },
-    {
-      "no": 22,
-      "id": "11200_B22",
-      "name": "사슴우리",
-      "category": "명소/관광",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.034807,
-        37.542849
-      ],
-      "osm_ref": "node/8382827250"
-    },
-    {
-      "no": 23,
-      "id": "11200_B23",
-      "name": "독서당공원",
-      "category": "공원/자연",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.028763,
-        37.550631
-      ],
-      "osm_ref": "way/158653405"
-    },
-    {
-      "no": 24,
       "id": "11200_B24",
-      "name": "왕십리광장",
-      "category": "공원/자연",
-      "address": "서울특별시 성동구",
+      "no": 24,
+      "name": "청계천박물관",
+      "category": "문화/박물관",
       "coords": [
-        127.037173,
-        37.561403
+        127.035033,
+        37.571263
       ],
-      "osm_ref": "way/471832319"
-    },
-    {
-      "no": 25,
-      "id": "11200_B25",
-      "name": "응봉암벽등반공원",
-      "category": "공원/자연",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.030754,
-        37.548572
-      ],
-      "osm_ref": "way/158624121"
-    },
-    {
-      "no": 26,
-      "id": "11200_B26",
-      "name": "성동구청",
-      "category": "문화/공공",
-      "address": "서울특별시 성동구 고산자로 270",
-      "coords": [
-        127.036957,
-        37.563464
-      ],
-      "osm_ref": "way/473243419"
-    },
-    {
-      "no": 27,
-      "id": "11200_B27",
-      "name": "행당2동 주민센터",
-      "category": "문화/공공",
-      "address": "서울특별시 성동구 행당로9길 9",
-      "coords": [
-        127.029351,
-        37.558229
-      ],
-      "osm_ref": "node/368899526"
-    },
-    {
-      "no": 28,
-      "id": "11200_B28",
-      "name": "Rose Garden",
-      "category": "공원/자연",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.028903,
-        37.551931
-      ],
-      "osm_ref": "way/158653148"
-    },
-    {
-      "no": 29,
-      "id": "11200_B29",
-      "name": "금동어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.025665,
-        37.549788
-      ],
-      "osm_ref": "way/881821247"
-    },
-    {
-      "no": 30,
-      "id": "11200_B30",
-      "name": "금옥공원",
-      "category": "공원/자연",
-      "address": "서울특별시 성동구",
-      "coords": [
-        127.021214,
-        37.553404
-      ],
-      "osm_ref": "way/881821248"
+      "address": "서울특별시 성동구 청계천로 530",
+      "source_url": "https://www.openstreetmap.org/way/487580779",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "청계천박물관",
+      "osm_version": 10,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "청계천로 530"
     }
   ]
 }

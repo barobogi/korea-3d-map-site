@@ -1,372 +1,484 @@
 {
   "code": "11290",
   "name": "성북구",
+  "province": "서울특별시",
   "center": [
-    127.016,
-    37.589
+    127.0232,
+    37.6071
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 25,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 25,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11290_B01",
-      "name": "최순우옛집",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구 성북로15길 9",
+      "no": 1,
+      "name": "정릉 (조선왕릉)",
+      "category": "역사/왕릉",
       "coords": [
-        127.000418,
-        37.592992
+        127.006098,
+        37.602071
       ],
-      "osm_ref": "node/6251301531"
+      "address": "서울특별시 성북구 아리랑로19길 116",
+      "source_url": "https://www.openstreetmap.org/relation/8082900",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "정릉",
+      "osm_version": 7,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "아리랑로19길 116"
     },
     {
-      "no": 2,
       "id": "11290_B02",
-      "name": "한국가구박물관 ( Korea Furniture Museum)",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
+      "no": 2,
+      "name": "길상사",
+      "category": "문화/사찰",
       "coords": [
-        126.993662,
-        37.60025
+        126.993948,
+        37.598937
       ],
-      "osm_ref": "node/2724781047"
+      "address": "서울특별시 성북구 선잠로5길 일원",
+      "source_url": "https://www.openstreetmap.org/way/779522133",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "길상사",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 3,
       "id": "11290_B03",
-      "name": "길음",
-      "category": "교통/역",
-      "address": "서울특별시 성북구 동소문로 지하248",
+      "no": 3,
+      "name": "한양도성 (성북구간)",
+      "category": "역사/성곽",
+      "coords": [
+        127.003642,
+        37.588176
+      ],
+      "address": "서울특별시 성북구 한양도성 순성길 외부구간 일원",
+      "source_url": "https://www.openstreetmap.org/way/348885648",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서울 한양도성",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11290_B04",
+      "no": 4,
+      "name": "고려대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        127.029978,
+        37.588021
+      ],
+      "address": "서울특별시 성북구 안암로 145",
+      "source_url": "https://www.openstreetmap.org/way/26253960",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "고려대학교 서울캠퍼스",
+      "osm_version": 69,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "안암로 145"
+    },
+    {
+      "id": "11290_B05",
+      "no": 5,
+      "name": "국민대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        126.995973,
+        37.61157
+      ],
+      "address": "서울특별시 성북구 정릉로 일원",
+      "source_url": "https://www.openstreetmap.org/way/173018858",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "국민대학교",
+      "osm_version": 33,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11290_B06",
+      "no": 6,
+      "name": "성신여자대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        127.022445,
+        37.591487
+      ],
+      "address": "서울특별시 성북구 보문로34다길 일원",
+      "source_url": "https://www.openstreetmap.org/way/26323743",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "성신여자대학교",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11290_B07",
+      "no": 7,
+      "name": "성북구청",
+      "category": "공공/행정",
+      "coords": [
+        127.016758,
+        37.589385
+      ],
+      "address": "서울특별시 성북구 보문로32길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1968205556",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "성북구청",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11290_B08",
+      "no": 8,
+      "name": "정릉천",
+      "category": "자연/하천",
+      "coords": [
+        127.021525,
+        37.603636
+      ],
+      "address": "서울특별시 성북구 길음로 일원",
+      "source_url": "https://www.openstreetmap.org/way/1556574173",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "정릉천",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11290_B09",
+      "no": 9,
+      "name": "성북천",
+      "category": "자연/하천",
+      "coords": [
+        127.009517,
+        37.589245
+      ],
+      "address": "서울특별시 성북구 동소문로8길 일원",
+      "source_url": "https://www.openstreetmap.org/way/416291900",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "성북천",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11290_B10",
+      "no": 10,
+      "name": "간송미술관",
+      "category": "문화/미술관",
+      "coords": [
+        126.99679,
+        37.593603
+      ],
+      "address": "서울특별시 성북구 성북로 일원",
+      "source_url": "https://www.openstreetmap.org/node/368725344",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "간송미술관",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11290_B11",
+      "no": 11,
+      "name": "개운사",
+      "category": "문화/사찰",
+      "coords": [
+        127.028453,
+        37.589635
+      ],
+      "address": "서울특별시 성북구 개운사2길 일원",
+      "source_url": "https://www.openstreetmap.org/way/991301366",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "개운사",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11290_B12",
+      "no": 12,
+      "name": "미아리고개",
+      "category": "거리/역사",
+      "coords": [
+        127.021408,
+        37.597783
+      ],
+      "address": "서울특별시 성북구 동소문로 177",
+      "source_url": "https://www.openstreetmap.org/node/13805210143",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "미아리고개 예술극장",
+      "osm_version": 2,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "동소문로 177"
+    },
+    {
+      "id": "11290_B13",
+      "no": 13,
+      "name": "성북문화원",
+      "category": "문화/문화원",
+      "coords": [
+        127.005798,
+        37.589737
+      ],
+      "address": "서울특별시 성북구 성북로6길 일원",
+      "source_url": "https://www.openstreetmap.org/node/8379785236",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "성북문화원",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11290_B14",
+      "no": 14,
+      "name": "청수장",
+      "category": "문화/한옥식당",
+      "coords": [
+        127.010786,
+        37.60532
+      ],
+      "address": "서울특별시 성북구 정릉로 237-2",
+      "source_url": "https://www.openstreetmap.org/node/13946920467",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "청수장",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "정릉로 237-2"
+    },
+    {
+      "id": "11290_B15",
+      "no": 15,
+      "name": "수연산방",
+      "category": "문화/한옥카페",
+      "coords": [
+        126.994974,
+        37.594984
+      ],
+      "address": "서울특별시 성북구 성북로26길 8",
+      "source_url": "https://www.openstreetmap.org/node/6535540685",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "수연산방",
+      "osm_version": 6,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "성북로26길 8"
+    },
+    {
+      "id": "11290_B16",
+      "no": 16,
+      "name": "삼청각",
+      "category": "문화/한옥공연장",
+      "coords": [
+        126.98432,
+        37.597146
+      ],
+      "address": "서울특별시 성북구 대사관로 3",
+      "source_url": "https://www.openstreetmap.org/node/13805210142",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "삼청각 (623-85-01944)",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "대사관로 3"
+    },
+    {
+      "id": "11290_B17",
+      "no": 17,
+      "name": "길음역",
+      "category": "교통/지하철역",
       "coords": [
         127.024852,
         37.60316
       ],
-      "osm_ref": "node/6036160319"
+      "address": "서울특별시 성북구 동소문로 지하248",
+      "source_url": "https://www.openstreetmap.org/node/6036160319",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "길음",
+      "osm_version": 11,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "동소문로 지하248"
     },
     {
-      "no": 4,
-      "id": "11290_B04",
-      "name": "성북동 별서",
-      "category": "공원/자연",
-      "address": "서울특별시 성북구",
-      "coords": [
-        126.998865,
-        37.596879
-      ],
-      "osm_ref": "way/1012565473"
-    },
-    {
-      "no": 5,
-      "id": "11290_B05",
-      "name": "삼선상상어린이공원 삼군부총무당",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.008824,
-        37.582733
-      ],
-      "osm_ref": "way/608612325"
-    },
-    {
-      "no": 6,
-      "id": "11290_B06",
-      "name": "용두리",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
-      "coords": [
-        126.995319,
-        37.61199
-      ],
-      "osm_ref": "way/432300551"
-    },
-    {
-      "no": 7,
-      "id": "11290_B07",
-      "name": "돌곶이",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.056493,
-        37.610566
-      ],
-      "osm_ref": "node/6041673029"
-    },
-    {
-      "no": 8,
-      "id": "11290_B08",
-      "name": "미아사거리",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.030091,
-        37.613185
-      ],
-      "osm_ref": "node/6036160316"
-    },
-    {
-      "no": 9,
-      "id": "11290_B09",
-      "name": "보문",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.019374,
-        37.585274
-      ],
-      "osm_ref": "node/5747397250"
-    },
-    {
-      "no": 10,
-      "id": "11290_B10",
-      "name": "북한산보국문",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.008174,
-        37.61218
-      ],
-      "osm_ref": "node/5774833137"
-    },
-    {
-      "no": 11,
-      "id": "11290_B11",
-      "name": "상월곡",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.048272,
-        37.606238
-      ],
-      "osm_ref": "node/6041673030"
-    },
-    {
-      "no": 12,
-      "id": "11290_B12",
-      "name": "성신여대입구",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.016476,
-        37.592675
-      ],
-      "osm_ref": "node/6734894972"
-    },
-    {
-      "no": 13,
-      "id": "11290_B13",
-      "name": "안암",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.029278,
-        37.586269
-      ],
-      "osm_ref": "node/6041673044"
-    },
-    {
-      "no": 14,
-      "id": "11290_B14",
-      "name": "월곡",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.041455,
-        37.60192
-      ],
-      "osm_ref": "node/6041673033"
-    },
-    {
-      "no": 15,
-      "id": "11290_B15",
-      "name": "정릉",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.013355,
-        37.602829
-      ],
-      "osm_ref": "node/9459739598"
-    },
-    {
-      "no": 16,
-      "id": "11290_B16",
-      "name": "창신",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.015247,
-        37.579804
-      ],
-      "osm_ref": "node/6041673049"
-    },
-    {
-      "no": 17,
-      "id": "11290_B17",
-      "name": "한성대입구",
-      "category": "교통/역",
-      "address": "서울특별시 성북구",
+      "id": "11290_B18",
+      "no": 18,
+      "name": "한성대입구역",
+      "category": "교통/지하철역",
       "coords": [
         127.006109,
         37.588468
       ],
-      "osm_ref": "node/287600947"
+      "address": "서울특별시 성북구 삼선교로 일원",
+      "source_url": "https://www.openstreetmap.org/node/287600947",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "한성대입구",
+      "osm_version": 19,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 18,
-      "id": "11290_B18",
-      "name": "개운산생태체험관",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구 북악산로 949-73",
-      "coords": [
-        127.02576,
-        37.597211
-      ],
-      "osm_ref": "node/13814706038"
-    },
-    {
-      "no": 19,
       "id": "11290_B19",
-      "name": "국민대학교박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
+      "no": 19,
+      "name": "고려대학교박물관",
+      "category": "문화/박물관",
       "coords": [
-        126.99401,
-        37.612781
+        127.034678,
+        37.589257
       ],
-      "osm_ref": "node/368734730"
+      "address": "서울특별시 성북구 안암로 145",
+      "source_url": "https://www.openstreetmap.org/node/368734553",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "고려대학교박물관",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 20,
       "id": "11290_B20",
-      "name": "서울연극창작센터",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구 성북로 8",
+      "no": 20,
+      "name": "최순우옛집",
+      "category": "관광/명소",
       "coords": [
-        127.006024,
-        37.589124
+        127.000418,
+        37.592992
       ],
-      "osm_ref": "node/12829367819"
+      "address": "서울특별시 성북구 성북로15길 9",
+      "source_url": "https://www.openstreetmap.org/node/6251301531",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "최순우옛집",
+      "osm_version": 4,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "성북로15길 9"
     },
     {
-      "no": 21,
       "id": "11290_B21",
-      "name": "성신여자대학교 박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
+      "no": 21,
+      "name": "한국가구박물관",
+      "category": "문화/박물관",
       "coords": [
-        127.02129,
-        37.591674
+        126.993662,
+        37.60025
       ],
-      "osm_ref": "node/368734946"
+      "address": "서울특별시 성북구 대사관로 일원",
+      "source_url": "https://www.openstreetmap.org/node/2724781047",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "한국가구박물관",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 22,
       "id": "11290_B22",
-      "name": "우리옛돌박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
+      "no": 22,
+      "name": "서경대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        126.990121,
-        37.600928
+        127.012726,
+        37.614917
       ],
-      "osm_ref": "way/471373274"
+      "address": "서울특별시 성북구 서경로 일원",
+      "source_url": "https://www.openstreetmap.org/way/380851207",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서경대학교",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 23,
       "id": "11290_B23",
-      "name": "418 기념탑 기념비",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
+      "no": 23,
+      "name": "성북동 별서",
+      "category": "공원/정원",
       "coords": [
-        127.032574,
-        37.588745
+        126.998735,
+        37.596898
       ],
-      "osm_ref": "node/7517263219"
+      "address": "서울특별시 성북구 선잠로2길 일원",
+      "source_url": "https://www.openstreetmap.org/way/1012565473",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "성북동 별서",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 24,
       "id": "11290_B24",
-      "name": "안암동 삼층석탑",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
+      "no": 24,
+      "name": "신덕왕후릉",
+      "category": "역사/왕릉",
       "coords": [
-        127.031642,
-        37.590525
+        127.005604,
+        37.602156
       ],
-      "osm_ref": "node/6970007575"
+      "address": "서울특별시 성북구 아리랑로19길 116",
+      "source_url": "https://www.openstreetmap.org/way/345476687",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "신덕왕후릉",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 25,
       "id": "11290_B25",
-      "name": "안암동 오층석탑",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
+      "no": 25,
+      "name": "천장산",
+      "category": "자연/산",
       "coords": [
-        127.033266,
-        37.590876
+        127.050803,
+        37.601984
       ],
-      "osm_ref": "node/6970007574"
-    },
-    {
-      "no": 26,
-      "id": "11290_B26",
-      "name": "연자방아",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.033976,
-        37.590153
-      ],
-      "osm_ref": "node/7370604474"
-    },
-    {
-      "no": 27,
-      "id": "11290_B27",
-      "name": "주정소",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.052295,
-        37.609422
-      ],
-      "osm_ref": "way/1529011182"
-    },
-    {
-      "no": 28,
-      "id": "11290_B28",
-      "name": "진리로 기념비",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.027471,
-        37.585049
-      ],
-      "osm_ref": "node/7510089312"
-    },
-    {
-      "no": 29,
-      "id": "11290_B29",
-      "name": "호상",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.033593,
-        37.589663
-      ],
-      "osm_ref": "node/7349056313"
-    },
-    {
-      "no": 30,
-      "id": "11290_B30",
-      "name": "호상비문",
-      "category": "역사/문화",
-      "address": "서울특별시 성북구",
-      "coords": [
-        127.031342,
-        37.588854
-      ],
-      "osm_ref": "node/7518292150"
+      "address": "서울특별시 성북구 천장산 등산로 일원",
+      "source_url": "https://www.openstreetmap.org/node/2668331568",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "천장산",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }

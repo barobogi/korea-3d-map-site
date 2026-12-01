@@ -1,372 +1,444 @@
 {
   "code": "11380",
   "name": "은평구",
+  "province": "서울특별시",
   "center": [
-    126.913,
-    37.5967
+    126.963,
+    37.6176
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 23,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 23,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11380_B01",
-      "name": "구산",
-      "category": "교통/역",
-      "address": "서울특별시 은평구 연서로 지하137-1",
+      "no": 1,
+      "name": "진관사",
+      "category": "문화/사찰",
       "coords": [
-        126.917219,
-        37.61125
+        126.946098,
+        37.638206
       ],
-      "osm_ref": "node/6041674917"
+      "address": "서울특별시 은평구 극락교 일원",
+      "source_url": "https://www.openstreetmap.org/way/689859255",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "진관사",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 2,
       "id": "11380_B02",
-      "name": "새절",
-      "category": "교통/역",
-      "address": "서울특별시 은평구 증산로 지하400",
+      "no": 2,
+      "name": "은평한옥마을",
+      "category": "마을/한옥",
       "coords": [
-        126.913792,
-        37.591649
+        126.939063,
+        37.640268
       ],
-      "osm_ref": "node/6041674916"
+      "address": "서울특별시 은평구 연서로50길 14",
+      "source_url": "https://www.openstreetmap.org/way/976970947",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "은평한옥마을",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 3,
       "id": "11380_B03",
-      "name": "응암",
-      "category": "교통/역",
-      "address": "서울특별시 은평구 증산로 지하477",
+      "no": 3,
+      "name": "수국사",
+      "category": "문화/사찰",
       "coords": [
-        126.915528,
-        37.59843
+        126.904347,
+        37.615855
       ],
-      "osm_ref": "node/5916874387"
+      "address": "서울특별시 은평구 서오릉로23길 일원",
+      "source_url": "https://www.openstreetmap.org/way/463154896",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "수국사",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 4,
       "id": "11380_B04",
-      "name": "은평역사한옥박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구 연서로50길 8",
+      "no": 4,
+      "name": "삼천사",
+      "category": "문화/사찰",
       "coords": [
-        126.938086,
-        37.640327
+        126.951517,
+        37.642152
       ],
-      "osm_ref": "way/976970948"
+      "address": "서울특별시 은평구 연서로54길 일원",
+      "source_url": "https://www.openstreetmap.org/way/689861738",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "삼천사",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 5,
       "id": "11380_B05",
-      "name": "루원벽화",
-      "category": "역사/문화",
-      "address": "통일로71가길",
+      "no": 5,
+      "name": "은평역사한옥박물관",
+      "category": "문화/박물관",
       "coords": [
-        126.925263,
-        37.61332
+        126.938036,
+        37.64032
       ],
-      "osm_ref": "way/470215542"
+      "address": "서울특별시 은평구 연서로50길 8",
+      "source_url": "https://www.openstreetmap.org/way/976970948",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "은평역사한옥박물관",
+      "osm_version": 4,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "연서로50길 8"
     },
     {
-      "no": 6,
       "id": "11380_B06",
-      "name": "롯데월드 키즈파크",
-      "category": "명소/관광",
-      "address": "서울특별시 은평구 통일로 1050",
+      "no": 6,
+      "name": "은평구청",
+      "category": "공공/행정",
       "coords": [
-        126.918238,
-        37.638581
+        126.929182,
+        37.602785
       ],
-      "osm_ref": "node/4631204764"
+      "address": "서울특별시 은평구 은평로21길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1968205543",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "은평구청",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 7,
       "id": "11380_B07",
-      "name": "삼천사 마애여래입상",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.952793,
-        37.64244
-      ],
-      "osm_ref": "node/1779015884"
-    },
-    {
-      "no": 8,
-      "id": "11380_B08",
-      "name": "일주문",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.945299,
-        37.639033
-      ],
-      "osm_ref": "node/1779015909"
-    },
-    {
-      "no": 9,
-      "id": "11380_B09",
-      "name": "진흥왕순수비",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.956187,
-        37.625548
-      ],
-      "osm_ref": "node/1779015920"
-    },
-    {
-      "no": 10,
-      "id": "11380_B10",
-      "name": "구파발",
-      "category": "교통/역",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.918805,
-        37.636892
-      ],
-      "osm_ref": "node/6033544501"
-    },
-    {
-      "no": 11,
-      "id": "11380_B11",
-      "name": "녹번",
-      "category": "교통/역",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.935731,
-        37.600973
-      ],
-      "osm_ref": "node/6033544459"
-    },
-    {
-      "no": 12,
-      "id": "11380_B12",
-      "name": "독바위",
-      "category": "교통/역",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.933021,
-        37.618337
-      ],
-      "osm_ref": "node/6041674927"
-    },
-    {
-      "no": 13,
-      "id": "11380_B13",
-      "name": "불광",
-      "category": "교통/역",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.929631,
-        37.610881
-      ],
-      "osm_ref": "node/5930698996"
-    },
-    {
-      "no": 14,
-      "id": "11380_B14",
-      "name": "역촌",
-      "category": "교통/역",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.922756,
-        37.606073
-      ],
-      "osm_ref": "node/6041674939"
-    },
-    {
-      "no": 15,
-      "id": "11380_B15",
-      "name": "연신내",
-      "category": "교통/역",
-      "address": "서울특별시 은평구",
+      "no": 7,
+      "name": "연신내역",
+      "category": "교통/환승역",
       "coords": [
         126.921184,
         37.618925
       ],
-      "osm_ref": "node/6041674920"
+      "address": "서울특별시 은평구 통일로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6041674920",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "연신내",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 16,
-      "id": "11380_B16",
-      "name": "사비나미술관",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구 진관1로 93",
+      "id": "11380_B08",
+      "no": 8,
+      "name": "불광역",
+      "category": "교통/환승역",
       "coords": [
-        126.929147,
-        37.63018
+        126.929631,
+        37.610881
       ],
-      "osm_ref": "way/626325635"
+      "address": "서울특별시 은평구 통일로 일원",
+      "source_url": "https://www.openstreetmap.org/node/5930698996",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "불광",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 17,
-      "id": "11380_B17",
-      "name": "아트스페이스55",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구 증산로19길 9-3",
+      "id": "11380_B09",
+      "no": 9,
+      "name": "구파발역",
+      "category": "교통/지하철역",
       "coords": [
-        126.913184,
-        37.594392
+        126.918805,
+        37.636892
       ],
-      "osm_ref": "way/943467874"
+      "address": "서울특별시 은평구 진관2로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6033544501",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "구파발",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 18,
-      "id": "11380_B18",
-      "name": "한국기독교역사문화관",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구 진관1로 94",
+      "id": "11380_B10",
+      "no": 10,
+      "name": "녹번역",
+      "category": "교통/지하철역",
       "coords": [
-        126.928912,
-        37.629749
+        126.935731,
+        37.600973
       ],
-      "osm_ref": "way/1427502849"
+      "address": "서울특별시 은평구 통일로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6033544459",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "녹번",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 19,
-      "id": "11380_B19",
-      "name": "(주)월드스포츠가인볼링롯데몰 4층 센터은평",
-      "category": "명소/관광",
-      "address": "서울특별시 은평구 통일로 1050",
+      "id": "11380_B11",
+      "no": 11,
+      "name": "응암역",
+      "category": "교통/지하철역",
       "coords": [
-        126.917934,
-        37.638149
+        126.915528,
+        37.59843
       ],
-      "osm_ref": "node/12079474858"
+      "address": "서울특별시 은평구 증산로 지하477",
+      "source_url": "https://www.openstreetmap.org/node/5916874387",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "응암",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "증산로 지하477"
     },
     {
-      "no": 20,
-      "id": "11380_B20",
-      "name": "서울시 선정 우수조망명소",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구",
+      "id": "11380_B12",
+      "no": 12,
+      "name": "수색역",
+      "category": "교통/철도역",
       "coords": [
-        126.910492,
-        37.59149
+        126.895553,
+        37.580758
       ],
-      "osm_ref": "node/13741908901"
+      "address": "서울특별시 은평구 수색로 일원",
+      "source_url": "https://www.openstreetmap.org/node/368636260",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "수색",
+      "osm_version": 19,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 21,
-      "id": "11380_B21",
-      "name": "응암오거리",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구",
+      "id": "11380_B13",
+      "no": 13,
+      "name": "백련산",
+      "category": "자연/산",
       "coords": [
-        126.917219,
-        37.590006
+        126.927819,
+        37.591611
       ],
-      "osm_ref": "node/414686051"
+      "address": "서울특별시 은평구 백련산로4길 일원",
+      "source_url": "https://www.openstreetmap.org/node/2668258478",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "백련산",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 22,
-      "id": "11380_B22",
-      "name": "KSGI은평문화회관",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구 증산로 451",
-      "coords": [
-        126.914691,
-        37.596584
-      ],
-      "osm_ref": "way/945478557"
-    },
-    {
-      "no": 23,
-      "id": "11380_B23",
-      "name": "Multi-Museum",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.932556,
-        37.618831
-      ],
-      "osm_ref": "node/2457192141"
-    },
-    {
-      "no": 24,
-      "id": "11380_B24",
-      "name": "은평문화예술회관 공연장",
-      "category": "역사/문화",
-      "address": "서울특별시 녹번로 16",
-      "coords": [
-        126.928361,
-        37.603914
-      ],
-      "osm_ref": "node/13805210121"
-    },
-    {
-      "no": 25,
-      "id": "11380_B25",
-      "name": "전망대",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.936611,
-        37.631805
-      ],
-      "osm_ref": "node/10956478344"
-    },
-    {
-      "no": 26,
-      "id": "11380_B26",
-      "name": "볼베어파크 은평점",
-      "category": "명소/관광",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.918117,
-        37.638399
-      ],
-      "osm_ref": "node/13674898475"
-    },
-    {
-      "no": 27,
-      "id": "11380_B27",
-      "name": "한국에스지아이은평문화회관",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구",
-      "coords": [
-        126.917446,
-        37.58674
-      ],
-      "osm_ref": "node/368874416"
-    },
-    {
-      "no": 28,
-      "id": "11380_B28",
-      "name": "거꾸로 소공원",
-      "category": "공원/자연",
-      "address": "서울특별시 서대문구 증가로32길",
-      "coords": [
-        126.913281,
-        37.585308
-      ],
-      "osm_ref": "way/468964401"
-    },
-    {
-      "no": 29,
-      "id": "11380_B29",
-      "name": "응암2동 마을마당",
-      "category": "공원/자연",
-      "address": "서울특별시 응암로(Eungamno)22길 427-76",
-      "coords": [
-        126.919557,
-        37.594303
-      ],
-      "osm_ref": "way/469522261"
-    },
-    {
-      "no": 30,
-      "id": "11380_B30",
+      "id": "11380_B14",
+      "no": 14,
       "name": "은평문화예술회관",
-      "category": "역사/문화",
-      "address": "서울특별시 은평구",
+      "category": "문화/공연장",
       "coords": [
-        126.927891,
-        37.603722
+        126.927894,
+        37.603767
       ],
-      "osm_ref": "way/462688409"
+      "address": "서울특별시 은평구 녹번로 일원",
+      "source_url": "https://www.openstreetmap.org/way/462688409",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "은평문화예술회관",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11380_B15",
+      "no": 15,
+      "name": "갈현동",
+      "category": "마을/주거",
+      "coords": [
+        126.91102,
+        37.62058
+      ],
+      "address": "서울특별시 은평구 갈현동 일원",
+      "source_url": "https://www.openstreetmap.org/node/415153672",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "갈현동",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11380_B16",
+      "no": 16,
+      "name": "응암동",
+      "category": "마을/주거",
+      "coords": [
+        126.92555,
+        37.59418
+      ],
+      "address": "서울특별시 은평구 응암동 일원",
+      "source_url": "https://www.openstreetmap.org/node/415153747",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "응암동",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11380_B17",
+      "no": 17,
+      "name": "신사동",
+      "category": "마을/주거",
+      "coords": [
+        126.90718,
+        37.59547
+      ],
+      "address": "서울특별시 은평구 은평터널로13길 9-12",
+      "source_url": "https://www.openstreetmap.org/node/415153668",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "신사동",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11380_B18",
+      "no": 18,
+      "name": "녹번동",
+      "category": "마을/주거",
+      "coords": [
+        126.93437,
+        37.60395
+      ],
+      "address": "서울특별시 은평구 통일로53길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415153744",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "녹번동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11380_B19",
+      "no": 19,
+      "name": "은평구립도서관",
+      "category": "문화/도서관",
+      "coords": [
+        126.928233,
+        37.619001
+      ],
+      "address": "서울특별시 은평구 통일로78가길 일원",
+      "source_url": "https://www.openstreetmap.org/way/31545529",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "은평구립도서관",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11380_B20",
+      "no": 20,
+      "name": "은평구민체육센터",
+      "category": "체육/체육센터",
+      "coords": [
+        126.923561,
+        37.630474
+      ],
+      "address": "서울특별시 은평구 진관1로 40",
+      "source_url": "https://www.openstreetmap.org/way/478208844",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "은평구민체육센터",
+      "osm_version": 6,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "진관1로 40"
+    },
+    {
+      "id": "11380_B21",
+      "no": 21,
+      "name": "서울기독대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        126.912327,
+        37.600856
+      ],
+      "address": "서울특별시 은평구 갈현로2길 일원",
+      "source_url": "https://www.openstreetmap.org/node/368650300",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "서울기독대학교",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11380_B23",
+      "no": 23,
+      "name": "한국기독교역사문화관",
+      "category": "문화/박물관",
+      "coords": [
+        126.928938,
+        37.629724
+      ],
+      "address": "서울특별시 은평구 진관1로 94",
+      "source_url": "https://www.openstreetmap.org/way/1427502849",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "한국기독교역사문화관",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "진관1로 94"
+    },
+    {
+      "id": "11380_B24",
+      "no": 24,
+      "name": "기자봉",
+      "category": "자연/산",
+      "coords": [
+        126.94587,
+        37.627112
+      ],
+      "address": "서울특별시 은평구 비법정탐방로 일원",
+      "source_url": "https://www.openstreetmap.org/node/10252985115",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "기자봉",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }

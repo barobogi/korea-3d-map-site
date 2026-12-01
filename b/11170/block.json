@@ -1,372 +1,485 @@
 {
   "code": "11170",
   "name": "용산구",
+  "province": "서울특별시",
   "center": [
-    126.99,
-    37.532
+    126.981,
+    37.5311
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 25,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 25,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11170_B01",
-      "name": "국립중앙박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구 서빙고로 137",
+      "no": 1,
+      "name": "N서울타워 (남산서울타워)",
+      "category": "관광/랜드마크",
       "coords": [
-        126.980446,
-        37.523949
+        126.98822,
+        37.55126
       ],
-      "osm_ref": "way/168364800"
+      "address": "서울특별시 용산구 남산공원길 105",
+      "source_url": "https://www.openstreetmap.org/relation/16474080",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "남산서울타워",
+      "osm_version": 6,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "남산공원길 105"
     },
     {
-      "no": 2,
       "id": "11170_B02",
-      "name": "국립한글박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구 서빙고로 139",
+      "no": 2,
+      "name": "국립중앙박물관",
+      "category": "문화/박물관",
       "coords": [
-        126.980968,
-        37.521171
+        126.980373,
+        37.523925
       ],
-      "osm_ref": "way/307680462"
+      "address": "서울특별시 용산구 서빙고로 137",
+      "source_url": "https://www.openstreetmap.org/way/168364800",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "국립중앙박물관",
+      "osm_version": 36,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "서빙고로 137"
     },
     {
-      "no": 3,
       "id": "11170_B03",
-      "name": "백범김구기념관",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구 임정로 26",
-      "coords": [
-        126.959287,
-        37.544147
-      ],
-      "osm_ref": "way/402093782"
-    },
-    {
-      "no": 4,
-      "id": "11170_B04",
-      "name": "이슬람교서울중앙성원",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구 우사단로 732-21",
-      "coords": [
-        126.997429,
-        37.533416
-      ],
-      "osm_ref": "way/353023147"
-    },
-    {
-      "no": 5,
-      "id": "11170_B05",
+      "no": 3,
       "name": "전쟁기념관",
-      "category": "역사/문화",
+      "category": "역사/기념관",
+      "coords": [
+        126.97705,
+        37.536304
+      ],
       "address": "서울특별시 용산구 이태원로 29",
-      "coords": [
-        126.976753,
-        37.535621
-      ],
-      "osm_ref": "way/229891123"
+      "source_url": "https://www.openstreetmap.org/way/229891123",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "전쟁기념관",
+      "osm_version": 36,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "이태원로 29"
     },
     {
-      "no": 6,
+      "id": "11170_B04",
+      "no": 4,
+      "name": "국립한글박물관",
+      "category": "문화/박물관",
+      "coords": [
+        126.980935,
+        37.521153
+      ],
+      "address": "서울특별시 용산구 서빙고로 139",
+      "source_url": "https://www.openstreetmap.org/way/307680462",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "국립한글박물관",
+      "osm_version": 15,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "서빙고로 139"
+    },
+    {
+      "id": "11170_B05",
+      "no": 5,
+      "name": "리움미술관",
+      "category": "문화/미술관",
+      "coords": [
+        126.999019,
+        37.53833
+      ],
+      "address": "서울특별시 용산구 이태원로55길 일원",
+      "source_url": "https://www.openstreetmap.org/way/350284406",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "Leeum",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
       "id": "11170_B06",
-      "name": "형제의 상",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
+      "no": 6,
+      "name": "이태원",
+      "category": "상권/문화거리",
       "coords": [
-        126.976176,
-        37.53507
+        126.99423,
+        37.53513
       ],
-      "osm_ref": "way/229891122"
+      "address": "서울특별시 용산구 이태원로27가길 18",
+      "source_url": "https://www.openstreetmap.org/node/12175329143",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "이태원",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 7,
       "id": "11170_B07",
-      "name": "식민지역사박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
+      "no": 7,
+      "name": "해방촌",
+      "category": "마을/문화",
       "coords": [
-        126.966861,
-        37.545777
+        126.985594,
+        37.543539
       ],
-      "osm_ref": "way/706804638"
+      "address": "서울특별시 용산구 용산동2가 일원",
+      "source_url": "https://www.openstreetmap.org/node/6093910812",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "해방촌",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 8,
       "id": "11170_B08",
-      "name": "옛 보신각 동종",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
+      "no": 8,
+      "name": "경리단길",
+      "category": "상권/거리",
       "coords": [
-        126.982381,
-        37.523078
+        126.992012,
+        37.539967
       ],
-      "osm_ref": "way/382079393"
+      "address": "서울특별시 용산구 회나무로 51",
+      "source_url": "https://www.openstreetmap.org/node/5598615322",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "경리단길",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 9,
       "id": "11170_B09",
-      "name": "Leeum",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
+      "no": 9,
+      "name": "한남동",
+      "category": "마을/문화",
       "coords": [
-        126.999058,
-        37.538199
+        127.006188,
+        37.537576
       ],
-      "osm_ref": "way/350284406"
+      "address": "서울특별시 용산구 한남대로28가길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3884164",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "한남동",
+      "osm_version": 13,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 10,
       "id": "11170_B10",
-      "name": "남영",
-      "category": "교통/역",
-      "address": "서울특별시 용산구 한강대로77길 25",
+      "no": 10,
+      "name": "용산역",
+      "category": "교통/철도역",
       "coords": [
-        126.971321,
-        37.540538
+        126.964626,
+        37.5298
       ],
-      "osm_ref": "node/5899527454"
+      "address": "서울특별시 용산구 한강대로23길 55",
+      "source_url": "https://www.openstreetmap.org/way/210309806",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "용산역",
+      "osm_version": 27,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "한강대로23길 55"
     },
     {
-      "no": 11,
       "id": "11170_B11",
+      "no": 11,
       "name": "서울역",
-      "category": "교통/역",
-      "address": "서울특별시 용산구 한강대로 지하392",
+      "category": "교통/철도역",
       "coords": [
         126.972572,
         37.552853
       ],
-      "osm_ref": "node/6036160343"
+      "address": "서울특별시 용산구 한강대로 지하392",
+      "source_url": "https://www.openstreetmap.org/node/6036160343",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "서울역",
+      "osm_version": 32,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "한강대로 지하392"
     },
     {
-      "no": 12,
       "id": "11170_B12",
-      "name": "숙대입구",
-      "category": "교통/역",
-      "address": "서울특별시 용산구 한강대로 지하306",
-      "coords": [
-        126.971957,
-        37.545134
-      ],
-      "osm_ref": "node/6036160346"
-    },
-    {
-      "no": 13,
-      "id": "11170_B13",
-      "name": "용산",
-      "category": "교통/역",
-      "address": "서울특별시 용산구 한강대로23길 55",
-      "coords": [
-        126.964827,
-        37.529953
-      ],
-      "osm_ref": "node/5840686671"
-    },
-    {
-      "no": 14,
-      "id": "11170_B14",
-      "name": "용산가족공원",
-      "category": "공원/자연",
-      "address": "서울특별시 용산구",
-      "coords": [
-        126.983432,
-        37.522001
-      ],
-      "osm_ref": "way/921902039"
-    },
-    {
-      "no": 15,
-      "id": "11170_B15",
+      "no": 12,
       "name": "용산공원",
-      "category": "공원/자연",
-      "address": "서울특별시 용산구",
+      "category": "공원/역사공원",
       "coords": [
-        126.98917,
-        37.521921
+        126.989052,
+        37.521901
       ],
-      "osm_ref": "way/897991463"
+      "address": "서울특별시 용산구 서빙고동 일원",
+      "source_url": "https://www.openstreetmap.org/way/897991463",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "용산공원",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 16,
-      "id": "11170_B16",
+      "id": "11170_B13",
+      "no": 13,
+      "name": "용산가족공원",
+      "category": "공원/도심공원",
+      "coords": [
+        126.983092,
+        37.522428
+      ],
+      "address": "서울특별시 용산구 서빙고로 일원",
+      "source_url": "https://www.openstreetmap.org/way/921902039",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "용산가족공원",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11170_B14",
+      "no": 14,
       "name": "효창공원",
-      "category": "공원/자연",
-      "address": "서울특별시 용산구",
+      "category": "공원/역사공원",
       "coords": [
-        126.960861,
-        37.544589
+        126.960736,
+        37.544672
       ],
-      "osm_ref": "way/221980510"
+      "address": "서울특별시 용산구 효창원로 일원",
+      "source_url": "https://www.openstreetmap.org/way/221980510",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "효창공원",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 17,
+      "id": "11170_B15",
+      "no": 15,
+      "name": "효창운동장",
+      "category": "체육/경기장",
+      "coords": [
+        126.961199,
+        37.543513
+      ],
+      "address": "서울특별시 용산구 효창원로 177-15",
+      "source_url": "https://www.openstreetmap.org/relation/4147859",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "효창운동장",
+      "osm_version": 10,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "효창원로 177-15"
+    },
+    {
+      "id": "11170_B16",
+      "no": 16,
+      "name": "백범김구기념관",
+      "category": "역사/기념관",
+      "coords": [
+        126.959337,
+        37.544246
+      ],
+      "address": "서울특별시 용산구 임정로 26",
+      "source_url": "https://www.openstreetmap.org/way/402093782",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "백범김구기념관",
+      "osm_version": 6,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "임정로 26"
+    },
+    {
       "id": "11170_B17",
-      "name": "국립중앙박물관 어린이박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구 서빙고로 137",
+      "no": 17,
+      "name": "이촌한강공원",
+      "category": "수변/한강공원",
       "coords": [
-        126.978337,
-        37.52383
+        126.973796,
+        37.518591
       ],
-      "osm_ref": "node/2669761339"
+      "address": "서울특별시 용산구 강변북로 일원",
+      "source_url": "https://www.openstreetmap.org/way/416763235",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "이촌한강공원",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 18,
       "id": "11170_B18",
-      "name": "국립한글박물관 별관",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구 서빙고로 139",
+      "no": 18,
+      "name": "노들섬",
+      "category": "수변/문화섬",
       "coords": [
-        126.980932,
-        37.521629
+        126.958696,
+        37.5176
       ],
-      "osm_ref": "way/680353177"
+      "address": "서울특별시 용산구 양녕로 일원",
+      "source_url": "https://www.openstreetmap.org/way/270343281",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "노들섬",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 19,
       "id": "11170_B19",
-      "name": "에디트 한남",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구 회나무로44길 52",
+      "no": 19,
+      "name": "용산구청",
+      "category": "공공/행정",
       "coords": [
-        126.995228,
-        37.539067
+        126.990447,
+        37.532414
       ],
-      "osm_ref": "node/11127299953"
+      "address": "서울특별시 용산구 녹사평대로 150",
+      "source_url": "https://www.openstreetmap.org/way/538949393",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "용산구청",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 20,
       "id": "11170_B20",
-      "name": "'빙고호텔'터",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
+      "no": 20,
+      "name": "삼각지역",
+      "category": "교통/지하철역",
       "coords": [
-        126.990874,
-        37.520989
+        126.973889,
+        37.535478
       ],
-      "osm_ref": "node/7745585707"
+      "address": "서울특별시 용산구 이태원로 일원",
+      "source_url": "https://www.openstreetmap.org/node/5812740055",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "삼각지",
+      "osm_version": 10,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 21,
       "id": "11170_B21",
-      "name": "6.25상징 조형물",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
+      "no": 21,
+      "name": "남영역",
+      "category": "교통/지하철역",
       "coords": [
-        126.977241,
-        37.535138
+        126.971321,
+        37.540538
       ],
-      "osm_ref": "way/383187661"
+      "address": "서울특별시 용산구 한강대로77길 25",
+      "source_url": "https://www.openstreetmap.org/node/5899527454",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "남영",
+      "osm_version": 22,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "한강대로77길 25"
     },
     {
-      "no": 22,
       "id": "11170_B22",
-      "name": "安重根동상",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
+      "no": 22,
+      "name": "신용산역",
+      "category": "교통/지하철역",
       "coords": [
-        126.980977,
-        37.553733
+        126.967857,
+        37.529174
       ],
-      "osm_ref": "node/12829925703"
+      "address": "서울특별시 용산구 한강대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6036160347",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "신용산",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 23,
       "id": "11170_B23",
-      "name": "광개토대왕릉비 (재현비)",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
+      "no": 23,
+      "name": "용산전자랜드",
+      "category": "상권/전자상가",
       "coords": [
-        126.978097,
-        37.53515
+        126.964355,
+        37.533695
       ],
-      "osm_ref": "node/2385295676"
+      "address": "서울특별시 용산구 청파로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6607654985",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "용산전자상가",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 24,
       "id": "11170_B24",
-      "name": "남산공원 남산봉수대",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
+      "no": 24,
+      "name": "한강대교",
+      "category": "교량/한강",
       "coords": [
-        126.987511,
-        37.552057
+        126.958909,
+        37.517913
       ],
-      "osm_ref": "way/378371654"
+      "address": "서울특별시 용산구 양녕로 일원",
+      "source_url": "https://www.openstreetmap.org/relation/11970731",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "한강대교",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 25,
       "id": "11170_B25",
-      "name": "민주인권기념관",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
+      "no": 25,
+      "name": "원효대교",
+      "category": "교량/한강",
       "coords": [
-        126.971743,
-        37.540791
+        126.952035,
+        37.530341
       ],
-      "osm_ref": "node/7902051353"
-    },
-    {
-      "no": 26,
-      "id": "11170_B26",
-      "name": "안중근의사기념관",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
-      "coords": [
-        126.980396,
-        37.55347
-      ],
-      "osm_ref": "node/368635808"
-    },
-    {
-      "no": 27,
-      "id": "11170_B27",
-      "name": "조선신궁 배전 터",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
-      "coords": [
-        126.982404,
-        37.553775
-      ],
-      "osm_ref": "node/9653200174"
-    },
-    {
-      "no": 28,
-      "id": "11170_B28",
-      "name": "진고",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
-      "coords": [
-        126.977146,
-        37.537136
-      ],
-      "osm_ref": "node/3865665642"
-    },
-    {
-      "no": 29,
-      "id": "11170_B29",
-      "name": "평화의 시계탑",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
-      "coords": [
-        126.975937,
-        37.535435
-      ],
-      "osm_ref": "way/378466670"
-    },
-    {
-      "no": 30,
-      "id": "11170_B30",
-      "name": "한양도성 유가전시관",
-      "category": "역사/문화",
-      "address": "서울특별시 용산구",
-      "coords": [
-        126.982089,
-        37.553694
-      ],
-      "osm_ref": "way/1050453984"
+      "address": "서울특별시 용산구 원효로 일원",
+      "source_url": "https://www.openstreetmap.org/way/1414486729",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "원효대교북단교",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }

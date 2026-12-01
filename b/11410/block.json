@@ -1,372 +1,485 @@
 {
   "code": "11410",
   "name": "서대문구",
+  "province": "서울특별시",
   "center": [
-    126.936,
-    37.579
+    126.9357,
+    37.5829
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 25,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 25,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11410_B01",
-      "name": "국립대한민국임시정부기념관",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구 통일로 279-24",
+      "no": 1,
+      "name": "독립문",
+      "category": "역사/문",
       "coords": [
-        126.954366,
-        37.576025
+        126.959533,
+        37.572401
       ],
-      "osm_ref": "way/196065376"
+      "address": "서울특별시 서대문구 성산로 일원",
+      "source_url": "https://www.openstreetmap.org/relation/10776430",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "독립문",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 2,
       "id": "11410_B02",
+      "no": 2,
       "name": "서대문형무소역사관",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구 통일로 251",
+      "category": "역사/근대건축",
       "coords": [
         126.956317,
         37.574537
       ],
-      "osm_ref": "node/368871454"
-    },
-    {
-      "no": 3,
-      "id": "11410_B03",
-      "name": "순국선열추념탑",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구 독립문공원길 80",
-      "coords": [
-        126.956709,
-        37.573098
-      ],
-      "osm_ref": "node/5760027437"
-    },
-    {
-      "no": 4,
-      "id": "11410_B04",
-      "name": "순국선열추모비",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구 독립문공원길 80",
-      "coords": [
-        126.95567,
-        37.573739
-      ],
-      "osm_ref": "node/5760027443"
-    },
-    {
-      "no": 5,
-      "id": "11410_B05",
-      "name": "독립문",
-      "category": "교통/역",
-      "address": "서울특별시 서대문구 통일로 지하247",
-      "coords": [
-        126.957836,
-        37.574558
-      ],
-      "osm_ref": "node/6033544434"
-    },
-    {
-      "no": 6,
-      "id": "11410_B06",
-      "name": "독립관",
-      "category": "역사/문화",
       "address": "서울특별시 서대문구 통일로 251",
-      "coords": [
-        126.958183,
-        37.573099
-      ],
-      "osm_ref": "way/777652962"
+      "source_url": "https://www.openstreetmap.org/node/368871454",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "서대문형무소역사관",
+      "osm_version": 15,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "통일로 251"
     },
     {
-      "no": 7,
+      "id": "11410_B03",
+      "no": 3,
+      "name": "안산",
+      "category": "자연/산",
+      "coords": [
+        126.945783,
+        37.57693
+      ],
+      "address": "서울특별시 서대문구 경로없음 일원",
+      "source_url": "https://www.openstreetmap.org/node/2668320332",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "안산",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11410_B04",
+      "no": 4,
+      "name": "이화여자대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        126.946623,
+        37.564366
+      ],
+      "address": "서울특별시 서대문구 이화여대길 52",
+      "source_url": "https://www.openstreetmap.org/relation/6384813",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "이화여자대학교",
+      "osm_version": 13,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "이화여대길 52"
+    },
+    {
+      "id": "11410_B05",
+      "no": 5,
+      "name": "연세대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        126.938815,
+        37.567746
+      ],
+      "address": "서울특별시 서대문구 연세로 50",
+      "source_url": "https://www.openstreetmap.org/relation/18619603",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "연세대학교 신촌캠퍼스",
+      "osm_version": 8,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "연세로 50"
+    },
+    {
+      "id": "11410_B06",
+      "no": 6,
+      "name": "서대문구청",
+      "category": "공공/행정",
+      "coords": [
+        126.936798,
+        37.579182
+      ],
+      "address": "서울특별시 서대문구 연희로 248",
+      "source_url": "https://www.openstreetmap.org/node/1968205555",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "서대문구청",
+      "osm_version": 7,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "연희로 248"
+    },
+    {
       "id": "11410_B07",
-      "name": "3.1 독립선언 기념탑",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 7,
+      "name": "독립공원",
+      "category": "공원/역사공원",
       "coords": [
-        126.95831,
-        37.573622
+        126.956848,
+        37.574103
       ],
-      "osm_ref": "node/5760027438"
+      "address": "서울특별시 서대문구 폐쇄된 문 일원",
+      "source_url": "https://www.openstreetmap.org/relation/10776429",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "서대문독립공원",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 8,
       "id": "11410_B08",
-      "name": "봉수대",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 8,
+      "name": "봉원사",
+      "category": "문화/사찰",
       "coords": [
-        126.947174,
-        37.576838
+        126.947547,
+        37.571866
       ],
-      "osm_ref": "node/6505641285"
+      "address": "서울특별시 서대문구 봉원사길 일원",
+      "source_url": "https://www.openstreetmap.org/node/3076257733",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "봉원사",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 9,
       "id": "11410_B09",
-      "name": "북아현동 주민센터",
-      "category": "문화/공공",
-      "address": "서울특별시 서대문구 북아현로 24",
+      "no": 9,
+      "name": "연희동",
+      "category": "마을/주거",
       "coords": [
-        126.956933,
-        37.559498
+        126.931235,
+        37.572579
       ],
-      "osm_ref": "way/472113204"
+      "address": "서울특별시 서대문구 증가로2안길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3887532",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "연희동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 10,
       "id": "11410_B10",
-      "name": "유관순열사 동상",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 10,
+      "name": "홍제동",
+      "category": "마을/주거",
       "coords": [
-        126.958128,
-        37.573453
+        126.94676,
+        37.5871
       ],
-      "osm_ref": "node/13959281201"
+      "address": "서울특별시 서대문구 홍제원1길 14",
+      "source_url": "https://www.openstreetmap.org/node/415153750",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "홍제동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 11,
       "id": "11410_B11",
-      "name": "한열동산",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 11,
+      "name": "신촌역",
+      "category": "교통/철도역",
       "coords": [
-        126.938058,
-        37.562717
+        126.942358,
+        37.559781
       ],
-      "osm_ref": "node/10951405259"
+      "address": "서울특별시 서대문구 신촌역로 30",
+      "source_url": "https://www.openstreetmap.org/node/2346858838",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "신촌",
+      "osm_version": 24,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "신촌역로 30"
     },
     {
-      "no": 12,
       "id": "11410_B12",
-      "name": "무악재",
-      "category": "교통/역",
-      "address": "서울특별시 서대문구",
-      "coords": [
-        126.95035,
-        37.582317
-      ],
-      "osm_ref": "node/6033544440"
-    },
-    {
-      "no": 13,
-      "id": "11410_B13",
-      "name": "홍제",
-      "category": "교통/역",
-      "address": "서울특별시 서대문구",
+      "no": 12,
+      "name": "홍제역",
+      "category": "교통/지하철역",
       "coords": [
         126.944253,
         37.588689
       ],
-      "osm_ref": "node/6033544444"
+      "address": "서울특별시 서대문구 통일로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6033544444",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "홍제",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 14,
+      "id": "11410_B13",
+      "no": 13,
+      "name": "가좌역",
+      "category": "교통/철도역",
+      "coords": [
+        126.915063,
+        37.568679
+      ],
+      "address": "서울특별시 서대문구 수색로 27",
+      "source_url": "https://www.openstreetmap.org/node/5893030249",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "가좌",
+      "osm_version": 15,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "수색로 27"
+    },
+    {
       "id": "11410_B14",
-      "name": "기지재단",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구 연희로24길 9-2",
+      "no": 14,
+      "name": "인왕산",
+      "category": "자연/산",
       "coords": [
-        126.935538,
-        37.57147
+        126.948605,
+        37.580119
       ],
-      "osm_ref": "node/9687139074"
+      "address": "서울특별시 서대문구 안산자락길 일원",
+      "source_url": "https://www.openstreetmap.org/node/7309311403",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "인왕산 / 북한산 조망점",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 15,
       "id": "11410_B15",
-      "name": "서대문 자연사박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 15,
+      "name": "이진아기념도서관",
+      "category": "문화/도서관",
       "coords": [
-        126.937737,
-        37.576679
+        126.957941,
+        37.574143
       ],
-      "osm_ref": "way/174109591"
+      "address": "서울특별시 서대문구 통일로 일원",
+      "source_url": "https://www.openstreetmap.org/node/14250621165",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "이진아기념도서관",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 16,
       "id": "11410_B16",
-      "name": "연경",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 16,
+      "name": "안산도시자연공원",
+      "category": "공원/도시자연공원",
       "coords": [
-        126.933497,
-        37.570401
+        126.931619,
+        37.574342
       ],
-      "osm_ref": "node/4295291340"
+      "address": "서울특별시 서대문구 증가로2길 일원",
+      "source_url": "https://www.openstreetmap.org/way/223297461",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "안산도시자연공원",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 17,
       "id": "11410_B17",
-      "name": "연세대학교 독수리상",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 17,
+      "name": "북아현동",
+      "category": "마을/주거",
       "coords": [
-        126.937402,
-        37.563206
+        126.95426,
+        37.56348
       ],
-      "osm_ref": "node/4631208321"
+      "address": "서울특별시 서대문구 북아현로 일원",
+      "source_url": "https://www.openstreetmap.org/node/415153857",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "북아현동",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 18,
       "id": "11410_B18",
-      "name": "이화여자대학교 100주년기념박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 18,
+      "name": "냉천동",
+      "category": "마을/주거",
       "coords": [
-        126.944853,
-        37.560353
+        126.96208,
+        37.56644
       ],
-      "osm_ref": "node/368735921"
+      "address": "서울특별시 서대문구 독립문로14길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415153862",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "냉천동",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 19,
       "id": "11410_B19",
-      "name": "이화여자대학교 자연사박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 19,
+      "name": "서대문문화회관",
+      "category": "문화/공연장",
       "coords": [
-        126.948241,
-        37.560595
+        126.931469,
+        37.580848
       ],
-      "osm_ref": "node/368734664"
+      "address": "서울특별시 서대문구 백련사길 39",
+      "source_url": "https://www.openstreetmap.org/node/368874212",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "서대문문화회관",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 20,
       "id": "11410_B20",
-      "name": "Statue of Dr. Helen Kim",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 20,
+      "name": "금화터널",
+      "category": "터널/도로",
       "coords": [
-        126.947016,
-        37.562398
+        126.951861,
+        37.569935
       ],
-      "osm_ref": "node/4493807296"
+      "address": "서울특별시 서대문구 성산로 일원",
+      "source_url": "https://www.openstreetmap.org/way/99364608",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "성산로",
+      "osm_version": 15,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 21,
       "id": "11410_B21",
-      "name": "과수원길시 비석",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 21,
+      "name": "충정로역",
+      "category": "교통/지하철역",
       "coords": [
-        126.951997,
-        37.593883
+        126.96201,
+        37.559356
       ],
-      "osm_ref": "node/14211601656"
+      "address": "서울특별시 서대문구 서소문로 일원",
+      "source_url": "https://www.openstreetmap.org/node/3278844468",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "충정로",
+      "osm_version": 15,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 22,
       "id": "11410_B22",
-      "name": "독수리상",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 22,
+      "name": "국립대한민국임시정부기념관",
+      "category": "문화/박물관",
       "coords": [
-        126.937403,
-        37.56321
+        126.954384,
+        37.576064
       ],
-      "osm_ref": "way/1436156886"
+      "address": "서울특별시 서대문구 통일로 279-24",
+      "source_url": "https://www.openstreetmap.org/way/196065376",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "국립대한민국임시정부기념관",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "통일로 279-24"
     },
     {
-      "no": 23,
       "id": "11410_B23",
-      "name": "만우 박영준 문학비",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 23,
+      "name": "감리교신학대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        126.938765,
-        37.581435
+        126.962307,
+        37.56747
       ],
-      "osm_ref": "node/14272106011"
+      "address": "서울특별시 서대문구 독립문로 56",
+      "source_url": "https://www.openstreetmap.org/way/768481829",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "감리교신학대학교",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "독립문로 56"
     },
     {
-      "no": 24,
       "id": "11410_B24",
-      "name": "박두진 시비",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 24,
+      "name": "디지털서울문화예술대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        126.942019,
-        37.582056
+        126.943736,
+        37.585392
       ],
-      "osm_ref": "node/14272620039"
+      "address": "서울특별시 서대문구 통일로37다길 일원",
+      "source_url": "https://www.openstreetmap.org/node/368652222",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "디지털서울문화예술대학교",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 25,
       "id": "11410_B25",
-      "name": "새마을정신 기념비",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
+      "no": 25,
+      "name": "추계예술대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        126.945902,
-        37.569732
+        126.954102,
+        37.562697
       ],
-      "osm_ref": "node/14263714785"
-    },
-    {
-      "no": 26,
-      "id": "11410_B26",
-      "name": "서대문구 기념식수장",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
-      "coords": [
-        126.940682,
-        37.5741
-      ],
-      "osm_ref": "node/14266847921"
-    },
-    {
-      "no": 27,
-      "id": "11410_B27",
-      "name": "언더우드 동상",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
-      "coords": [
-        126.938543,
-        37.565802
-      ],
-      "osm_ref": "way/1451291805"
-    },
-    {
-      "no": 28,
-      "id": "11410_B28",
-      "name": "연세대학교 한글탑",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
-      "coords": [
-        126.936502,
-        37.562554
-      ],
-      "osm_ref": "way/1441578001"
-    },
-    {
-      "no": 29,
-      "id": "11410_B29",
-      "name": "윤동주기념관 (521)",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
-      "coords": [
-        126.937228,
-        37.565362
-      ],
-      "osm_ref": "node/13316121992"
-    },
-    {
-      "no": 30,
-      "id": "11410_B30",
-      "name": "윤동주시비",
-      "category": "역사/문화",
-      "address": "서울특별시 서대문구",
-      "coords": [
-        126.939467,
-        37.57778
-      ],
-      "osm_ref": "node/14272275599"
+      "address": "서울특별시 서대문구 북아현로11가길 7",
+      "source_url": "https://www.openstreetmap.org/node/2671046087",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "추계예술대학교",
+      "osm_version": 8,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "북아현로11가길 7"
     }
   ]
 }

@@ -1,372 +1,466 @@
 {
   "code": "11620",
   "name": "관악구",
+  "province": "서울특별시",
   "center": [
-    126.951,
-    37.478
+    126.9437,
+    37.4652
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 24,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 24,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11620_B01",
-      "name": "서울대학교 미술관",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구 관악로 1",
+      "no": 1,
+      "name": "관악산",
+      "category": "자연/산",
       "coords": [
-        126.949724,
-        37.466382
+        126.948182,
+        37.462068
       ],
-      "osm_ref": "way/252233408"
+      "address": "서울특별시 관악구 관악산나들길 일원",
+      "source_url": "https://www.openstreetmap.org/way/1138173080",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "관악산야외식물원",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 2,
       "id": "11620_B02",
-      "name": "호림박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구 남부순환로152길 53",
+      "no": 2,
+      "name": "서울대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        126.918258,
-        37.480908
+        126.954336,
+        37.458161
       ],
-      "osm_ref": "way/439436038"
-    },
-    {
-      "no": 3,
-      "id": "11620_B03",
-      "name": "서울대학교 정문",
-      "category": "역사/문화",
       "address": "서울특별시 관악구 관악로 1",
-      "coords": [
-        126.948374,
-        37.466369
-      ],
-      "osm_ref": "way/419542255"
+      "source_url": "https://www.openstreetmap.org/relation/11917142",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "서울대학교 관악캠퍼스",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "관악로 1"
     },
     {
-      "no": 4,
+      "id": "11620_B03",
+      "no": 3,
+      "name": "낙성대",
+      "category": "역사/유적",
+      "coords": [
+        126.95992,
+        37.471563
+      ],
+      "address": "서울특별시 관악구 낙성대동 일원",
+      "source_url": "https://www.openstreetmap.org/way/419545972",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "낙성대공원",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
       "id": "11620_B04",
-      "name": "봉천",
-      "category": "교통/역",
-      "address": "서울특별시 관악구 남부순환로 지하1721",
+      "no": 4,
+      "name": "낙성대역",
+      "category": "교통/지하철역",
       "coords": [
-        126.941939,
-        37.482389
+        126.963488,
+        37.477062
       ],
-      "osm_ref": "node/6033314701"
+      "address": "서울특별시 관악구 남부순환로 지하1928",
+      "source_url": "https://www.openstreetmap.org/node/6033314724",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "낙성대",
+      "osm_version": 11,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "남부순환로 지하1928"
     },
     {
-      "no": 5,
       "id": "11620_B05",
-      "name": "서울대입구",
-      "category": "교통/역",
-      "address": "서울특별시 관악구 남부순환로 지하1822",
+      "no": 5,
+      "name": "봉천동",
+      "category": "마을/주거",
       "coords": [
-        126.952715,
-        37.481223
+        126.948496,
+        37.484665
       ],
-      "osm_ref": "node/6033314711"
+      "address": "서울특별시 관악구 양녕로6길 일원",
+      "source_url": "https://www.openstreetmap.org/node/4881890762",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "봉천동",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 6,
       "id": "11620_B06",
-      "name": "신대방",
-      "category": "교통/역",
-      "address": "서울특별시 동작구 대림로 2",
+      "no": 6,
+      "name": "신림동",
+      "category": "마을/주거",
       "coords": [
-        126.913392,
-        37.487595
+        126.928298,
+        37.473096
       ],
-      "osm_ref": "node/6033314471"
+      "address": "서울특별시 관악구 삼성동 일원",
+      "source_url": "https://www.openstreetmap.org/node/1863866256",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "신림동",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 7,
       "id": "11620_B07",
-      "name": "신림",
-      "category": "교통/역",
-      "address": "서울특별시 관악구 남부순환로 지하1614",
+      "no": 7,
+      "name": "관악구청",
+      "category": "공공/행정",
+      "coords": [
+        126.951512,
+        37.478244
+      ],
+      "address": "서울특별시 관악구 관악로 145",
+      "source_url": "https://www.openstreetmap.org/way/181412909",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "관악구청",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11620_B08",
+      "no": 8,
+      "name": "신림역",
+      "category": "교통/지하철역",
       "coords": [
         126.92968,
         37.484232
       ],
-      "osm_ref": "node/6033314481"
+      "address": "서울특별시 관악구 남부순환로 지하1614",
+      "source_url": "https://www.openstreetmap.org/node/6033314481",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "신림",
+      "osm_version": 13,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "남부순환로 지하1614"
     },
     {
-      "no": 8,
-      "id": "11620_B08",
-      "name": "낙성대공원",
-      "category": "공원/자연",
-      "address": "서울특별시 관악구",
-      "coords": [
-        126.95931,
-        37.471354
-      ],
-      "osm_ref": "way/419545972"
-    },
-    {
-      "no": 9,
       "id": "11620_B09",
-      "name": "서울대학교 박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구 관악로 1",
+      "no": 9,
+      "name": "봉천역",
+      "category": "교통/지하철역",
       "coords": [
-        126.952097,
-        37.464428
+        126.941939,
+        37.482389
       ],
-      "osm_ref": "way/439693757"
+      "address": "서울특별시 관악구 남부순환로 지하1721",
+      "source_url": "https://www.openstreetmap.org/node/6033314701",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "봉천",
+      "osm_version": 12,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "남부순환로 지하1721"
     },
     {
-      "no": 10,
       "id": "11620_B10",
-      "name": "100주년 기념비",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
+      "no": 10,
+      "name": "서울대입구역",
+      "category": "교통/지하철역",
       "coords": [
-        126.92611,
-        37.465725
+        126.952715,
+        37.481223
       ],
-      "osm_ref": "node/5597436254"
+      "address": "서울특별시 관악구 남부순환로 지하1822",
+      "source_url": "https://www.openstreetmap.org/node/6033314711",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "서울대입구",
+      "osm_version": 13,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "남부순환로 지하1822"
     },
     {
-      "no": 11,
       "id": "11620_B11",
-      "name": "봉천동 마애미륵불좌상",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
+      "no": 11,
+      "name": "삼성산",
+      "category": "자연/산",
       "coords": [
-        126.968692,
-        37.46206
+        126.939371,
+        37.435915
       ],
-      "osm_ref": "node/6086642532"
+      "address": "서울특별시 관악구 삼막로 일원",
+      "source_url": "https://www.openstreetmap.org/node/2668273218",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "삼성산",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 12,
       "id": "11620_B12",
-      "name": "관악산",
-      "category": "교통/역",
-      "address": "서울특별시 관악구",
+      "no": 12,
+      "name": "청룡산",
+      "category": "자연/산",
       "coords": [
-        126.945328,
-        37.468736
+        126.94512,
+        37.473942
       ],
-      "osm_ref": "node/8401534566"
+      "address": "서울특별시 관악구 복은14길 일원",
+      "source_url": "https://www.openstreetmap.org/node/5634783065",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "청룡산",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 13,
       "id": "11620_B13",
-      "name": "거북바위",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
+      "no": 13,
+      "name": "도림천",
+      "category": "자연/하천",
       "coords": [
-        126.973704,
-        37.46333
+        126.945238,
+        37.468922
       ],
-      "osm_ref": "node/442878257"
+      "address": "서울특별시 관악구 신림로 일원",
+      "source_url": "https://www.openstreetmap.org/way/389628716",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "도림천",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 14,
       "id": "11620_B14",
-      "name": "관악문",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
+      "no": 14,
+      "name": "신림동 순대타운",
+      "category": "상권/먹자골목",
       "coords": [
-        126.967632,
-        37.446464
+        126.928882,
+        37.483206
       ],
-      "osm_ref": "node/442878169"
+      "address": "서울특별시 관악구 신림로59길 일원",
+      "source_url": "https://www.openstreetmap.org/node/5614418522",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "신림동 순대타운",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 15,
       "id": "11620_B15",
-      "name": "버들골 풍산마당",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구 관악로 1",
+      "no": 15,
+      "name": "관악구민운동장",
+      "category": "체육/운동장",
       "coords": [
-        126.95544,
-        37.458372
+        126.956989,
+        37.475029
       ],
-      "osm_ref": "way/193893586"
+      "address": "서울특별시 관악구 낙성대로 일원",
+      "source_url": "https://www.openstreetmap.org/way/560252368",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "관악구민운동장",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 16,
       "id": "11620_B16",
-      "name": "비단금 서울전시관",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
-      "coords": [
-        126.914893,
-        37.487808
-      ],
-      "osm_ref": "node/368898142"
-    },
-    {
-      "no": 17,
-      "id": "11620_B17",
-      "name": "샤로수길",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
-      "coords": [
-        126.955803,
-        37.478283
-      ],
-      "osm_ref": "node/5821675741"
-    },
-    {
-      "no": 18,
-      "id": "11620_B18",
-      "name": "서울특별시교육청과학전시관",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
-      "coords": [
-        126.95952,
-        37.4688
-      ],
-      "osm_ref": "node/368898653"
-    },
-    {
-      "no": 19,
-      "id": "11620_B19",
-      "name": "와근바위",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
-      "coords": [
-        126.967427,
-        37.457577
-      ],
-      "osm_ref": "node/7708253624"
-    },
-    {
-      "no": 20,
-      "id": "11620_B20",
-      "name": "코끼리바위",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
-      "coords": [
-        126.967513,
-        37.446353
-      ],
-      "osm_ref": "node/7708253625"
-    },
-    {
-      "no": 21,
-      "id": "11620_B21",
-      "name": "하마바위",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
-      "coords": [
-        126.967902,
-        37.458585
-      ],
-      "osm_ref": "node/442878175"
-    },
-    {
-      "no": 22,
-      "id": "11620_B22",
-      "name": "횃불바위",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
-      "coords": [
-        126.967485,
-        37.44633
-      ],
-      "osm_ref": "node/7708253626"
-    },
-    {
-      "no": 23,
-      "id": "11620_B23",
-      "name": "강감찬생가터",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
-      "coords": [
-        126.96089,
-        37.474947
-      ],
-      "osm_ref": "way/419595024"
-    },
-    {
-      "no": 24,
-      "id": "11620_B24",
+      "no": 16,
       "name": "관악문화관도서관",
-      "category": "문화/공공",
+      "category": "문화/도서관",
+      "coords": [
+        126.944736,
+        37.467132
+      ],
       "address": "서울특별시 관악구 신림로3길 35",
-      "coords": [
-        126.944892,
-        37.467547
-      ],
-      "osm_ref": "node/1454685906"
+      "source_url": "https://www.openstreetmap.org/node/1454685906",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "관악문화관도서관",
+      "osm_version": 11,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "신림로3길 35"
     },
     {
-      "no": 25,
-      "id": "11620_B25",
-      "name": "남파김삼준 문화복지기념관",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
+      "id": "11620_B17",
+      "no": 17,
+      "name": "신사동",
+      "category": "마을/주거",
       "coords": [
-        126.944795,
-        37.467467
+        126.919479,
+        37.48579
       ],
-      "osm_ref": "node/4634864410"
+      "address": "서울특별시 관악구 조원로 158",
+      "source_url": "https://www.openstreetmap.org/relation/3775530",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "신사동",
+      "osm_version": 10,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 26,
-      "id": "11620_B26",
-      "name": "대학빌리지",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
+      "id": "11620_B18",
+      "no": 18,
+      "name": "미성동",
+      "category": "마을/주거",
       "coords": [
-        126.941186,
-        37.469772
+        126.91615,
+        37.474224
       ],
-      "osm_ref": "node/5862659485"
+      "address": "서울특별시 관악구 미성5길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3878790",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "미성동",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 27,
-      "id": "11620_B27",
-      "name": "박종철센터",
-      "category": "역사/문화",
-      "address": "서울특별시 관악구",
+      "id": "11620_B19",
+      "no": 19,
+      "name": "난곡동",
+      "category": "마을/주거",
       "coords": [
-        126.938178,
-        37.469309
+        126.920568,
+        37.470714
       ],
-      "osm_ref": "way/1437066461"
+      "address": "서울특별시 관악구 난곡로30가길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3878789",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "난곡동",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 28,
-      "id": "11620_B28",
-      "name": "관악아트홀",
-      "category": "역사/문화",
-      "address": "서울특별시 신림로3길 35",
+      "id": "11620_B20",
+      "no": 20,
+      "name": "서림동",
+      "category": "마을/주거",
       "coords": [
-        126.944899,
-        37.467943
+        126.940931,
+        37.472705
       ],
-      "osm_ref": "node/13805209962"
+      "address": "서울특별시 관악구 서림9길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3878846",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "서림동",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 29,
-      "id": "11620_B29",
-      "name": "광태소극장",
-      "category": "역사/문화",
-      "address": "서울특별시 호암로22길 51",
+      "id": "11620_B21",
+      "no": 21,
+      "name": "서울대학교 미술관",
+      "category": "문화/미술관",
       "coords": [
-        126.93564,
-        37.468797
+        126.949714,
+        37.466439
       ],
-      "osm_ref": "node/13805209961"
+      "address": "서울특별시 관악구 관악로 1",
+      "source_url": "https://www.openstreetmap.org/way/252233408",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서울대학교 미술관",
+      "osm_version": 13,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "관악로 1"
     },
     {
-      "no": 30,
-      "id": "11620_B30",
-      "name": "극단 이지",
-      "category": "역사/문화",
-      "address": "서울특별시 신대방4길 12",
+      "id": "11620_B22",
+      "no": 22,
+      "name": "호림박물관",
+      "category": "문화/박물관",
       "coords": [
-        126.911932,
-        37.488449
+        126.91824,
+        37.480828
       ],
-      "osm_ref": "node/13805210006"
+      "address": "서울특별시 관악구 남부순환로152길 53",
+      "source_url": "https://www.openstreetmap.org/way/439436038",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "호림박물관",
+      "osm_version": 7,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "남부순환로152길 53"
+    },
+    {
+      "id": "11620_B23",
+      "no": 23,
+      "name": "장군봉",
+      "category": "자연/산",
+      "coords": [
+        126.930976,
+        37.447814
+      ],
+      "address": "서울특별시 관악구 강남순환로 일원",
+      "source_url": "https://www.openstreetmap.org/node/7570474153",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "장군봉",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11620_B24",
+      "no": 24,
+      "name": "강감찬생가터",
+      "category": "역사/기념물",
+      "coords": [
+        126.960849,
+        37.474914
+      ],
+      "address": "서울특별시 관악구 낙성대역4길 일원",
+      "source_url": "https://www.openstreetmap.org/way/419595024",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "강감찬생가터",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }

@@ -1,372 +1,448 @@
 {
   "code": "11590",
   "name": "동작구",
+  "province": "서울특별시",
   "center": [
-    126.9412,
-    37.5044
+    126.9442,
+    37.4975
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 23,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 23,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11590_B01",
-      "name": "보라매공원",
-      "category": "공원/자연",
-      "address": "서울특별시 동작구",
+      "no": 1,
+      "name": "노량진",
+      "category": "마을/학원가",
       "coords": [
-        126.92082,
-        37.49297
+        126.937006,
+        37.506002
       ],
-      "osm_ref": "way/286555214"
+      "address": "서울특별시 동작구 등용로2길 일원",
+      "source_url": "https://www.openstreetmap.org/way/466578301",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "노량진 근린공원",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 2,
       "id": "11590_B02",
-      "name": "유품전시관",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구 현충로 210",
+      "no": 2,
+      "name": "노량진수산시장",
+      "category": "상권/수산시장",
       "coords": [
-        126.976882,
-        37.500553
+        126.937737,
+        37.514747
       ],
-      "osm_ref": "way/154112455"
+      "address": "서울특별시 동작구 노들로 674",
+      "source_url": "https://www.openstreetmap.org/way/606419988",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "노량진수산시장",
+      "osm_version": 4,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "노들로 674"
     },
     {
-      "no": 3,
       "id": "11590_B03",
-      "name": "호국전시관",
-      "category": "역사/문화",
+      "no": 3,
+      "name": "국립서울현충원",
+      "category": "역사/현충원",
+      "coords": [
+        126.972288,
+        37.499139
+      ],
       "address": "서울특별시 동작구 현충로 210",
-      "coords": [
-        126.978346,
-        37.501636
-      ],
-      "osm_ref": "way/154112454"
+      "source_url": "https://www.openstreetmap.org/relation/2074768",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "국립서울현충원",
+      "osm_version": 34,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "현충로 210"
     },
     {
-      "no": 4,
       "id": "11590_B04",
-      "name": "경찰충혼탑",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 4,
+      "name": "보라매공원",
+      "category": "공원/도심공원",
       "coords": [
-        126.968321,
-        37.502
+        126.921004,
+        37.49324
       ],
-      "osm_ref": "node/5367408624"
+      "address": "서울특별시 동작구 여의대방로20길 61",
+      "source_url": "https://www.openstreetmap.org/way/286555214",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "보라매공원",
+      "osm_version": 20,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 5,
       "id": "11590_B05",
-      "name": "대한독립군 무명용사위령탑",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 5,
+      "name": "동작구청",
+      "category": "공공/행정",
       "coords": [
-        126.967844,
-        37.500473
+        126.940251,
+        37.504218
       ],
-      "osm_ref": "node/5367408625"
+      "address": "서울특별시 동작구 장승배기로 70",
+      "source_url": "https://www.openstreetmap.org/way/1432706408",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "동작구청",
+      "osm_version": 3,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "장승배기로 70"
     },
     {
-      "no": 6,
       "id": "11590_B06",
-      "name": "육탄10용사현충비",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 6,
+      "name": "사당역",
+      "category": "교통/환승역",
       "coords": [
-        126.972979,
-        37.501461
+        126.981266,
+        37.476582
       ],
-      "osm_ref": "node/5367408626"
+      "address": "서울특별시 동작구 남부순환로 지하2089",
+      "source_url": "https://www.openstreetmap.org/node/6036160367",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "사당",
+      "osm_version": 11,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "남부순환로 지하2089"
     },
     {
-      "no": 7,
       "id": "11590_B07",
-      "name": "충열대",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 7,
+      "name": "이수역",
+      "category": "교통/환승역",
       "coords": [
-        126.969699,
-        37.500616
+        126.98211,
+        37.485449
       ],
-      "osm_ref": "node/5367408627"
+      "address": "서울특별시 동작구 동작대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6048953582",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "이수",
+      "osm_version": 10,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 8,
       "id": "11590_B08",
-      "name": "학도의용군무명용사탑",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 8,
+      "name": "노량진역",
+      "category": "교통/철도역",
       "coords": [
-        126.973963,
-        37.500639
+        126.94204,
+        37.514238
       ],
-      "osm_ref": "node/5367408623"
+      "address": "서울특별시 동작구 노량진로 151",
+      "source_url": "https://www.openstreetmap.org/node/5840686670",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "노량진",
+      "osm_version": 20,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "노량진로 151"
     },
     {
-      "no": 9,
       "id": "11590_B09",
-      "name": "현충문",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 9,
+      "name": "대방역",
+      "category": "교통/철도역",
       "coords": [
-        126.973346,
-        37.501284
+        126.926478,
+        37.513358
       ],
-      "osm_ref": "way/154112554"
+      "address": "서울특별시 동작구 여의대방로 300",
+      "source_url": "https://www.openstreetmap.org/node/5900362272",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "대방",
+      "osm_version": 16,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "여의대방로 300"
     },
     {
-      "no": 10,
       "id": "11590_B10",
-      "name": "노들",
-      "category": "교통/역",
-      "address": "서울특별시 동작구",
+      "no": 10,
+      "name": "흑석동",
+      "category": "마을/주거",
       "coords": [
-        126.95355,
-        37.512974
+        126.963385,
+        37.505763
       ],
-      "osm_ref": "node/1994702339"
+      "address": "서울특별시 동작구 서달로12나길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3879512",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "흑석동",
+      "osm_version": 17,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 11,
       "id": "11590_B11",
-      "name": "동작",
-      "category": "교통/역",
-      "address": "서울특별시 동작구",
+      "no": 11,
+      "name": "중앙대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        126.978203,
-        37.502971
+        126.956755,
+        37.504385
       ],
-      "osm_ref": "node/5770979639"
+      "address": "서울특별시 동작구 흑석로 84",
+      "source_url": "https://www.openstreetmap.org/way/284355223",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "중앙대학교 서울캠퍼스",
+      "osm_version": 15,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 12,
       "id": "11590_B12",
-      "name": "상도",
-      "category": "교통/역",
-      "address": "서울특별시 동작구",
+      "no": 12,
+      "name": "숭실대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        126.947673,
-        37.503216
+        126.957338,
+        37.496112
       ],
-      "osm_ref": "node/6048953579"
+      "address": "서울특별시 동작구 상도로 369",
+      "source_url": "https://www.openstreetmap.org/relation/19035920",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "숭실대학교",
+      "osm_version": 5,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "상도로 369"
     },
     {
-      "no": 13,
       "id": "11590_B13",
-      "name": "숭실대입구",
-      "category": "교통/역",
-      "address": "서울특별시 동작구",
+      "no": 13,
+      "name": "상도동",
+      "category": "마을/주거",
       "coords": [
-        126.954133,
-        37.495686
+        126.944104,
+        37.498816
       ],
-      "osm_ref": "node/6048953580"
+      "address": "서울특별시 동작구 양녕로 일원",
+      "source_url": "https://www.openstreetmap.org/node/1992113857",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "상도동",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 14,
       "id": "11590_B14",
-      "name": "신대방삼거리",
-      "category": "교통/역",
-      "address": "서울특별시 동작구",
+      "no": 14,
+      "name": "사당동",
+      "category": "마을/주거",
       "coords": [
-        126.928225,
-        37.499706
+        126.972352,
+        37.485696
       ],
-      "osm_ref": "node/6048953577"
+      "address": "서울특별시 동작구 사당로13길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1992113852",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "사당동",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 15,
       "id": "11590_B15",
-      "name": "장승배기",
-      "category": "교통/역",
-      "address": "서울특별시 동작구",
+      "no": 15,
+      "name": "장승배기역",
+      "category": "교통/지하철역",
       "coords": [
         126.939279,
         37.505017
       ],
-      "osm_ref": "node/6048953578"
+      "address": "서울특별시 동작구 상도로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6048953578",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "장승배기",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 16,
       "id": "11590_B16",
-      "name": "흑석",
-      "category": "교통/역",
-      "address": "서울특별시 동작구",
+      "no": 16,
+      "name": "사육신묘",
+      "category": "역사/묘역",
       "coords": [
-        126.963949,
-        37.508382
+        126.949917,
+        37.51341
       ],
-      "osm_ref": "node/3834732263"
+      "address": "서울특별시 동작구 노량진로 일원",
+      "source_url": "https://www.openstreetmap.org/way/278144941",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "사육신묘",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 17,
       "id": "11590_B17",
-      "name": "동작대",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 17,
+      "name": "동작문화복지센터",
+      "category": "문화/복지시설",
       "coords": [
-        126.961596,
-        37.497109
+        126.941058,
+        37.504383
       ],
-      "osm_ref": "node/5406793609"
+      "address": "서울특별시 동작구 장승배기로10길 42",
+      "source_url": "https://www.openstreetmap.org/way/363545497",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "동작문화복지센터",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 18,
       "id": "11590_B18",
-      "name": "숭실대학교 한국기독교박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 18,
+      "name": "동작구민체육센터",
+      "category": "체육/체육센터",
       "coords": [
-        126.956961,
-        37.495598
+        126.916727,
+        37.494621
       ],
-      "osm_ref": "node/368734773"
+      "address": "서울특별시 동작구 여의대방로16길 53",
+      "source_url": "https://www.openstreetmap.org/way/166555383",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "동작구민체육센터",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "여의대방로16길 53"
     },
     {
-      "no": 19,
       "id": "11590_B19",
-      "name": "용양봉저정",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 19,
+      "name": "노들역",
+      "category": "교통/지하철역",
       "coords": [
-        126.955799,
-        37.512882
+        126.95355,
+        37.512974
       ],
-      "osm_ref": "way/1037319493"
+      "address": "서울특별시 동작구 노량진로 일원",
+      "source_url": "https://www.openstreetmap.org/node/1994702339",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "노들",
+      "osm_version": 15,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 20,
       "id": "11590_B20",
-      "name": "조선일보뮤지엄",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 20,
+      "name": "사육신공원",
+      "category": "공원/도시공원",
       "coords": [
-        126.96713,
-        37.506275
+        126.94872,
+        37.513698
       ],
-      "osm_ref": "way/466304497"
+      "address": "서울특별시 동작구 노량진로 일원",
+      "source_url": "https://www.openstreetmap.org/way/285364009",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "사육신공원",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 21,
       "id": "11590_B21",
-      "name": "50년현지임관 전사자추념비",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 21,
+      "name": "창빈안씨신도비부묘소",
+      "category": "역사/왕릉",
       "coords": [
-        126.973971,
-        37.500139
+        126.970328,
+        37.496909
       ],
-      "osm_ref": "node/7553160431"
+      "address": "서울특별시 동작구 솔냇길 일원",
+      "source_url": "https://www.openstreetmap.org/way/807588565",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "창빈안씨신도비부묘소",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 22,
       "id": "11590_B22",
-      "name": "무후선열제단",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 22,
+      "name": "총신대학교",
+      "category": "교육/캠퍼스",
       "coords": [
-        126.969513,
-        37.500621
+        126.967606,
+        37.489023
       ],
-      "osm_ref": "node/7553160330"
+      "address": "서울특별시 동작구 사당로 일원",
+      "source_url": "https://www.openstreetmap.org/way/367420004",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "총신대학교",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 23,
       "id": "11590_B23",
-      "name": "박정희대통령영구차보존관",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
+      "no": 23,
+      "name": "노량대교",
+      "category": "교량/하천",
       "coords": [
-        126.967395,
-        37.496502
+        126.963071,
+        37.51079
       ],
-      "osm_ref": "way/807603700"
-    },
-    {
-      "no": 24,
-      "id": "11590_B24",
-      "name": "방상훈 저택",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
-      "coords": [
-        126.967141,
-        37.50571
-      ],
-      "osm_ref": "way/476006636"
-    },
-    {
-      "no": 25,
-      "id": "11590_B25",
-      "name": "양녕대군이제묘역",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
-      "coords": [
-        126.942227,
-        37.496448
-      ],
-      "osm_ref": "way/278060040"
-    },
-    {
-      "no": 26,
-      "id": "11590_B26",
-      "name": "유격부대전적위령비",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
-      "coords": [
-        126.977644,
-        37.498665
-      ],
-      "osm_ref": "node/7552260758"
-    },
-    {
-      "no": 27,
-      "id": "11590_B27",
-      "name": "육사7기특별동기생추모탑",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
-      "coords": [
-        126.973347,
-        37.500304
-      ],
-      "osm_ref": "node/7552285801"
-    },
-    {
-      "no": 28,
-      "id": "11590_B28",
-      "name": "재일학도의용군전몰용사위령비",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
-      "coords": [
-        126.972509,
-        37.500435
-      ],
-      "osm_ref": "node/7552285802"
-    },
-    {
-      "no": 29,
-      "id": "11590_B29",
-      "name": "조국의품에",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
-      "coords": [
-        126.968174,
-        37.498903
-      ],
-      "osm_ref": "node/7660036145"
-    },
-    {
-      "no": 30,
-      "id": "11590_B30",
-      "name": "포병위령추모비",
-      "category": "역사/문화",
-      "address": "서울특별시 동작구",
-      "coords": [
-        126.9767,
-        37.500773
-      ],
-      "osm_ref": "node/7552260757"
+      "address": "서울특별시 동작구 한강남자전거길 일원",
+      "source_url": "https://www.openstreetmap.org/way/1384129339",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "노량대교",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }

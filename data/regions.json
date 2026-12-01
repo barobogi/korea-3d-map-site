@@ -30,7 +30,7 @@
       "name": "용산구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         126.99,
         37.532
@@ -42,7 +42,7 @@
       "name": "성동구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 23,
       "center": [
         127.036,
         37.563
@@ -65,7 +65,7 @@
       "name": "동대문구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         127.039,
         37.574
@@ -77,7 +77,7 @@
       "name": "중랑구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         127.092,
         37.606
@@ -89,7 +89,7 @@
       "name": "성북구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         127.016,
         37.589
@@ -101,7 +101,7 @@
       "name": "강북구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 24,
       "center": [
         127.0175,
         37.6365
@@ -113,7 +113,7 @@
       "name": "도봉구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 23,
       "center": [
         127.047,
         37.668
@@ -125,7 +125,7 @@
       "name": "노원구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         127.056,
         37.654
@@ -137,7 +137,7 @@
       "name": "은평구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 23,
       "center": [
         126.913,
         37.5967
@@ -149,7 +149,7 @@
       "name": "서대문구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         126.936,
         37.579
@@ -161,7 +161,7 @@
       "name": "마포구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         126.901,
         37.566
@@ -173,7 +173,7 @@
       "name": "양천구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 24,
       "center": [
         126.866,
         37.516
@@ -185,7 +185,7 @@
       "name": "강서구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 23,
       "center": [
         126.849,
         37.55
@@ -197,7 +197,7 @@
       "name": "구로구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 23,
       "center": [
         126.887,
         37.495
@@ -209,7 +209,7 @@
       "name": "금천구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         126.8925,
         37.4798
@@ -221,7 +221,7 @@
       "name": "영등포구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         126.896,
         37.526
@@ -233,7 +233,7 @@
       "name": "동작구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 23,
       "center": [
         126.9412,
         37.5044
@@ -245,7 +245,7 @@
       "name": "관악구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 24,
       "center": [
         126.951,
         37.478
@@ -257,7 +257,7 @@
       "name": "서초구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 24,
       "center": [
         127.02,
         37.502
@@ -293,7 +293,7 @@
       "name": "강동구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 24,
       "center": [
         127.1425,
         37.5522

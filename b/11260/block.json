@@ -1,372 +1,478 @@
 {
   "code": "11260",
   "name": "중랑구",
+  "province": "서울특별시",
   "center": [
-    127.092,
-    37.606
+    127.0939,
+    37.5953
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 25,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 25,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11260_B01",
-      "name": "상봉",
-      "category": "교통/역",
-      "address": "서울특별시 중랑구 망우로 297",
+      "no": 1,
+      "name": "중랑천",
+      "category": "자연/하천",
       "coords": [
-        127.085656,
-        37.597031
+        127.072907,
+        37.604919
       ],
-      "osm_ref": "node/8233698788"
+      "address": "서울특별시 중랑구 중랑천 자전거길 중랑교 출입로 일원",
+      "source_url": "https://www.openstreetmap.org/way/696608193",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "중랑천(중화동 방면) 체육공원",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 2,
       "id": "11260_B02",
-      "name": "망우",
-      "category": "교통/역",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.092009,
-        37.599716
-      ],
-      "osm_ref": "node/1789755424"
-    },
-    {
-      "no": 3,
-      "id": "11260_B03",
-      "name": "면목",
-      "category": "교통/역",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.087604,
-        37.5884
-      ],
-      "osm_ref": "node/6046633865"
-    },
-    {
-      "no": 4,
-      "id": "11260_B04",
+      "no": 2,
       "name": "봉화산",
-      "category": "교통/역",
-      "address": "서울특별시 중랑구",
+      "category": "자연/산",
       "coords": [
-        127.091097,
-        37.617416
+        127.087205,
+        37.608507
       ],
-      "osm_ref": "node/6041673022"
+      "address": "서울특별시 중랑구 봉화산로45길 일원",
+      "source_url": "https://www.openstreetmap.org/node/2471012414",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "봉화산",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 5,
+      "id": "11260_B03",
+      "no": 3,
+      "name": "망우산",
+      "category": "자연/산",
+      "coords": [
+        127.113296,
+        37.59334
+      ],
+      "address": "서울특별시 중랑구 세종포천고속도로 일원",
+      "source_url": "https://www.openstreetmap.org/node/3819845649",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "망우산",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11260_B04",
+      "no": 4,
+      "name": "망우리고분군",
+      "category": "역사/묘역",
+      "coords": [
+        127.111227,
+        37.601684
+      ],
+      "address": "서울특별시 중랑구 망우로87길 일원",
+      "source_url": "https://www.openstreetmap.org/way/1426815985",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "망우리공원",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
       "id": "11260_B05",
-      "name": "사가정",
-      "category": "교통/역",
-      "address": "서울특별시 중랑구",
+      "no": 5,
+      "name": "중랑캠핑숲",
+      "category": "여가/캠핑장",
       "coords": [
-        127.088411,
-        37.580697
+        127.111387,
+        37.604786
       ],
-      "osm_ref": "node/6046633864"
+      "address": "서울특별시 중랑구 망우동 일원",
+      "source_url": "https://www.openstreetmap.org/way/544146098",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "중랑캠핑숲",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 6,
       "id": "11260_B06",
-      "name": "신내",
-      "category": "교통/역",
-      "address": "서울특별시 중랑구",
+      "no": 6,
+      "name": "용마산",
+      "category": "자연/산",
       "coords": [
-        127.103242,
-        37.612648
+        127.09571,
+        37.571168
       ],
-      "osm_ref": "node/5447336160"
+      "address": "서울특별시 중랑구 용마산로30길 일원",
+      "source_url": "https://www.openstreetmap.org/node/2493496155",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "용마산",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 7,
       "id": "11260_B07",
-      "name": "양원",
-      "category": "교통/역",
-      "address": "서울특별시 중랑구",
+      "no": 7,
+      "name": "용마폭포공원",
+      "category": "공원/폭포공원",
       "coords": [
-        127.107935,
-        37.606582
+        127.089749,
+        37.57352
       ],
-      "osm_ref": "node/355173626"
+      "address": "서울특별시 중랑구 용마산로45길 일원",
+      "source_url": "https://www.openstreetmap.org/way/416822360",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "용마폭포공원",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 8,
       "id": "11260_B08",
-      "name": "중랑",
-      "category": "교통/역",
-      "address": "서울특별시 중랑구",
+      "no": 8,
+      "name": "상봉역",
+      "category": "교통/환승역",
+      "coords": [
+        127.085592,
+        37.596083
+      ],
+      "address": "서울특별시 중랑구 면목로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6046633868",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "상봉",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11260_B09",
+      "no": 9,
+      "name": "중랑역",
+      "category": "교통/철도역",
       "coords": [
         127.076311,
         37.594976
       ],
-      "osm_ref": "node/1458109500"
+      "address": "서울특별시 중랑구 중랑역로 9",
+      "source_url": "https://www.openstreetmap.org/node/1458109500",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "중랑",
+      "osm_version": 28,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 9,
-      "id": "11260_B09",
-      "name": "중화",
-      "category": "교통/역",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.079517,
-        37.601627
-      ],
-      "osm_ref": "node/6046633869"
-    },
-    {
-      "no": 10,
       "id": "11260_B10",
-      "name": "서울시립망우청소년센터(156)",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
+      "no": 10,
+      "name": "망우역",
+      "category": "교통/철도역",
       "coords": [
-        127.108962,
-        37.606293
+        127.092009,
+        37.599716
       ],
-      "osm_ref": "way/1024426519"
+      "address": "서울특별시 중랑구 상봉중앙로1다길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1789755424",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "망우",
+      "osm_version": 28,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 11,
       "id": "11260_B11",
-      "name": "성화불교전시관",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
+      "no": 11,
+      "name": "신내역",
+      "category": "교통/지하철역",
       "coords": [
-        127.106122,
-        37.60039
+        127.10331,
+        37.612625
       ],
-      "osm_ref": "node/368898298"
+      "address": "서울특별시 중랑구 신내역로 20",
+      "source_url": "https://www.openstreetmap.org/way/400422665",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "신내역",
+      "osm_version": 10,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "신내역로 20"
     },
     {
-      "no": 12,
       "id": "11260_B12",
-      "name": "용마랜드",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
+      "no": 12,
+      "name": "사가정역",
+      "category": "교통/지하철역",
       "coords": [
-        127.105576,
-        37.594723
+        127.088411,
+        37.580697
       ],
-      "osm_ref": "node/5965945385"
+      "address": "서울특별시 중랑구 사가정로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6046633864",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "사가정",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 13,
       "id": "11260_B13",
-      "name": "13도창의군탑",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
+      "no": 13,
+      "name": "면목역",
+      "category": "교통/지하철역",
       "coords": [
-        127.111735,
-        37.599172
+        127.087604,
+        37.5884
       ],
-      "osm_ref": "node/9654271950"
+      "address": "서울특별시 중랑구 겸재로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6046633865",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "면목",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 14,
       "id": "11260_B14",
+      "no": 14,
+      "name": "중랑구청",
+      "category": "공공/행정",
+      "coords": [
+        127.092786,
+        37.606494
+      ],
+      "address": "서울특별시 중랑구 봉화산로 179",
+      "source_url": "https://www.openstreetmap.org/relation/7226925",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "중랑구청",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11260_B15",
+      "no": 15,
+      "name": "중랑구립도서관",
+      "category": "문화/도서관",
+      "coords": [
+        127.086898,
+        37.615177
+      ],
+      "address": "서울특별시 중랑구 신내로15길 197",
+      "source_url": "https://www.openstreetmap.org/way/372685527",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "중랑구립도서관",
+      "osm_version": 3,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "신내로15길 197"
+    },
+    {
+      "id": "11260_B16",
+      "no": 16,
+      "name": "중랑구민체육센터",
+      "category": "체육/체육센터",
+      "coords": [
+        127.087735,
+        37.615145
+      ],
+      "address": "서울특별시 중랑구 신내로15길 일원",
+      "source_url": "https://www.openstreetmap.org/node/3897827460",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "중랑구민체육센터",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11260_B17",
+      "no": 17,
+      "name": "면목동",
+      "category": "마을/주거",
+      "coords": [
+        127.09034,
+        37.58178
+      ],
+      "address": "서울특별시 중랑구 면목로44나길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154079",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "면목동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11260_B18",
+      "no": 18,
+      "name": "묵동",
+      "category": "마을/주거",
+      "coords": [
+        127.08109,
+        37.61083
+      ],
+      "address": "서울특별시 중랑구 동일로156길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154106",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "묵동",
+      "osm_version": 10,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11260_B19",
+      "no": 19,
+      "name": "신내동",
+      "category": "마을/주거",
+      "coords": [
+        127.09298,
+        37.61182
+      ],
+      "address": "서울특별시 중랑구 신내로15길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154091",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "신내동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11260_B20",
+      "no": 20,
+      "name": "중화동",
+      "category": "마을/주거",
+      "coords": [
+        127.07783,
+        37.59755
+      ],
+      "address": "서울특별시 중랑구 동일로123길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154108",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "중화동",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11260_B21",
+      "no": 21,
+      "name": "장안교",
+      "category": "교량/하천",
+      "coords": [
+        127.077294,
+        37.580792
+      ],
+      "address": "서울특별시 중랑구 사가정로 일원",
+      "source_url": "https://www.openstreetmap.org/way/1346146411",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "사가정로",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11260_B22",
+      "no": 22,
       "name": "박인환 시비",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
+      "category": "역사/기념물",
       "coords": [
         127.114057,
         37.597386
       ],
-      "osm_ref": "node/14388976434"
+      "address": "서울특별시 중랑구 망우동 일원",
+      "source_url": "https://www.openstreetmap.org/node/14388976434",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "박인환 시비",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 15,
-      "id": "11260_B15",
-      "name": "봉수대",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.087197,
-        37.60845
-      ],
-      "osm_ref": "node/2471012411"
-    },
-    {
-      "no": 16,
-      "id": "11260_B16",
-      "name": "상봉시네마 3관",
-      "category": "역사/문화",
-      "address": "서울특별시 망우로 328",
-      "coords": [
-        127.08896,
-        37.596829
-      ],
-      "osm_ref": "node/13805210151"
-    },
-    {
-      "no": 17,
-      "id": "11260_B17",
-      "name": "용마산 스카이워크",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.103283,
-        37.582896
-      ],
-      "osm_ref": "node/14389171225"
-    },
-    {
-      "no": 18,
-      "id": "11260_B18",
-      "name": "중랑전망대",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.106856,
-        37.588752
-      ],
-      "osm_ref": "node/13765385368"
-    },
-    {
-      "no": 19,
-      "id": "11260_B19",
-      "name": "백제화랑",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.094607,
-        37.606414
-      ],
-      "osm_ref": "node/368727737"
-    },
-    {
-      "no": 20,
-      "id": "11260_B20",
-      "name": "면목천로공원",
-      "category": "공원/자연",
-      "address": "서울특별시 중랑구 겸재로28길 22",
-      "coords": [
-        127.083442,
-        37.585788
-      ],
-      "osm_ref": "way/468956937"
-    },
-    {
-      "no": 21,
-      "id": "11260_B21",
-      "name": "중랑아트센터",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.091627,
-        37.598356
-      ],
-      "osm_ref": "node/9836290697"
-    },
-    {
-      "no": 22,
-      "id": "11260_B22",
-      "name": "청소년커뮤니티센터(140)",
-      "category": "역사/문화",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.108964,
-        37.605815
-      ],
-      "osm_ref": "way/1024426533"
-    },
-    {
-      "no": 23,
       "id": "11260_B23",
-      "name": "망우역사문화공원",
-      "category": "공원/자연",
-      "address": "서울특별시 중랑구",
+      "no": 23,
+      "name": "성화불교전시관",
+      "category": "문화/박물관",
       "coords": [
-        127.114282,
-        37.598946
+        127.106122,
+        37.60039
       ],
-      "osm_ref": "way/761536642"
+      "address": "서울특별시 중랑구 망우로 486",
+      "source_url": "https://www.openstreetmap.org/node/368898298",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "성화불교전시관",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 24,
       "id": "11260_B24",
-      "name": "소파공원",
-      "category": "공원/자연",
-      "address": "서울특별시 중랑구",
+      "no": 24,
+      "name": "구능산",
+      "category": "자연/산",
       "coords": [
-        127.095716,
-        37.589408
+        127.116736,
+        37.616322
       ],
-      "osm_ref": "way/761530860"
+      "address": "서울특별시 중랑구 세종포천고속도로 일원",
+      "source_url": "https://www.openstreetmap.org/node/10252985181",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "구능산",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 25,
       "id": "11260_B25",
-      "name": "중랑캠핑숲",
-      "category": "공원/자연",
-      "address": "서울특별시 중랑구",
+      "no": 25,
+      "name": "구릉산",
+      "category": "자연/산",
       "coords": [
-        127.111919,
-        37.60504
+        127.103667,
+        37.607847
       ],
-      "osm_ref": "way/544146098"
-    },
-    {
-      "no": 26,
-      "id": "11260_B26",
-      "name": "면목본동 주민센터",
-      "category": "문화/공공",
-      "address": "서울특별시 중랑구 면목로 397",
-      "coords": [
-        127.087499,
-        37.587364
-      ],
-      "osm_ref": "node/368899817"
-    },
-    {
-      "no": 27,
-      "id": "11260_B27",
-      "name": "장미제일시장",
-      "category": "시장/상권",
-      "address": "서울특별시 중랑구 동일로143길",
-      "coords": [
-        127.076478,
-        37.605089
-      ],
-      "osm_ref": "node/5965511185"
-    },
-    {
-      "no": 28,
-      "id": "11260_B28",
-      "name": "중화1동 주민센터",
-      "category": "문화/공공",
-      "address": "서울특별시 중랑구 동일로134길 17",
-      "coords": [
-        127.080615,
-        37.60115
-      ],
-      "osm_ref": "way/371728564"
-    },
-    {
-      "no": 29,
-      "id": "11260_B29",
-      "name": "갓바위공원",
-      "category": "공원/자연",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.103324,
-        37.599074
-      ],
-      "osm_ref": "way/1024328336"
-    },
-    {
-      "no": 30,
-      "id": "11260_B30",
-      "name": "겸재 어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 중랑구",
-      "coords": [
-        127.093261,
-        37.587999
-      ],
-      "osm_ref": "way/761528425"
+      "address": "서울특별시 중랑구 봉화산로 270-1",
+      "source_url": "https://www.openstreetmap.org/node/10252999099",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "구릉산",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }

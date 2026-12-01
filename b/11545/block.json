@@ -1,372 +1,488 @@
 {
   "code": "11545",
   "name": "금천구",
+  "province": "서울특별시",
   "center": [
-    126.8925,
-    37.4798
+    126.9005,
+    37.46
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 25,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 25,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11545_B01",
-      "name": "가산디지털단지",
-      "category": "교통/역",
-      "address": "서울특별시 금천구 벚꽃로 309",
+      "no": 1,
+      "name": "금천구청",
+      "category": "공공/행정",
+      "coords": [
+        126.895348,
+        37.456885
+      ],
+      "address": "서울특별시 금천구 시흥대로73길 70",
+      "source_url": "https://www.openstreetmap.org/way/385824308",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "금천구청",
+      "osm_version": 13,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "시흥대로73길 70"
+    },
+    {
+      "id": "11545_B02",
+      "no": 2,
+      "name": "호압사",
+      "category": "문화/사찰",
+      "coords": [
+        126.9254,
+        37.452432
+      ],
+      "address": "서울특별시 금천구 시흥2동 일원",
+      "source_url": "https://www.openstreetmap.org/node/10628067009",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "호압사",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11545_B03",
+      "no": 3,
+      "name": "독산동",
+      "category": "마을/주거",
+      "coords": [
+        126.897957,
+        37.468399
+      ],
+      "address": "서울특별시 금천구 시흥대로 392",
+      "source_url": "https://www.openstreetmap.org/node/1992113830",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "독산동",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11545_B04",
+      "no": 4,
+      "name": "시흥동",
+      "category": "마을/주거",
+      "coords": [
+        126.908556,
+        37.450705
+      ],
+      "address": "서울특별시 금천구 금하로24길 7",
+      "source_url": "https://www.openstreetmap.org/node/1992113862",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "시흥동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11545_B05",
+      "no": 5,
+      "name": "독산역",
+      "category": "교통/지하철역",
+      "coords": [
+        126.889451,
+        37.466144
+      ],
+      "address": "서울특별시 금천구 벚꽃로 일원",
+      "source_url": "https://www.openstreetmap.org/way/315014334",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "독산역",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11545_B06",
+      "no": 6,
+      "name": "가산디지털단지역",
+      "category": "교통/환승역",
       "coords": [
         126.882617,
         37.481595
       ],
-      "osm_ref": "node/6048953568"
+      "address": "서울특별시 금천구 벚꽃로 309",
+      "source_url": "https://www.openstreetmap.org/node/6048953568",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "가산디지털단지",
+      "osm_version": 19,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "벚꽃로 309"
     },
     {
-      "no": 2,
-      "id": "11545_B02",
-      "name": "바르게 살자 표지석",
-      "category": "역사/문화",
-      "address": "서울특별시 금천구",
-      "coords": [
-        126.914622,
-        37.450023
-      ],
-      "osm_ref": "node/4637973533"
-    },
-    {
-      "no": 3,
-      "id": "11545_B03",
-      "name": "금천구청",
-      "category": "교통/역",
-      "address": "서울특별시 금천구",
-      "coords": [
-        126.8939,
-        37.455813
-      ],
-      "osm_ref": "node/5448524543"
-    },
-    {
-      "no": 4,
-      "id": "11545_B04",
-      "name": "독산",
-      "category": "교통/역",
-      "address": "서울특별시 금천구",
-      "coords": [
-        126.889484,
-        37.466074
-      ],
-      "osm_ref": "node/5444369664"
-    },
-    {
-      "no": 5,
-      "id": "11545_B05",
-      "name": "넷마블게임박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 구로구 디지털로 26길 38",
-      "coords": [
-        126.89512,
-        37.480107
-      ],
-      "osm_ref": "node/14052895884"
-    },
-    {
-      "no": 6,
-      "id": "11545_B06",
-      "name": "금나래아트홀",
-      "category": "역사/문화",
-      "address": "서울특별시 금천구 시흥대로73길 70",
-      "coords": [
-        126.896064,
-        37.456613
-      ],
-      "osm_ref": "way/385824309"
-    },
-    {
-      "no": 7,
       "id": "11545_B07",
-      "name": "PostBoxGasan",
-      "category": "역사/문화",
-      "address": "서울특별시 금천구",
+      "no": 7,
+      "name": "시흥사거리역",
+      "category": "교통/지하철역",
       "coords": [
-        126.888544,
-        37.472008
+        126.900564,
+        37.45471
       ],
-      "osm_ref": "way/472905068"
+      "address": "서울특별시 금천구 금하로 일원",
+      "source_url": "https://www.openstreetmap.org/node/5354546373",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "시흥사거리",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 8,
       "id": "11545_B08",
-      "name": "김영실 기념비",
-      "category": "역사/문화",
-      "address": "서울특별시 금천구",
+      "no": 8,
+      "name": "독산근린공원",
+      "category": "공원/근린공원",
       "coords": [
-        126.898901,
-        37.449964
+        126.884097,
+        37.463647
       ],
-      "osm_ref": "node/4643377161"
+      "address": "서울특별시 금천구 안양천로 일원",
+      "source_url": "https://www.openstreetmap.org/way/478649156",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "독산근린공원",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 9,
       "id": "11545_B09",
-      "name": "순흥안씨양도공파묘군",
-      "category": "역사/문화",
-      "address": "서울특별시 금천구",
-      "coords": [
-        126.909277,
-        37.458336
-      ],
-      "osm_ref": "node/4992792616"
-    },
-    {
-      "no": 10,
-      "id": "11545_B10",
-      "name": "작은동물원",
-      "category": "명소/관광",
-      "address": "서울특별시 금천구",
-      "coords": [
-        126.908022,
-        37.450856
-      ],
-      "osm_ref": "node/368662268"
-    },
-    {
-      "no": 11,
-      "id": "11545_B11",
-      "name": "가리봉비디오",
-      "category": "역사/문화",
-      "address": "서울특별시 디지털로 221",
-      "coords": [
-        126.890569,
-        37.480195
-      ],
-      "osm_ref": "node/13805210053"
-    },
-    {
-      "no": 12,
-      "id": "11545_B12",
+      "no": 9,
       "name": "구민문화체육센터극장",
-      "category": "역사/문화",
-      "address": "서울특별시 독산로54길 188",
+      "category": "문화/공연장",
       "coords": [
         126.907337,
         37.47007
       ],
-      "osm_ref": "node/13805210043"
+      "address": "서울특별시 금천구 독산로54길 188",
+      "source_url": "https://www.openstreetmap.org/node/13805210043",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "구민문화체육센터극장",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "독산로54길 188"
     },
     {
-      "no": 13,
-      "id": "11545_B13",
-      "name": "금천문화원",
-      "category": "역사/문화",
-      "address": "서울특별시 금천구 시흥대로38길 61",
+      "id": "11545_B10",
+      "no": 10,
+      "name": "금나래아트홀",
+      "category": "문화/공연장",
       "coords": [
-        126.904455,
-        37.446444
+        126.895434,
+        37.456931
       ],
-      "osm_ref": "way/1413233021"
+      "address": "서울특별시 금천구 시흥대로73길 70",
+      "source_url": "https://www.openstreetmap.org/node/13805210042",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "금나래아트홀",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "시흥대로73길 70"
     },
     {
-      "no": 14,
-      "id": "11545_B14",
+      "id": "11545_B11",
+      "no": 11,
+      "name": "금천구민 문화체육공원",
+      "category": "공원/도시공원",
+      "coords": [
+        126.907934,
+        37.469836
+      ],
+      "address": "서울특별시 금천구 독산로54길 188",
+      "source_url": "https://www.openstreetmap.org/way/410974076",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "금천구민 문화체육공원",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11545_B12",
+      "no": 12,
       "name": "금천문화회관 공연장",
-      "category": "역사/문화",
-      "address": "서울특별시 시흥대로38길 61",
+      "category": "문화/공연장",
       "coords": [
         126.904438,
         37.446409
       ],
-      "osm_ref": "node/13805210041"
+      "address": "서울특별시 금천구 시흥대로38길 61",
+      "source_url": "https://www.openstreetmap.org/node/13805210041",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "금천문화회관 공연장",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "시흥대로38길 61"
     },
     {
-      "no": 15,
-      "id": "11545_B15",
+      "id": "11545_B13",
+      "no": 13,
       "name": "금천뮤지컬센터",
-      "category": "역사/문화",
-      "address": "서울특별시 시흥대로115길 48",
+      "category": "문화/공연장",
       "coords": [
         126.894382,
         37.468508
       ],
-      "osm_ref": "node/13805210046"
+      "address": "서울특별시 금천구 시흥대로115길 48",
+      "source_url": "https://www.openstreetmap.org/node/13805210046",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "금천뮤지컬센터",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "시흥대로115길 48"
     },
     {
-      "no": 16,
+      "id": "11545_B14",
+      "no": 14,
+      "name": "금천체육공원",
+      "category": "공원/도시공원",
+      "coords": [
+        126.908447,
+        37.468277
+      ],
+      "address": "서울특별시 금천구 독산로54길 일원",
+      "source_url": "https://www.openstreetmap.org/way/385989548",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "금천체육공원",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11545_B15",
+      "no": 15,
+      "name": "남문시장",
+      "category": "상권/시장",
+      "coords": [
+        126.90069,
+        37.473804
+      ],
+      "address": "서울특별시 금천구 시흥대로146길 36",
+      "source_url": "https://www.openstreetmap.org/way/408855833",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "남문시장",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
       "id": "11545_B16",
+      "no": 16,
+      "name": "대명시장",
+      "category": "상권/시장",
+      "coords": [
+        126.902434,
+        37.454138
+      ],
+      "address": "서울특별시 금천구 금하로 일원",
+      "source_url": "https://www.openstreetmap.org/way/519038170",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "대명시장",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11545_B17",
+      "no": 17,
+      "name": "독산유수지체육공원",
+      "category": "공원/도시공원",
+      "coords": [
+        126.888932,
+        37.46386
+      ],
+      "address": "서울특별시 금천구 서부샛길 202",
+      "source_url": "https://www.openstreetmap.org/way/1030352601",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "독산유수지체육공원",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11545_B18",
+      "no": 18,
       "name": "레미어린이극장",
-      "category": "역사/문화",
-      "address": "서울특별시 두산로 71",
+      "category": "문화/공연장",
       "coords": [
         126.895674,
         37.47062
       ],
-      "osm_ref": "node/13805210044"
+      "address": "서울특별시 금천구 두산로 71",
+      "source_url": "https://www.openstreetmap.org/node/13805210044",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "레미어린이극장",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "두산로 71"
     },
     {
-      "no": 17,
-      "id": "11545_B17",
+      "id": "11545_B19",
+      "no": 19,
       "name": "문화공간 아이원",
-      "category": "역사/문화",
-      "address": "서울특별시 시흥대로 167",
+      "category": "문화/공연장",
       "coords": [
         126.902358,
         37.448778
       ],
-      "osm_ref": "node/13805210047"
+      "address": "서울특별시 금천구 시흥대로 167",
+      "source_url": "https://www.openstreetmap.org/node/13805210047",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "문화공간 아이원",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "시흥대로 167"
     },
     {
-      "no": 18,
-      "id": "11545_B18",
+      "id": "11545_B20",
+      "no": 20,
       "name": "문화정원 아트홀",
-      "category": "역사/문화",
-      "address": "서울특별시 가산로 61",
+      "category": "문화/공연장",
       "coords": [
         126.895927,
         37.471857
       ],
-      "osm_ref": "node/13805210045"
+      "address": "서울특별시 금천구 가산로 61",
+      "source_url": "https://www.openstreetmap.org/node/13805210045",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "문화정원 아트홀",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "가산로 61"
     },
     {
-      "no": 19,
-      "id": "11545_B19",
-      "name": "서서울미술관",
-      "category": "역사/문화",
-      "address": "서울특별시 금천구",
+      "id": "11545_B21",
+      "no": 21,
+      "name": "삼성체육공원",
+      "category": "공원/도시공원",
       "coords": [
-        126.895462,
-        37.457778
+        126.909001,
+        37.454591
       ],
-      "osm_ref": "way/1414215527"
+      "address": "서울특별시 금천구 독산로24마길 일원",
+      "source_url": "https://www.openstreetmap.org/way/510235567",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "삼성체육공원",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 20,
-      "id": "11545_B20",
+      "id": "11545_B22",
+      "no": 22,
       "name": "수상한창고",
-      "category": "역사/문화",
-      "address": "서울특별시 금하로24길 7",
+      "category": "문화/공연장",
       "coords": [
         126.908716,
         37.450666
       ],
-      "osm_ref": "node/13805210048"
+      "address": "서울특별시 금천구 금하로24길 7",
+      "source_url": "https://www.openstreetmap.org/node/13805210048",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "수상한창고",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "금하로24길 7"
     },
     {
-      "no": 21,
-      "id": "11545_B21",
-      "name": "칸태움극장",
-      "category": "역사/문화",
-      "address": "서울특별시 디지털로32가길 25",
-      "coords": [
-        126.898941,
-        37.482166
-      ],
-      "osm_ref": "node/13805210057"
-    },
-    {
-      "no": 22,
-      "id": "11545_B22",
-      "name": "태양비디오소극장",
-      "category": "역사/문화",
-      "address": "서울특별시 디지털로 226",
-      "coords": [
-        126.891125,
-        37.480083
-      ],
-      "osm_ref": "node/13805210054"
-    },
-    {
-      "no": 23,
       "id": "11545_B23",
-      "name": "구룡공원",
-      "category": "공원/자연",
-      "address": "서울특별시 금천구 독산로107길 13",
+      "no": 23,
+      "name": "금천문화원",
+      "category": "문화/예술공간",
       "coords": [
-        126.902719,
-        37.477932
+        126.904481,
+        37.446403
       ],
-      "osm_ref": "way/408855838"
+      "address": "서울특별시 금천구 시흥대로38길 61",
+      "source_url": "https://www.openstreetmap.org/way/1413233021",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "금천문화원",
+      "osm_version": 2,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "시흥대로38길 61"
     },
     {
-      "no": 24,
       "id": "11545_B24",
-      "name": "금빛공원",
-      "category": "공원/자연",
-      "address": "서울특별시 금천구 금하로 668",
+      "no": 24,
+      "name": "가산동문고",
+      "category": "문화/도서관",
       "coords": [
-        126.904506,
-        37.452687
+        126.891667,
+        37.47684
       ],
-      "osm_ref": "way/1033794341"
+      "address": "서울특별시 금천구 가산로 일원",
+      "source_url": "https://www.openstreetmap.org/node/368654615",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "가산동문고",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 25,
       "id": "11545_B25",
-      "name": "독산본동 다목적광장",
-      "category": "공원/자연",
-      "address": "서울특별시 금천구 시흥대로150길 56",
+      "no": 25,
+      "name": "금천구립 시흥도서관",
+      "category": "문화/도서관",
       "coords": [
-        126.901898,
-        37.476398
+        126.914427,
+        37.449601
       ],
-      "osm_ref": "way/408855837"
-    },
-    {
-      "no": 26,
-      "id": "11545_B26",
-      "name": "무지개 어린이 공원",
-      "category": "공원/자연",
-      "address": "서울특별시 금천구 시흥대로90길 60-3",
-      "coords": [
-        126.901043,
-        37.462948
-      ],
-      "osm_ref": "way/469639976"
-    },
-    {
-      "no": 27,
-      "id": "11545_B27",
-      "name": "주민쉼터 공원(정자, 풀)",
-      "category": "공원/자연",
-      "address": "서울특별시 금천구 금하하로 793",
-      "coords": [
-        126.918427,
-        37.45076
-      ],
-      "osm_ref": "way/1017534738"
-    },
-    {
-      "no": 28,
-      "id": "11545_B28",
-      "name": "금천구민 문화체육공원",
-      "category": "공원/자연",
-      "address": "서울특별시 금천구",
-      "coords": [
-        126.907723,
-        37.469925
-      ],
-      "osm_ref": "way/410974076"
-    },
-    {
-      "no": 29,
-      "id": "11545_B29",
-      "name": "금천체육공원",
-      "category": "공원/자연",
-      "address": "서울특별시 금천구",
-      "coords": [
-        126.908723,
-        37.468305
-      ],
-      "osm_ref": "way/385989548"
-    },
-    {
-      "no": 30,
-      "id": "11545_B30",
-      "name": "금천폭포공원",
-      "category": "공원/자연",
-      "address": "서울특별시 금천구",
-      "coords": [
-        126.90419,
-        37.446744
-      ],
-      "osm_ref": "way/479257410"
+      "address": "서울특별시 금천구 금하로 764",
+      "source_url": "https://www.openstreetmap.org/node/4684639490",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "금천구립 시흥도서관",
+      "osm_version": 5,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "금하로 764"
     }
   ]
 }

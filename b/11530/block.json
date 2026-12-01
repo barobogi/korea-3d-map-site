@@ -1,372 +1,444 @@
 {
   "code": "11530",
   "name": "구로구",
+  "province": "서울특별시",
   "center": [
-    126.887,
-    37.495
+    126.8581,
+    37.4954
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 23,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 23,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11530_B01",
-      "name": "평강성서유물박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 구로구",
+      "no": 1,
+      "name": "고척스카이돔",
+      "category": "체육/야구장",
       "coords": [
-        126.84495,
-        37.492115
+        126.867072,
+        37.498165
       ],
-      "osm_ref": "node/368734296"
+      "address": "서울특별시 구로구 경인로 430",
+      "source_url": "https://www.openstreetmap.org/way/258637347",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "고척스카이돔",
+      "osm_version": 18,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "경인로 430"
     },
     {
-      "no": 2,
       "id": "11530_B02",
-      "name": "구로",
-      "category": "교통/역",
-      "address": "서울특별시 구로구 구로중앙로 174",
+      "no": 2,
+      "name": "구로디지털단지",
+      "category": "상권/산업단지",
+      "coords": [
+        126.90259,
+        37.485033
+      ],
+      "address": "서울특별시 구로구 도림천로 477",
+      "source_url": "https://www.openstreetmap.org/node/6033314427",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "구로디지털단지",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11530_B03",
+      "no": 3,
+      "name": "신도림역",
+      "category": "교통/환승역",
+      "coords": [
+        126.891258,
+        37.50899
+      ],
+      "address": "서울특별시 구로구 경인로 688",
+      "source_url": "https://www.openstreetmap.org/way/553675216",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "신도림역",
+      "osm_version": 7,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "경인로 688"
+    },
+    {
+      "id": "11530_B04",
+      "no": 4,
+      "name": "구로역",
+      "category": "교통/철도역",
       "coords": [
         126.882509,
         37.503447
       ],
-      "osm_ref": "node/5774282517"
+      "address": "서울특별시 구로구 구로중앙로 174",
+      "source_url": "https://www.openstreetmap.org/node/5774282517",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "구로",
+      "osm_version": 25,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "구로중앙로 174"
     },
     {
-      "no": 3,
-      "id": "11530_B03",
-      "name": "아트빌라",
-      "category": "역사/문화",
-      "address": "서울특별시 구로구 오류로8길 148-25",
+      "id": "11530_B05",
+      "no": 5,
+      "name": "온수역",
+      "category": "교통/환승역",
       "coords": [
-        126.843514,
-        37.492188
+        126.824059,
+        37.492443
       ],
-      "osm_ref": "node/4688602520"
+      "address": "서울특별시 구로구 경인로3길 77",
+      "source_url": "https://www.openstreetmap.org/way/311725628",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "온수역",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 4,
-      "id": "11530_B04",
-      "name": "개봉",
-      "category": "교통/역",
-      "address": "서울특별시 구로구",
+      "id": "11530_B06",
+      "no": 6,
+      "name": "개봉역",
+      "category": "교통/지하철역",
       "coords": [
         126.858754,
         37.494593
       ],
-      "osm_ref": "node/355172810"
+      "address": "서울특별시 구로구 남부순환로97길 일원",
+      "source_url": "https://www.openstreetmap.org/node/355172810",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "개봉",
+      "osm_version": 21,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 5,
-      "id": "11530_B05",
-      "name": "구일",
-      "category": "교통/역",
-      "address": "서울특별시 구로구",
-      "coords": [
-        126.869706,
-        37.496207
-      ],
-      "osm_ref": "node/355172812"
-    },
-    {
-      "no": 6,
-      "id": "11530_B06",
-      "name": "오류동",
-      "category": "교통/역",
-      "address": "서울특별시 구로구",
-      "coords": [
-        126.844537,
-        37.494347
-      ],
-      "osm_ref": "node/355172808"
-    },
-    {
-      "no": 7,
       "id": "11530_B07",
-      "name": "온수",
-      "category": "교통/역",
-      "address": "서울특별시 구로구",
+      "no": 7,
+      "name": "푸른수목원",
+      "category": "공원/수목원",
       "coords": [
-        126.823534,
-        37.492299
+        126.825465,
+        37.484071
       ],
-      "osm_ref": "node/5208486247"
+      "address": "서울특별시 구로구 연동로 290-46",
+      "source_url": "https://www.openstreetmap.org/way/465669376",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "푸른수목원",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 8,
       "id": "11530_B08",
-      "name": "천왕",
-      "category": "교통/역",
-      "address": "서울특별시 구로구",
+      "no": 8,
+      "name": "천왕산",
+      "category": "자연/산",
       "coords": [
-        126.838922,
-        37.486367
+        126.832457,
+        37.478099
       ],
-      "osm_ref": "node/6050654953"
+      "address": "서울특별시 구로구 항동로2길 149",
+      "source_url": "https://www.openstreetmap.org/node/4605180547",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "천왕산",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 9,
       "id": "11530_B09",
-      "name": "CGV구로10제6관",
-      "category": "역사/문화",
-      "address": "서울특별시 구로중앙로 150-1",
+      "no": 9,
+      "name": "구로구청",
+      "category": "공공/행정",
       "coords": [
-        126.882773,
-        37.501125
+        126.887469,
+        37.495466
       ],
-      "osm_ref": "node/13805210056"
+      "address": "서울특별시 구로구 구로중앙로21길 일원",
+      "source_url": "https://www.openstreetmap.org/way/252996502",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "구로구청 (Guro-gu Office)",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 10,
       "id": "11530_B10",
-      "name": "구로구민회관",
-      "category": "역사/문화",
-      "address": "서울특별시 가마산로25길 21",
+      "no": 10,
+      "name": "안양천",
+      "category": "자연/하천",
       "coords": [
-        126.889552,
-        37.496945
+        126.898804,
+        37.479781
       ],
-      "osm_ref": "node/13805210052"
+      "address": "서울특별시 구로구 시흥대로 일원",
+      "source_url": "https://www.openstreetmap.org/way/361035206",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "안양천",
+      "osm_version": 18,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 11,
       "id": "11530_B11",
-      "name": "구로아트밸리 예술극장",
-      "category": "역사/문화",
-      "address": "서울특별시 가마산로25길 9-24",
+      "no": 11,
+      "name": "고척동",
+      "category": "마을/주거",
       "coords": [
-        126.888993,
-        37.496561
+        126.858841,
+        37.503236
       ],
-      "osm_ref": "node/13805210051"
+      "address": "서울특별시 구로구 경서로7길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1992113836",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "고척동",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 12,
       "id": "11530_B12",
-      "name": "꿈나무극장",
-      "category": "역사/문화",
-      "address": "서울특별시 구로동로26길 54",
+      "no": 12,
+      "name": "오류동",
+      "category": "마을/주거",
       "coords": [
-        126.88655,
-        37.489717
+        126.837738,
+        37.491009
       ],
-      "osm_ref": "node/13805210049"
+      "address": "서울특별시 구로구 서해안로21길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1992113848",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "오류동",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 13,
       "id": "11530_B13",
-      "name": "송해아트홀",
-      "category": "역사/문화",
-      "address": "서울특별시 경인로 611-17",
+      "no": 13,
+      "name": "개봉동",
+      "category": "마을/주거",
       "coords": [
-        126.883545,
-        37.506953
+        126.851736,
+        37.493163
       ],
-      "osm_ref": "node/13805210055"
+      "address": "서울특별시 구로구 개봉로17나길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1992113832",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "개봉동",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 14,
       "id": "11530_B14",
-      "name": "예술나무Theater",
-      "category": "역사/문화",
-      "address": "서울특별시 구로중앙로 134",
+      "no": 14,
+      "name": "구로구민체육센터",
+      "category": "체육/체육센터",
       "coords": [
-        126.884002,
-        37.499803
+        126.853358,
+        37.506583
       ],
-      "osm_ref": "node/13805210050"
+      "address": "서울특별시 구로구 고척로51길 일원",
+      "source_url": "https://www.openstreetmap.org/way/249853047",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "구로구민체육센터",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 15,
       "id": "11530_B15",
-      "name": "오류아트홀",
-      "category": "역사/문화",
-      "address": "서울특별시 경인로20가길 68",
+      "no": 15,
+      "name": "항동저수지",
+      "category": "자연/저수지",
       "coords": [
-        126.847793,
-        37.495896
+        126.82343,
+        37.483488
       ],
-      "osm_ref": "node/13805210058"
+      "address": "서울특별시 구로구 연동로 일원",
+      "source_url": "https://www.openstreetmap.org/way/250367006",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "항동저수지",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 16,
       "id": "11530_B16",
-      "name": "구로리공원",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구 구로중앙로 13",
+      "no": 16,
+      "name": "구로중학교",
+      "category": "교육/학교",
       "coords": [
-        126.891704,
-        37.490834
+        126.890727,
+        37.494373
       ],
-      "osm_ref": "way/440190519"
+      "address": "서울특별시 구로구 가마산로26길 일원",
+      "source_url": "https://www.openstreetmap.org/way/250489324",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "구로중학교",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 17,
       "id": "11530_B17",
-      "name": "갈매공원",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구 부일로9길",
-      "coords": [
-        126.822925,
-        37.496772
-      ],
-      "osm_ref": "way/468970739"
-    },
-    {
-      "no": 18,
-      "id": "11530_B18",
-      "name": "개봉3동 345-38",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구 개봉로11길 28",
-      "coords": [
-        126.85463,
-        37.488164
-      ],
-      "osm_ref": "way/1341496781"
-    },
-    {
-      "no": 19,
-      "id": "11530_B19",
-      "name": "삭새어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구 부일로9길 90-12",
-      "coords": [
-        126.825362,
-        37.496518
-      ],
-      "osm_ref": "way/725217523"
-    },
-    {
-      "no": 20,
-      "id": "11530_B20",
-      "name": "신정소공원",
-      "category": "공원/자연",
-      "address": "서울특별시 양천구 신정로 110",
-      "coords": [
-        126.833609,
-        37.506116
-      ],
-      "osm_ref": "node/13644723704"
-    },
-    {
-      "no": 21,
-      "id": "11530_B21",
+      "no": 17,
       "name": "온수도시자연공원",
-      "category": "공원/자연",
-      "address": "서울특별시 부일로7길",
+      "category": "공원/도시자연공원",
       "coords": [
-        126.824339,
-        37.494227
+        126.824318,
+        37.494304
       ],
-      "osm_ref": "way/468968972"
+      "address": "서울특별시 구로구 부일로7길 일원",
+      "source_url": "https://www.openstreetmap.org/way/468968972",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "온수도시자연공원",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 22,
+      "id": "11530_B18",
+      "no": 18,
+      "name": "평강성서유물박물관",
+      "category": "문화/박물관",
+      "coords": [
+        126.84495,
+        37.492115
+      ],
+      "address": "서울특별시 구로구 오류로8길 일원",
+      "source_url": "https://www.openstreetmap.org/node/368734296",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "평강성서유물박물관",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11530_B19",
+      "no": 19,
+      "name": "개웅산",
+      "category": "자연/산",
+      "coords": [
+        126.844655,
+        37.486593
+      ],
+      "address": "서울특별시 구로구 둘레길 일원",
+      "source_url": "https://www.openstreetmap.org/node/4909158622",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "개웅산",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11530_B20",
+      "no": 20,
+      "name": "동양미래대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        126.867498,
+        37.501078
+      ],
+      "address": "서울특별시 구로구 경인로47나길 일원",
+      "source_url": "https://www.openstreetmap.org/way/249854005",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "동양미래대학교",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11530_B21",
+      "no": 21,
+      "name": "성공회대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        126.825686,
+        37.487464
+      ],
+      "address": "서울특별시 구로구 수목원둘레길 일원",
+      "source_url": "https://www.openstreetmap.org/way/183847196",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "성공회대학교",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
       "id": "11530_B22",
-      "name": "온수힐스테이트 공원",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구 부일로9길 127",
+      "no": 22,
+      "name": "넷마블게임박물관",
+      "category": "문화/박물관",
       "coords": [
-        126.821642,
-        37.498007
+        126.89512,
+        37.480107
       ],
-      "osm_ref": "way/468970750"
+      "address": "서울특별시 구로구 디지털로 26길 38",
+      "source_url": "https://www.openstreetmap.org/node/14052895884",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "넷마블게임박물관",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "디지털로 26길 38"
     },
     {
-      "no": 23,
-      "id": "11530_B23",
-      "name": "고척근린공원",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구",
-      "coords": [
-        126.85181,
-        37.505938
-      ],
-      "osm_ref": "way/245843901"
-    },
-    {
-      "no": 24,
-      "id": "11530_B24",
-      "name": "너부대근린공원",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구",
-      "coords": [
-        126.847373,
-        37.479996
-      ],
-      "osm_ref": "way/250367008"
-    },
-    {
-      "no": 25,
       "id": "11530_B25",
-      "name": "화원어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구",
+      "no": 25,
+      "name": "갈탄봉",
+      "category": "자연/산",
       "coords": [
-        126.880191,
-        37.497655
+        126.85517,
+        37.50943
       ],
-      "osm_ref": "way/440022697"
-    },
-    {
-      "no": 26,
-      "id": "11530_B26",
-      "name": "구로4동주민센터",
-      "category": "문화/공공",
-      "address": "서울특별시 구로구 구로동로28길 94",
-      "coords": [
-        126.889124,
-        37.491591
-      ],
-      "osm_ref": "node/368899914"
-    },
-    {
-      "no": 27,
-      "id": "11530_B27",
-      "name": "배꼽빠지는도서관",
-      "category": "문화/공공",
-      "address": "서울특별시 구로구 구일로10길 53",
-      "coords": [
-        126.874413,
-        37.496002
-      ],
-      "osm_ref": "node/368652851"
-    },
-    {
-      "no": 28,
-      "id": "11530_B28",
-      "name": "가린열공원",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구",
-      "coords": [
-        126.854188,
-        37.500682
-      ],
-      "osm_ref": "way/1185917510"
-    },
-    {
-      "no": 29,
-      "id": "11530_B29",
-      "name": "개웅어린이공원",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구",
-      "coords": [
-        126.852952,
-        37.490123
-      ],
-      "osm_ref": "way/250367011"
-    },
-    {
-      "no": 30,
-      "id": "11530_B30",
-      "name": "구로구 공원",
-      "category": "공원/자연",
-      "address": "서울특별시 구로구",
-      "coords": [
-        126.883906,
-        37.497434
-      ],
-      "osm_ref": "way/657513492"
+      "address": "서울특별시 구로구 중앙로17길 일원",
+      "source_url": "https://www.openstreetmap.org/node/10252984993",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "갈탄봉",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }

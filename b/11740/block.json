@@ -1,372 +1,462 @@
 {
   "code": "11740",
   "name": "강동구",
+  "province": "서울특별시",
   "center": [
-    127.1425,
-    37.5522
+    127.1189,
+    37.549
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 24,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 24,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11740_B01",
-      "name": "풍납토성",
-      "category": "역사/문화",
-      "address": "서울특별시 강동구",
+      "no": 1,
+      "name": "암사동선사유적지",
+      "category": "역사/선사유적",
       "coords": [
-        127.121291,
-        37.538834
+        127.130442,
+        37.561248
       ],
-      "osm_ref": "node/3855459817"
+      "address": "서울특별시 강동구 올림픽로 875",
+      "source_url": "https://www.openstreetmap.org/way/419363587",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서울 암사동 유적",
+      "osm_version": 5,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "올림픽로 875"
     },
     {
-      "no": 2,
       "id": "11740_B02",
-      "name": "일자산허브천문공원",
-      "category": "역사/문화",
-      "address": "서울특별시 강동구 둔촌동 산94번지",
+      "no": 2,
+      "name": "일자산",
+      "category": "자연/산",
       "coords": [
-        127.154328,
-        37.537241
+        127.151011,
+        37.529261
       ],
-      "osm_ref": "node/6222400386"
+      "address": "서울특별시 강동구 감북동 일원",
+      "source_url": "https://www.openstreetmap.org/node/9181604463",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "일자산",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 3,
       "id": "11740_B03",
-      "name": "강동",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
+      "no": 3,
+      "name": "강동구청",
+      "category": "공공/행정",
       "coords": [
-        127.132595,
-        37.535797
+        127.123839,
+        37.530135
       ],
-      "osm_ref": "node/6039313604"
+      "address": "서울특별시 강동구 성내로3가길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1968205545",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "강동구청",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 4,
       "id": "11740_B04",
-      "name": "강일",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.175763,
-        37.557482
-      ],
-      "osm_ref": "node/5799979340"
-    },
-    {
-      "no": 5,
-      "id": "11740_B05",
-      "name": "고덕",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.156383,
-        37.555341
-      ],
-      "osm_ref": "node/6039313593"
-    },
-    {
-      "no": 6,
-      "id": "11740_B06",
-      "name": "굽은다리",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.142962,
-        37.545637
-      ],
-      "osm_ref": "node/6039313600"
-    },
-    {
-      "no": 7,
-      "id": "11740_B07",
-      "name": "길동",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.140205,
-        37.538368
-      ],
-      "osm_ref": "node/6039313602"
-    },
-    {
-      "no": 8,
-      "id": "11740_B08",
-      "name": "둔촌동",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.136243,
-        37.527802
-      ],
-      "osm_ref": "node/6039313056"
-    },
-    {
-      "no": 9,
-      "id": "11740_B09",
-      "name": "명일",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.144085,
-        37.551953
-      ],
-      "osm_ref": "node/6039313596"
-    },
-    {
-      "no": 10,
-      "id": "11740_B10",
-      "name": "상일동",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.166779,
-        37.556776
-      ],
-      "osm_ref": "node/6039313589"
-    },
-    {
-      "no": 11,
-      "id": "11740_B11",
-      "name": "암사",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.127538,
-        37.550106
-      ],
-      "osm_ref": "node/6094326943"
-    },
-    {
-      "no": 12,
-      "id": "11740_B12",
-      "name": "중앙보훈병원",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.148258,
-        37.52828
-      ],
-      "osm_ref": "node/6102706368"
-    },
-    {
-      "no": 13,
-      "id": "11740_B13",
-      "name": "천호",
-      "category": "교통/역",
-      "address": "서울특별시 강동구",
+      "no": 4,
+      "name": "천호역",
+      "category": "교통/환승역",
       "coords": [
         127.123402,
         37.538522
       ],
-      "osm_ref": "node/5801572034"
+      "address": "서울특별시 강동구 천호대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/5801572034",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "천호",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 14,
+      "id": "11740_B05",
+      "no": 5,
+      "name": "천호동",
+      "category": "마을/주거",
+      "coords": [
+        127.12733,
+        37.54294
+      ],
+      "address": "서울특별시 강동구 올림픽로80길 39",
+      "source_url": "https://www.openstreetmap.org/node/415154057",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "천호동",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B06",
+      "no": 6,
+      "name": "고덕역",
+      "category": "교통/지하철역",
+      "coords": [
+        127.156383,
+        37.555341
+      ],
+      "address": "서울특별시 강동구 고덕로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6039313593",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "고덕",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B07",
+      "no": 7,
+      "name": "명일역",
+      "category": "교통/지하철역",
+      "coords": [
+        127.144085,
+        37.551953
+      ],
+      "address": "서울특별시 강동구 양재대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6039313596",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "명일",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B08",
+      "no": 8,
+      "name": "암사역",
+      "category": "교통/지하철역",
+      "coords": [
+        127.127538,
+        37.550106
+      ],
+      "address": "서울특별시 강동구 올림픽로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6094326943",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "암사",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B09",
+      "no": 9,
+      "name": "강동아트센터",
+      "category": "문화/공연장",
+      "coords": [
+        127.157496,
+        37.551017
+      ],
+      "address": "서울특별시 강동구 동남로 570",
+      "source_url": "https://www.openstreetmap.org/way/468669304",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "강동아트센터",
+      "osm_version": 8,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "동남로 570"
+    },
+    {
+      "id": "11740_B10",
+      "no": 10,
+      "name": "길동생태공원",
+      "category": "공원/생태공원",
+      "coords": [
+        127.156327,
+        37.540358
+      ],
+      "address": "서울특별시 강동구 천호대로 일원",
+      "source_url": "https://www.openstreetmap.org/way/672784475",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "길동생태공원",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B11",
+      "no": 11,
+      "name": "둔촌동",
+      "category": "마을/주거",
+      "coords": [
+        127.144766,
+        37.528958
+      ],
+      "address": "서울특별시 강동구 진황도로61길 18",
+      "source_url": "https://www.openstreetmap.org/node/8423003769",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "둔촌동",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B12",
+      "no": 12,
+      "name": "성내동",
+      "category": "마을/주거",
+      "coords": [
+        127.12875,
+        37.52998
+      ],
+      "address": "서울특별시 강동구 성안로9길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154058",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "성내동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B13",
+      "no": 13,
+      "name": "길동",
+      "category": "마을/주거",
+      "coords": [
+        127.14703,
+        37.53736
+      ],
+      "address": "서울특별시 강동구 명일로16길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154066",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "길동",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
       "id": "11740_B14",
-      "name": "라이트룸 서울",
-      "category": "역사/문화",
-      "address": "서울특별시 강동구 아리수로61길 103",
+      "no": 14,
+      "name": "상일동",
+      "category": "마을/주거",
       "coords": [
-        127.147654,
-        37.565317
+        127.1704,
+        37.55073
       ],
-      "osm_ref": "node/11302922304"
+      "address": "서울특별시 강동구 구천면로 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154069",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "상일동",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 15,
       "id": "11740_B15",
-      "name": "강풀 만화거리",
-      "category": "역사/문화",
-      "address": "서울특별시 강동구",
+      "no": 15,
+      "name": "암사동",
+      "category": "마을/주거",
       "coords": [
-        127.129365,
-        37.53566
+        127.130854,
+        37.558235
       ],
-      "osm_ref": "node/8641193271"
+      "address": "서울특별시 강동구 올림픽로 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154070",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "암사동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 16,
       "id": "11740_B16",
-      "name": "광나루야외수영장",
-      "category": "역사/문화",
-      "address": "서울특별시 강동구",
+      "no": 16,
+      "name": "고덕동",
+      "category": "마을/주거",
       "coords": [
-        127.121489,
-        37.548908
+        127.15761,
+        37.56528
       ],
-      "osm_ref": "way/1150660202"
+      "address": "서울특별시 강동구 고덕비즈밸리로3길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415154072",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "고덕동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 17,
       "id": "11740_B17",
+      "no": 17,
+      "name": "명일동",
+      "category": "마을/주거",
+      "coords": [
+        127.15158,
+        37.54841
+      ],
+      "address": "서울특별시 강동구 상암로 251",
+      "source_url": "https://www.openstreetmap.org/node/415154071",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "명일동",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B18",
+      "no": 18,
+      "name": "광진교",
+      "category": "교량/하천",
+      "coords": [
+        127.114539,
+        37.544912
+      ],
+      "address": "서울특별시 강동구 강변북로 일원",
+      "source_url": "https://www.openstreetmap.org/way/1081790248",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "광진교",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B19",
+      "no": 19,
+      "name": "광주 이씨 광릉부원군파 묘역",
+      "category": "역사/유적",
+      "coords": [
+        127.147814,
+        37.564586
+      ],
+      "address": "서울특별시 강동구 아리수로61길 일원",
+      "source_url": "https://www.openstreetmap.org/way/1275256539",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "광주 이씨 광릉부원군파 묘역",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B20",
+      "no": 20,
+      "name": "암사동선사유적박물관",
+      "category": "문화/박물관",
+      "coords": [
+        127.131184,
+        37.561661
+      ],
+      "address": "서울특별시 강동구 올림픽로 875",
+      "source_url": "https://www.openstreetmap.org/node/368898195",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "암사동선사유적박물관",
+      "osm_version": 10,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "올림픽로 875"
+    },
+    {
+      "id": "11740_B21",
+      "no": 21,
       "name": "해양박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 강동구",
+      "category": "문화/박물관",
       "coords": [
         127.135028,
         37.528363
       ],
-      "osm_ref": "node/368734845"
+      "address": "서울특별시 강동구 풍성로56길 일원",
+      "source_url": "https://www.openstreetmap.org/node/368734845",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "해양박물관",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 18,
-      "id": "11740_B18",
+      "id": "11740_B22",
+      "no": 22,
+      "name": "강덕근린공원",
+      "category": "공원/도시공원",
+      "coords": [
+        127.174286,
+        37.55891
+      ],
+      "address": "서울특별시 강동구 수도권제1순환고속도로 일원",
+      "source_url": "https://www.openstreetmap.org/way/1465313721",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "강덕근린공원",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B23",
+      "no": 23,
+      "name": "강동그린웨이 명일근린공원",
+      "category": "공원/도시공원",
+      "coords": [
+        127.161081,
+        37.552769
+      ],
+      "address": "서울특별시 강동구 상일동 일원",
+      "source_url": "https://www.openstreetmap.org/way/887712955",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "강동그린웨이 명일근린공원",
+      "osm_version": 23,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11740_B24",
+      "no": 24,
       "name": "강동기리울공연장",
-      "category": "역사/문화",
-      "address": "서울특별시 양재대로112길 58",
+      "category": "문화/공연장",
       "coords": [
         127.142925,
         37.536106
       ],
-      "osm_ref": "node/13805111699"
-    },
-    {
-      "no": 19,
-      "id": "11740_B19",
-      "name": "강동비디오소극장",
-      "category": "역사/문화",
-      "address": "서울특별시 구천면로 201",
-      "coords": [
-        127.127221,
-        37.540866
-      ],
-      "osm_ref": "node/13805209981"
-    },
-    {
-      "no": 20,
-      "id": "11740_B20",
-      "name": "강동아트센터",
-      "category": "역사/문화",
-      "address": "서울특별시 강동구 동남로 570",
-      "coords": [
-        127.157273,
-        37.551067
-      ],
-      "osm_ref": "way/468669304"
-    },
-    {
-      "no": 21,
-      "id": "11740_B21",
-      "name": "유니버스소극장",
-      "category": "역사/문화",
-      "address": "서울특별시 천호대로 1032",
-      "coords": [
-        127.126527,
-        37.537293
-      ],
-      "osm_ref": "node/13805209976"
-    },
-    {
-      "no": 22,
-      "id": "11740_B22",
-      "name": "일자산코스 스탬프",
-      "category": "역사/문화",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.15697,
-        37.555278
-      ],
-      "osm_ref": "node/14404487061"
-    },
-    {
-      "no": 23,
-      "id": "11740_B23",
-      "name": "천호시네마",
-      "category": "역사/문화",
-      "address": "서울특별시 구천면로 192",
-      "coords": [
-        127.125764,
-        37.540567
-      ],
-      "osm_ref": "node/13805209993"
-    },
-    {
-      "no": 24,
-      "id": "11740_B24",
-      "name": "한일시네마4관",
-      "category": "역사/문화",
-      "address": "서울특별시 천호대로 1016",
-      "coords": [
-        127.124801,
-        37.537811
-      ],
-      "osm_ref": "node/13805210421"
-    },
-    {
-      "no": 25,
-      "id": "11740_B25",
-      "name": "도시농업공원",
-      "category": "공원/자연",
-      "address": "서울특별시 강동구 강동구 둔촌동 565벉ㅣ",
-      "coords": [
-        127.151996,
-        37.534488
-      ],
-      "osm_ref": "node/6222402285"
-    },
-    {
-      "no": 26,
-      "id": "11740_B26",
-      "name": "Haechi Seoul",
-      "category": "역사/문화",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.114131,
-        37.544494
-      ],
-      "osm_ref": "way/1273992554"
-    },
-    {
-      "no": 27,
-      "id": "11740_B27",
-      "name": "강동구도시농업공원",
-      "category": "공원/자연",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.152553,
-        37.533857
-      ],
-      "osm_ref": "way/672814432"
-    },
-    {
-      "no": 28,
-      "id": "11740_B28",
-      "name": "강동그린웨이 명일근린공원",
-      "category": "공원/자연",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.161132,
-        37.552235
-      ],
-      "osm_ref": "way/887712955"
-    },
-    {
-      "no": 29,
-      "id": "11740_B29",
-      "name": "광나루 자전거공원",
-      "category": "공원/자연",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.118953,
-        37.545023
-      ],
-      "osm_ref": "way/1187795609"
-    },
-    {
-      "no": 30,
-      "id": "11740_B30",
-      "name": "명일근린공원",
-      "category": "공원/자연",
-      "address": "서울특별시 강동구",
-      "coords": [
-        127.162115,
-        37.548455
-      ],
-      "osm_ref": "way/419363595"
+      "address": "서울특별시 강동구 양재대로112길 58",
+      "source_url": "https://www.openstreetmap.org/node/13805111699",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "강동기리울공연장",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "양재대로112길 58"
     }
   ]
 }

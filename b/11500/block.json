@@ -1,372 +1,447 @@
 {
   "code": "11500",
   "name": "강서구",
+  "province": "서울특별시",
   "center": [
-    126.849,
-    37.55
+    126.8226,
+    37.5658
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 23,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 23,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11500_B01",
-      "name": "허준박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구 허준로 87",
+      "no": 1,
+      "name": "김포공항",
+      "category": "교통/공항",
       "coords": [
-        126.851176,
-        37.56794
+        126.804061,
+        37.561719
       ],
-      "osm_ref": "way/523175495"
+      "address": "서울특별시 강서구 하늘길 일원",
+      "source_url": "https://www.openstreetmap.org/node/10814394663",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "김포공항",
+      "osm_version": 10,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 2,
       "id": "11500_B02",
-      "name": "마곡",
-      "category": "교통/역",
-      "address": "서울특별시 강서구 공항대로 지하163",
-      "coords": [
-        126.824746,
-        37.560249
-      ],
-      "osm_ref": "node/6039314027"
-    },
-    {
-      "no": 3,
-      "id": "11500_B03",
-      "name": "마곡나루",
-      "category": "교통/역",
-      "address": "서울특별시 강서구 마곡중앙5로 지하2",
-      "coords": [
-        126.827852,
-        37.566706
-      ],
-      "osm_ref": "node/5968926272"
-    },
-    {
-      "no": 4,
-      "id": "11500_B04",
-      "name": "궁산 근린공원",
-      "category": "공원/자연",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.840152,
-        37.573723
-      ],
-      "osm_ref": "way/343375297"
-    },
-    {
-      "no": 5,
-      "id": "11500_B05",
+      "no": 2,
       "name": "서울식물원",
-      "category": "공원/자연",
-      "address": "서울특별시 강서구",
+      "category": "공원/식물원",
       "coords": [
-        126.832764,
-        37.570711
+        126.832783,
+        37.571065
       ],
-      "osm_ref": "way/465318366"
+      "address": "서울특별시 강서구 마곡중앙12로 일원",
+      "source_url": "https://www.openstreetmap.org/way/465318366",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서울식물원",
+      "osm_version": 16,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 6,
-      "id": "11500_B06",
-      "name": "LG아트센터 서울",
-      "category": "역사/문화",
-      "address": "서울특별시 마곡동로 136",
-      "coords": [
-        126.82927,
-        37.565364
-      ],
-      "osm_ref": "way/643261411"
-    },
-    {
-      "no": 7,
-      "id": "11500_B07",
+      "id": "11500_B03",
+      "no": 3,
       "name": "겸재정선미술관",
-      "category": "역사/문화",
+      "category": "문화/미술관",
+      "coords": [
+        126.838395,
+        37.57224
+      ],
       "address": "서울특별시 강서구 양천로47길 36",
-      "coords": [
-        126.838367,
-        37.572239
-      ],
-      "osm_ref": "way/343346373"
+      "source_url": "https://www.openstreetmap.org/way/343346373",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "겸재정선미술관",
+      "osm_version": 6,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "양천로47길 36"
     },
     {
-      "no": 8,
-      "id": "11500_B08",
-      "name": "국립항공박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구 하늘길 177",
+      "id": "11500_B04",
+      "no": 4,
+      "name": "허준박물관",
+      "category": "문화/박물관",
       "coords": [
-        126.808473,
-        37.556635
+        126.851038,
+        37.567892
       ],
-      "osm_ref": "way/264039950"
+      "address": "서울특별시 강서구 허준로 87",
+      "source_url": "https://www.openstreetmap.org/way/523175495",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "허준 박물관",
+      "osm_version": 8,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "허준로 87"
     },
     {
-      "no": 9,
-      "id": "11500_B09",
-      "name": "마곡문화관",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구 양천로 282",
-      "coords": [
-        126.834985,
-        37.571465
-      ],
-      "osm_ref": "way/1160626401"
-    },
-    {
-      "no": 10,
-      "id": "11500_B10",
+      "id": "11500_B05",
+      "no": 5,
       "name": "양천향교",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구 양천로47나길 53",
+      "category": "역사/향교",
       "coords": [
         126.839846,
         37.572974
       ],
-      "osm_ref": "node/3502245298"
+      "address": "서울특별시 강서구 양천로47나길 53",
+      "source_url": "https://www.openstreetmap.org/node/3502245298",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "양천향교",
+      "osm_version": 7,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "양천로47나길 53"
     },
     {
-      "no": 11,
-      "id": "11500_B11",
-      "name": "호국충흔비",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구",
+      "id": "11500_B06",
+      "no": 6,
+      "name": "가양동",
+      "category": "마을/주거",
       "coords": [
-        126.803371,
-        37.580599
+        126.852552,
+        37.56635
       ],
-      "osm_ref": "node/3562575593"
+      "address": "서울특별시 강서구 허준로 109",
+      "source_url": "https://www.openstreetmap.org/node/415153662",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "가양동",
+      "osm_version": 10,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 12,
-      "id": "11500_B12",
-      "name": "가양",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.8551,
-        37.561142
-      ],
-      "osm_ref": "node/9181579793"
-    },
-    {
-      "no": 13,
-      "id": "11500_B13",
-      "name": "개화산",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.80826,
-        37.572876
-      ],
-      "osm_ref": "node/6039314030"
-    },
-    {
-      "no": 14,
-      "id": "11500_B14",
-      "name": "공항시장",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.810602,
-        37.563658
-      ],
-      "osm_ref": "node/9181579796"
-    },
-    {
-      "no": 15,
-      "id": "11500_B15",
-      "name": "김포공항",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.801317,
-        37.562163
-      ],
-      "osm_ref": "node/5772497241"
-    },
-    {
-      "no": 16,
-      "id": "11500_B16",
-      "name": "등촌",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.864574,
-        37.551152
-      ],
-      "osm_ref": "node/9181579791"
-    },
-    {
-      "no": 17,
-      "id": "11500_B17",
-      "name": "발산",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
+      "id": "11500_B07",
+      "no": 7,
+      "name": "발산역",
+      "category": "교통/지하철역",
       "coords": [
         126.837465,
         37.558495
       ],
-      "osm_ref": "node/6039314025"
+      "address": "서울특별시 강서구 공항대로36길 일원",
+      "source_url": "https://www.openstreetmap.org/node/6039314025",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "발산",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 18,
-      "id": "11500_B18",
-      "name": "방화",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
+      "id": "11500_B08",
+      "no": 8,
+      "name": "마곡나루역",
+      "category": "교통/지하철역",
       "coords": [
-        126.812732,
-        37.577404
+        126.827852,
+        37.566706
       ],
-      "osm_ref": "node/6039314033"
+      "address": "서울특별시 강서구 마곡중앙5로 지하2",
+      "source_url": "https://www.openstreetmap.org/node/5968926272",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "마곡나루",
+      "osm_version": 16,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "마곡중앙5로 지하2"
     },
     {
-      "no": 19,
-      "id": "11500_B19",
-      "name": "송정",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.811943,
-        37.561277
-      ],
-      "osm_ref": "node/6039314028"
-    },
-    {
-      "no": 20,
-      "id": "11500_B20",
-      "name": "신방화",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.816592,
-        37.567497
-      ],
-      "osm_ref": "node/9181579795"
-    },
-    {
-      "no": 21,
-      "id": "11500_B21",
+      "id": "11500_B09",
+      "no": 9,
       "name": "우장산",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
+      "category": "자연/산",
       "coords": [
-        126.836323,
-        37.548894
+        126.845147,
+        37.554852
       ],
-      "osm_ref": "node/6039314018"
+      "address": "서울특별시 강서구 우장산로 일원",
+      "source_url": "https://www.openstreetmap.org/way/465102381",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "우장산",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 22,
+      "id": "11500_B10",
+      "no": 10,
+      "name": "궁산",
+      "category": "자연/산",
+      "coords": [
+        126.840286,
+        37.575056
+      ],
+      "address": "서울특별시 강서구 올림픽대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/10252999157",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "궁산",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11500_B11",
+      "no": 11,
+      "name": "개화산",
+      "category": "자연/산",
+      "coords": [
+        126.805178,
+        37.58268
+      ],
+      "address": "서울특별시 강서구 강서둘레길 일원",
+      "source_url": "https://www.openstreetmap.org/node/2475002037",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "개화산",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11500_B12",
+      "no": 12,
+      "name": "강서구청",
+      "category": "공공/행정",
+      "coords": [
+        126.849565,
+        37.550979
+      ],
+      "address": "서울특별시 강서구 화곡로54길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1968205546",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "강서구청",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11500_B13",
+      "no": 13,
+      "name": "마곡역",
+      "category": "교통/지하철역",
+      "coords": [
+        126.824746,
+        37.560249
+      ],
+      "address": "서울특별시 강서구 공항대로 지하163",
+      "source_url": "https://www.openstreetmap.org/node/6039314027",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "마곡",
+      "osm_version": 11,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "공항대로 지하163"
+    },
+    {
+      "id": "11500_B14",
+      "no": 14,
+      "name": "등촌동",
+      "category": "마을/주거",
+      "coords": [
+        126.86025,
+        37.549894
+      ],
+      "address": "서울특별시 강서구 등촌로53길 60",
+      "source_url": "https://www.openstreetmap.org/node/415153661",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "등촌동",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11500_B15",
+      "no": 15,
+      "name": "화곡동",
+      "category": "마을/주거",
+      "coords": [
+        126.84656,
+        37.54208
+      ],
+      "address": "서울특별시 강서구 까치산로10길 일원",
+      "source_url": "https://www.openstreetmap.org/node/415153608",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "화곡동",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11500_B16",
+      "no": 16,
+      "name": "방화동",
+      "category": "마을/주거",
+      "coords": [
+        126.81422,
+        37.57682
+      ],
+      "address": "서울특별시 강서구 방화대로47가길 22",
+      "source_url": "https://www.openstreetmap.org/node/415153596",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "방화동",
+      "osm_version": 10,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11500_B17",
+      "no": 17,
+      "name": "약사사",
+      "category": "문화/사찰",
+      "coords": [
+        126.805497,
+        37.583111
+      ],
+      "address": "서울특별시 강서구 강서둘레길 일원",
+      "source_url": "https://www.openstreetmap.org/way/1358899474",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "약사사",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11500_B18",
+      "no": 18,
+      "name": "강서대학교",
+      "category": "교육/캠퍼스",
+      "coords": [
+        126.854536,
+        37.548335
+      ],
+      "address": "서울특별시 강서구 까치산로24길 일원",
+      "source_url": "https://www.openstreetmap.org/way/241449401",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "강서대학교",
+      "osm_version": 13,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11500_B20",
+      "no": 20,
+      "name": "봉제산",
+      "category": "자연/산",
+      "coords": [
+        126.85511,
+        37.543104
+      ],
+      "address": "서울특별시 강서구 초록마을로15길 일원",
+      "source_url": "https://www.openstreetmap.org/node/4600992239",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "봉제산",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11500_B21",
+      "no": 21,
+      "name": "수명산",
+      "category": "자연/산",
+      "coords": [
+        126.827527,
+        37.547884
+      ],
+      "address": "서울특별시 강서구 강서로45길 일원",
+      "source_url": "https://www.openstreetmap.org/node/4706548291",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "수명산",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
       "id": "11500_B22",
-      "name": "증미",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.861818,
-        37.55751
-      ],
-      "osm_ref": "node/9181579792"
-    },
-    {
-      "no": 23,
-      "id": "11500_B23",
-      "name": "화곡",
-      "category": "교통/역",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.840397,
-        37.541673
-      ],
-      "osm_ref": "node/6039314002"
-    },
-    {
-      "no": 24,
-      "id": "11500_B24",
-      "name": "Seoul Trail Stamp Desk",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.864627,
-        37.56182
-      ],
-      "osm_ref": "node/11821418351"
-    },
-    {
-      "no": 25,
-      "id": "11500_B25",
-      "name": "백석 근린공원 전망대",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.85045,
-        37.544746
-      ],
-      "osm_ref": "node/4641691649"
-    },
-    {
-      "no": 26,
-      "id": "11500_B26",
-      "name": "소악누",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.841391,
-        37.574502
-      ],
-      "osm_ref": "way/343375293"
-    },
-    {
-      "no": 27,
-      "id": "11500_B27",
-      "name": "아라뱃길 전망대",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.802645,
-        37.583546
-      ],
-      "osm_ref": "node/12809837265"
-    },
-    {
-      "no": 28,
-      "id": "11500_B28",
-      "name": "하늘길 전망대",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구",
-      "coords": [
-        126.804846,
-        37.577701
-      ],
-      "osm_ref": "node/3562575294"
-    },
-    {
-      "no": 29,
-      "id": "11500_B29",
+      "no": 22,
       "name": "행주대교",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구",
+      "category": "교량/하천",
       "coords": [
-        126.810187,
-        37.599044
+        126.809806,
+        37.598096
       ],
-      "osm_ref": "node/3626782905"
+      "address": "서울특별시 강서구 한강 자전거길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/20507715",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "행주대교",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 30,
-      "id": "11500_B30",
-      "name": "허가바위",
-      "category": "역사/문화",
-      "address": "서울특별시 강서구",
+      "id": "11500_B23",
+      "no": 23,
+      "name": "LG아트센터 서울",
+      "category": "문화/박물관",
       "coords": [
-        126.850703,
-        37.568525
+        126.829401,
+        37.565539
       ],
-      "osm_ref": "node/5942899568"
+      "address": "서울특별시 강서구 마곡동로 136",
+      "source_url": "https://www.openstreetmap.org/way/643261411",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "LG아트센터 서울",
+      "osm_version": 7,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "마곡동로 136"
+    },
+    {
+      "id": "11500_B24",
+      "no": 24,
+      "name": "국립항공박물관",
+      "category": "문화/박물관",
+      "coords": [
+        126.808464,
+        37.556647
+      ],
+      "address": "서울특별시 강서구 하늘길 177",
+      "source_url": "https://www.openstreetmap.org/way/264039950",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "국립항공박물관",
+      "osm_version": 13,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "하늘길 177"
     }
   ]
 }

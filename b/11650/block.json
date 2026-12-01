@@ -1,372 +1,463 @@
 {
   "code": "11650",
   "name": "서초구",
+  "province": "서울특별시",
   "center": [
-    127.02,
-    37.502
+    127.0385,
+    37.4772
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 24,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 24,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11650_B01",
-      "name": "국악박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 서초구 남부순환로 2364",
-      "coords": [
-        127.00945,
-        37.477369
-      ],
-      "osm_ref": "way/303947128"
-    },
-    {
-      "no": 2,
-      "id": "11650_B02",
-      "name": "서울 헌릉과 인릉",
-      "category": "역사/문화",
-      "address": "서울특별시 헌인릉길 36",
-      "coords": [
-        127.081468,
-        37.465422
-      ],
-      "osm_ref": "way/346902903"
-    },
-    {
-      "no": 3,
-      "id": "11650_B03",
+      "no": 1,
       "name": "반포한강공원",
-      "category": "공원/자연",
-      "address": "서울특별시 서초구 신반포로11길 40",
+      "category": "수변/한강공원",
       "coords": [
-        126.990107,
-        37.508708
+        127.000114,
+        37.512342
       ],
-      "osm_ref": "way/418249072"
+      "address": "서울특별시 서초구 한강남자전거길 일원",
+      "source_url": "https://www.openstreetmap.org/way/769712608",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "반포한강공원",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 4,
-      "id": "11650_B04",
-      "name": "교대",
-      "category": "교통/역",
-      "address": "서울특별시 서초구 서초대로 지하294",
+      "id": "11650_B02",
+      "no": 2,
+      "name": "반포대교",
+      "category": "교량/한강",
       "coords": [
-        127.013807,
-        37.492947
+        126.998549,
+        37.510352
       ],
-      "osm_ref": "node/5933947006"
+      "address": "서울특별시 서초구 올림픽대로 일원",
+      "source_url": "https://www.openstreetmap.org/way/1538963197",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "반포대교통과교",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 5,
-      "id": "11650_B05",
-      "name": "방배",
-      "category": "교통/역",
-      "address": "서울특별시 서초구 방배로 지하80",
+      "id": "11650_B03",
+      "no": 3,
+      "name": "예술의전당",
+      "category": "문화/공연장",
       "coords": [
-        126.997707,
-        37.481466
+        127.011734,
+        37.479162
       ],
-      "osm_ref": "node/6033314782"
-    },
-    {
-      "no": 6,
-      "id": "11650_B06",
-      "name": "서울고속버스터미널",
-      "category": "교통/역",
-      "address": "서울특별시 서초구 신반포로 194",
-      "coords": [
-        127.006303,
-        37.505412
-      ],
-      "osm_ref": "way/309352819"
-    },
-    {
-      "no": 7,
-      "id": "11650_B07",
-      "name": "서초",
-      "category": "교통/역",
-      "address": "서울특별시 서초구 서초대로 지하233",
-      "coords": [
-        127.007681,
-        37.491775
-      ],
-      "osm_ref": "node/6033314993"
-    },
-    {
-      "no": 8,
-      "id": "11650_B08",
-      "name": "센트럴시티터미널",
-      "category": "교통/역",
-      "address": "서울특별시 서초구 신반포로 176",
-      "coords": [
-        127.003688,
-        37.504353
-      ],
-      "osm_ref": "way/356127040"
-    },
-    {
-      "no": 9,
-      "id": "11650_B09",
-      "name": "양재시민의숲",
-      "category": "공원/자연",
-      "address": "서울특별시 서초구",
-      "coords": [
-        127.036101,
-        37.470369
-      ],
-      "osm_ref": "way/261996465"
-    },
-    {
-      "no": 10,
-      "id": "11650_B10",
-      "name": "한가람디자인미술관",
-      "category": "역사/문화",
       "address": "서울특별시 서초구 남부순환로 2406",
-      "coords": [
-        127.012761,
-        37.479865
-      ],
-      "osm_ref": "way/261206139"
+      "source_url": "https://www.openstreetmap.org/way/303947127",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "예술의전당 음악당",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 11,
-      "id": "11650_B11",
-      "name": "윤봉길의사기념관",
-      "category": "역사/문화",
-      "address": "서울특별시 서초구",
+      "id": "11650_B04",
+      "no": 4,
+      "name": "국립국악원",
+      "category": "문화/공연장",
       "coords": [
-        127.036451,
-        37.469571
+        127.008898,
+        37.477785
       ],
-      "osm_ref": "way/369503543"
+      "address": "서울특별시 서초구 남부순환로 2364",
+      "source_url": "https://www.openstreetmap.org/relation/4050012",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "국립국악원",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 12,
-      "id": "11650_B12",
+      "id": "11650_B05",
+      "no": 5,
+      "name": "서초구청",
+      "category": "공공/행정",
+      "coords": [
+        127.032774,
+        37.483609
+      ],
+      "address": "서울특별시 서초구 남부순환로 2584",
+      "source_url": "https://www.openstreetmap.org/node/1913831587",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "서초구청",
+      "osm_version": 7,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "남부순환로 2584"
+    },
+    {
+      "id": "11650_B06",
+      "no": 6,
+      "name": "국립중앙도서관",
+      "category": "문화/도서관",
+      "coords": [
+        127.003258,
+        37.497318
+      ],
+      "address": "서울특별시 서초구 반포대로37길 일원",
+      "source_url": "https://www.openstreetmap.org/node/368652466",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "국립중앙도서관",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11650_B07",
+      "no": 7,
+      "name": "헌인릉",
+      "category": "역사/왕릉",
+      "coords": [
+        127.080577,
+        37.465999
+      ],
+      "address": "서울특별시 서초구 참도 일원",
+      "source_url": "https://www.openstreetmap.org/way/346724669",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "헌인릉 인릉순조순원왕후릉",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11650_B08",
+      "no": 8,
+      "name": "우면산",
+      "category": "자연/산",
+      "coords": [
+        127.00913,
+        37.47048
+      ],
+      "address": "서울특별시 서초구 강남순환로 일원",
+      "source_url": "https://www.openstreetmap.org/node/2668326235",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "우면산",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11650_B09",
+      "no": 9,
+      "name": "양재시민의숲",
+      "category": "공원/도시공원",
+      "coords": [
+        127.035697,
+        37.469471
+      ],
+      "address": "서울특별시 서초구 바우뫼로14길 일원",
+      "source_url": "https://www.openstreetmap.org/way/261996465",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "양재시민의숲",
+      "osm_version": 13,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11650_B10",
+      "no": 10,
       "name": "고속터미널",
-      "category": "교통/역",
-      "address": "서울특별시 서초구",
+      "category": "교통/버스터미널",
       "coords": [
         127.004922,
         37.505037
       ],
-      "osm_ref": "node/3431313912"
+      "address": "서울특별시 서초구 신반포로 일원",
+      "source_url": "https://www.openstreetmap.org/node/3431313912",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "고속터미널",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 13,
-      "id": "11650_B13",
-      "name": "구반포",
-      "category": "교통/역",
-      "address": "서울특별시 서초구",
+      "id": "11650_B11",
+      "no": 11,
+      "name": "교대역",
+      "category": "교통/환승역",
       "coords": [
-        126.986785,
-        37.50129
+        127.013807,
+        37.492947
       ],
-      "osm_ref": "node/3834732261"
+      "address": "서울특별시 서초구 서초대로 지하294",
+      "source_url": "https://www.openstreetmap.org/node/5933947006",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "교대",
+      "osm_version": 11,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "서초대로 지하294"
     },
     {
-      "no": 14,
+      "id": "11650_B12",
+      "no": 12,
+      "name": "서초역",
+      "category": "교통/지하철역",
+      "coords": [
+        127.007681,
+        37.491775
+      ],
+      "address": "서울특별시 서초구 서초대로 지하233",
+      "source_url": "https://www.openstreetmap.org/node/6033314993",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "서초",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "서초대로 지하233"
+    },
+    {
+      "id": "11650_B13",
+      "no": 13,
+      "name": "양재역",
+      "category": "교통/환승역",
+      "coords": [
+        127.034466,
+        37.483998
+      ],
+      "address": "서울특별시 서초구 강남대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/8793714494",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "양재",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
       "id": "11650_B14",
+      "no": 14,
+      "name": "방배동",
+      "category": "마을/주거",
+      "coords": [
+        126.99391,
+        37.479879
+      ],
+      "address": "서울특별시 서초구 효령로 89",
+      "source_url": "https://www.openstreetmap.org/node/1992113827",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "방배동",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11650_B15",
+      "no": 15,
+      "name": "잠원동",
+      "category": "마을/주거",
+      "coords": [
+        127.00865,
+        37.51662
+      ],
+      "address": "서울특별시 서초구 올림픽대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/415153958",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "잠원동",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11650_B16",
+      "no": 16,
+      "name": "반포동",
+      "category": "마을/주거",
+      "coords": [
+        127.0014,
+        37.50312
+      ],
+      "address": "서울특별시 서초구 반포대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/415153960",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "반포동",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11650_B17",
+      "no": 17,
       "name": "남부터미널",
-      "category": "교통/역",
-      "address": "서울특별시 서초구",
+      "category": "교통/버스터미널",
       "coords": [
         127.016345,
         37.484943
       ],
-      "osm_ref": "node/6033544275"
+      "address": "서울특별시 서초구 서초중앙로 일원",
+      "source_url": "https://www.openstreetmap.org/node/6033544275",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "남부터미널",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 15,
-      "id": "11650_B15",
-      "name": "남태령",
-      "category": "교통/역",
-      "address": "서울특별시 서초구",
-      "coords": [
-        126.988698,
-        37.464656
-      ],
-      "osm_ref": "node/6036160370"
-    },
-    {
-      "no": 16,
-      "id": "11650_B16",
-      "name": "내방",
-      "category": "교통/역",
-      "address": "서울특별시 서초구",
-      "coords": [
-        126.993554,
-        37.487645
-      ],
-      "osm_ref": "node/6048953583"
-    },
-    {
-      "no": 17,
-      "id": "11650_B17",
-      "name": "반포",
-      "category": "교통/역",
-      "address": "서울특별시 서초구",
-      "coords": [
-        127.011635,
-        37.508175
-      ],
-      "osm_ref": "node/6048953584"
-    },
-    {
-      "no": 18,
       "id": "11650_B18",
-      "name": "사평",
-      "category": "교통/역",
-      "address": "서울특별시 서초구",
-      "coords": [
-        127.01514,
-        37.504295
-      ],
-      "osm_ref": "node/3824606384"
-    },
-    {
-      "no": 19,
-      "id": "11650_B19",
-      "name": "서울남부버스터미널",
-      "category": "교통/역",
-      "address": "서울특별시 서초구",
-      "coords": [
-        127.015715,
-        37.484534
-      ],
-      "osm_ref": "way/939568533"
-    },
-    {
-      "no": 20,
-      "id": "11650_B20",
-      "name": "신반포",
-      "category": "교통/역",
-      "address": "서울특별시 서초구",
-      "coords": [
-        126.996418,
-        37.503601
-      ],
-      "osm_ref": "node/3834732267"
-    },
-    {
-      "no": 21,
-      "id": "11650_B21",
-      "name": "잠원",
-      "category": "교통/역",
-      "address": "서울특별시 서초구",
-      "coords": [
-        127.01115,
-        37.512751
-      ],
-      "osm_ref": "node/6033544391"
-    },
-    {
-      "no": 22,
-      "id": "11650_B22",
-      "name": "한전갤러리",
-      "category": "역사/문화",
-      "address": "서울특별시 서초구 효령로72길 60",
-      "coords": [
-        127.028012,
-        37.485807
-      ],
-      "osm_ref": "node/11896767448"
-    },
-    {
-      "no": 23,
-      "id": "11650_B23",
-      "name": "삼성딜라이트 홍보관",
-      "category": "역사/문화",
-      "address": "서울특별시 서초구",
-      "coords": [
-        127.026576,
-        37.497015
-      ],
-      "osm_ref": "node/5015733621"
-    },
-    {
-      "no": 24,
-      "id": "11650_B24",
-      "name": "서울문화예술교육센터 서초",
-      "category": "역사/문화",
-      "address": "서울특별시 서초구 신반포로19길 6",
-      "coords": [
-        126.998247,
-        37.504785
-      ],
-      "osm_ref": "node/12829434466"
-    },
-    {
-      "no": 25,
-      "id": "11650_B25",
+      "no": 18,
       "name": "서초문화예술회관",
-      "category": "역사/문화",
+      "category": "문화/공연장",
+      "coords": [
+        127.03597,
+        37.481877
+      ],
       "address": "서울특별시 서초구 강남대로 201",
-      "coords": [
-        127.035955,
-        37.481881
-      ],
-      "osm_ref": "way/175353456"
+      "source_url": "https://www.openstreetmap.org/way/175353456",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서초문화예술회관",
+      "osm_version": 8,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "강남대로 201"
     },
     {
-      "no": 26,
-      "id": "11650_B26",
-      "name": "소망탑",
-      "category": "역사/문화",
-      "address": "서울특별시 서초구",
+      "id": "11650_B19",
+      "no": 19,
+      "name": "양재천",
+      "category": "자연/하천",
       "coords": [
-        127.013004,
-        37.473186
+        127.03445,
+        37.470981
       ],
-      "osm_ref": "node/3084233934"
+      "address": "서울특별시 서초구 양재동 일원",
+      "source_url": "https://www.openstreetmap.org/way/26505520",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "양재천",
+      "osm_version": 45,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 27,
-      "id": "11650_B27",
-      "name": "양재천 카페거리",
-      "category": "역사/문화",
-      "address": "서울특별시 서초구",
+      "id": "11650_B20",
+      "no": 20,
+      "name": "서초구민체육센터",
+      "category": "체육/체육센터",
       "coords": [
-        127.039392,
-        37.475502
+        126.990525,
+        37.498823
       ],
-      "osm_ref": "node/8327363516"
+      "address": "서울특별시 서초구 사평대로 일원",
+      "source_url": "https://www.openstreetmap.org/way/278615352",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서초구민체육센터",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 28,
-      "id": "11650_B28",
-      "name": "예술의 전당",
-      "category": "역사/문화",
-      "address": "서울특별시 서초구 남부순환로 2406",
+      "id": "11650_B21",
+      "no": 21,
+      "name": "내곡동",
+      "category": "마을/주거",
       "coords": [
-        127.012624,
-        37.478744
+        127.069733,
+        37.452305
       ],
-      "osm_ref": "way/606624825"
+      "address": "서울특별시 서초구 홍씨마을길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3880646",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "내곡동",
+      "osm_version": 13,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 29,
-      "id": "11650_B29",
-      "name": "예술의 전당 음악당",
-      "category": "역사/문화",
-      "address": "서울특별시 서초구 남부순환로 2406",
+      "id": "11650_B22",
+      "no": 22,
+      "name": "말죽거리",
+      "category": "거리/역사",
       "coords": [
-        127.011832,
-        37.479289
+        127.036828,
+        37.480075
       ],
-      "osm_ref": "node/3096519094"
+      "address": "서울특별시 서초구 강남대로27길 일원",
+      "source_url": "https://www.openstreetmap.org/way/910465715",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "말죽거리근린공원",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 30,
-      "id": "11650_B30",
-      "name": "예악당",
-      "category": "역사/문화",
+      "id": "11650_B23",
+      "no": 23,
+      "name": "국악박물관",
+      "category": "문화/박물관",
+      "coords": [
+        127.009504,
+        37.477348
+      ],
       "address": "서울특별시 서초구 남부순환로 2364",
+      "source_url": "https://www.openstreetmap.org/way/303947128",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "국악박물관",
+      "osm_version": 8,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "남부순환로 2364"
+    },
+    {
+      "id": "11650_B24",
+      "no": 24,
+      "name": "세빛섬",
+      "category": "관광/명소",
       "coords": [
-        127.008457,
-        37.477521
+        126.995329,
+        37.511647
       ],
-      "osm_ref": "way/303947129"
+      "address": "서울특별시 서초구 세빛섬 연결다리 일원",
+      "source_url": "https://www.openstreetmap.org/relation/4077217",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "세빛섬",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }

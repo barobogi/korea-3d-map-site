@@ -1,372 +1,481 @@
 {
   "code": "11560",
   "name": "영등포구",
+  "province": "서울특별시",
   "center": [
-    126.896,
-    37.526
+    126.914,
+    37.5206
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 25,
+  "base": "PM-M5",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 25,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11560_B01",
-      "name": "절두산순교성지",
-      "category": "역사/문화",
-      "address": "서울특별시 마포구 토정로 6",
+      "no": 1,
+      "name": "여의도",
+      "category": "마을/업무지구",
       "coords": [
-        126.91228,
-        37.5442
+        126.92705,
+        37.525803
       ],
-      "osm_ref": "way/305380351"
+      "address": "서울특별시 영등포구 국제금융로 10",
+      "source_url": "https://www.openstreetmap.org/relation/18367968",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "여의도",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 2,
       "id": "11560_B02",
-      "name": "여의도공원",
-      "category": "공원/자연",
-      "address": "서울특별시 영등포구 여의공원로 68",
+      "no": 2,
+      "name": "여의도한강공원",
+      "category": "수변/한강공원",
       "coords": [
-        126.923389,
-        37.526429
+        126.927345,
+        37.525697
       ],
-      "osm_ref": "way/682334253"
+      "address": "서울특별시 영등포구 여의동로 330",
+      "source_url": "https://www.openstreetmap.org/relation/7550666",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "여의도한강공원",
+      "osm_version": 11,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "여의동로 330"
     },
     {
-      "no": 3,
       "id": "11560_B03",
-      "name": "KBS홀",
-      "category": "역사/문화",
-      "address": "서울특별시 영등포구",
+      "no": 3,
+      "name": "63빌딩",
+      "category": "관광/마천루",
       "coords": [
-        126.91529,
-        37.525953
+        126.940252,
+        37.519849
       ],
-      "osm_ref": "node/4388013925"
+      "address": "서울특별시 영등포구 63로 50",
+      "source_url": "https://www.openstreetmap.org/way/64989671",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "63빌딩",
+      "osm_version": 21,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "63로 50"
     },
     {
-      "no": 4,
       "id": "11560_B04",
-      "name": "국회의사당",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구 국회대로 지하758",
+      "no": 4,
+      "name": "여의도공원",
+      "category": "공원/도심공원",
       "coords": [
-        126.917964,
-        37.528016
+        126.926357,
+        37.528539
       ],
-      "osm_ref": "node/1849176201"
+      "address": "서울특별시 영등포구 여의공원로 68",
+      "source_url": "https://www.openstreetmap.org/way/402090024",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "여의도공원 한국전통의숲",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 5,
       "id": "11560_B05",
-      "name": "당산",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구 당산로 229",
+      "no": 5,
+      "name": "국회의사당",
+      "category": "공공/국회",
       "coords": [
-        126.902478,
-        37.534596
+        126.914181,
+        37.531853
       ],
-      "osm_ref": "node/6033312683"
+      "address": "서울특별시 영등포구 의사당대로 1",
+      "source_url": "https://www.openstreetmap.org/way/270596342",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "국회의사당",
+      "osm_version": 33,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "의사당대로 1"
     },
     {
-      "no": 6,
       "id": "11560_B06",
-      "name": "대방",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구 여의대방로 300",
+      "no": 6,
+      "name": "KBS",
+      "category": "산업/방송시설",
       "coords": [
-        126.926478,
-        37.513358
+        126.916726,
+        37.525229
       ],
-      "osm_ref": "node/5900362272"
+      "address": "서울특별시 영등포구 여의공원로 13",
+      "source_url": "https://www.openstreetmap.org/node/13805210034",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "KBS홀",
+      "osm_version": 1,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "여의공원로 13"
     },
     {
-      "no": 7,
       "id": "11560_B07",
-      "name": "문래",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구 당산로 지하28",
+      "no": 7,
+      "name": "영등포역",
+      "category": "교통/철도역",
+      "coords": [
+        126.907663,
+        37.515563
+      ],
+      "address": "서울특별시 영등포구 경인로 846",
+      "source_url": "https://www.openstreetmap.org/way/624851882",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "영등포역",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B08",
+      "no": 8,
+      "name": "영등포시장",
+      "category": "상권/전통시장",
+      "coords": [
+        126.904865,
+        37.51998
+      ],
+      "address": "서울특별시 영등포구 영중로 지하 40, 236호",
+      "source_url": "https://www.openstreetmap.org/node/2815060108",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "영등포시장",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B09",
+      "no": 9,
+      "name": "타임스퀘어",
+      "category": "상권/쇼핑몰",
+      "coords": [
+        126.90402,
+        37.517088
+      ],
+      "address": "서울특별시 영등포구 영신로24길 15",
+      "source_url": "https://www.openstreetmap.org/way/344430230",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "타임스퀘어",
+      "osm_version": 15,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B10",
+      "no": 10,
+      "name": "당산역",
+      "category": "교통/환승역",
+      "coords": [
+        126.902655,
+        37.534855
+      ],
+      "address": "서울특별시 영등포구 당산로 239",
+      "source_url": "https://www.openstreetmap.org/way/953204654",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "당산역",
+      "osm_version": 3,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B11",
+      "no": 11,
+      "name": "선유도공원",
+      "category": "공원/수변공원",
+      "coords": [
+        126.899689,
+        37.54346
+      ],
+      "address": "서울특별시 영등포구 당산동 일원",
+      "source_url": "https://www.openstreetmap.org/relation/8549518",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "선유도공원",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B12",
+      "no": 12,
+      "name": "문래동 창작촌",
+      "category": "문화/예술촌",
+      "coords": [
+        126.897431,
+        37.51419
+      ],
+      "address": "서울특별시 영등포구 도림로128가길 11",
+      "source_url": "https://www.openstreetmap.org/node/5862419185",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "문래창작촌",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B13",
+      "no": 13,
+      "name": "영등포구청",
+      "category": "공공/행정",
+      "coords": [
+        126.89601,
+        37.526497
+      ],
+      "address": "서울특별시 영등포구 당산로31길 일원",
+      "source_url": "https://www.openstreetmap.org/node/1968205559",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "영등포구청",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B14",
+      "no": 14,
+      "name": "샛강생태공원",
+      "category": "공원/생태공원",
+      "coords": [
+        126.92731,
+        37.525004
+      ],
+      "address": "서울특별시 영등포구 국제금융로2길 일원",
+      "source_url": "https://www.openstreetmap.org/way/467053155",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "여의도샛강생태공원",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B15",
+      "no": 15,
+      "name": "밤섬",
+      "category": "자연/섬",
+      "coords": [
+        126.928267,
+        37.538567
+      ],
+      "address": "서울특별시 영등포구 상수나들목 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3615293",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "밤섬",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B16",
+      "no": 16,
+      "name": "당산철교",
+      "category": "교량/한강",
+      "coords": [
+        126.907727,
+        37.541277
+      ],
+      "address": "서울특별시 영등포구 노들로 일원",
+      "source_url": "https://www.openstreetmap.org/way/1025707744",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "당산철교",
+      "osm_version": 6,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B17",
+      "no": 17,
+      "name": "양화한강공원",
+      "category": "수변/한강공원",
+      "coords": [
+        126.899902,
+        37.540231
+      ],
+      "address": "서울특별시 영등포구 한강남자전거길 일원",
+      "source_url": "https://www.openstreetmap.org/way/299177417",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "양화한강공원",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B18",
+      "no": 18,
+      "name": "영등포공원",
+      "category": "공원/근린공원",
+      "coords": [
+        126.91089,
+        37.515146
+      ],
+      "address": "서울특별시 영등포구 신길로 일원",
+      "source_url": "https://www.openstreetmap.org/way/277523924",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "영등포공원",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11560_B19",
+      "no": 19,
+      "name": "문래역",
+      "category": "교통/지하철역",
       "coords": [
         126.894873,
         37.518384
       ],
-      "osm_ref": "node/6033314412"
+      "address": "서울특별시 영등포구 당산로 지하28",
+      "source_url": "https://www.openstreetmap.org/node/6033314412",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "문래",
+      "osm_version": 10,
+      "address_source": "osm_addr_tag",
+      "osm_addr": "당산로 지하28"
     },
     {
-      "no": 8,
-      "id": "11560_B08",
-      "name": "신길",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구 영등포로 327",
-      "coords": [
-        126.918744,
-        37.516649
-      ],
-      "osm_ref": "node/6039313671"
-    },
-    {
-      "no": 9,
-      "id": "11560_B09",
-      "name": "신도림",
-      "category": "교통/역",
-      "address": "서울특별시 구로구 경인로 지하117-21",
-      "coords": [
-        126.891226,
-        37.50894
-      ],
-      "osm_ref": "node/6033314425"
-    },
-    {
-      "no": 10,
-      "id": "11560_B10",
-      "name": "영등포",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구 경인로 846",
-      "coords": [
-        126.906935,
-        37.515363
-      ],
-      "osm_ref": "node/5835544502"
-    },
-    {
-      "no": 11,
-      "id": "11560_B11",
-      "name": "문래근린공원",
-      "category": "공원/자연",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.893903,
-        37.516982
-      ],
-      "osm_ref": "way/260251282"
-    },
-    {
-      "no": 12,
-      "id": "11560_B12",
-      "name": "앙카라공원",
-      "category": "공원/자연",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.929982,
-        37.517447
-      ],
-      "osm_ref": "way/215902369"
-    },
-    {
-      "no": 13,
-      "id": "11560_B13",
-      "name": "여의도샛강생태공원",
-      "category": "공원/자연",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.922319,
-        37.521822
-      ],
-      "osm_ref": "way/467053155"
-    },
-    {
-      "no": 14,
-      "id": "11560_B14",
-      "name": "영등포공원",
-      "category": "공원/자연",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.910995,
-        37.515129
-      ],
-      "osm_ref": "way/277523924"
-    },
-    {
-      "no": 15,
-      "id": "11560_B15",
-      "name": "LG사이언스홀",
-      "category": "역사/문화",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.928873,
-        37.527986
-      ],
-      "osm_ref": "node/2676472612"
-    },
-    {
-      "no": 16,
-      "id": "11560_B16",
-      "name": "공군 창군 60주년 기념탑",
-      "category": "역사/문화",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.921406,
-        37.525736
-      ],
-      "osm_ref": "node/13935453001"
-    },
-    {
-      "no": 17,
-      "id": "11560_B17",
-      "name": "안창남",
-      "category": "역사/문화",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.927674,
-        37.530104
-      ],
-      "osm_ref": "node/13938249668"
-    },
-    {
-      "no": 18,
-      "id": "11560_B18",
-      "name": "샛강",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.928282,
-        37.517362
-      ],
-      "osm_ref": "node/8401534578"
-    },
-    {
-      "no": 19,
-      "id": "11560_B19",
-      "name": "선유도",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.893982,
-        37.537859
-      ],
-      "osm_ref": "node/9181579788"
-    },
-    {
-      "no": 20,
       "id": "11560_B20",
-      "name": "신풍",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구",
+      "no": 20,
+      "name": "여의도성모병원",
+      "category": "의료/병원",
       "coords": [
-        126.908875,
-        37.500167
+        126.93498,
+        37.51743
       ],
-      "osm_ref": "node/6048953575"
+      "address": "서울특별시 영등포구 여의동로 일원",
+      "source_url": "https://www.openstreetmap.org/node/414684812",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "여의도성모병원",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 21,
       "id": "11560_B21",
-      "name": "양평",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구",
+      "no": 21,
+      "name": "전경련회관",
+      "category": "관광/마천루",
       "coords": [
-        126.886118,
-        37.525633
+        126.920591,
+        37.522411
       ],
-      "osm_ref": "node/6039313683"
+      "address": "서울특별시 영등포구 여의대로2길 일원",
+      "source_url": "https://www.openstreetmap.org/way/681805214",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "전경련회관 컨퍼런스센터",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 22,
       "id": "11560_B22",
-      "name": "여의나루",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구",
+      "no": 22,
+      "name": "신길동",
+      "category": "마을/주거",
       "coords": [
-        126.932529,
-        37.526853
+        126.912995,
+        37.505794
       ],
-      "osm_ref": "node/6039313663"
+      "address": "서울특별시 영등포구 신길로38나길 일원",
+      "source_url": "https://www.openstreetmap.org/relation/3881372",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "신길동",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 23,
       "id": "11560_B23",
-      "name": "여의도",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구",
+      "no": 23,
+      "name": "영등포구민체육센터",
+      "category": "체육/체육센터",
       "coords": [
-        126.924302,
-        37.521668
+        126.906258,
+        37.500549
       ],
-      "osm_ref": "node/6039313670"
+      "address": "서울특별시 영등포구 신풍로 일원",
+      "source_url": "https://www.openstreetmap.org/way/473351005",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "영등포구민체육센터",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 24,
       "id": "11560_B24",
-      "name": "영등포시장",
-      "category": "교통/역",
-      "address": "서울특별시 영등포구",
+      "no": 24,
+      "name": "문래근린공원",
+      "category": "공원/도시공원",
       "coords": [
-        126.905141,
-        37.522693
+        126.893957,
+        37.516884
       ],
-      "osm_ref": "node/6039313679"
+      "address": "서울특별시 영등포구 문래로20길 14",
+      "source_url": "https://www.openstreetmap.org/way/260251282",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "문래근린공원",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 25,
       "id": "11560_B25",
-      "name": "Centre Pompidou Hanwha",
-      "category": "역사/문화",
-      "address": "63-ro 50",
+      "no": 25,
+      "name": "앙카라공원",
+      "category": "공원/도시공원",
       "coords": [
-        126.939532,
-        37.519836
+        126.930455,
+        37.517622
       ],
-      "osm_ref": "node/13910990901"
-    },
-    {
-      "no": 26,
-      "id": "11560_B26",
-      "name": "SeMA벙커",
-      "category": "역사/문화",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.923637,
-        37.524854
-      ],
-      "osm_ref": "node/5160158546"
-    },
-    {
-      "no": 27,
-      "id": "11560_B27",
-      "name": "국회박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.918993,
-        37.532146
-      ],
-      "osm_ref": "way/682332395"
-    },
-    {
-      "no": 28,
-      "id": "11560_B28",
-      "name": "까치분식24시간",
-      "category": "역사/문화",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.900751,
-        37.534289
-      ],
-      "osm_ref": "node/4312912889"
-    },
-    {
-      "no": 29,
-      "id": "11560_B29",
-      "name": "독도체험관",
-      "category": "역사/문화",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.903036,
-        37.517395
-      ],
-      "osm_ref": "node/11014563967"
-    },
-    {
-      "no": 30,
-      "id": "11560_B30",
-      "name": "만천곤충박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 영등포구",
-      "coords": [
-        126.901395,
-        37.519115
-      ],
-      "osm_ref": "node/368734122"
+      "address": "서울특별시 영등포구 여의대방로 366",
+      "source_url": "https://www.openstreetmap.org/way/215902369",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "앙카라공원",
+      "osm_version": 13,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }
