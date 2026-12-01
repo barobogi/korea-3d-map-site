@@ -1045,6 +1045,162 @@
         126.9994,
         37.4271
       ]
+    },
+    {
+      "code": "41111",
+      "name": "수원시 장안구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 26,
+      "center": [
+        126.9702,
+        37.2997
+      ]
+    },
+    {
+      "code": "41113",
+      "name": "수원시 권선구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 58,
+      "center": [
+        127.0251,
+        37.2569
+      ]
+    },
+    {
+      "code": "41115",
+      "name": "수원시 팔달구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 21,
+      "center": [
+        127.0285,
+        37.2873
+      ]
+    },
+    {
+      "code": "41117",
+      "name": "수원시 영통구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 39,
+      "center": [
+        127.0496,
+        37.2725
+      ]
+    },
+    {
+      "code": "41131",
+      "name": "성남시 수정구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 46,
+      "center": [
+        127.1311,
+        37.4353
+      ]
+    },
+    {
+      "code": "41133",
+      "name": "성남시 중원구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 27,
+      "center": [
+        127.1608,
+        37.4443
+      ]
+    },
+    {
+      "code": "41135",
+      "name": "성남시 분당구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 67,
+      "center": [
+        127.1346,
+        37.4108
+      ]
+    },
+    {
+      "code": "41281",
+      "name": "고양시 덕양구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 145,
+      "center": [
+        126.8232,
+        37.6257
+      ]
+    },
+    {
+      "code": "41285",
+      "name": "고양시 일산동구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 60,
+      "center": [
+        126.786,
+        37.646
+      ]
+    },
+    {
+      "code": "41287",
+      "name": "고양시 일산서구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 33,
+      "center": [
+        126.7702,
+        37.687
+      ]
+    },
+    {
+      "code": "41461",
+      "name": "용인시 처인구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 195,
+      "center": [
+        127.1723,
+        37.3405
+      ]
+    },
+    {
+      "code": "41463",
+      "name": "용인시 기흥구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 79,
+      "center": [
+        127.111,
+        37.2788
+      ]
+    },
+    {
+      "code": "41465",
+      "name": "용인시 수지구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 40,
+      "center": [
+        127.1,
+        37.3242
+      ]
     }
   ]
 }
