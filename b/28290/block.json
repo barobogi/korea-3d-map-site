@@ -1,0 +1,312 @@
+{
+  "code": "28290",
+  "name": "검단구",
+  "center": [
+    126.6565,
+    37.6014
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "28290_B01",
+      "name": "검단사거리역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 검단구 검단로 일원",
+      "coords": [
+        126.656734,
+        37.601821
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738050"
+    },
+    {
+      "no": 2,
+      "id": "28290_B02",
+      "name": "검단오류역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 검단구 오류로13번안길 일원",
+      "coords": [
+        126.62793,
+        37.594986
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687706173"
+    },
+    {
+      "no": 3,
+      "id": "28290_B03",
+      "name": "검단호수공원역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 검단구 이음대로 일원",
+      "coords": [
+        126.688566,
+        37.60244
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12961370708"
+    },
+    {
+      "no": 4,
+      "id": "28290_B04",
+      "name": "신검단중앙역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 검단구 이음대로 일원",
+      "coords": [
+        126.698526,
+        37.602676
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12961370707"
+    },
+    {
+      "no": 5,
+      "id": "28290_B05",
+      "name": "독정역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 검단구 서곶로 일원",
+      "coords": [
+        126.675958,
+        37.584863
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738091"
+    },
+    {
+      "no": 6,
+      "id": "28290_B06",
+      "name": "마전역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 검단구 완정로 일원",
+      "coords": [
+        126.667247,
+        37.597566
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738066"
+    },
+    {
+      "no": 7,
+      "id": "28290_B07",
+      "name": "아라역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 검단구 이음대로 지하393",
+      "coords": [
+        126.713301,
+        37.592259
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12961370706"
+    },
+    {
+      "no": 8,
+      "id": "28290_B08",
+      "name": "완정역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 검단구 청마로7번길 일원",
+      "coords": [
+        126.672875,
+        37.592872
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738079"
+    },
+    {
+      "no": 9,
+      "id": "28290_B09",
+      "name": "왕길역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 검단구 검단로 일원",
+      "coords": [
+        126.642377,
+        37.595177
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687706211"
+    },
+    {
+      "no": 10,
+      "id": "28290_B10",
+      "name": "검단선사박물관",
+      "category": "문화/박물관",
+      "address": "인천광역시 검단구 고산후로121번길 일원",
+      "coords": [
+        126.69869,
+        37.594433
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368735447"
+    },
+    {
+      "no": 11,
+      "id": "28290_B11",
+      "name": "검단신도시",
+      "category": "도시/신도시",
+      "address": "인천광역시 검단구 이음대로 일원",
+      "coords": [
+        126.698303,
+        37.602506
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14376715822"
+    },
+    {
+      "no": 12,
+      "id": "28290_B12",
+      "name": "드림파크",
+      "category": "공원/생태공원",
+      "address": "인천광역시 검단구 백석동 일원",
+      "coords": [
+        126.654967,
+        37.576056
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1092669350"
+    },
+    {
+      "no": 13,
+      "id": "28290_B13",
+      "name": "수목원",
+      "category": "공원/수목원",
+      "address": "인천광역시 검단구 검단로 일원",
+      "coords": [
+        126.671161,
+        37.609503
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368866375"
+    },
+    {
+      "no": 14,
+      "id": "28290_B14",
+      "name": "가현산",
+      "category": "자연/산",
+      "address": "경기도 인천광역시 검단구 한남정맥 일원",
+      "coords": [
+        126.650717,
+        37.625861
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10125280529"
+    },
+    {
+      "no": 15,
+      "id": "28290_B15",
+      "name": "만수산",
+      "category": "자연/산",
+      "address": "인천광역시 검단구 서로1로 일원",
+      "coords": [
+        126.687468,
+        37.597539
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10125280544"
+    },
+    {
+      "no": 16,
+      "id": "28290_B16",
+      "name": "골막산",
+      "category": "자연/산",
+      "address": "인천광역시 검단구 드림로 일원",
+      "coords": [
+        126.665442,
+        37.582262
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10125280543"
+    },
+    {
+      "no": 17,
+      "id": "28290_B17",
+      "name": "세자봉",
+      "category": "자연/산",
+      "address": "인천광역시 검단구 한남정맥 일원",
+      "coords": [
+        126.65207,
+        37.61835
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10125280527"
+    },
+    {
+      "no": 18,
+      "id": "28290_B18",
+      "name": "용해산",
+      "category": "자연/산",
+      "address": "인천광역시 검단구 검단로 일원",
+      "coords": [
+        126.685319,
+        37.618147
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10125280546"
+    },
+    {
+      "no": 19,
+      "id": "28290_B19",
+      "name": "징미산",
+      "category": "자연/산",
+      "address": "인천광역시 검단구 이음대로 일원",
+      "coords": [
+        126.712952,
+        37.587775
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9314920738"
+    },
+    {
+      "no": 20,
+      "id": "28290_B20",
+      "name": "토당산",
+      "category": "자연/산",
+      "address": "인천광역시 검단구 검단동 일원",
+      "coords": [
+        126.665752,
+        37.60745
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10125280548"
+    },
+    {
+      "no": 21,
+      "id": "28290_B21",
+      "name": "할메산",
+      "category": "자연/산",
+      "address": "인천광역시 검단구 한남정맥 일원",
+      "coords": [
+        126.663369,
+        37.590844
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10125280541"
+    },
+    {
+      "no": 22,
+      "id": "28290_B22",
+      "name": "황룡사",
+      "category": "문화/사찰",
+      "address": "인천광역시 검단구 봉수대로 일원",
+      "coords": [
+        126.664108,
+        37.580639
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368860606"
+    },
+    {
+      "no": 23,
+      "id": "28290_B23",
+      "name": "경인아라교",
+      "category": "교량/하천",
+      "address": "인천광역시 검단구 수도권제2순환고속도로 일원",
+      "coords": [
+        126.62177,
+        37.566093
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1432329307"
+    },
+    {
+      "no": 24,
+      "id": "28290_B24",
+      "name": "당하근린공원",
+      "category": "공원/근린공원",
+      "address": "인천광역시 검단구 청마로148번길 일원",
+      "coords": [
+        126.67863,
+        37.591057
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/470610319"
+    },
+    {
+      "no": 25,
+      "id": "28290_B25",
+      "name": "나호공원",
+      "category": "공원/근린공원",
+      "address": "인천광역시 검단구 검단로114번길 일원",
+      "coords": [
+        126.616906,
+        37.594412
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/494576321"
+    }
+  ]
+}

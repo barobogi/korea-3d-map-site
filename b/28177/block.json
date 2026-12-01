@@ -1,0 +1,312 @@
+{
+  "code": "28177",
+  "name": "미추홀구",
+  "center": [
+    126.6808,
+    37.4624
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "28177_B01",
+      "name": "인천SSG랜더스필드",
+      "category": "체육/야구장",
+      "address": "인천광역시 미추홀구 매소홀로 일원",
+      "coords": [
+        126.693281,
+        37.436874
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/71498188"
+    },
+    {
+      "no": 2,
+      "id": "28177_B02",
+      "name": "인천문학경기장",
+      "category": "체육/주경기장",
+      "address": "인천광역시 미추홀구 제2경인고속도로 일원",
+      "coords": [
+        126.690751,
+        37.435064
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/71498193"
+    },
+    {
+      "no": 3,
+      "id": "28177_B03",
+      "name": "인천도호부청사",
+      "category": "역사/관아",
+      "address": "인천광역시 미추홀구 매소홀로 일원",
+      "coords": [
+        126.687803,
+        37.439069
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/430197222"
+    },
+    {
+      "no": 4,
+      "id": "28177_B04",
+      "name": "수봉공원",
+      "category": "공원/도시공원",
+      "address": "인천광역시 미추홀구 수봉로67번길 일원",
+      "coords": [
+        126.662912,
+        37.460855
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/469406398"
+    },
+    {
+      "no": 5,
+      "id": "28177_B05",
+      "name": "수봉산",
+      "category": "자연/산",
+      "address": "인천광역시 미추홀구 경인로252번안길 일원",
+      "coords": [
+        126.664892,
+        37.461494
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10252984884"
+    },
+    {
+      "no": 6,
+      "id": "28177_B06",
+      "name": "수봉도서관",
+      "category": "문화/도서관",
+      "address": "인천광역시 미추홀구 경인로252번안길 일원",
+      "coords": [
+        126.666854,
+        37.462681
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/946725045"
+    },
+    {
+      "no": 7,
+      "id": "28177_B07",
+      "name": "수봉놀이동산",
+      "category": "여가/놀이공원",
+      "address": "인천광역시 미추홀구 수봉로95번길 일원",
+      "coords": [
+        126.662597,
+        37.460214
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/469409899"
+    },
+    {
+      "no": 8,
+      "id": "28177_B08",
+      "name": "문학산",
+      "category": "자연/산",
+      "address": "인천광역시 미추홀구 소성로282번길 일원",
+      "coords": [
+        126.677086,
+        37.431538
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/3859800550"
+    },
+    {
+      "no": 9,
+      "id": "28177_B09",
+      "name": "승학산",
+      "category": "자연/산",
+      "address": "인천광역시 미추홀구 주승로 일원",
+      "coords": [
+        126.687635,
+        37.442606
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8713698175"
+    },
+    {
+      "no": 10,
+      "id": "28177_B10",
+      "name": "인하대학교",
+      "category": "교육/캠퍼스",
+      "address": "인천광역시 미추홀구 인하로 일원",
+      "coords": [
+        126.653427,
+        37.449411
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/472447787"
+    },
+    {
+      "no": 11,
+      "id": "28177_B11",
+      "name": "인하대학교박물관",
+      "category": "문화/박물관",
+      "address": "인천광역시 미추홀구 인하로 일원",
+      "coords": [
+        126.654524,
+        37.449539
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/13986125146"
+    },
+    {
+      "no": 12,
+      "id": "28177_B12",
+      "name": "송암미술관",
+      "category": "문화/미술관",
+      "address": "인천광역시 미추홀구 비류대로55번길 일원",
+      "coords": [
+        126.642228,
+        37.434364
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/757538114"
+    },
+    {
+      "no": 13,
+      "id": "28177_B13",
+      "name": "국제성서박물관",
+      "category": "문화/박물관",
+      "address": "인천광역시 미추홀구 경인로349번길 일원",
+      "coords": [
+        126.679084,
+        37.459531
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368734943"
+    },
+    {
+      "no": 14,
+      "id": "28177_B14",
+      "name": "인천어린이박물관",
+      "category": "문화/박물관",
+      "address": "인천광역시 미추홀구 제2경인고속도로 일원",
+      "coords": [
+        126.691514,
+        37.435869
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368735567"
+    },
+    {
+      "no": 15,
+      "id": "28177_B15",
+      "name": "인천터미널",
+      "category": "교통/버스터미널",
+      "address": "인천광역시 미추홀구 예술로 일원",
+      "coords": [
+        126.699716,
+        37.441946
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8390030410"
+    },
+    {
+      "no": 16,
+      "id": "28177_B16",
+      "name": "석바위시장",
+      "category": "상권/시장",
+      "address": "인천광역시 미추홀구 구월로 일원",
+      "coords": [
+        126.692211,
+        37.457681
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738266"
+    },
+    {
+      "no": 17,
+      "id": "28177_B17",
+      "name": "신기시장",
+      "category": "상권/시장",
+      "address": "인천광역시 미추홀구 신기길29번길 일원",
+      "coords": [
+        126.677201,
+        37.446883
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/481231917"
+    },
+    {
+      "no": 18,
+      "id": "28177_B18",
+      "name": "남부종합시장",
+      "category": "상권/시장",
+      "address": "인천광역시 미추홀구 인하로 일원",
+      "coords": [
+        126.67873,
+        37.447489
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/481231918"
+    },
+    {
+      "no": 19,
+      "id": "28177_B19",
+      "name": "주안동 문학동 고인돌",
+      "category": "역사/유적",
+      "address": "인천광역시 미추홀구 학익소로23번길 일원",
+      "coords": [
+        126.670491,
+        37.444948
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8700218335"
+    },
+    {
+      "no": 20,
+      "id": "28177_B20",
+      "name": "옹진군청",
+      "category": "공공/행정",
+      "address": "인천광역시 미추홀구 매소홀로 120",
+      "coords": [
+        126.63685,
+        37.446617
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/233962641"
+    },
+    {
+      "no": 21,
+      "id": "28177_B21",
+      "name": "주안역",
+      "category": "교통/철도역",
+      "address": "인천광역시 미추홀구 염창로 일원",
+      "coords": [
+        126.680449,
+        37.465035
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/315514116"
+    },
+    {
+      "no": 22,
+      "id": "28177_B22",
+      "name": "제물포역",
+      "category": "교통/철도역",
+      "address": "인천광역시 미추홀구 숙골로43번길 일원",
+      "coords": [
+        126.656872,
+        37.46685
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/315514115"
+    },
+    {
+      "no": 23,
+      "id": "28177_B23",
+      "name": "도화역",
+      "category": "교통/철도역",
+      "address": "인천광역시 미추홀구 숙골로38번길 일원",
+      "coords": [
+        126.668335,
+        37.466119
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/315764360"
+    },
+    {
+      "no": 24,
+      "id": "28177_B24",
+      "name": "숭의역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 미추홀구 아암대로 일원",
+      "coords": [
+        126.638235,
+        37.460793
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5910775264"
+    },
+    {
+      "no": 25,
+      "id": "28177_B25",
+      "name": "도화동",
+      "category": "마을/지명",
+      "address": "인천광역시 미추홀구 숙골로135번길 일원",
+      "coords": [
+        126.661718,
+        37.471349
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415154900"
+    }
+  ]
+}

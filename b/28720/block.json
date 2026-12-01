@@ -1,0 +1,312 @@
+{
+  "code": "28720",
+  "name": "옹진군",
+  "center": [
+    126.4858,
+    37.2763
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "28720_B01",
+      "name": "백령도",
+      "category": "자연/섬",
+      "address": "인천광역시 옹진군 백령면 일원",
+      "coords": [
+        124.678321,
+        37.949767
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/7140995"
+    },
+    {
+      "no": 2,
+      "id": "28720_B02",
+      "name": "대연평도",
+      "category": "자연/섬",
+      "address": "인천광역시 옹진군 연평면 연평중앙로 일원",
+      "coords": [
+        125.696725,
+        37.665288
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/13911748"
+    },
+    {
+      "no": 3,
+      "id": "28720_B03",
+      "name": "소청도",
+      "category": "자연/섬",
+      "address": "인천광역시 옹진군 대청면 일원",
+      "coords": [
+        124.749765,
+        37.768939
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/13399897"
+    },
+    {
+      "no": 4,
+      "id": "28720_B04",
+      "name": "선재도",
+      "category": "자연/섬",
+      "address": "인천광역시 옹진군 영흥면 선재로 71-1",
+      "coords": [
+        126.524168,
+        37.246161
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/11626290"
+    },
+    {
+      "no": 5,
+      "id": "28720_B05",
+      "name": "덕적면",
+      "category": "마을/지명",
+      "address": "인천광역시 옹진군 덕적면 덕적남로772번길 일원",
+      "coords": [
+        126.115504,
+        37.231771
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4780378982"
+    },
+    {
+      "no": 6,
+      "id": "28720_B06",
+      "name": "대청면사무소",
+      "category": "공공/행정",
+      "address": "인천광역시 옹진군 대청로19번길 59",
+      "coords": [
+        124.712277,
+        37.825342
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7876628220"
+    },
+    {
+      "no": 7,
+      "id": "28720_B07",
+      "name": "덕적면사무소",
+      "category": "공공/행정",
+      "address": "인천광역시 옹진군 덕적북로 130",
+      "coords": [
+        126.145039,
+        37.227837
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7876628219"
+    },
+    {
+      "no": 8,
+      "id": "28720_B08",
+      "name": "콩돌 해안",
+      "category": "자연/해안",
+      "address": "인천광역시 옹진군 백령면 백령로 일원",
+      "coords": [
+        124.702489,
+        37.930417
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/11273442169"
+    },
+    {
+      "no": 9,
+      "id": "28720_B09",
+      "name": "장경리해변",
+      "category": "자연/해변",
+      "address": "인천광역시 옹진군 영흥면 영흥서로 756",
+      "coords": [
+        126.450142,
+        37.273792
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/568437406"
+    },
+    {
+      "no": 10,
+      "id": "28720_B10",
+      "name": "장골해수욕장",
+      "category": "자연/해변",
+      "address": "인천광역시 옹진군 자월면 자월서로 일원",
+      "coords": [
+        126.313294,
+        37.249088
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1417736698"
+    },
+    {
+      "no": 11,
+      "id": "28720_B11",
+      "name": "한들해수욕장",
+      "category": "자연/해변",
+      "address": "인천광역시 옹진군 북도면 장봉로 일원",
+      "coords": [
+        126.347011,
+        37.528768
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368950914"
+    },
+    {
+      "no": 12,
+      "id": "28720_B12",
+      "name": "소청도등대",
+      "category": "관광/등대",
+      "address": "인천광역시 옹진군 대청면 대청남로 일원",
+      "coords": [
+        124.73,
+        37.76
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8909461288"
+    },
+    {
+      "no": 13,
+      "id": "28720_B13",
+      "name": "부도등대",
+      "category": "관광/등대",
+      "address": "인천광역시 옹진군 자월면 승봉로 일원",
+      "coords": [
+        126.347343,
+        37.149758
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1431500331"
+    },
+    {
+      "no": 14,
+      "id": "28720_B14",
+      "name": "목덕도등대",
+      "category": "관광/등대",
+      "address": "인천광역시 옹진군 덕적면 일원",
+      "coords": [
+        125.787037,
+        36.928501
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14020046018"
+    },
+    {
+      "no": 15,
+      "id": "28720_B15",
+      "name": "선미도등대",
+      "category": "관광/등대",
+      "address": "인천광역시 옹진군 덕적면 선미로 일원",
+      "coords": [
+        126.077444,
+        37.287389
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8909461290"
+    },
+    {
+      "no": 16,
+      "id": "28720_B16",
+      "name": "대연평도 여객터미널",
+      "category": "교통/여객터미널",
+      "address": "인천광역시 옹진군 연평면 연평로 일원",
+      "coords": [
+        125.712531,
+        37.655544
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1081173584"
+    },
+    {
+      "no": 17,
+      "id": "28720_B17",
+      "name": "문갑산",
+      "category": "자연/산",
+      "address": "인천광역시 옹진군 문갑리 일원",
+      "coords": [
+        126.09404,
+        37.17564
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10252867546"
+    },
+    {
+      "no": 18,
+      "id": "28720_B18",
+      "name": "국사봉",
+      "category": "자연/산",
+      "address": "인천광역시 옹진군 자월면 자월서로 일원",
+      "coords": [
+        126.315541,
+        37.256633
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5346726972"
+    },
+    {
+      "no": 19,
+      "id": "28720_B19",
+      "name": "덕물산",
+      "category": "자연/산",
+      "address": "인천광역시 옹진군 굴업리 일원",
+      "coords": [
+        125.99531,
+        37.19818
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10252867623"
+    },
+    {
+      "no": 20,
+      "id": "28720_B20",
+      "name": "삼각산",
+      "category": "자연/산",
+      "address": "인천광역시 옹진군 대청면 일원",
+      "coords": [
+        124.699708,
+        37.815474
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/601998434"
+    },
+    {
+      "no": 21,
+      "id": "28720_B21",
+      "name": "봉수대",
+      "category": "역사/유적",
+      "address": "인천광역시 옹진군 북도면 장봉로701번길 일원",
+      "coords": [
+        126.32418,
+        37.55055
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10252999066"
+    },
+    {
+      "no": 22,
+      "id": "28720_B22",
+      "name": "배미꾸미조각공원",
+      "category": "공원/조각공원",
+      "address": "인천광역시 옹진군 북도면 모도로140번길 일원",
+      "coords": [
+        126.406466,
+        37.528783
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1185467216"
+    },
+    {
+      "no": 23,
+      "id": "28720_B23",
+      "name": "보산미술관",
+      "category": "문화/미술관",
+      "address": "인천광역시 옹진군 영흥면 영흥로326번길 154-36",
+      "coords": [
+        126.478436,
+        37.261444
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1418585657"
+    },
+    {
+      "no": 24,
+      "id": "28720_B24",
+      "name": "망향전망대",
+      "category": "관광/전망",
+      "address": "인천광역시 옹진군 연평면 연평로344번길 일원",
+      "coords": [
+        125.715242,
+        37.679814
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9906034733"
+    },
+    {
+      "no": 25,
+      "id": "28720_B25",
+      "name": "가막머리낙조대",
+      "category": "관광/전망",
+      "address": "인천광역시 옹진군 북도면 장봉로701번길 일원",
+      "coords": [
+        126.308874,
+        37.559759
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9471086865"
+    }
+  ]
+}

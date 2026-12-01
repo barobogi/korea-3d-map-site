@@ -1,0 +1,312 @@
+{
+  "code": "28275",
+  "name": "서해구",
+  "center": [
+    126.6747,
+    37.5414
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "28275_B01",
+      "name": "인천아시아드주경기장",
+      "category": "체육/주경기장",
+      "address": "인천광역시 서해구 봉수대로 806",
+      "coords": [
+        126.666617,
+        37.548006
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/8810136"
+    },
+    {
+      "no": 2,
+      "id": "28275_B02",
+      "name": "아시아드경기장역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 서해구 서곶로 일원",
+      "coords": [
+        126.6771,
+        37.551588
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738136"
+    },
+    {
+      "no": 3,
+      "id": "28275_B03",
+      "name": "연희크리켓경기장",
+      "category": "체육/경기장",
+      "address": "인천광역시 서해구 국제대로 일원",
+      "coords": [
+        126.668486,
+        37.540044
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/547097711"
+    },
+    {
+      "no": 4,
+      "id": "28275_B04",
+      "name": "영종대교",
+      "category": "교량/해협",
+      "address": "인천광역시 서해구 영종구 인천국제공항고속도로 일원",
+      "coords": [
+        126.58383,
+        37.544506
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/868237100"
+    },
+    {
+      "no": 5,
+      "id": "28275_B05",
+      "name": "청라하늘대교",
+      "category": "교량/해협",
+      "address": "인천광역시 서해구 청라하늘대로 일원",
+      "coords": [
+        126.591258,
+        37.51145
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1432448203"
+    },
+    {
+      "no": 6,
+      "id": "28275_B06",
+      "name": "청라국제도시역",
+      "category": "교통/철도역",
+      "address": "인천광역시 서해구 청라국제도시역 일원",
+      "coords": [
+        126.625414,
+        37.555174
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/289176177"
+    },
+    {
+      "no": 7,
+      "id": "28275_B07",
+      "name": "청라국제도시",
+      "category": "도시/국제도시",
+      "address": "인천광역시 서해구 청라국제도시 일원",
+      "coords": [
+        126.642526,
+        37.532969
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/13655649343"
+    },
+    {
+      "no": 8,
+      "id": "28275_B08",
+      "name": "녹청자박물관",
+      "category": "문화/박물관",
+      "address": "인천광역시 서해구 도요지로 54",
+      "coords": [
+        126.6563,
+        37.558037
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1259687165"
+    },
+    {
+      "no": 9,
+      "id": "28275_B09",
+      "name": "영종대교기념관",
+      "category": "문화/기념관",
+      "address": "인천광역시 서해구 인천국제공항고속도로 일원",
+      "coords": [
+        126.607105,
+        37.553947
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368635658"
+    },
+    {
+      "no": 10,
+      "id": "28275_B10",
+      "name": "물새습지관찰원",
+      "category": "자연/습지",
+      "address": "인천광역시 서해구 크리스탈로 일원",
+      "coords": [
+        126.635503,
+        37.54069
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4851179641"
+    },
+    {
+      "no": 11,
+      "id": "28275_B11",
+      "name": "정서진 광장",
+      "category": "관광/전망",
+      "address": "인천광역시 서해구 정서진남로 일원",
+      "coords": [
+        126.605589,
+        37.557339
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/456919342"
+    },
+    {
+      "no": 12,
+      "id": "28275_B12",
+      "name": "아라타워",
+      "category": "관광/랜드마크",
+      "address": "인천광역시 서해구 정서진1로 일원",
+      "coords": [
+        126.606886,
+        37.558323
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/456919343"
+    },
+    {
+      "no": 13,
+      "id": "28275_B13",
+      "name": "아라뱃길 공원",
+      "category": "공원/수변공원",
+      "address": "인천광역시 서해구 아라 자전거길 일원",
+      "coords": [
+        126.677476,
+        37.570439
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/776180115"
+    },
+    {
+      "no": 14,
+      "id": "28275_B14",
+      "name": "서구 문화회관",
+      "category": "문화/문화회관",
+      "address": "인천광역시 서해구 서달로 일원",
+      "coords": [
+        126.679779,
+        37.515649
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/688300911"
+    },
+    {
+      "no": 15,
+      "id": "28275_B15",
+      "name": "검암도서관",
+      "category": "문화/도서관",
+      "address": "인천광역시 서해구 검암로20번길 20",
+      "coords": [
+        126.683061,
+        37.566071
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/902148649"
+    },
+    {
+      "no": 16,
+      "id": "28275_B16",
+      "name": "신석도서관",
+      "category": "문화/도서관",
+      "address": "인천광역시 서해구 신석로51번길 일원",
+      "coords": [
+        126.668098,
+        37.511703
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4866388834"
+    },
+    {
+      "no": 17,
+      "id": "28275_B17",
+      "name": "가좌시장",
+      "category": "상권/시장",
+      "address": "인천광역시 서해구 원적로96번길 일원",
+      "coords": [
+        126.683654,
+        37.494174
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/471492031"
+    },
+    {
+      "no": 18,
+      "id": "28275_B18",
+      "name": "거북시장",
+      "category": "상권/시장",
+      "address": "인천광역시 서해구 석남로109번길 일원",
+      "coords": [
+        126.67369,
+        37.503153
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/494726347"
+    },
+    {
+      "no": 19,
+      "id": "28275_B19",
+      "name": "서해구청역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 서해구 서곶로 일원",
+      "coords": [
+        126.676816,
+        37.543978
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738138"
+    },
+    {
+      "no": 20,
+      "id": "28275_B20",
+      "name": "가정중앙시장역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 서해구 가남로 일원",
+      "coords": [
+        126.67679,
+        37.517498
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738164"
+    },
+    {
+      "no": 21,
+      "id": "28275_B21",
+      "name": "검바위역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 서해구 서곶로 일원",
+      "coords": [
+        126.67751,
+        37.561248
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738126"
+    },
+    {
+      "no": 22,
+      "id": "28275_B22",
+      "name": "가재울역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 서해구 열우물로 일원",
+      "coords": [
+        126.683979,
+        37.48395
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738218"
+    },
+    {
+      "no": 23,
+      "id": "28275_B23",
+      "name": "인천가좌역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 서해구 인천대로 일원",
+      "coords": [
+        126.675239,
+        37.490459
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738197"
+    },
+    {
+      "no": 24,
+      "id": "28275_B24",
+      "name": "석남역",
+      "category": "교통/도시철도",
+      "address": "인천광역시 서해구 인천대로 일원",
+      "coords": [
+        126.676213,
+        37.507283
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8298678455"
+    },
+    {
+      "no": 25,
+      "id": "28275_B25",
+      "name": "철마산",
+      "category": "자연/산",
+      "address": "인천광역시 서해구 봉오대로267번길 일원",
+      "coords": [
+        126.682412,
+        37.532036
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4715879916"
+    }
+  ]
+}

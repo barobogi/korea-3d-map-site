@@ -1,0 +1,312 @@
+{
+  "code": "28237",
+  "name": "부평구",
+  "center": [
+    126.7232,
+    37.4937
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "28237_B01",
+      "name": "부평역",
+      "category": "교통/철도역",
+      "address": "인천광역시 부평구 부평역 북광장 일원",
+      "coords": [
+        126.724559,
+        37.489454
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355172821"
+    },
+    {
+      "no": 2,
+      "id": "28237_B02",
+      "name": "부평구청역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 부평구 길주로 일원",
+      "coords": [
+        126.721104,
+        37.507465
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/6122528127"
+    },
+    {
+      "no": 3,
+      "id": "28237_B03",
+      "name": "부평시장역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 부평구 부평대로 일원",
+      "coords": [
+        126.722289,
+        37.498368
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8390080117"
+    },
+    {
+      "no": 4,
+      "id": "28237_B04",
+      "name": "부평삼거리역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 부평구 경인로 일원",
+      "coords": [
+        126.710357,
+        37.477909
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8390030414"
+    },
+    {
+      "no": 5,
+      "id": "28237_B05",
+      "name": "굴포천역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 부평구 길주로 일원",
+      "coords": [
+        126.731337,
+        37.507023
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/6050654946"
+    },
+    {
+      "no": 6,
+      "id": "28237_B06",
+      "name": "갈산역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 부평구 부평대로 일원",
+      "coords": [
+        126.721518,
+        37.516813
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8390080120"
+    },
+    {
+      "no": 7,
+      "id": "28237_B07",
+      "name": "동수역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 부평구 경인로 일원",
+      "coords": [
+        126.718542,
+        37.485422
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8390030415"
+    },
+    {
+      "no": 8,
+      "id": "28237_B08",
+      "name": "동암역",
+      "category": "교통/철도역",
+      "address": "인천광역시 부평구 백범로 442번길 일원",
+      "coords": [
+        126.702872,
+        37.471048
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/315514112"
+    },
+    {
+      "no": 9,
+      "id": "28237_B09",
+      "name": "백운역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 부평구 마장로55번길 일원",
+      "coords": [
+        126.707111,
+        37.483123
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355172837"
+    },
+    {
+      "no": 10,
+      "id": "28237_B10",
+      "name": "부개역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 부평구 수변로 22",
+      "coords": [
+        126.740606,
+        37.488491
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/3233869354"
+    },
+    {
+      "no": 11,
+      "id": "28237_B11",
+      "name": "산곡역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 부평구 길주로 379",
+      "coords": [
+        126.703693,
+        37.508697
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/6185441876"
+    },
+    {
+      "no": 12,
+      "id": "28237_B12",
+      "name": "삼산월드체육관",
+      "category": "체육/체육관",
+      "address": "인천광역시 부평구 충선로 일원",
+      "coords": [
+        126.737618,
+        37.507605
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/330610002"
+    },
+    {
+      "no": 13,
+      "id": "28237_B13",
+      "name": "원적산",
+      "category": "자연/산",
+      "address": "인천광역시 부평구 길주로 일원",
+      "coords": [
+        126.688464,
+        37.508874
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4715879917"
+    },
+    {
+      "no": 14,
+      "id": "28237_B14",
+      "name": "장수산",
+      "category": "자연/산",
+      "address": "인천광역시 부평구 세월천로 일원",
+      "coords": [
+        126.695611,
+        37.518035
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10125280550"
+    },
+    {
+      "no": 15,
+      "id": "28237_B15",
+      "name": "철마산",
+      "category": "자연/산",
+      "address": "인천광역시 부평구 원적로 일원",
+      "coords": [
+        126.692228,
+        37.50163
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4715879919"
+    },
+    {
+      "no": 16,
+      "id": "28237_B16",
+      "name": "부평공원",
+      "category": "공원/도시공원",
+      "address": "인천광역시 부평구 부평공원로 일원",
+      "coords": [
+        126.713588,
+        37.488455
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/317148750"
+    },
+    {
+      "no": 17,
+      "id": "28237_B17",
+      "name": "부평역사박물관",
+      "category": "문화/박물관",
+      "address": "인천광역시 부평구 굴포로 일원",
+      "coords": [
+        126.737813,
+        37.512168
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/468244481"
+    },
+    {
+      "no": 18,
+      "id": "28237_B18",
+      "name": "부평자유시장",
+      "category": "상권/시장",
+      "address": "인천광역시 부평구 대정로 일원",
+      "coords": [
+        126.725687,
+        37.494745
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/457712016"
+    },
+    {
+      "no": 19,
+      "id": "28237_B19",
+      "name": "캠프마켓 공원",
+      "category": "공원/역사공원",
+      "address": "인천광역시 부평구 안남로 일원",
+      "coords": [
+        126.712059,
+        37.491779
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1555031329"
+    },
+    {
+      "no": 20,
+      "id": "28237_B20",
+      "name": "한국SGI부평문화회관",
+      "category": "문화/문화회관",
+      "address": "경기도 인천광역시 부평구 수변로10번길 일원",
+      "coords": [
+        126.741979,
+        37.486681
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368874375"
+    },
+    {
+      "no": 21,
+      "id": "28237_B21",
+      "name": "시계탑",
+      "category": "관광/랜드마크",
+      "address": "인천광역시 부평구 충선로 일원",
+      "coords": [
+        126.736625,
+        37.505058
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4655686679"
+    },
+    {
+      "no": 22,
+      "id": "28237_B22",
+      "name": "신나는어린이도서관",
+      "category": "문화/도서관",
+      "address": "인천광역시 부평구 영성중로 일원",
+      "coords": [
+        126.745425,
+        37.520708
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368655750"
+    },
+    {
+      "no": 23,
+      "id": "28237_B23",
+      "name": "삼산건강공원",
+      "category": "공원/근린공원",
+      "address": "인천광역시 부평구 평천로 일원",
+      "coords": [
+        126.749503,
+        37.517378
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/9721896"
+    },
+    {
+      "no": 24,
+      "id": "28237_B24",
+      "name": "부평동",
+      "category": "마을/지명",
+      "address": "인천광역시 부평구 부평동 일원",
+      "coords": [
+        126.723817,
+        37.490698
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415154910"
+    },
+    {
+      "no": 25,
+      "id": "28237_B25",
+      "name": "한국폴리텍대학 인천캠퍼스",
+      "category": "교육/캠퍼스",
+      "address": "인천광역시 부평구 무네미로448번길 56",
+      "coords": [
+        126.754575,
+        37.478748
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/826963714"
+    }
+  ]
+}

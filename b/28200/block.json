@@ -1,0 +1,312 @@
+{
+  "code": "28200",
+  "name": "남동구",
+  "center": [
+    126.7045,
+    37.4492
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "28200_B01",
+      "name": "인천대공원",
+      "category": "공원/도시공원",
+      "address": "인천광역시 남동구 관모산 등산로 일원",
+      "coords": [
+        126.759565,
+        37.455693
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/12367548"
+    },
+    {
+      "no": 2,
+      "id": "28200_B02",
+      "name": "인천수목원",
+      "category": "공원/수목원",
+      "address": "인천광역시 남동구 무네미로 일원",
+      "coords": [
+        126.753514,
+        37.461731
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4631048213"
+    },
+    {
+      "no": 3,
+      "id": "28200_B03",
+      "name": "소래습지생태공원",
+      "category": "공원/생태공원",
+      "address": "인천광역시 남동구 논현1동 일원",
+      "coords": [
+        126.747702,
+        37.412009
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/237691098"
+    },
+    {
+      "no": 4,
+      "id": "28200_B04",
+      "name": "소래포구역",
+      "category": "교통/철도역",
+      "address": "인천광역시 남동구 소래역로 51",
+      "coords": [
+        126.733525,
+        37.400917
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5907965052"
+    },
+    {
+      "no": 5,
+      "id": "28200_B05",
+      "name": "소래역사관",
+      "category": "문화/전시관",
+      "address": "인천광역시 남동구 아암대로 1605",
+      "coords": [
+        126.737469,
+        37.39814
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10788312567"
+    },
+    {
+      "no": 6,
+      "id": "28200_B06",
+      "name": "인천광역시청",
+      "category": "공공/행정",
+      "address": "인천광역시 남동구 정각로 29",
+      "coords": [
+        126.705241,
+        37.456122
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/238024537"
+    },
+    {
+      "no": 7,
+      "id": "28200_B07",
+      "name": "인천종합문화예술회관",
+      "category": "문화/공연장",
+      "address": "인천광역시 남동구 문화로 일원",
+      "coords": [
+        126.70004,
+        37.447627
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/624179183"
+    },
+    {
+      "no": 8,
+      "id": "28200_B08",
+      "name": "중앙공원 1지구",
+      "category": "공원/도시공원",
+      "address": "인천광역시 남동구 예술로 일원",
+      "coords": [
+        126.701981,
+        37.465571
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/281753264"
+    },
+    {
+      "no": 9,
+      "id": "28200_B09",
+      "name": "중앙공원 3지구",
+      "category": "공원/도시공원",
+      "address": "인천광역시 남동구 간석동 일원",
+      "coords": [
+        126.7015,
+        37.458542
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1545008056"
+    },
+    {
+      "no": 10,
+      "id": "28200_B10",
+      "name": "인천시청역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 남동구 예술로 일원",
+      "coords": [
+        126.702085,
+        37.457291
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5809225533"
+    },
+    {
+      "no": 11,
+      "id": "28200_B11",
+      "name": "남동구청역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 남동구 인주대로 일원",
+      "coords": [
+        126.736812,
+        37.448165
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738323"
+    },
+    {
+      "no": 12,
+      "id": "28200_B12",
+      "name": "모래내시장역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 남동구 구월로 일원",
+      "coords": [
+        126.71948,
+        37.455858
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738286"
+    },
+    {
+      "no": 13,
+      "id": "28200_B13",
+      "name": "인천논현역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 남동구 청능대로 567",
+      "coords": [
+        126.722565,
+        37.400687
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5907965015"
+    },
+    {
+      "no": 14,
+      "id": "28200_B14",
+      "name": "만수역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 남동구 구월로 일원",
+      "coords": [
+        126.731859,
+        37.454968
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9687738321"
+    },
+    {
+      "no": 15,
+      "id": "28200_B15",
+      "name": "운연역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 남동구 매소홀로 일원",
+      "coords": [
+        126.759632,
+        37.439656
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5426080900"
+    },
+    {
+      "no": 16,
+      "id": "28200_B16",
+      "name": "간석오거리역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 남동구 백범로 일원",
+      "coords": [
+        126.707949,
+        37.467155
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8390030413"
+    },
+    {
+      "no": 17,
+      "id": "28200_B17",
+      "name": "호구포역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 남동구 호구포로 205",
+      "coords": [
+        126.708639,
+        37.40169
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5907964998"
+    },
+    {
+      "no": 18,
+      "id": "28200_B18",
+      "name": "남동인더스파크역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 남동구 은청로 17",
+      "coords": [
+        126.695234,
+        37.407752
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5907964902"
+    },
+    {
+      "no": 19,
+      "id": "28200_B19",
+      "name": "남동타워",
+      "category": "관광/랜드마크",
+      "address": "인천광역시 남동구 청능대로484번길 일원",
+      "coords": [
+        126.71523,
+        37.398129
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/903998368"
+    },
+    {
+      "no": 20,
+      "id": "28200_B20",
+      "name": "미추홀도서관",
+      "category": "문화/도서관",
+      "address": "인천광역시 남동구 인주대로776번길 일원",
+      "coords": [
+        126.724884,
+        37.447075
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/528922481"
+    },
+    {
+      "no": 21,
+      "id": "28200_B21",
+      "name": "남촌농산물도매시장",
+      "category": "상권/도매시장",
+      "address": "인천광역시 남동구 호구포로 일원",
+      "coords": [
+        126.719464,
+        37.42398
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/640177769"
+    },
+    {
+      "no": 22,
+      "id": "28200_B22",
+      "name": "오봉산",
+      "category": "자연/산",
+      "address": "인천광역시 남동구 은봉로375번길 일원",
+      "coords": [
+        126.729449,
+        37.410437
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7149134916"
+    },
+    {
+      "no": 23,
+      "id": "28200_B23",
+      "name": "거마산",
+      "category": "자연/산",
+      "address": "인천광역시 남동구 9공수옆 거마산 등산로 일원",
+      "coords": [
+        126.765873,
+        37.466397
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7972724231"
+    },
+    {
+      "no": 24,
+      "id": "28200_B24",
+      "name": "관모산",
+      "category": "자연/산",
+      "address": "인천광역시 남동구 관모산 등산로 일원",
+      "coords": [
+        126.762552,
+        37.455512
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7972716248"
+    },
+    {
+      "no": 25,
+      "id": "28200_B25",
+      "name": "캘라그라피 벽화길",
+      "category": "상권/벽화거리",
+      "address": "인천광역시 남동구 수현로 일원",
+      "coords": [
+        126.75023,
+        37.463444
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4639676627"
+    }
+  ]
+}

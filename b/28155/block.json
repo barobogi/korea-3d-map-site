@@ -1,0 +1,312 @@
+{
+  "code": "28155",
+  "name": "영종구",
+  "center": [
+    126.5355,
+    37.4926
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "28155_B01",
+      "name": "인천공항1터미널",
+      "category": "교통/공항터미널",
+      "address": "인천광역시 영종구 공항대로 271",
+      "coords": [
+        126.452781,
+        37.447159
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5919544816"
+    },
+    {
+      "no": 2,
+      "id": "28155_B02",
+      "name": "인천공항2터미널",
+      "category": "교통/공항터미널",
+      "address": "인천광역시 영종구 공항로 272",
+      "coords": [
+        126.433475,
+        37.468942
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5919544839"
+    },
+    {
+      "no": 3,
+      "id": "28155_B03",
+      "name": "공항화물청사역",
+      "category": "교통/철도역",
+      "address": "인천광역시 영종구 공항동로135번길 86",
+      "coords": [
+        126.477495,
+        37.45903
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5919544813"
+    },
+    {
+      "no": 4,
+      "id": "28155_B04",
+      "name": "영종도",
+      "category": "자연/섬",
+      "address": "인천광역시 영종구 공항동로 일원",
+      "coords": [
+        126.469094,
+        37.477505
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/12596203"
+    },
+    {
+      "no": 5,
+      "id": "28155_B05",
+      "name": "백운산",
+      "category": "자연/산",
+      "address": "인천광역시 영종구 숲쟁이로 일원",
+      "coords": [
+        126.516333,
+        37.49369
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/2874920846"
+    },
+    {
+      "no": 6,
+      "id": "28155_B06",
+      "name": "국사봉",
+      "category": "자연/산",
+      "address": "인천광역시 영종구 호룡곡산 등산로 일원",
+      "coords": [
+        126.417553,
+        37.392178
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7972716210"
+    },
+    {
+      "no": 7,
+      "id": "28155_B07",
+      "name": "영종도서관",
+      "category": "문화/도서관",
+      "address": "인천광역시 영종구 영종대로 85",
+      "coords": [
+        126.488579,
+        37.495683
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/799194528"
+    },
+    {
+      "no": 8,
+      "id": "28155_B08",
+      "name": "용궁사",
+      "category": "문화/사찰",
+      "address": "인천광역시 영종구 운남로 199-1",
+      "coords": [
+        126.527951,
+        37.497448
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1570342668"
+    },
+    {
+      "no": 9,
+      "id": "28155_B09",
+      "name": "팔미도",
+      "category": "자연/섬",
+      "address": "인천광역시 영종구 용유동 일원",
+      "coords": [
+        126.512155,
+        37.358707
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/894091336"
+    },
+    {
+      "no": 10,
+      "id": "28155_B10",
+      "name": "팔미도등대",
+      "category": "관광/등대",
+      "address": "인천광역시 영종구 용유동 일원",
+      "coords": [
+        126.510568,
+        37.358452
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7861414423"
+    },
+    {
+      "no": 11,
+      "id": "28155_B11",
+      "name": "팔미도 해수욕장",
+      "category": "자연/해변",
+      "address": "인천광역시 영종구 용유동 일원",
+      "coords": [
+        126.513584,
+        37.359892
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/842692076"
+    },
+    {
+      "no": 12,
+      "id": "28155_B12",
+      "name": "대무의도",
+      "category": "자연/섬",
+      "address": "인천광역시 영종구 호룡곡산 등산로 일원",
+      "coords": [
+        126.418924,
+        37.388822
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/11579594"
+    },
+    {
+      "no": 13,
+      "id": "28155_B13",
+      "name": "국립무의도자연휴양림",
+      "category": "공원/휴양림",
+      "address": "인천광역시 영종구 하나개로 일원",
+      "coords": [
+        126.410038,
+        37.389425
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1298702512"
+    },
+    {
+      "no": 14,
+      "id": "28155_B14",
+      "name": "신도평화대교",
+      "category": "교량/해협",
+      "address": "인천광역시 영종구 평화대로 일원",
+      "coords": [
+        126.471592,
+        37.506179
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1460109461"
+    },
+    {
+      "no": 15,
+      "id": "28155_B15",
+      "name": "을왕리해수욕장",
+      "category": "자연/해변",
+      "address": "인천광역시 영종구 을왕로 일원",
+      "coords": [
+        126.371368,
+        37.446878
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/279346996"
+    },
+    {
+      "no": 16,
+      "id": "28155_B16",
+      "name": "왕산해수욕장",
+      "category": "자연/해변",
+      "address": "인천광역시 영종구 용유서로423번길 일원",
+      "coords": [
+        126.367839,
+        37.455389
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/279346997"
+    },
+    {
+      "no": 17,
+      "id": "28155_B17",
+      "name": "하나개해변",
+      "category": "자연/해변",
+      "address": "인천광역시 영종구 하나개로 144",
+      "coords": [
+        126.408893,
+        37.385842
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/568437403"
+    },
+    {
+      "no": 18,
+      "id": "28155_B18",
+      "name": "마시안해변",
+      "category": "자연/해변",
+      "address": "인천광역시 영종구 마시란로 일원",
+      "coords": [
+        126.418185,
+        37.427102
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/243684552"
+    },
+    {
+      "no": 19,
+      "id": "28155_B19",
+      "name": "용유해변",
+      "category": "자연/해변",
+      "address": "인천광역시 영종구 마시란로 일원",
+      "coords": [
+        126.399693,
+        37.442604
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/448066381"
+    },
+    {
+      "no": 20,
+      "id": "28155_B20",
+      "name": "실미도해변",
+      "category": "자연/해변",
+      "address": "인천광역시 영종구 큰무리로 일원",
+      "coords": [
+        126.402624,
+        37.403472
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/568437401"
+    },
+    {
+      "no": 21,
+      "id": "28155_B21",
+      "name": "왕산마리나",
+      "category": "수변/마리나",
+      "address": "인천광역시 영종구 왕산마리나길 일원",
+      "coords": [
+        126.359042,
+        37.456717
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/504538787"
+    },
+    {
+      "no": 22,
+      "id": "28155_B22",
+      "name": "파라다이스시티",
+      "category": "여가/복합리조트",
+      "address": "인천광역시 영종구 공항로424번길 일원",
+      "coords": [
+        126.459919,
+        37.437097
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9167586138"
+    },
+    {
+      "no": 23,
+      "id": "28155_B23",
+      "name": "인스파이어 아레나",
+      "category": "문화/공연장",
+      "address": "인천광역시 영종구 공항문화로 일원",
+      "coords": [
+        126.390802,
+        37.466689
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1264113252"
+    },
+    {
+      "no": 24,
+      "id": "28155_B24",
+      "name": "인천대교 기념관",
+      "category": "문화/기념관",
+      "address": "인천광역시 영종구 인천대교고속도로 3",
+      "coords": [
+        126.515023,
+        37.469312
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/553065059"
+    },
+    {
+      "no": 25,
+      "id": "28155_B25",
+      "name": "인천국제공항 오성산 전망대",
+      "category": "관광/전망",
+      "address": "인천광역시 영종구 공항서로 279",
+      "coords": [
+        126.424326,
+        37.448844
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/445981825"
+    }
+  ]
+}

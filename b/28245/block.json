@@ -1,0 +1,312 @@
+{
+  "code": "28245",
+  "name": "계양구",
+  "center": [
+    126.7426,
+    37.5466
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "28245_B01",
+      "name": "계양산 (주봉 394.9m)",
+      "category": "산/자연",
+      "address": "인천광역시 계양구 계양산 일원",
+      "coords": [
+        126.714593,
+        37.553143
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/2351356729"
+    },
+    {
+      "no": 2,
+      "id": "28245_B02",
+      "name": "계양산성박물관",
+      "category": "문화/박물관",
+      "address": "인천광역시 계양구 계양산로 일원",
+      "coords": [
+        126.727038,
+        37.548029
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14263783234"
+    },
+    {
+      "no": 3,
+      "id": "28245_B03",
+      "name": "인천어린이과학관",
+      "category": "문화/과학관",
+      "address": "인천광역시 계양구 방축로 일원",
+      "coords": [
+        126.739561,
+        37.551743
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/224903246"
+    },
+    {
+      "no": 4,
+      "id": "28245_B04",
+      "name": "황어장터 3.1만세운동기념관",
+      "category": "역사/기념관",
+      "address": "인천광역시 계양구 황어로126번길 일원",
+      "coords": [
+        126.735286,
+        37.578943
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/229757367"
+    },
+    {
+      "no": 5,
+      "id": "28245_B05",
+      "name": "영신군 이이 묘",
+      "category": "문화유산/묘역",
+      "address": "인천광역시 계양구 봉오대로651번길 일원",
+      "coords": [
+        126.720497,
+        37.534211
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12149774149"
+    },
+    {
+      "no": 6,
+      "id": "28245_B06",
+      "name": "계양문화회관",
+      "category": "문화/공연장",
+      "address": "인천광역시 계양구 계양산로35번길 일원",
+      "coords": [
+        126.717876,
+        37.546171
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/228046944"
+    },
+    {
+      "no": 7,
+      "id": "28245_B07",
+      "name": "계양꽃마루",
+      "category": "공원/꽃밭",
+      "address": "인천광역시 계양구 계양꽃마루 순환산책로 일원",
+      "coords": [
+        126.748175,
+        37.535517
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/226419167"
+    },
+    {
+      "no": 8,
+      "id": "28245_B08",
+      "name": "두리생태공원",
+      "category": "공원/생태",
+      "address": "인천광역시 계양구 아라계양로 일원",
+      "coords": [
+        126.753205,
+        37.572309
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/228951570"
+    },
+    {
+      "no": 9,
+      "id": "28245_B09",
+      "name": "서운체육공원",
+      "category": "체육/공원",
+      "address": "인천광역시 계양구 살라리로2번길 일원",
+      "coords": [
+        126.745149,
+        37.53211
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/224899181"
+    },
+    {
+      "no": 10,
+      "id": "28245_B10",
+      "name": "오조산공원",
+      "category": "공원/근린",
+      "address": "인천광역시 계양구 계양문화로 일원",
+      "coords": [
+        126.738099,
+        37.540602
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/95178772"
+    },
+    {
+      "no": 11,
+      "id": "28245_B11",
+      "name": "임학공원",
+      "category": "공원/산림욕",
+      "address": "인천광역시 계양구 병방시장로 일원",
+      "coords": [
+        126.732643,
+        37.548512
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/228712502"
+    },
+    {
+      "no": 12,
+      "id": "28245_B12",
+      "name": "도두리공원",
+      "category": "공원/근린",
+      "address": "인천광역시 계양구 봉오대로 일원",
+      "coords": [
+        126.738677,
+        37.531173
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/226311674"
+    },
+    {
+      "no": 13,
+      "id": "28245_B13",
+      "name": "계양도서관",
+      "category": "문화/도서관",
+      "address": "인천광역시 계양구 계양산로134번길 일원",
+      "coords": [
+        126.730187,
+        37.545985
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/225142004"
+    },
+    {
+      "no": 14,
+      "id": "28245_B14",
+      "name": "작전도서관",
+      "category": "문화/도서관",
+      "address": "인천광역시 계양구 오조산로21번길 일원",
+      "coords": [
+        126.737751,
+        37.533004
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/227913183"
+    },
+    {
+      "no": 15,
+      "id": "28245_B15",
+      "name": "경인교육대학교 인천캠퍼스",
+      "category": "교육/캠퍼스",
+      "address": "인천광역시 계양구 계산로 62",
+      "coords": [
+        126.717042,
+        37.537293
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/227365995"
+    },
+    {
+      "no": 16,
+      "id": "28245_B16",
+      "name": "계양구청",
+      "category": "공공/행정",
+      "address": "인천광역시 계양구 계산새로 88",
+      "coords": [
+        126.737787,
+        37.537464
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/224146843"
+    },
+    {
+      "no": 17,
+      "id": "28245_B17",
+      "name": "계양구청소년수련관",
+      "category": "교육/청소년",
+      "address": "인천광역시 계양구 장제로 937",
+      "coords": [
+        126.742054,
+        37.550096
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/225592264"
+    },
+    {
+      "no": 18,
+      "id": "28245_B18",
+      "name": "계양체육관",
+      "category": "체육/체육관",
+      "address": "인천광역시 계양구 봉오대로 855",
+      "coords": [
+        126.7495,
+        37.532314
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/310627589"
+    },
+    {
+      "no": 19,
+      "id": "28245_B19",
+      "name": "계양아시아드양궁장",
+      "category": "체육/양궁장",
+      "address": "인천광역시 계양구 봉오대로 855",
+      "coords": [
+        126.748037,
+        37.533875
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/310627515"
+    },
+    {
+      "no": 20,
+      "id": "28245_B20",
+      "name": "계양역 (인천1호선·공항철도 환승)",
+      "category": "교통/환승역",
+      "address": "인천광역시 계양구 다남로 24",
+      "coords": [
+        126.735858,
+        37.571501
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/3152004117"
+    },
+    {
+      "no": 21,
+      "id": "28245_B21",
+      "name": "계산역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 계양구 경명대로 일원",
+      "coords": [
+        126.727857,
+        37.543336
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8390080123"
+    },
+    {
+      "no": 22,
+      "id": "28245_B22",
+      "name": "작전역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 계양구 계양대로 일원",
+      "coords": [
+        126.722531,
+        37.530313
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8390080121"
+    },
+    {
+      "no": 23,
+      "id": "28245_B23",
+      "name": "임학역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 계양구 장제로 일원",
+      "coords": [
+        126.738771,
+        37.545128
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/227895543"
+    },
+    {
+      "no": 24,
+      "id": "28245_B24",
+      "name": "박촌역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 계양구 장제로 일원",
+      "coords": [
+        126.744892,
+        37.553657
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/224626521"
+    },
+    {
+      "no": 25,
+      "id": "28245_B25",
+      "name": "계양경찰서",
+      "category": "공공/치안",
+      "address": "인천광역시 계양구 계산새로 일원",
+      "coords": [
+        126.7354,
+        37.537618
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/226316860"
+    }
+  ]
+}

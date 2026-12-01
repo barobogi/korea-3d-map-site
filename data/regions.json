@@ -304,12 +304,13 @@
       "code": "28185",
       "name": "연수구",
       "province": "인천광역시",
-      "status": "soon",
+      "status": "open",
       "blocks": 25,
       "center": [
-        126.654,
-        37.385
-      ]
+        126.6505,
+        37.4249
+      ],
+      "tiles": 53
     },
     {
       "code": "26350",
@@ -333,6 +334,126 @@
       "center": [
         126.5312,
         33.4996
+      ]
+    },
+    {
+      "code": "28125",
+      "name": "제물포구",
+      "province": "인천광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 24,
+      "center": [
+        126.6156,
+        37.4826
+      ]
+    },
+    {
+      "code": "28155",
+      "name": "영종구",
+      "province": "인천광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 88,
+      "center": [
+        126.5355,
+        37.4926
+      ]
+    },
+    {
+      "code": "28177",
+      "name": "미추홀구",
+      "province": "인천광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 30,
+      "center": [
+        126.6808,
+        37.4624
+      ]
+    },
+    {
+      "code": "28200",
+      "name": "남동구",
+      "province": "인천광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 64,
+      "center": [
+        126.7045,
+        37.4492
+      ]
+    },
+    {
+      "code": "28237",
+      "name": "부평구",
+      "province": "인천광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 32,
+      "center": [
+        126.7232,
+        37.4937
+      ]
+    },
+    {
+      "code": "28245",
+      "name": "계양구",
+      "province": "인천광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 35,
+      "center": [
+        126.7426,
+        37.5466
+      ]
+    },
+    {
+      "code": "28275",
+      "name": "서해구",
+      "province": "인천광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 61,
+      "center": [
+        126.6747,
+        37.5414
+      ]
+    },
+    {
+      "code": "28290",
+      "name": "검단구",
+      "province": "인천광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 42,
+      "center": [
+        126.6565,
+        37.6014
+      ]
+    },
+    {
+      "code": "28710",
+      "name": "강화군",
+      "province": "인천광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 112,
+      "center": [
+        126.4788,
+        37.7507
+      ]
+    },
+    {
+      "code": "28720",
+      "name": "옹진군",
+      "province": "인천광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 136,
+      "center": [
+        126.4858,
+        37.2763
       ]
     }
   ]

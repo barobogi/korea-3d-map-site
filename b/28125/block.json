@@ -1,0 +1,312 @@
+{
+  "code": "28125",
+  "name": "제물포구",
+  "center": [
+    126.6156,
+    37.4826
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "28125_B01",
+      "name": "짜장면박물관",
+      "category": "문화/박물관",
+      "address": "인천광역시 제물포구 차이나타운로 일원",
+      "coords": [
+        126.618184,
+        37.474843
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4294389896"
+    },
+    {
+      "no": 2,
+      "id": "28125_B02",
+      "name": "월미도",
+      "category": "자연/섬",
+      "address": "인천광역시 제물포구 월미로189번길 일원",
+      "coords": [
+        126.602828,
+        37.47297
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7403763386"
+    },
+    {
+      "no": 3,
+      "id": "28125_B03",
+      "name": "수도국산 달동네박물관",
+      "category": "문화/박물관",
+      "address": "인천광역시 제물포구 송현터널 일원",
+      "coords": [
+        126.639151,
+        37.47783
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/511076420"
+    },
+    {
+      "no": 4,
+      "id": "28125_B04",
+      "name": "자유공원",
+      "category": "공원/역사공원",
+      "address": "인천광역시 제물포구 자유공원로 일원",
+      "coords": [
+        126.622399,
+        37.475792
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/231020902"
+    },
+    {
+      "no": 5,
+      "id": "28125_B05",
+      "name": "동인천역",
+      "category": "교통/철도역",
+      "address": "인천광역시 제물포구 동인천역 북광장 일원",
+      "coords": [
+        126.63236,
+        37.475442
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/16534746"
+    },
+    {
+      "no": 6,
+      "id": "28125_B06",
+      "name": "인천축구전용경기장",
+      "category": "체육/경기장",
+      "address": "인천광역시 제물포구 샛골로 일원",
+      "coords": [
+        126.643083,
+        37.466112
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/664125132"
+    },
+    {
+      "no": 7,
+      "id": "28125_B07",
+      "name": "도원역",
+      "category": "교통/철도역",
+      "address": "인천광역시 제물포구 석정로91번길 일원",
+      "coords": [
+        126.642422,
+        37.468799
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/315514111"
+    },
+    {
+      "no": 8,
+      "id": "28125_B08",
+      "name": "신포역",
+      "category": "교통/지하철역",
+      "address": "인천광역시 제물포구 인중로 일원",
+      "coords": [
+        126.624817,
+        37.468264
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5910775265"
+    },
+    {
+      "no": 9,
+      "id": "28125_B09",
+      "name": "인천역",
+      "category": "교통/철도역",
+      "address": "인천광역시 제물포구 제물량로 일원",
+      "coords": [
+        126.616887,
+        37.476682
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5902085992"
+    },
+    {
+      "no": 10,
+      "id": "28125_B10",
+      "name": "한국이민사박물관",
+      "category": "문화/박물관",
+      "address": "인천광역시 제물포구 월미로 일원",
+      "coords": [
+        126.600249,
+        37.470195
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5197206426"
+    },
+    {
+      "no": 11,
+      "id": "28125_B11",
+      "name": "갑문 관제타워",
+      "category": "관광/전망",
+      "address": "인천광역시 제물포구 월미로 일원",
+      "coords": [
+        126.602139,
+        37.465644
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1305364566"
+    },
+    {
+      "no": 12,
+      "id": "28125_B12",
+      "name": "월미산",
+      "category": "자연/산",
+      "address": "인천광역시 제물포구 월미로189번길 일원",
+      "coords": [
+        126.602548,
+        37.4725
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/3127315330"
+    },
+    {
+      "no": 13,
+      "id": "28125_B13",
+      "name": "월미산공원",
+      "category": "공원/도시공원",
+      "address": "인천광역시 제물포구 월미로189번길 일원",
+      "coords": [
+        126.602111,
+        37.473033
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/231020891"
+    },
+    {
+      "no": 14,
+      "id": "28125_B14",
+      "name": "인천개항장근대건축전시관",
+      "category": "문화/전시관",
+      "address": "인천광역시 제물포구 제물량로218번길 일원",
+      "coords": [
+        126.62115,
+        37.472972
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/469382620"
+    },
+    {
+      "no": 15,
+      "id": "28125_B15",
+      "name": "인천세관역사관",
+      "category": "문화/전시관",
+      "address": "인천광역시 제물포구 인중로 191-9",
+      "coords": [
+        126.62404,
+        37.46821
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1023609608"
+    },
+    {
+      "no": 16,
+      "id": "28125_B16",
+      "name": "제물포구락부",
+      "category": "문화/근대건축",
+      "address": "인천광역시 제물포구 자유공원남로 일원",
+      "coords": [
+        126.622552,
+        37.474635
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1541064695"
+    },
+    {
+      "no": 17,
+      "id": "28125_B17",
+      "name": "한중문화관",
+      "category": "문화/전시관",
+      "address": "인천광역시 제물포구 제물량로 일원",
+      "coords": [
+        126.618655,
+        37.473518
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7834587685"
+    },
+    {
+      "no": 18,
+      "id": "28125_B18",
+      "name": "맥아더장군동상",
+      "category": "역사/기념물",
+      "address": "인천광역시 제물포구 자유공원로 일원",
+      "coords": [
+        126.62346,
+        37.474779
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/928023057"
+    },
+    {
+      "no": 19,
+      "id": "28125_B19",
+      "name": "월미전망대",
+      "category": "관광/전망",
+      "address": "인천광역시 제물포구 월미로 일원",
+      "coords": [
+        126.605318,
+        37.469603
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1258512698"
+    },
+    {
+      "no": 20,
+      "id": "28125_B20",
+      "name": "인천차이나타운",
+      "category": "상권/문화거리",
+      "address": "인천광역시 제물포구 차이나타운로 일원",
+      "coords": [
+        126.619268,
+        37.477466
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5634901321"
+    },
+    {
+      "no": 21,
+      "id": "28125_B21",
+      "name": "인천항 연안여객터미널",
+      "category": "교통/여객터미널",
+      "address": "인천광역시 제물포구 연안부두로 일원",
+      "coords": [
+        126.598624,
+        37.454011
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/233901115"
+    },
+    {
+      "no": 22,
+      "id": "28125_B22",
+      "name": "홍예문",
+      "category": "역사/근대건축",
+      "address": "인천광역시 제물포구 송학로 일원",
+      "coords": [
+        126.626239,
+        37.474758
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4934824124"
+    },
+    {
+      "no": 23,
+      "id": "28125_B23",
+      "name": "월미도 등대",
+      "category": "관광/등대",
+      "address": "인천광역시 제물포구 월미도 등대길 일원",
+      "coords": [
+        126.594889,
+        37.468917
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/3127568990"
+    },
+    {
+      "no": 24,
+      "id": "28125_B24",
+      "name": "애관극장",
+      "category": "문화/극장",
+      "address": "인천광역시 제물포구 개항로 일원",
+      "coords": [
+        126.629709,
+        37.472397
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/469317410"
+    },
+    {
+      "no": 25,
+      "id": "28125_B25",
+      "name": "신포동",
+      "category": "마을/지명",
+      "address": "인천광역시 제물포구 우현로45번길 일원",
+      "coords": [
+        126.6267,
+        37.47117
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415154877"
+    }
+  ]
+}
