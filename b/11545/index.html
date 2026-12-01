@@ -3,211 +3,1108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b111e">
-<title>서울특별시 금천구 3D 공간 지도 · 대한민국 3D 지도</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#cde3f5">
+<title>서울특별시 금천구 3D 지도 · 대한민국 3D 지도</title>
 <style>
-  :root {
-    --bg: #0b111e;
-    --panel: #111a2e;
-    --line: #24324f;
-    --fg: #f1f5f9;
-    --sub: #94a3b8;
-    --sky: #38bdf8;
-    --accent: #0284c7;
+  html, body { margin:0; height:100%; overflow:hidden; background:#d9e9f5; color:#1e293b; font-family:'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif; }
+  canvas { display:block; width:100vw; height:100vh; touch-action:none; -webkit-user-select:none; user-select:none; }
+
+  /* 상단 헤더 바 (밝은 REF 스타일) */
+  #header-bar {
+    position:absolute; top:0; left:0; right:0; height:56px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.82) 78%, rgba(255,255,255,0) 100%);
+    display:flex; align-items:center; justify-content:space-between; padding:0 16px; z-index:20;
+    pointer-events:none;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  .brand-title { font-size:15px; font-weight:bold; color:#0f172a; letter-spacing:0.5px; pointer-events:auto; display:flex; align-items:center; gap:8px; }
+  .brand-badge { background:#e0f2fe; color:#0369a1; font-size:11px; padding:3px 9px; border-radius:12px; border:1px solid #7dd3fc; font-weight:700; }
+  .header-links { pointer-events:auto; display:flex; gap:8px; align-items:center; }
+  .nav-btn {
+    min-width:44px; min-height:44px; box-sizing:border-box;
+    background:rgba(255,255,255,0.92); color:#1e293b; border:1px solid rgba(15,23,42,0.16);
+    padding:8px 12px; border-radius:8px; font-size:12px; text-decoration:none; transition:all 0.2s; font-weight:600;
+    display:inline-flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(15,23,42,0.08);
   }
-  header {
-    padding: 20px 24px;
-    border-bottom: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 800px;
-    width: 100%;
-    margin: 0 auto;
+  .nav-btn:hover, .nav-btn:active { background:#0284c7; color:#fff; border-color:#0284c7; }
+
+  /* A28/REQ107 404 폴백 배너 */
+  #fallback-banner {
+    position:absolute; top:62px; left:50%; transform:translateX(-50%); z-index:30;
+    background:rgba(255,255,255,0.94); border:1px solid rgba(2,132,199,0.35); border-radius:10px;
+    padding:8px 14px; font-size:12px; color:#1e293b; display:none; align-items:center; gap:10px;
+    box-shadow:0 4px 16px rgba(15,23,42,0.12); backdrop-filter:blur(8px);
   }
-  .logo {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--sky);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  #fallback-banner button {
+    background:#0284c7; color:#fff; border:none; padding:4px 10px; border-radius:6px; font-size:11px; font-weight:bold; cursor:pointer; min-height:30px;
   }
-  .back-btn {
-    font-size: 0.85rem;
-    color: var(--sub);
-    text-decoration: none;
-    padding: 8px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    transition: all 0.2s;
+
+  /* REQ106 온보딩 안내 */
+  #onboarding-guide {
+    position:absolute; top:110px; left:50%; transform:translateX(-50%); z-index:35;
+    background:rgba(2,132,199,0.92); color:#fff; font-size:12px; font-weight:600;
+    padding:8px 16px; border-radius:20px; box-shadow:0 4px 14px rgba(15,23,42,0.18);
+    pointer-events:none; transition:opacity 0.4s ease;
   }
-  .back-btn:hover {
-    color: var(--fg);
-    border-color: var(--sky);
+
+  /* 좌측/모바일 사이드바 (밝은 REF 스타일) */
+  #sidebar {
+    position:fixed; top:66px; left:0; bottom:36px; width:290px; box-sizing:border-box;
+    background:rgba(255,255,255,0.93); backdrop-filter:blur(16px);
+    border:1px solid rgba(15,23,42,0.12); border-radius:0 16px 16px 0;
+    display:flex; flex-direction:column; z-index:50; overflow:hidden;
+    box-shadow:0 10px 28px rgba(15,23,42,0.14);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  main {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 32px 16px;
+  #sidebar.collapsed { transform: translateX(-100%); }
+  #collapse-btn {
+    position:fixed; left:290px; top:120px; width:28px; height:80px; z-index:55;
+    background:rgba(2,132,199,0.94); color:#fff; border:1px solid rgba(2,132,199,0.8);
+    border-radius:0 10px 10px 0; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    writing-mode:vertical-lr; font-size:11px; font-weight:bold; box-shadow:2px 0 10px rgba(15,23,42,0.15);
+    transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    max-width: 520px;
-    width: 100%;
-    padding: 40px 28px;
-    text-align: center;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  body.ui-collapsed #collapse-btn { left:0; }
+
+  .sidebar-header {
+    padding:14px 16px; background:rgba(241,245,249,0.9); border-bottom:1px solid rgba(15,23,42,0.08);
+    display:flex; justify-content:space-between; align-items:center;
   }
-  .badge {
-    display: inline-block;
-    padding: 6px 14px;
-    border-radius: 9999px;
-    background: rgba(56, 189, 248, 0.12);
-    color: var(--sky);
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-    border: 1px solid rgba(56, 189, 248, 0.3);
+  .sidebar-title { font-size:14px; font-weight:bold; color:#0f172a; display:flex; align-items:center; gap:6px; }
+  .sidebar-count { font-size:11px; background:#0284c7; color:#fff; padding:2px 8px; border-radius:10px; font-weight:bold; }
+  
+  .search-box { padding:10px 12px; border-bottom:1px solid rgba(15,23,42,0.08); }
+  .search-box input {
+    width:100%; box-sizing:border-box; background:#f8fafc; border:1px solid rgba(15,23,42,0.16);
+    border-radius:8px; padding:8px 10px; color:#0f172a; font-size:12px; outline:none; min-height:40px;
   }
-  h1 {
-    font-size: 1.6rem;
-    font-weight: 800;
-    margin-bottom: 12px;
-    line-height: 1.3;
+  .search-box input:focus { border-color:#0284c7; background:#ffffff; }
+
+  .block-list { flex:1; overflow-y:auto; padding:10px; display:flex; flex-direction:column; gap:6px; }
+  .block-list::-webkit-scrollbar { width:5px; }
+  .block-list::-webkit-scrollbar-thumb { background:rgba(100,116,139,0.35); border-radius:3px; }
+
+  .block-item {
+    padding:10px 12px; background:#f8fafc; border:1px solid rgba(15,23,42,0.08);
+    border-radius:9px; cursor:pointer; transition:all 0.18s; display:flex; flex-direction:column; gap:4px;
+    min-height:44px; box-sizing:border-box;
   }
-  p.desc {
-    color: var(--sub);
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 28px;
+  .block-item:hover, .block-item:active { background:#e0f2fe; border-color:#0284c7; transform:translateY(-1px); }
+  .block-item.active { background:#dbeafe; border-color:#0284c7; box-shadow:0 2px 8px rgba(2,132,199,0.15); }
+  
+  .block-item-top { display:flex; align-items:center; gap:7px; }
+  .block-no { font-size:11px; font-weight:bold; color:#0369a1; background:#e0f2fe; padding:2px 6px; border-radius:4px; min-width:20px; text-align:center; }
+  .block-name { font-size:13px; font-weight:bold; color:#0f172a; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .block-meta { display:flex; align-items:center; gap:6px; font-size:11px; color:#475569; }
+  .block-cat { background:#e2e8f0; padding:1px 5px; border-radius:4px; color:#334155; }
+  .block-addr { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:140px; }
+
+  /* 우측 컨트롤 (44x44px 터치 타겟 준수) */
+  #controls {
+    position:absolute; bottom:40px; right:16px; z-index:25;
+    display:flex; flex-direction:column; gap:8px;
   }
-  .status-box {
-    background: #0b111e;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 28px;
-    text-align: left;
-    font-size: 0.85rem;
+  .ctrl-btn {
+    min-width:44px; min-height:44px; box-sizing:border-box;
+    background:rgba(255,255,255,0.94); color:#0f172a; border:1px solid rgba(15,23,42,0.16);
+    border-radius:10px; padding:10px 14px; font-size:12px; font-weight:bold; cursor:pointer;
+    box-shadow:0 4px 12px rgba(15,23,42,0.14); transition:all 0.2s; display:flex; align-items:center; justify-content:center; gap:6px;
   }
-  .status-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 6px 0;
-    border-bottom: 1px dashed rgba(255,255,255,0.08);
+  .ctrl-btn:hover, .ctrl-btn:active { background:#0284c7; color:#fff; border-color:#0284c7; }
+
+  /* 상세 모달 */
+  #block-detail {
+    position:fixed; bottom:42px; left:305px; z-index:45; max-width:400px;
+    background:rgba(255,255,255,0.96); backdrop-filter:blur(14px);
+    border:1px solid rgba(2,132,199,0.35); border-radius:14px;
+    padding:14px 16px; box-shadow:0 12px 30px rgba(15,23,42,0.18);
+    display:none; flex-direction:column; gap:6px;
   }
-  .status-row:last-child {
-    border-bottom: none;
+  body.ui-collapsed #block-detail { left:16px; right:16px; max-width:none; }
+  .detail-title { font-size:15px; font-weight:bold; color:#0369a1; display:flex; justify-content:space-between; align-items:center; }
+  .detail-close { cursor:pointer; color:#64748b; font-size:16px; padding:6px 10px; min-width:32px; min-height:32px; display:flex; align-items:center; justify-content:center; }
+  .detail-close:hover { color:#0f172a; }
+  .detail-cat { font-size:11px; color:#b45309; font-weight:600; }
+  .detail-body { font-size:12px; color:#334155; line-height:1.5; }
+
+  /* REQ109 A안 출처 표기 상시 바 (밝은 REF 스타일) */
+  #attribution-bar {
+    position:fixed; bottom:0; left:0; right:0; height:28px; z-index:15;
+    background:rgba(255,255,255,0.88); backdrop-filter:blur(6px);
+    border-top:1px solid rgba(15,23,42,0.1);
+    display:flex; align-items:center; justify-content:center; padding:0 12px;
+    font-size:11px; color:#475569; pointer-events:auto;
+    padding-bottom:env(safe-area-inset-bottom, 0);
   }
-  .status-label {
-    color: var(--sub);
+  #attribution-bar a { color:#0284c7; text-decoration:none; margin-left:4px; font-weight:600; }
+  #attribution-bar a:hover { text-decoration:underline; }
+
+  @media (max-width: 768px) {
+    #sidebar {
+      transform: translateX(-100%);
+      width: 280px;
+      transition: transform 0.25s ease-out;
+    }
+    #sidebar.show-mobile {
+      transform: translateX(0);
+    }
+    #collapse-btn {
+      left: 12px !important;
+      top: 56px !important;
+    }
+    #block-detail {
+      left: 12px !important;
+      right: 12px !important;
+      bottom: 38px !important;
+      max-width: none !important;
+      width: calc(100% - 24px) !important;
+      box-sizing: border-box !important;
+    }
+    .detail-title {
+      white-space: nowrap !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #controls { right: 10px; bottom: 36px; }
+    #header-bar { padding: 0 8px; }
+    .brand-title { font-size: 13px !important; white-space: nowrap !important; }
+    .brand-badge { font-size: 10px !important; padding: 2px 5px !important; }
+    .header-links .nav-btn { font-size: 11.5px !important; padding: 4px 6px !important; white-space: nowrap !important; }
+    #attribution-bar { font-size: 9.5px !important; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #attribution-bar span, #attribution-bar { max-width: 100%; }
   }
-  .status-val {
-    font-weight: 600;
-    color: var(--fg);
-  }
-  .btn-group {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .primary-btn {
-    display: block;
-    background: var(--sky);
-    color: #0b111e;
-    font-weight: 700;
-    padding: 14px 20px;
-    border-radius: 12px;
-    text-decoration: none;
-    font-size: 0.95rem;
-    transition: opacity 0.2s;
-  }
-  .primary-btn:hover {
-    opacity: 0.9;
-  }
-  .secondary-btn {
-    display: block;
-    background: transparent;
-    color: var(--sub);
-    font-weight: 600;
-    padding: 12px 20px;
-    border-radius: 12px;
-    text-decoration: none;
-    font-size: 0.9rem;
-    border: 1px solid var(--line);
-    transition: all 0.2s;
-  }
-  .secondary-btn:hover {
-    color: var(--fg);
-    border-color: var(--sky);
-  }
-  footer {
-    padding: 16px;
-    text-align: center;
-    font-size: 0.75rem;
-    color: var(--sub);
-    border-top: 1px solid var(--line);
-  }
-  footer a {
-    color: var(--sky);
-    text-decoration: none;
+
+  /* REQ102 가로 모드(landscape) 대응: 3D 캔버스 뷰포트 80% 이상 확보 */
+  @media (orientation: landscape) and (max-height: 500px) {
+    #header-bar { height:42px; padding:0 12px; }
+    #sidebar { width:220px; top:42px; bottom:28px; }
+    #collapse-btn { left:220px; top:48px; height:34px; }
+    #block-detail { left:auto; right:12px; bottom:32px; max-width:260px; }
+    #controls { right:8px; bottom:32px; }
+    #onboarding-guide { top:46px; font-size:11px; padding:4px 10px; }
+    #fallback-banner { top:46px; font-size:11px; padding:4px 8px; }
   }
 </style>
+<script src="../../vendor/three.min.js"></script>
 </head>
 <body>
-<header>
-  <a href="../../" class="logo">🗺️ 대한민국 3D 지도</a>
-  <a href="../../" class="back-btn">← 포털 홈으로</a>
-</header>
-<main>
-  <div class="card">
-    <div class="badge">12월 6일 순차 오픈 예정</div>
-    <h1>서울특별시 금천구</h1>
-    <p class="desc">금천구의 3D 공간 데이터(도로망, 지형 및 건축물 모델)를 정밀 구축 중입니다. 검증 완료 후 곧 공개됩니다.</p>
-    
-    <div class="status-box">
-      <div class="status-row">
-        <span class="status-label">지역 코드</span>
-        <span class="status-val">11545</span>
-      </div>
-      <div class="status-row">
-        <span class="status-label">현재 상태</span>
-        <span class="status-val" style="color:#fbbf24;">데이터 구축 및 검증 중</span>
-      </div>
-      <div class="status-row">
-        <span class="status-label">공개 예정일</span>
-        <span class="status-val">2026년 12월 6일</span>
-      </div>
-    </div>
 
-    <div class="btn-group">
-      <a href="../11110/" class="primary-btn">열린 동네(종로구 3D 지도) 둘러보기 →</a>
-      <a href="../11215/" class="secondary-btn">열린 동네(광진구 3D 지도) 둘러보기 →</a>
-      <a href="../../" class="secondary-btn">전국 지도 포털로 돌아가기</a>
-    </div>
+<header id="header-bar">
+  <div class="brand-title">
+    <span>🗺️ 금천구 3D 지도</span>
+    <span class="brand-badge">서울특별시 금천구</span>
   </div>
-</main>
-<footer>
-  <a href="../../ATTRIBUTION.md">출처·라이선스</a> · 
-  <a href="https://github.com/barobogi/korea-3d-map-site/issues/new?template=error_report.yml">오류 신고</a> · 
-  데이터: OSM · 국토교통부 공공데이터
+  <div class="header-links">
+    <a href="../../index.html" class="nav-btn" title="전체 구 목록">구 목록</a>
+    <button class="nav-btn" onclick="toggleReportMsg()" style="background:rgba(255,255,255,0.92);border:1px solid rgba(15,23,42,0.16);color:#1e293b;padding:8px 12px;font-size:12px;font-family:inherit;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center">오류 제보</button>
+  </div>
+</header>
+
+<div id="fallback-banner">
+  <span>⚡ 3D 타일 스트리밍 준비 중 · 명소 탐색 모드로 작동 중입니다.</span>
+  <button id="btnRetry" onclick="retryTileLoad()">다시 시도</button>
+</div>
+
+<div id="onboarding-guide">
+  👆 화면을 드래그하여 금천구 3D 도시를 자유롭게 회전하세요
+</div>
+
+<button id="collapse-btn" onclick="toggleSidebar()" aria-label="목록 열고 닫기">목록</button>
+
+<aside id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title"><span>📍 금천구 주요 명소</span></div>
+    <span class="sidebar-count" id="blockCount">30</span>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="명소 검색 (예: 가산디지털단지, 바르게 살자 표지석)..." oninput="filterBlocks()" />
+  </div>
+  <div class="block-list" id="blockList"></div>
+</aside>
+
+<div id="controls">
+  <button class="ctrl-btn" onclick="resetView()" title="기본 시점으로 복귀" aria-label="기본 시점으로 복귀">⟲ 복귀</button>
+  <button class="ctrl-btn" id="btnOrbit" onclick="toggleOrbit()" title="360도 자동 회전 토글" aria-label="360도 자동 회전 켜기 및 끄기">↺ 회전</button>
+</div>
+
+<div id="block-detail" role="region" aria-label="명소 상세 정보 패널">
+  <div class="detail-title">
+    <span id="dtName">명소 이름</span>
+    <span class="detail-close" onclick="closeDetail()" role="button" tabindex="0" aria-label="상세 정보 창 닫기">&times;</span>
+  </div>
+  <div class="detail-cat" id="dtCat">분류</div>
+  <div class="detail-body">
+    <div id="dtAddr">주소</div>
+    <div id="dtCoords">좌표</div>
+  </div>
+</div>
+
+<footer id="attribution-bar">
+  건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
+<div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
 </footer>
+
+<script>
+const CENTER_LON = 126.8925;
+const CENTER_LAT = 37.4798;
+
+const BLOCKS = [
+  {
+    "no": 1,
+    "name": "가산디지털단지",
+    "cat": "교통/역",
+    "coords": [
+      126.882617,
+      37.481595
+    ],
+    "addr": "서울특별시 금천구 벚꽃로 309"
+  },
+  {
+    "no": 2,
+    "name": "바르게 살자 표지석",
+    "cat": "역사/문화",
+    "coords": [
+      126.914622,
+      37.450023
+    ],
+    "addr": "서울특별시 금천구"
+  },
+  {
+    "no": 3,
+    "name": "금천구청",
+    "cat": "교통/역",
+    "coords": [
+      126.8939,
+      37.455813
+    ],
+    "addr": "서울특별시 금천구"
+  },
+  {
+    "no": 4,
+    "name": "독산",
+    "cat": "교통/역",
+    "coords": [
+      126.889484,
+      37.466074
+    ],
+    "addr": "서울특별시 금천구"
+  },
+  {
+    "no": 5,
+    "name": "넷마블게임박물관",
+    "cat": "역사/문화",
+    "coords": [
+      126.89512,
+      37.480107
+    ],
+    "addr": "서울특별시 구로구 디지털로 26길 38"
+  },
+  {
+    "no": 6,
+    "name": "금나래아트홀",
+    "cat": "역사/문화",
+    "coords": [
+      126.896064,
+      37.456613
+    ],
+    "addr": "서울특별시 금천구 시흥대로73길 70"
+  },
+  {
+    "no": 7,
+    "name": "PostBoxGasan",
+    "cat": "역사/문화",
+    "coords": [
+      126.888544,
+      37.472008
+    ],
+    "addr": "서울특별시 금천구"
+  },
+  {
+    "no": 8,
+    "name": "김영실 기념비",
+    "cat": "역사/문화",
+    "coords": [
+      126.898901,
+      37.449964
+    ],
+    "addr": "서울특별시 금천구"
+  },
+  {
+    "no": 9,
+    "name": "순흥안씨양도공파묘군",
+    "cat": "역사/문화",
+    "coords": [
+      126.909277,
+      37.458336
+    ],
+    "addr": "서울특별시 금천구"
+  },
+  {
+    "no": 10,
+    "name": "작은동물원",
+    "cat": "명소/관광",
+    "coords": [
+      126.908022,
+      37.450856
+    ],
+    "addr": "서울특별시 금천구"
+  },
+  {
+    "no": 11,
+    "name": "가리봉비디오",
+    "cat": "역사/문화",
+    "coords": [
+      126.890569,
+      37.480195
+    ],
+    "addr": "서울특별시 디지털로 221"
+  },
+  {
+    "no": 12,
+    "name": "구민문화체육센터극장",
+    "cat": "역사/문화",
+    "coords": [
+      126.907337,
+      37.47007
+    ],
+    "addr": "서울특별시 독산로54길 188"
+  },
+  {
+    "no": 13,
+    "name": "금천문화원",
+    "cat": "역사/문화",
+    "coords": [
+      126.904455,
+      37.446444
+    ],
+    "addr": "서울특별시 금천구 시흥대로38길 61"
+  },
+  {
+    "no": 14,
+    "name": "금천문화회관 공연장",
+    "cat": "역사/문화",
+    "coords": [
+      126.904438,
+      37.446409
+    ],
+    "addr": "서울특별시 시흥대로38길 61"
+  },
+  {
+    "no": 15,
+    "name": "금천뮤지컬센터",
+    "cat": "역사/문화",
+    "coords": [
+      126.894382,
+      37.468508
+    ],
+    "addr": "서울특별시 시흥대로115길 48"
+  },
+  {
+    "no": 16,
+    "name": "레미어린이극장",
+    "cat": "역사/문화",
+    "coords": [
+      126.895674,
+      37.47062
+    ],
+    "addr": "서울특별시 두산로 71"
+  },
+  {
+    "no": 17,
+    "name": "문화공간 아이원",
+    "cat": "역사/문화",
+    "coords": [
+      126.902358,
+      37.448778
+    ],
+    "addr": "서울특별시 시흥대로 167"
+  },
+  {
+    "no": 18,
+    "name": "문화정원 아트홀",
+    "cat": "역사/문화",
+    "coords": [
+      126.895927,
+      37.471857
+    ],
+    "addr": "서울특별시 가산로 61"
+  },
+  {
+    "no": 19,
+    "name": "서서울미술관",
+    "cat": "역사/문화",
+    "coords": [
+      126.895462,
+      37.457778
+    ],
+    "addr": "서울특별시 금천구"
+  },
+  {
+    "no": 20,
+    "name": "수상한창고",
+    "cat": "역사/문화",
+    "coords": [
+      126.908716,
+      37.450666
+    ],
+    "addr": "서울특별시 금하로24길 7"
+  },
+  {
+    "no": 21,
+    "name": "칸태움극장",
+    "cat": "역사/문화",
+    "coords": [
+      126.898941,
+      37.482166
+    ],
+    "addr": "서울특별시 디지털로32가길 25"
+  },
+  {
+    "no": 22,
+    "name": "태양비디오소극장",
+    "cat": "역사/문화",
+    "coords": [
+      126.891125,
+      37.480083
+    ],
+    "addr": "서울특별시 디지털로 226"
+  },
+  {
+    "no": 23,
+    "name": "구룡공원",
+    "cat": "공원/자연",
+    "coords": [
+      126.902719,
+      37.477932
+    ],
+    "addr": "서울특별시 금천구 독산로107길 13"
+  },
+  {
+    "no": 24,
+    "name": "금빛공원",
+    "cat": "공원/자연",
+    "coords": [
+      126.904506,
+      37.452687
+    ],
+    "addr": "서울특별시 금천구 금하로 668"
+  },
+  {
+    "no": 25,
+    "name": "독산본동 다목적광장",
+    "cat": "공원/자연",
+    "coords": [
+      126.901898,
+      37.476398
+    ],
+    "addr": "서울특별시 금천구 시흥대로150길 56"
+  },
+  {
+    "no": 26,
+    "name": "무지개 어린이 공원",
+    "cat": "공원/자연",
+    "coords": [
+      126.901043,
+      37.462948
+    ],
+    "addr": "서울특별시 금천구 시흥대로90길 60-3"
+  },
+  {
+    "no": 27,
+    "name": "주민쉼터 공원(정자, 풀)",
+    "cat": "공원/자연",
+    "coords": [
+      126.918427,
+      37.45076
+    ],
+    "addr": "서울특별시 금천구 금하하로 793"
+  },
+  {
+    "no": 28,
+    "name": "금천구민 문화체육공원",
+    "cat": "공원/자연",
+    "coords": [
+      126.907723,
+      37.469925
+    ],
+    "addr": "서울특별시 금천구"
+  },
+  {
+    "no": 29,
+    "name": "금천체육공원",
+    "cat": "공원/자연",
+    "coords": [
+      126.908723,
+      37.468305
+    ],
+    "addr": "서울특별시 금천구"
+  },
+  {
+    "no": 30,
+    "name": "금천폭포공원",
+    "cat": "공원/자연",
+    "coords": [
+      126.90419,
+      37.446744
+    ],
+    "addr": "서울특별시 금천구"
+  }
+];
+
+function toXZ(lon, lat){
+  const x = (lon - CENTER_LON) * (111320 * Math.cos(CENTER_LAT * Math.PI / 180));
+  const z = -(lat - CENTER_LAT) * 111000;
+  return [x, z];
+}
+
+let scene, camera, renderer, groundMesh;
+let targetCam = null, targetLook = null;
+let isOrbiting = false;
+let currentLook = new THREE.Vector3(0, 40, 0);
+let markerObjects = [];
+
+function initThree(){
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xbcd8ee);
+  scene.fog = new THREE.Fog(0xc9e0f2, 1600, 8800);
+
+  camera = new THREE.PerspectiveCamera(window.innerWidth < 768 ? 68 : 45, window.innerWidth / window.innerHeight, 1, 30000);
+  camera.position.set(0, 440, 620);
+  camera.lookAt(0, 30, -50);
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.96;
+  renderer.domElement.setAttribute('role', 'region');
+  renderer.domElement.setAttribute('aria-label', '서울특별시 금천구 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 30곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('tabindex', '0');
+  document.body.appendChild(renderer.domElement);
+
+  renderer.domElement.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    console.warn('[3AI 안티] WebGL Context Lost 감지 - 복구 대기');
+    document.getElementById('fallback-banner').style.display = 'flex';
+  }, false);
+  renderer.domElement.addEventListener('webglcontextrestored', () => {
+    console.log('[3AI 안티] WebGL Context Restored - 씬 복구');
+    initThree();
+  }, false);
+
+  const ambLight = new THREE.AmbientLight(0xffffff, 0.45);
+  scene.add(ambLight);
+
+  const hemiLight = new THREE.HemisphereLight(0xebf4ff, 0xbfb29b, 0.72);
+  scene.add(hemiLight);
+
+  const dirLight = new THREE.DirectionalLight(0xfff0d4, 0.92);
+  dirLight.position.set(650, 1250, 750);
+  scene.add(dirLight);
+
+  const fillLight = new THREE.DirectionalLight(0xc7e0ff, 0.25);
+  fillLight.position.set(-500, 600, -400);
+  scene.add(fillLight);
+
+  createFallbackGround();
+  createLandmarkMarkers();
+  loadTiles();
+  setupEvents();
+  renderBlockList(BLOCKS);
+
+  if (localStorage.getItem('seen_onboarding_11545')) {
+    document.getElementById('onboarding-guide').style.display = 'none';
+  }
+}
+
+function createFallbackGround(){
+  const groundGeo = new THREE.PlaneGeometry(24000, 24000, 32, 32);
+  const groundMat = new THREE.MeshLambertMaterial({ color: 0xd8c3a0 });
+  groundMesh = new THREE.Mesh(groundGeo, groundMat);
+  groundMesh.rotation.x = -Math.PI / 2;
+  groundMesh.position.y = -1;
+  scene.add(groundMesh);
+}
+
+async function loadGroundPolygons(){
+  try {
+    const res = await fetch('tiles_1000m/ground_manifest.json');
+    if (!res.ok) return;
+    const gm = await res.json();
+    const tiles = (gm.tiles || []).filter(t => {
+      if (!t.bbox) return false;
+      const cx = ((t.bbox[0] + t.bbox[2]) / 2 - CENTER_LON) * 88000;
+      const cz = -((t.bbox[1] + t.bbox[3]) / 2 - CENTER_LAT) * 111000;
+      return Math.hypot(cx, cz) < 5500;
+    });
+    const STYLE = {
+      landuse: { c: [0.84, 0.79, 0.71], y: 0.12 },
+      water:   { c: [0.16, 0.56, 0.66], y: 0.25 },
+      park:    { c: [0.46, 0.72, 0.44], y: 0.20 },
+      green:   { c: [0.46, 0.72, 0.44], y: 0.20 },
+      road:    { c: [0.76, 0.73, 0.68], y: 0.35 },
+      rail:    { c: [0.58, 0.61, 0.66], y: 0.42 }
+    };
+    const gpos = [], gcol = [], lpos = [], lcol = [];
+    for (let idx = 0; idx < tiles.length; idx += 8) {
+      const chunk = tiles.slice(idx, idx + 8);
+      const got = await Promise.all(chunk.map(t =>
+        fetch('tiles_1000m/ground/tile_g_' + t.ti + '_' + t.tj + '.json')
+          .then(r => r.ok ? r.json() : null).catch(() => null)
+      ));
+      for (const gj of got) {
+        if (!gj || !gj.features) continue;
+        for (const f of gj.features) {
+          const st = STYLE[f.properties && f.properties.k];
+          if (!st) continue;
+          const pts = f.geometry && f.geometry.coordinates;
+          if (!pts || pts.length < 2) continue;
+          const isPoly = f.geometry.type !== 'LineString' || (pts.length >= 4 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1] && (f.properties.k === 'park' || f.properties.k === 'green' || f.properties.k === 'water' || f.properties.k === 'landuse'));
+          if (!isPoly) {
+            for (let i = 0; i < pts.length - 1; i++) {
+              const a = toXZ(pts[i][0], pts[i][1]), b = toXZ(pts[i + 1][0], pts[i + 1][1]);
+              lpos.push(a[0], st.y, a[1], b[0], st.y, b[1]);
+              lcol.push(st.c[0], st.c[1], st.c[2], st.c[0], st.c[1], st.c[2]);
+            }
+          } else {
+            const vec = [], ring = [];
+            for (let i = 0; i < pts.length - 1; i++) {
+              const q = toXZ(pts[i][0], pts[i][1]);
+              ring.push(q);
+              vec.push(new THREE.Vector2(q[0], q[1]));
+            }
+            if (ring.length < 3) continue;
+            let faces = [];
+            try { faces = THREE.ShapeUtils.triangulateShape(vec, []); } catch (e) { faces = []; }
+            if (faces.length) {
+              for (const fc of faces) for (const vi of fc) {
+                const v = ring[vi];
+                gpos.push(v[0], st.y, v[1]);
+                gcol.push(st.c[0], st.c[1], st.c[2]);
+              }
+            }
+          }
+        }
+      }
+    }
+    if (gpos.length) {
+      const gg = new THREE.BufferGeometry();
+      gg.setAttribute('position', new THREE.Float32BufferAttribute(gpos, 3));
+      gg.setAttribute('color', new THREE.Float32BufferAttribute(gcol, 3));
+      gg.computeVertexNormals();
+      scene.add(new THREE.Mesh(gg, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })));
+    }
+    if (lpos.length) {
+      const lg = new THREE.BufferGeometry();
+      lg.setAttribute('position', new THREE.Float32BufferAttribute(lpos, 3));
+      lg.setAttribute('color', new THREE.Float32BufferAttribute(lcol, 3));
+      scene.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true })));
+    }
+  } catch (e) {
+    console.warn('지면 폴리곤 생략:', e);
+  }
+}
+
+function makeTextSprite(message) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256; canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
+  ctx.strokeStyle = '#0284c7';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  if (ctx.roundRect) { ctx.roundRect(4, 4, 248, 56, 12); } else { ctx.rect(4, 4, 248, 56); }
+  ctx.fill(); ctx.stroke();
+  ctx.font = 'bold 22px system-ui, sans-serif';
+  ctx.fillStyle = '#0f172a';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const cleanName = message.split('(')[0].split('&')[0].trim();
+  ctx.fillText(cleanName, 128, 32);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.minFilter = THREE.LinearFilter;
+  const mat = new THREE.SpriteMaterial({ map: texture, depthTest: false });
+  const sprite = new THREE.Sprite(mat);
+  sprite.scale.set(120, 30, 1);
+  return sprite;
+}
+
+function createLandmarkMarkers(){
+  BLOCKS.forEach(b => {
+    const xz = toXZ(b.coords[0], b.coords[1]);
+    const grp = new THREE.Group();
+    grp.position.set(xz[0], 0, xz[1]);
+
+    const pinGeo = new THREE.CylinderGeometry(2, 5, 45, 8);
+    const pinMat = new THREE.MeshLambertMaterial({ color: 0x0284c7 });
+    const pinMesh = new THREE.Mesh(pinGeo, pinMat);
+    pinMesh.position.y = 22.5;
+    grp.add(pinMesh);
+
+    const sphereGeo = new THREE.SphereGeometry(9, 16, 16);
+    const sphereMat = new THREE.MeshBasicMaterial({ color: 0x0ea5e9 });
+    const sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
+    sphereMesh.position.y = 50;
+    grp.add(sphereMesh);
+
+    const ringGeo = new THREE.RingGeometry(12, 18, 24);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x0284c7, side: THREE.DoubleSide });
+    const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+    ringMesh.rotation.x = -Math.PI / 2;
+    ringMesh.position.y = 0.6;
+    grp.add(ringMesh);
+
+    const sprite = makeTextSprite(b.name);
+    sprite.position.y = 75;
+    grp.add(sprite);
+
+    scene.add(grp);
+    markerObjects.push({ block: b, group: grp });
+  });
+}
+
+let buildingGroup = null;
+window.buildingGroup = null;
+
+function addPolygonToBuffer(ring, h, base, pos, norm, col, edgePos) {
+  const contour = [];
+  for (let i = 0; i < ring.length; i++) {
+    const p = toXZ(ring[i][0], ring[i][1]);
+    contour.push(new THREE.Vector2(p[0], p[1]));
+  }
+  if (contour.length < 3) return;
+  let area = 0;
+  for (let i = 0; i < contour.length; i++) {
+    const a = contour[i], b = contour[(i + 1) % contour.length];
+    if (edgePos) { edgePos.push(a.x, h + 0.25, a.y, b.x, h + 0.25, b.y); }
+    area += a.x * b.y - b.x * a.y;
+  }
+  let faces = [];
+  try { faces = THREE.ShapeUtils.triangulateShape(contour, []); } catch (e) { return; }
+  for (const f of faces) {
+    for (const idx of f) {
+      const v = contour[idx];
+      pos.push(v.x, h, v.y);
+      norm.push(0, 1, 0);
+      col.push(Math.min(1, base.r * 1.03), Math.min(1, base.g * 1.03), Math.min(1, base.b * 1.03));
+    }
+  }
+
+  for (let i = 0; i < contour.length; i++) {
+    const a = contour[i], b = contour[(i + 1) % contour.length];
+    if (edgePos) { edgePos.push(a.x, h + 0.25, a.y, b.x, h + 0.25, b.y); }
+    const dx = b.x - a.x, dz = b.y - a.y, len = Math.hypot(dx, dz) || 1, sign = area >= 0 ? 1 : -1;
+    const nx = sign * dz / len, nz = -sign * dx / len;
+    pos.push(a.x, 0, a.y, b.x, 0, b.y, b.x, h, b.y);
+    pos.push(a.x, 0, a.y, b.x, h, b.y, a.x, h, a.y);
+    for (let k = 0; k < 6; k++) {
+      norm.push(nx, 0, nz);
+      col.push(base.r * 0.92, base.g * 0.92, base.b * 0.91);
+    }
+  }
+}
+
+async function fetchTileBatch(tileList, pos, norm, col, baseCol, hiCol, lowCol, edgePos) {
+  let batchLoaded = 0;
+  const concurrency = 12;
+  for (let i = 0; i < tileList.length; i += concurrency) {
+    const chunk = tileList.slice(i, i + concurrency);
+    const resArr = await Promise.all(chunk.map(async t => {
+      const u = 'tiles_1000m/' + t.file;
+      for (let a = 0; a < 3; a++) {
+        try { const r = await fetch(u); if (r.ok) return await r.json(); } catch (_e) {}
+        if (a < 2) await new Promise(w => setTimeout(w, 250 * (a + 1)));
+      }
+      return null;
+    }));
+    for (const data of resArr) {
+      if (!data || !data.features) continue;
+      for (const f of data.features) {
+        if (!f.geometry || !f.geometry.coordinates) continue;
+        let h = (f.properties && (f.properties.height || f.properties.h)) || (f.properties && f.properties.floors ? f.properties.floors * 3.3 : 12);
+        if (h < 3) h = 3;
+        if (h > 150) h = 150;
+
+        let bColor = baseCol;
+        if (h > 35) bColor = hiCol;
+        else if (h < 10) bColor = lowCol;
+
+        const geomType = f.geometry.type || 'Polygon';
+        if (geomType === 'Polygon') {
+          const rings = f.geometry.coordinates;
+          if (rings && rings.length > 0) {
+            addPolygonToBuffer(rings[0], h, bColor, pos, norm, col, edgePos);
+            batchLoaded++;
+          }
+        } else if (geomType === 'MultiPolygon') {
+          for (const poly of f.geometry.coordinates) {
+            if (poly && poly.length > 0) {
+              addPolygonToBuffer(poly[0], h, bColor, pos, norm, col, edgePos);
+              batchLoaded++;
+            }
+          }
+        }
+      }
+    }
+  }
+  return batchLoaded;
+}
+
+function appendBuffersToScene(pos, norm, col, edgePos) {
+  if (!pos.length) return;
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(norm), 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(col), 3));
+  geo.computeBoundingSphere();
+
+  const mat = new THREE.MeshLambertMaterial({
+    vertexColors: true,
+    side: THREE.DoubleSide
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  buildingGroup.add(mesh);
+  if (edgePos && edgePos.length && 0.85 > 0) {
+    const eGeo = new THREE.BufferGeometry();
+    eGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(edgePos), 3));
+    buildingGroup.add(new THREE.LineSegments(eGeo, new THREE.LineBasicMaterial({ color: 0x4a3f37, transparent: true, opacity: 0.85 })));
+  }
+}
+
+async function loadTiles() {
+  const banner = document.getElementById('fallback-banner');
+  try {
+    const res = await fetch('tiles_1000m/tiles_manifest.json');
+    if (!res.ok) {
+      if (banner) banner.style.display = 'flex';
+      return;
+    }
+    const manifest = await res.json();
+    if (!manifest.tiles || !manifest.tiles.length) {
+      if (banner) banner.style.display = 'flex';
+      return;
+    }
+
+    manifest.tiles.forEach(function (t) {
+      if (!t.file) t.file = 'tile_' + t.ti + '_' + t.tj + '_lod1.json';
+      if (!t.center_m && t.bbox) { const c = toXZ((t.bbox[0] + t.bbox[2]) / 2, (t.bbox[1] + t.bbox[3]) / 2); t.center_m = [c[0], c[1]]; }
+    });
+    const sortedTiles = manifest.tiles.slice().sort((a, b) => {
+      const distA = Math.hypot(a.center_m[0], a.center_m[1]);
+      const distB = Math.hypot(b.center_m[0], b.center_m[1]);
+      return distA - distB;
+    });
+
+    if (!buildingGroup) {
+      buildingGroup = new THREE.Group();
+      window.buildingGroup = buildingGroup;
+      scene.add(buildingGroup);
+    }
+    if (buildingGroup.parent !== scene) scene.add(buildingGroup);
+
+    const priorityTiles = sortedTiles.slice(0, 12);
+    const remainingTiles = sortedTiles.slice(12);
+    const baseCol = new THREE.Color(0xe9cca8);
+    const hiCol = new THREE.Color(0xb9d6ee);
+    const lowCol = new THREE.Color(0xdfb184);
+
+    const pos1 = [], norm1 = [], col1 = [], edge1 = [];
+    let loadedCount = await fetchTileBatch(priorityTiles, pos1, norm1, col1, baseCol, hiCol, lowCol, edge1);
+    appendBuffersToScene(pos1, norm1, col1, edge1);
+
+    window.totalTileCount = sortedTiles.length;
+    window.loadedTileCount = priorityTiles.length;
+    window.loadedBuildingCount = loadedCount;
+    window.totalBuildingVertices = pos1.length / 3;
+    window.tilesLoaded = true;
+    window.allTilesLoaded = (remainingTiles.length === 0);
+
+    if (remainingTiles.length > 0) {
+      const pos2 = [], norm2 = [], col2 = [], edge2 = [];
+      const remCount = await fetchTileBatch(remainingTiles, pos2, norm2, col2, baseCol, hiCol, lowCol, edge2);
+      appendBuffersToScene(pos2, norm2, col2, edge2);
+      loadedCount += remCount;
+      window.loadedTileCount = sortedTiles.length;
+      window.loadedBuildingCount = loadedCount;
+      window.totalBuildingVertices += pos2.length / 3;
+      window.allTilesLoaded = true;
+    }
+
+    if (loadedCount > 0) {
+      if (banner) {
+        banner.innerHTML = `<span>✨ 3D 건물 ${loadedCount.toLocaleString()}동 · ${sortedTiles.length}/${sortedTiles.length} 타일 전체 로드 완료</span>`;
+        setTimeout(() => { banner.style.display = 'none'; }, 3500);
+      }
+    } else {
+      if (banner) banner.style.display = 'flex';
+    }
+  } catch (e) {
+    console.warn('loadTiles 오류:', e);
+    if (banner) banner.style.display = 'flex';
+  }
+}
+
+function retryTileLoad(){
+  loadTiles();
+}
+
+function renderBlockList(list){
+  const el = document.getElementById('blockList');
+  el.innerHTML = '';
+  document.getElementById('blockCount').textContent = list.length;
+
+  list.forEach(b => {
+    const item = document.createElement('div');
+    item.className = 'block-item';
+    item.id = 'block-item-' + b.no;
+    item.setAttribute('role', 'button');
+    item.setAttribute('tabindex', '0');
+    item.setAttribute('aria-label', `${b.no}번 ${b.name}, 분류: ${b.cat}, 위치: ${b.addr}`);
+    item.innerHTML = `
+      <div class="block-item-top">
+        <span class="block-no">${b.no}</span>
+        <span class="block-name">${b.name}</span>
+      </div>
+      <div class="block-meta">
+        <span class="block-cat">${b.cat}</span>
+        <span class="block-addr">${b.addr}</span>
+      </div>
+    `;
+    item.onclick = () => flyToBlock(b);
+    el.appendChild(item);
+  });
+}
+
+function filterBlocks(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if(!q){
+    renderBlockList(BLOCKS);
+    return;
+  }
+  const filtered = BLOCKS.filter(b => b.name.toLowerCase().includes(q) || b.cat.toLowerCase().includes(q) || b.addr.toLowerCase().includes(q));
+  renderBlockList(filtered);
+}
+
+function flyToBlock(b){
+  const xz = toXZ(b.coords[0], b.coords[1]);
+  targetCam = new THREE.Vector3(xz[0], 180, xz[1] + 220);
+  targetLook = new THREE.Vector3(xz[0], 25, xz[1]);
+
+  document.querySelectorAll('.block-item').forEach(el => el.classList.remove('active'));
+  const activeEl = document.getElementById('block-item-' + b.no);
+  if(activeEl){
+    activeEl.classList.add('active');
+    activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  document.getElementById('dtName').textContent = b.name;
+  document.getElementById('dtCat').textContent = '분류: ' + b.cat;
+  document.getElementById('dtAddr').textContent = '주소: ' + b.addr;
+  document.getElementById('dtCoords').textContent = '좌표: ' + b.coords[0].toFixed(4) + ', ' + b.coords[1].toFixed(4);
+  document.getElementById('block-detail').style.display = 'flex';
+
+  dismissOnboarding();
+}
+
+function closeDetail(){
+  document.getElementById('block-detail').style.display = 'none';
+}
+
+function toggleSidebar(){
+  const sb = document.getElementById('sidebar');
+  if (window.innerWidth <= 768) {
+    sb.classList.toggle('show-mobile');
+  } else {
+    sb.classList.toggle('collapsed');
+    document.body.classList.toggle('ui-collapsed', sb.classList.contains('collapsed'));
+  }
+}
+
+function resetView(){
+  targetCam = new THREE.Vector3(0, 440, 620);
+  targetLook = new THREE.Vector3(0, 30, -50);
+  closeDetail();
+}
+
+function toggleOrbit(){
+  isOrbiting = !isOrbiting;
+  const btn = document.getElementById('btnOrbit');
+  btn.style.background = isOrbiting ? '#0284c7' : '';
+}
+
+function dismissOnboarding(){
+  const guide = document.getElementById('onboarding-guide');
+  if (guide && guide.style.display !== 'none') {
+    guide.style.opacity = '0';
+    setTimeout(() => { guide.style.display = 'none'; }, 400);
+    localStorage.setItem('seen_onboarding_11545', '1');
+  }
+}
+
+function animate(){
+  requestAnimationFrame(animate);
+
+  if(targetCam && targetLook){
+    camera.position.lerp(targetCam, 0.08);
+    currentLook.lerp(targetLook, 0.08);
+    camera.lookAt(currentLook);
+    if(camera.position.distanceTo(targetCam) < 2 && currentLook.distanceTo(targetLook) < 2){
+      targetCam = null;
+      targetLook = null;
+    }
+  }
+
+  if(isOrbiting){
+    scene.rotation.y += 0.0015;
+  }
+
+  renderer.render(scene, camera);
+}
+
+function setupEvents(){
+  let isDragging = false;
+  let prevX = 0, prevY = 0;
+
+  window.addEventListener('pointerdown', (e) => {
+    if(e.target.tagName === 'CANVAS'){
+      isDragging = true;
+      prevX = e.clientX;
+      prevY = e.clientY;
+      dismissOnboarding();
+    }
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if(!isDragging) return;
+    const dx = e.clientX - prevX;
+    const dy = e.clientY - prevY;
+    prevX = e.clientX;
+    prevY = e.clientY;
+
+    scene.rotation.y += dx * 0.003;
+    camera.position.y = Math.max(100, Math.min(3000, camera.position.y - dy * 3));
+  });
+
+  window.addEventListener('pointerup', () => { isDragging = false; });
+  window.addEventListener('pointercancel', () => { isDragging = false; });
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  initThree();
+  animate();
+});
+</script>
+<script>
+function toggleReportMsg(){
+  var el = document.getElementById('reportNotice');
+  if(el) el.style.display = (el.style.display === 'none' ? 'block' : 'none');
+}
+</script>
 </body>
 </html>

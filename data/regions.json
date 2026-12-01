@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "note": "전국 주요 자치구 3D 공간 지도 포털 (광진·종로 오픈, 24개 구 12/6 순차 오픈)",
   "regions": [
     {
@@ -17,34 +17,37 @@
       "code": "11140",
       "name": "중구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         126.997,
         37.563
-      ]
+      ],
+      "tiles": 17
     },
     {
       "code": "11170",
       "name": "용산구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         126.99,
         37.532
-      ]
+      ],
+      "tiles": 23
     },
     {
       "code": "11200",
       "name": "성동구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         127.036,
         37.563
-      ]
+      ],
+      "tiles": 11
     },
     {
       "code": "11215",
@@ -61,89 +64,97 @@
       "code": "11230",
       "name": "동대문구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         127.039,
         37.574
-      ]
+      ],
+      "tiles": 17
     },
     {
       "code": "11260",
       "name": "중랑구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         127.092,
         37.606
-      ]
+      ],
+      "tiles": 21
     },
     {
       "code": "11290",
       "name": "성북구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         127.016,
         37.589
-      ]
+      ],
+      "tiles": 28
     },
     {
       "code": "11305",
       "name": "강북구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
-        127.025,
-        37.639
-      ]
+        127.0175,
+        37.6365
+      ],
+      "tiles": 21
     },
     {
       "code": "11320",
       "name": "도봉구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         127.047,
         37.668
-      ]
+      ],
+      "tiles": 27
     },
     {
       "code": "11350",
       "name": "노원구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         127.056,
         37.654
-      ]
+      ],
+      "tiles": 33
     },
     {
       "code": "11380",
       "name": "은평구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
-        126.929,
-        37.602
-      ]
+        126.913,
+        37.5967
+      ],
+      "tiles": 33
     },
     {
       "code": "11410",
       "name": "서대문구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         126.936,
         37.579
-      ]
+      ],
+      "tiles": 20
     },
     {
       "code": "11440",
@@ -161,78 +172,85 @@
       "code": "11470",
       "name": "양천구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         126.866,
         37.516
-      ]
+      ],
+      "tiles": 23
     },
     {
       "code": "11500",
       "name": "강서구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         126.849,
         37.55
-      ]
+      ],
+      "tiles": 41
     },
     {
       "code": "11530",
       "name": "구로구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         126.887,
         37.495
-      ]
+      ],
+      "tiles": 26
     },
     {
       "code": "11545",
       "name": "금천구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
-        126.895,
-        37.456
-      ]
+        126.8925,
+        37.4798
+      ],
+      "tiles": 21
     },
     {
       "code": "11560",
       "name": "영등포구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         126.896,
         37.526
-      ]
+      ],
+      "tiles": 28
     },
     {
       "code": "11590",
       "name": "동작구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
-        126.939,
-        37.512
-      ]
+        126.9412,
+        37.5044
+      ],
+      "tiles": 22
     },
     {
       "code": "11620",
       "name": "관악구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         126.951,
         37.478
-      ]
+      ],
+      "tiles": 33
     },
     {
       "code": "11650",
@@ -262,23 +280,25 @@
       "code": "11710",
       "name": "송파구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         127.105,
         37.514
-      ]
+      ],
+      "tiles": 43
     },
     {
       "code": "11740",
       "name": "강동구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
-        127.123,
-        37.53
-      ]
+        127.1425,
+        37.5522
+      ],
+      "tiles": 28
     },
     {
       "code": "28185",
