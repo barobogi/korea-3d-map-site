@@ -30,9 +30,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .item:active{background:#f0f9ff}
 .no{min-width:28px;height:28px;border-radius:14px;background:#e0f2fe;color:var(--accent2);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .nm{font-size:14px;font-weight:700}.mt{font-size:12px;color:var(--sub);margin-top:2px}
-.rg{display:flex;justify-content:space-between;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:#fff;min-height:52px;text-decoration:none;color:inherit}
-.rg b{font-size:15px}.tag{font-size:11px;padding:3px 9px;border-radius:10px;font-weight:700}
+.rg{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:#fff;min-height:74px;text-decoration:none;color:inherit}
+.rg:active{background:#f0f9ff}
+.rg-th{width:80px;height:54px;border-radius:8px;object-fit:cover;flex:0 0 80px;background:#e2e8f0;display:block}
+.rg-info{flex:1;min-width:0}
+.rg b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tag{font-size:11px;padding:3px 9px;border-radius:10px;font-weight:700;white-space:nowrap;flex-shrink:0}
 .tag.open{background:#dcfce7;color:#166534}.tag.soon{background:#f1f5f9;color:#64748b}
+.rg-flt{display:flex;gap:6px;margin:0 0 8px}
+.rg-flt button{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:16px;padding:0 14px;font-size:12px;font-weight:700;min-height:44px}
+.rg-flt button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid var(--line);display:flex}
 #tabs button{flex:1;border:0;background:none;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px}
 #tabs button .ic{width:26px;height:26px;object-fit:contain}#fab button img{width:28px;height:28px;object-fit:contain;pointer-events:none}#tabs button.on{color:var(--accent2);font-weight:800}
@@ -59,6 +65,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <script>
 var CODE=(new URLSearchParams(location.search).get('r')||'11215').replace(/[^0-9]/g,'');
 var REG=null,REGIONS=[],LM=[],CLON=127.08,CLAT=37.54,KX=88000,KZ=111000;
+var CUR_TAB='map',REG_FLT='all',REG_IO=null;
+var LAZY_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+function inferTerrain(r){
+  if(r&&r.terrain)return r.terrain;
+  var p=(r&&r.province)||'',n=(r&&r.name)||'';
+  if(/해운대/.test(n))return 'sea';
+  if(/서울/.test(p))return /^(마포구|영등포구|용산구|성동구|광진구|강동구|송파구|동작구)$/.test(n)?'river':'city';
+  if(/인천/.test(p))return /^(영종구|옹진군|강화군)$/.test(n)?'island':'port';
+  if(/부산/.test(p)){if(/^(기장군|강서구)$/.test(n))return 'plain';if(/^(금정구|북구)$/.test(n))return 'mountain';return 'port';}
+  if(/대구|대전|광주/.test(p))return 'basin';
+  if(/울산/.test(p))return 'industrial';
+  if(/제주/.test(p))return 'island';
+  if(/경기/.test(p)&&/수원|성남|고양|부천|용인|안양|화성|평택|시흥|김포|파주|광주|하남|광명|군포|오산|과천|의왕|남양주|의정부|구리/.test(n))return 'newtown';
+  return 'city';
+}
 var scene,camera,renderer,tgt=new THREE.Vector3(),yaw=0.6,pitch=0.85,dist=1800,goal=null,spin=false,markers=[];
 function xz(lon,lat){return [(lon-CLON)*KX,-(lat-CLAT)*KZ];}
 function $(i){return document.getElementById(i);}
@@ -107,7 +128,7 @@ function poly(ring,h,col,pos,nor,cl){
   var sg=A>=0?1:-1;
   for(i=0;i<c.length;i++){var a2=c[i],b2=c[(i+1)%c.length],dx=b2.x-a2.x,dz=b2.y-a2.y,L=Math.hypot(dx,dz)||1,nx=sg*dz/L,nz=-sg*dx/L;
     pos.push(a2.x,0,a2.y,b2.x,0,b2.y,b2.x,h,b2.y,a2.x,0,a2.y,b2.x,h,b2.y,a2.x,h,a2.y);
-    var sh=0.55+0.45*Math.max(0,nx*-0.6+nz*0.8);for(var k=0;k<6;k++){nor.push(nx,0,nz);cl.push(col.r*sh,col.g*sh,col.b*Math.min(1,sh+0.03));}}
+    var shBase=(CODE==='11380')?0.65:0.55;var sh=shBase+(1-shBase)*Math.max(0,nx*-0.6+nz*0.8);for(var k=0;k<6;k++){nor.push(nx,0,nz);cl.push(col.r*sh,col.g*sh,col.b*Math.min(1,sh+0.03));}}
 }
 async function loadTiles(){
   var base='../b/'+CODE+'/tiles_1000m/',m;
@@ -117,7 +138,7 @@ async function loadTiles(){
   var mesh=null,lmesh=null,lmesh2=null,lmesh3=null;
   function flush(){if(!pos.length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(cl),3));
     if(mesh){scene.remove(mesh);mesh.geometry.dispose();}mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));scene.add(mesh);
-    var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(LN),3));if(lmesh){scene.remove(lmesh);lmesh.geometry.dispose();}if(lmesh2){scene.remove(lmesh2);}if(lmesh3){scene.remove(lmesh3);}var lmat=new THREE.LineBasicMaterial({color:0x3b2e26,transparent:true,opacity:0.95});lmesh=new THREE.LineSegments(lg,lmat);scene.add(lmesh);lmesh2=new THREE.LineSegments(lg,lmat);lmesh2.position.set(1.0,0,1.0);scene.add(lmesh2);lmesh3=new THREE.LineSegments(lg,lmat);lmesh3.position.set(1.0,0,-1.0);scene.add(lmesh3);}
+    var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(LN),3));if(lmesh){scene.remove(lmesh);lmesh.geometry.dispose();}if(lmesh2){scene.remove(lmesh2);}if(lmesh3){scene.remove(lmesh3);}var lmat=new THREE.LineBasicMaterial(CODE==='11380'?{color:0x55473e,transparent:true,opacity:0.75}:{color:0x3b2e26,transparent:true,opacity:0.95});lmesh=new THREE.LineSegments(lg,lmat);scene.add(lmesh);if(CODE!=='11380'){lmesh2=new THREE.LineSegments(lg,lmat);lmesh2.position.set(1.0,0,1.0);scene.add(lmesh2);lmesh3=new THREE.LineSegments(lg,lmat);lmesh3.position.set(1.0,0,-1.0);scene.add(lmesh3);}}
   function addTile(d){(d.features||[]).forEach(function(f){
       if(!f.geometry||!f.geometry.coordinates)return;var pr=f.properties||{},h=pr.height||pr.h||(pr.floors?pr.floors*3.3:12);h=Math.max(3,Math.min(150,h));
       var col=h>35?tall:(h<10?warm:mid),ty=f.geometry.type||'Polygon';
@@ -152,12 +173,51 @@ function renderList(f){var q=(f||'').trim().toLowerCase(),L=LM.filter(function(l
   $('sh-title').textContent=(REG?REG.name:'')+' 명소';$('sh-sub').textContent=L.length+'곳';
   $('sh-body').innerHTML=L.length?L.map(function(l){return '<div class="item" role="button" tabindex="0" data-n="'+l.no+'"><span class="no">'+esc(l.no)+'</span><div><div class="nm">'+esc(l.name)+'</div><div class="mt">'+esc(l.cat)+(l.addr?' · '+esc(l.addr):'')+'</div></div></div>';}).join(''):'<div class="info">이 지역의 명소 목록을 준비하고 있어요.</div>';
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.item'),function(e){e.onclick=function(){var l=LM.filter(function(x){return String(x.no)===e.getAttribute('data-n');})[0];if(l)fly(l);};});}
-function renderRegions(){$('sh-title').textContent='지역 선택';$('sh-sub').textContent='전국 '+REGIONS.length+'곳 · 3D 지원 '+REGIONS.filter(function(r){return r.status==='open';}).length+'곳';
-  $('sh-body').innerHTML=REGIONS.map(function(r){return '<a class="rg" href="?r='+esc(r.code)+'"><span><b>'+esc(r.name)+'</b><div class="mt">'+esc(r.province||'')+'</div></span><span class="tag '+(r.status==='open'?'open':'soon')+'">'+(r.status==='open'?'3D 지원':'준비 중')+'</span></a>';}).join('');}
+function renderRegions(f){
+  var q=(f||'').trim().toLowerCase(),openCnt=REGIONS.filter(function(r){return r.status==='open';}).length;
+  var list=REGIONS.filter(function(r){
+    if(REG_FLT==='open'&&r.status!=='open')return false;
+    return !q||(r.name+r.province+r.code).toLowerCase().indexOf(q)>=0;
+  });
+  $('sh-title').textContent='지역 선택';
+  $('sh-sub').textContent='전국 '+REGIONS.length+'곳 · 3D 지원 '+openCnt+'곳'+(q||REG_FLT!=='all'?' ('+list.length+'곳 표시)':'');
+  var flt='<div class="rg-flt"><button type="button" data-f="all" class="'+(REG_FLT==='all'?'on':'')+'">전체 ('+REGIONS.length+')</button><button type="button" data-f="open" class="'+(REG_FLT==='open'?'on':'')+'">3D 지원 ('+openCnt+')</button></div>';
+  if(REG_IO){REG_IO.disconnect();REG_IO=null;}
+  var cards=list.length?list.map(function(r){
+    var tr=inferTerrain(r),src='ui/region/region_'+tr+'.png';
+    var sub=esc(r.province||'')+(r.buildings?' · 건물 '+Number(r.buildings).toLocaleString()+'동':'');
+    return '<a class="rg" href="?r='+esc(r.code)+'" data-code="'+esc(r.code)+'" data-terrain="'+esc(tr)+'">'
+      +'<img class="rg-th" width="80" height="54" loading="lazy" decoding="async" data-src="'+esc(src)+'" src="'+LAZY_BLANK+'" alt="'+esc(r.name)+'">'
+      +'<span class="rg-info"><b>'+esc(r.name)+'</b><div class="mt">'+sub+'</div></span>'
+      +'<span class="tag '+(r.status==='open'?'open':'soon')+'">'+(r.status==='open'?'3D 지원':'준비 중')+'</span></a>';
+  }).join(''):'<div class="info">조건에 맞는 지역이 없어요.</div>';
+  $('sh-body').innerHTML=flt+cards;
+  $('sh-body').scrollTop=0;
+  Array.prototype.forEach.call($('sh-body').querySelectorAll('.rg-flt button'),function(b){
+    b.onclick=function(){REG_FLT=b.getAttribute('data-f');renderRegions($('q').value);};
+  });
+  var imgs=$('sh-body').querySelectorAll('img.rg-th[data-src]');
+  if('IntersectionObserver' in window){
+    REG_IO=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting)return;
+        var im=en.target,ds=im.getAttribute('data-src');
+        if(ds){im.src=ds;im.removeAttribute('data-src');}
+        if(REG_IO)REG_IO.unobserve(im);
+      });
+    },{root:$('sh-body'),rootMargin:'0px',threshold:0.01});
+    Array.prototype.forEach.call(imgs,function(im){REG_IO.observe(im);});
+  }else{
+    Array.prototype.forEach.call(imgs,function(im){im.src=im.getAttribute('data-src');im.removeAttribute('data-src');});
+  }
+}
 function renderInfo(){$('sh-title').textContent='정보';$('sh-sub').textContent='';
   $('sh-body').innerHTML='<div class="info">건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형)<br><a href="../terms.html#sources">출처·라이선스 전문</a> · <a href="../privacy.html">개인정보 처리방침</a><br><br>한 손가락: 회전 · 두 손가락: 확대/이동 · 명소를 누르면 그 위치로 이동해요.</div>';}
-function setTab(t){Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
-  if(t==='map'){sheet('peek');}else{sheet('half');if(t==='list')renderList($('q').value);if(t==='region')renderRegions();if(t==='info')renderInfo();}}
+function setTab(t){var prev=CUR_TAB;CUR_TAB=t;Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
+  $('q').placeholder=t==='region'?'지역·시도 검색':'명소 검색';$('q').setAttribute('aria-label',$('q').placeholder);
+  if(t==='region'&&prev!=='region')$('q').value='';
+  if(t==='list'&&prev==='region')$('q').value='';
+  if(t==='map'){sheet('peek');}else{sheet('half');if(t==='list')renderList($('q').value);if(t==='region')renderRegions($('q').value);if(t==='info')renderInfo();}}
 async function main(){
   initGL();
   try{var r=await jget('../data/regions.json');REGIONS=r.regions||[];}catch(e){}
@@ -172,7 +232,7 @@ async function main(){
   if(n>0){setState('3D 건물 '+n.toLocaleString()+'동 표시 중');setTimeout(function(){setState('');},3500);}
   else{showLd('empty_wip',REG.name+'의 3D 건물은 아직 준비 중이에요',true);}
 }
-$('q').addEventListener('input',function(){setTab('list');renderList($('q').value);});
+$('q').addEventListener('input',function(){if(CUR_TAB==='region'){renderRegions($('q').value);}else{if(CUR_TAB!=='list')setTab('list');renderList($('q').value);}});
 $('regBtn').onclick=function(){setTab('region');};
 Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setTab(b.getAttribute('data-t'));};});
 $('bHome').onclick=function(){goal={t:new THREE.Vector3(0,20,0),d:1800};pitch=0.85;yaw=0.6;};

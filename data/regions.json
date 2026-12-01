@@ -12,7 +12,9 @@
         126.979,
         37.572
       ],
-      "tiles": 29
+      "tiles": 29,
+      "terrain": "city",
+      "buildings": 11407
     },
     {
       "code": "11140",
@@ -24,7 +26,9 @@
         126.997,
         37.563
       ],
-      "tiles": 17
+      "tiles": 17,
+      "terrain": "city",
+      "buildings": 6968
     },
     {
       "code": "11170",
@@ -36,7 +40,9 @@
         126.99,
         37.532
       ],
-      "tiles": 23
+      "tiles": 23,
+      "terrain": "river",
+      "buildings": 6332
     },
     {
       "code": "11200",
@@ -48,7 +54,9 @@
         127.036,
         37.563
       ],
-      "tiles": 11
+      "tiles": 11,
+      "terrain": "river",
+      "buildings": 2434
     },
     {
       "code": "11215",
@@ -60,7 +68,9 @@
         127.082,
         37.538
       ],
-      "tiles": 20
+      "tiles": 20,
+      "terrain": "river",
+      "buildings": 5694
     },
     {
       "code": "11230",
@@ -72,7 +82,9 @@
         127.039,
         37.574
       ],
-      "tiles": 17
+      "tiles": 17,
+      "terrain": "city",
+      "buildings": 5660
     },
     {
       "code": "11260",
@@ -84,7 +96,9 @@
         127.092,
         37.606
       ],
-      "tiles": 21
+      "tiles": 21,
+      "terrain": "city",
+      "buildings": 7647
     },
     {
       "code": "11290",
@@ -96,7 +110,9 @@
         127.016,
         37.589
       ],
-      "tiles": 28
+      "tiles": 28,
+      "terrain": "city",
+      "buildings": 4300
     },
     {
       "code": "11305",
@@ -108,7 +124,9 @@
         127.0175,
         37.6365
       ],
-      "tiles": 21
+      "tiles": 21,
+      "terrain": "city",
+      "buildings": 923
     },
     {
       "code": "11320",
@@ -120,7 +138,9 @@
         127.047,
         37.668
       ],
-      "tiles": 27
+      "tiles": 27,
+      "terrain": "city",
+      "buildings": 1294
     },
     {
       "code": "11350",
@@ -132,7 +152,9 @@
         127.056,
         37.654
       ],
-      "tiles": 33
+      "tiles": 33,
+      "terrain": "city",
+      "buildings": 2633
     },
     {
       "code": "11380",
@@ -144,7 +166,9 @@
         126.913,
         37.5967
       ],
-      "tiles": 33
+      "tiles": 33,
+      "terrain": "city",
+      "buildings": 7166
     },
     {
       "code": "11410",
@@ -156,7 +180,9 @@
         126.936,
         37.579
       ],
-      "tiles": 20
+      "tiles": 20,
+      "terrain": "city",
+      "buildings": 5286
     },
     {
       "code": "11440",
@@ -168,7 +194,9 @@
         126.901,
         37.566
       ],
-      "tiles": 33
+      "tiles": 33,
+      "terrain": "river",
+      "buildings": 16252
     },
     {
       "code": "11470",
@@ -180,7 +208,9 @@
         126.866,
         37.516
       ],
-      "tiles": 23
+      "tiles": 23,
+      "terrain": "city",
+      "buildings": 5050
     },
     {
       "code": "11500",
@@ -192,7 +222,9 @@
         126.849,
         37.55
       ],
-      "tiles": 41
+      "tiles": 41,
+      "terrain": "city",
+      "buildings": 7093
     },
     {
       "code": "11530",
@@ -204,7 +236,9 @@
         126.887,
         37.495
       ],
-      "tiles": 26
+      "tiles": 26,
+      "terrain": "city",
+      "buildings": 2020
     },
     {
       "code": "11545",
@@ -216,7 +250,9 @@
         126.8925,
         37.4798
       ],
-      "tiles": 21
+      "tiles": 21,
+      "terrain": "city",
+      "buildings": 2454
     },
     {
       "code": "11560",
@@ -228,7 +264,9 @@
         126.896,
         37.526
       ],
-      "tiles": 28
+      "tiles": 28,
+      "terrain": "river",
+      "buildings": 3243
     },
     {
       "code": "11590",
@@ -240,7 +278,9 @@
         126.9412,
         37.5044
       ],
-      "tiles": 22
+      "tiles": 22,
+      "terrain": "river",
+      "buildings": 6695
     },
     {
       "code": "11620",
@@ -252,7 +292,9 @@
         126.951,
         37.478
       ],
-      "tiles": 33
+      "tiles": 33,
+      "terrain": "city",
+      "buildings": 6595
     },
     {
       "code": "11650",
@@ -264,7 +306,9 @@
         127.02,
         37.502
       ],
-      "tiles": 55
+      "tiles": 55,
+      "terrain": "city",
+      "buildings": 5450
     },
     {
       "code": "11680",
@@ -276,7 +320,9 @@
         127.047,
         37.517
       ],
-      "tiles": 50
+      "tiles": 50,
+      "terrain": "city",
+      "buildings": 17355
     },
     {
       "code": "11710",
@@ -288,7 +334,9 @@
         127.105,
         37.514
       ],
-      "tiles": 43
+      "tiles": 43,
+      "terrain": "river",
+      "buildings": 8829
     },
     {
       "code": "11740",
@@ -300,7 +348,9 @@
         127.1425,
         37.5522
       ],
-      "tiles": 28
+      "tiles": 28,
+      "terrain": "river",
+      "buildings": 2753
     },
     {
       "code": "28185",
@@ -312,7 +362,9 @@
         126.6505,
         37.4249
       ],
-      "tiles": 53
+      "tiles": 53,
+      "terrain": "port",
+      "buildings": 8939
     },
     {
       "code": "26350",
@@ -324,7 +376,9 @@
       "center": [
         129.1635,
         35.1631
-      ]
+      ],
+      "terrain": "sea",
+      "buildings": 4086
     },
     {
       "code": "50110",
@@ -336,7 +390,9 @@
       "center": [
         126.5312,
         33.4996
-      ]
+      ],
+      "terrain": "island",
+      "buildings": 17354
     },
     {
       "code": "28125",
@@ -348,7 +404,9 @@
       "center": [
         126.6156,
         37.4826
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 2248
     },
     {
       "code": "28155",
@@ -360,7 +418,9 @@
       "center": [
         126.5355,
         37.4926
-      ]
+      ],
+      "terrain": "island",
+      "buildings": 5692
     },
     {
       "code": "28177",
@@ -372,7 +432,9 @@
       "center": [
         126.6808,
         37.4624
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 3712
     },
     {
       "code": "28200",
@@ -384,7 +446,9 @@
       "center": [
         126.7045,
         37.4492
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 5339
     },
     {
       "code": "28237",
@@ -396,7 +460,9 @@
       "center": [
         126.7232,
         37.4937
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 4838
     },
     {
       "code": "28245",
@@ -408,7 +474,9 @@
       "center": [
         126.7426,
         37.5466
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 1419
     },
     {
       "code": "28275",
@@ -420,7 +488,9 @@
       "center": [
         126.6747,
         37.5414
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 2335
     },
     {
       "code": "28290",
@@ -432,7 +502,9 @@
       "center": [
         126.6565,
         37.6014
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 1605
     },
     {
       "code": "28710",
@@ -444,7 +516,9 @@
       "center": [
         126.4788,
         37.7507
-      ]
+      ],
+      "terrain": "island",
+      "buildings": 1150
     },
     {
       "code": "28720",
@@ -456,7 +530,9 @@
       "center": [
         126.4858,
         37.2763
-      ]
+      ],
+      "terrain": "island",
+      "buildings": 6937
     },
     {
       "code": "27110",
@@ -468,7 +544,9 @@
       "center": [
         128.5962,
         35.8628
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 2912
     },
     {
       "code": "27140",
@@ -480,7 +558,9 @@
       "center": [
         128.6377,
         35.8955
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 12058
     },
     {
       "code": "27170",
@@ -492,7 +572,9 @@
       "center": [
         128.5426,
         35.8637
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 2053
     },
     {
       "code": "27200",
@@ -504,7 +586,9 @@
       "center": [
         128.5823,
         35.8557
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 810
     },
     {
       "code": "27230",
@@ -516,7 +600,9 @@
       "center": [
         128.5714,
         35.9443
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 6854
     },
     {
       "code": "27260",
@@ -528,7 +614,9 @@
       "center": [
         128.6355,
         35.8568
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 5877
     },
     {
       "code": "27290",
@@ -540,7 +628,9 @@
       "center": [
         128.5603,
         35.8398
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 3568
     },
     {
       "code": "27710",
@@ -552,7 +642,9 @@
       "center": [
         128.4728,
         35.7902
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 1928
     },
     {
       "code": "27720",
@@ -564,7 +656,9 @@
       "center": [
         128.7173,
         36.1745
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 1959
     },
     {
       "code": "31110",
@@ -576,7 +670,9 @@
       "center": [
         129.3394,
         35.564
-      ]
+      ],
+      "terrain": "industrial",
+      "buildings": 2250
     },
     {
       "code": "31140",
@@ -588,7 +684,9 @@
       "center": [
         129.258,
         35.5438
-      ]
+      ],
+      "terrain": "industrial",
+      "buildings": 6103
     },
     {
       "code": "31170",
@@ -600,7 +698,9 @@
       "center": [
         129.4178,
         35.4898
-      ]
+      ],
+      "terrain": "industrial",
+      "buildings": 1192
     },
     {
       "code": "31200",
@@ -612,7 +712,9 @@
       "center": [
         129.3528,
         35.6283
-      ]
+      ],
+      "terrain": "industrial",
+      "buildings": 9771
     },
     {
       "code": "31710",
@@ -624,7 +726,9 @@
       "center": [
         129.2855,
         35.4089
-      ]
+      ],
+      "terrain": "industrial",
+      "buildings": 4337
     },
     {
       "code": "30110",
@@ -636,7 +740,9 @@
       "center": [
         127.4259,
         36.3495
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 2022
     },
     {
       "code": "30140",
@@ -648,7 +754,9 @@
       "center": [
         127.3902,
         36.3068
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 1411
     },
     {
       "code": "30170",
@@ -660,7 +768,9 @@
       "center": [
         127.3725,
         36.3656
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 2970
     },
     {
       "code": "30200",
@@ -672,7 +782,9 @@
       "center": [
         127.3192,
         36.3738
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 9058
     },
     {
       "code": "30230",
@@ -684,7 +796,9 @@
       "center": [
         127.412,
         36.4474
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 2800
     },
     {
       "code": "12210",
@@ -696,7 +810,9 @@
       "center": [
         126.9322,
         35.1281
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 2494
     },
     {
       "code": "12240",
@@ -708,7 +824,9 @@
       "center": [
         126.8681,
         35.153
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 8046
     },
     {
       "code": "12270",
@@ -720,7 +838,9 @@
       "center": [
         126.8928,
         35.132
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 3123
     },
     {
       "code": "12300",
@@ -732,7 +852,9 @@
       "center": [
         126.9163,
         35.1859
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 13413
     },
     {
       "code": "12330",
@@ -744,7 +866,9 @@
       "center": [
         126.8213,
         35.2225
-      ]
+      ],
+      "terrain": "basin",
+      "buildings": 16953
     },
     {
       "code": "26110",
@@ -756,7 +880,9 @@
       "center": [
         129.0299,
         35.0996
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 795
     },
     {
       "code": "26140",
@@ -768,7 +894,9 @@
       "center": [
         129.0133,
         35.0992
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 1410
     },
     {
       "code": "26170",
@@ -780,7 +908,9 @@
       "center": [
         129.0401,
         35.1169
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 605
     },
     {
       "code": "26200",
@@ -792,7 +922,9 @@
       "center": [
         129.0725,
         35.075
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 716
     },
     {
       "code": "26230",
@@ -804,7 +936,9 @@
       "center": [
         129.0585,
         35.1559
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 2677
     },
     {
       "code": "26260",
@@ -816,7 +950,9 @@
       "center": [
         129.0992,
         35.1977
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 2040
     },
     {
       "code": "26290",
@@ -828,7 +964,9 @@
       "center": [
         129.0872,
         35.1347
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 5897
     },
     {
       "code": "26320",
@@ -840,7 +978,9 @@
       "center": [
         129.0396,
         35.2066
-      ]
+      ],
+      "terrain": "mountain",
+      "buildings": 2427
     },
     {
       "code": "26380",
@@ -852,7 +992,9 @@
       "center": [
         129.0088,
         35.0968
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 5013
     },
     {
       "code": "26410",
@@ -864,7 +1006,9 @@
       "center": [
         129.0856,
         35.2349
-      ]
+      ],
+      "terrain": "mountain",
+      "buildings": 1400
     },
     {
       "code": "26440",
@@ -876,7 +1020,9 @@
       "center": [
         128.8302,
         35.1473
-      ]
+      ],
+      "terrain": "plain",
+      "buildings": 2237
     },
     {
       "code": "26470",
@@ -888,7 +1034,9 @@
       "center": [
         129.0814,
         35.1853
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 1590
     },
     {
       "code": "26500",
@@ -900,7 +1048,9 @@
       "center": [
         129.1242,
         35.1573
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 3706
     },
     {
       "code": "26530",
@@ -912,7 +1062,9 @@
       "center": [
         128.9786,
         35.1527
-      ]
+      ],
+      "terrain": "port",
+      "buildings": 2582
     },
     {
       "code": "26710",
@@ -924,7 +1076,9 @@
       "center": [
         129.19,
         35.3254
-      ]
+      ],
+      "terrain": "plain",
+      "buildings": 1816
     },
     {
       "code": "41192",
@@ -936,7 +1090,9 @@
       "center": [
         126.7812,
         37.4871
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 3851
     },
     {
       "code": "41194",
@@ -948,7 +1104,9 @@
       "center": [
         126.8073,
         37.4851
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 1448
     },
     {
       "code": "41196",
@@ -960,7 +1118,9 @@
       "center": [
         126.8076,
         37.525
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 895
     },
     {
       "code": "41171",
@@ -972,7 +1132,9 @@
       "center": [
         126.9101,
         37.4121
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 5198
     },
     {
       "code": "41173",
@@ -984,7 +1146,9 @@
       "center": [
         126.9603,
         37.3802
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 4110
     },
     {
       "code": "41271",
@@ -996,7 +1160,9 @@
       "center": [
         126.8505,
         37.3343
-      ]
+      ],
+      "terrain": "city",
+      "buildings": 15469
     },
     {
       "code": "41273",
@@ -1008,7 +1174,9 @@
       "center": [
         126.8276,
         37.3375
-      ]
+      ],
+      "terrain": "city",
+      "buildings": 20901
     },
     {
       "code": "41210",
@@ -1020,7 +1188,9 @@
       "center": [
         126.851,
         37.4735
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 2735
     },
     {
       "code": "41450",
@@ -1032,7 +1202,9 @@
       "center": [
         127.2063,
         37.54
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 7062
     },
     {
       "code": "41290",
@@ -1044,7 +1216,9 @@
       "center": [
         126.9994,
         37.4271
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 1838
     },
     {
       "code": "41111",
@@ -1056,7 +1230,9 @@
       "center": [
         126.9702,
         37.2997
-      ]
+      ],
+      "terrain": "city",
+      "buildings": 9644
     },
     {
       "code": "41113",
@@ -1068,7 +1244,9 @@
       "center": [
         127.0251,
         37.2569
-      ]
+      ],
+      "terrain": "city",
+      "buildings": 8754
     },
     {
       "code": "41115",
@@ -1080,7 +1258,9 @@
       "center": [
         127.0285,
         37.2873
-      ]
+      ],
+      "terrain": "city",
+      "buildings": 9517
     },
     {
       "code": "41117",
@@ -1092,7 +1272,9 @@
       "center": [
         127.0496,
         37.2725
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 7115
     },
     {
       "code": "41131",
@@ -1104,7 +1286,9 @@
       "center": [
         127.1311,
         37.4353
-      ]
+      ],
+      "terrain": "city",
+      "buildings": 15964
     },
     {
       "code": "41133",
@@ -1116,7 +1300,9 @@
       "center": [
         127.1608,
         37.4443
-      ]
+      ],
+      "terrain": "city",
+      "buildings": 5140
     },
     {
       "code": "41135",
@@ -1128,7 +1314,9 @@
       "center": [
         127.1346,
         37.4108
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 9819
     },
     {
       "code": "41281",
@@ -1140,7 +1328,9 @@
       "center": [
         126.8232,
         37.6257
-      ]
+      ],
+      "terrain": "city",
+      "buildings": 16609
     },
     {
       "code": "41285",
@@ -1152,7 +1342,9 @@
       "center": [
         126.786,
         37.646
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 11050
     },
     {
       "code": "41287",
@@ -1164,7 +1356,9 @@
       "center": [
         126.7702,
         37.687
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 5404
     },
     {
       "code": "41461",
@@ -1176,7 +1370,9 @@
       "center": [
         127.1723,
         37.3405
-      ]
+      ],
+      "terrain": "mountain",
+      "buildings": 5582
     },
     {
       "code": "41463",
@@ -1188,7 +1384,9 @@
       "center": [
         127.111,
         37.2788
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 6059
     },
     {
       "code": "41465",
@@ -1200,7 +1398,9 @@
       "center": [
         127.1,
         37.3242
-      ]
+      ],
+      "terrain": "newtown",
+      "buildings": 3958
     }
   ]
 }
