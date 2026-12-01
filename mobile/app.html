@@ -118,14 +118,15 @@ async function loadTiles(){
   function flush(){if(!pos.length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(cl),3));
     if(mesh){scene.remove(mesh);mesh.geometry.dispose();}mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));scene.add(mesh);
     var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(LN),3));if(lmesh){scene.remove(lmesh);lmesh.geometry.dispose();}lmesh=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x5b4a40,transparent:true,opacity:0.7}));scene.add(lmesh);}
-  for(var i=0;i<ts.length;i++){
-    try{var d=await jget(base+ts[i].file);(d.features||[]).forEach(function(f){
+  function addTile(d){(d.features||[]).forEach(function(f){
       if(!f.geometry||!f.geometry.coordinates)return;var pr=f.properties||{},h=pr.height||pr.h||(pr.floors?pr.floors*3.3:12);h=Math.max(3,Math.min(150,h));
       var col=h>35?tall:(h<10?warm:mid),ty=f.geometry.type||'Polygon';
       if(ty==='Polygon'&&f.geometry.coordinates[0]){poly(f.geometry.coordinates[0],h,col,pos,nor,cl);n++;}
-      else if(ty==='MultiPolygon'){f.geometry.coordinates.forEach(function(p){if(p&&p[0]){poly(p[0],h,col,pos,nor,cl);n++;}});}});}catch(e){}
-    if(i%4==3||i==ts.length-1)flush();
-  }
+      else if(ty==='MultiPolygon'){f.geometry.coordinates.forEach(function(p){if(p&&p[0]){poly(p[0],h,col,pos,nor,cl);n++;}});}});}
+  async function getRetry(u){for(var t=0;t<3;t++){try{return await jget(u);}catch(e){await new Promise(function(r){setTimeout(r,400*(t+1));});}}return null;}
+  var next=0,done=0,sinceFlush=0,W=Math.min(8,ts.length);
+  async function worker(){while(next<ts.length){var i=next++;var d=await getRetry(base+ts[i].file);if(d){try{addTile(d);}catch(e){}}done++;sinceFlush++;if(sinceFlush>=Math.max(4,Math.ceil(ts.length/12))||done===ts.length){sinceFlush=0;flush();}}}
+  var ws=[];for(var k=0;k<W;k++)ws.push(worker());await Promise.all(ws);flush();
   window.__bld=n;window.__tiles=ts.length;return n;
 }
 function label(t){var c=document.createElement('canvas');c.width=300;c.height=72;var x=c.getContext('2d');x.fillStyle='rgba(255,255,255,.95)';x.strokeStyle='#0ea5e9';x.lineWidth=3;
