@@ -17,6 +17,9 @@
 ## 2. 지형 고도 (Terrain Elevation)
 - **데이터**: 지형 3D DEM (Digital Elevation Model) 및 타일 고도
 - **출처**: Copernicus DEM GLO-30 (European Space Agency) 및 AWS Terrain Tiles
+- **Copernicus DEM 표기(라이선스 제6조 원문)**: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. 본 서비스 지형은 이 데이터로 가공한 파생물입니다(produced using Copernicus WorldDEM-30).
+- **면책**: The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+- **AWS Terrain Tiles**: 원천별 필수 표기는 https://github.com/tilezen/joerd/blob/master/docs/attribution.md 를 따릅니다.
 - **고지 사항**: 오픈 데이터셋 기반의 순수 지형 고도 격자 데이터입니다.
 
 ---
