@@ -20,6 +20,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #fab button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:17px;color:var(--accent2);box-shadow:0 4px 12px rgba(15,23,42,.15)}
 #fab button:active{transform:scale(.93)}
 #state{position:fixed;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:19;display:none;padding:10px 14px;border-radius:12px;background:rgba(255,251,235,.96);border:1px solid #fcd34d;font-size:13px;color:#78350f}
+#offlineBar{position:fixed;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:21;display:none;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(30,41,59,.95);color:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(15,23,42,.2)}
+#offlineBar img{width:42px;height:28px;object-fit:cover;border-radius:6px;flex-shrink:0}
+#retryBar{position:fixed;left:12px;right:70px;bottom:calc(144px + env(safe-area-inset-bottom,0px));z-index:35;display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(127,29,29,.95);color:#fff;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(15,23,42,.25)}
+#retryBar button{border:0;border-radius:10px;background:#fff;color:#991b1b;padding:0 14px;min-height:44px;font-size:13px;font-weight:800;white-space:nowrap;flex-shrink:0}
 #sheet{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--panel);backdrop-filter:blur(12px);border-radius:20px 20px 0 0;border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(15,23,42,.14);height:78px;transition:height .25s ease;overflow:hidden}
 #sheet[data-s=half]{height:46vh}#sheet[data-s=full]{height:calc(86vh - 56px)}
 #grip{width:44px;height:5px;border-radius:3px;background:#cbd5e1;margin:8px auto 4px}
@@ -57,6 +61,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="gl" aria-label="3D 지도 화면"></div>
 <div id="top"><input id="q" type="search" placeholder="명소 검색" aria-label="명소 검색"><button class="reg" id="regBtn" aria-label="지역 선택">지역</button></div>
 <div id="state"></div>
+<div id="offlineBar" role="status"><img src="ui/state_offline.png" alt="" onerror="this.style.display='none'"><span>오프라인 상태예요 · 인터넷 연결을 확인한 뒤 다시 시도해 주세요</span></div>
+<div id="retryBar" role="alert"><span>일부 건물을 불러오지 못했어요 · </span><button id="retryBtn" type="button">다시 시도</button></div>
 <div id="fab"><button id="bHome" aria-label="처음 시점"><img src="icons/icon_return.png" alt=""></button><button id="bTilt" aria-label="2D 3D 전환" style="font-size:13px;font-weight:800">3D</button><button id="bSpin" aria-label="자동 회전"><img src="icons/icon_rotate.png" alt=""></button></div>
 <div id="sheet" data-s="peek"><div id="grip"></div><div id="sh-head"><div><div id="sh-title">명소</div><div id="sh-sub"></div></div><span id="sh-hint" style="font-size:11px;color:var(--sub)">▲ 올려서 보기</span></div><div id="sh-body"></div></div>
 <div id="tabs"><button data-t="map" class="on"><img class="ic" src="icons/icon_map.png" alt="">지도</button><button data-t="list"><img class="ic" src="icons/icon_list.png" alt="">명소</button><button data-t="region"><img class="ic" src="icons/icon_attractions.png" alt="">지역</button><button data-t="info"><img class="ic" src="icons/icon_my_info.png" alt="">정보</button></div>
@@ -81,10 +87,13 @@ function inferTerrain(r){
   return 'city';
 }
 var scene,camera,renderer,tgt=new THREE.Vector3(),yaw=0.6,pitch=0.85,dist=1800,goal=null,spin=false,markers=[];
+var curMesh=null,curLines=[],curLineGeo=null,curLineMat=null,CUR_TILES=null,LOAD_SEQ=0;
 function xz(lon,lat){return [(lon-CLON)*KX,-(lat-CLAT)*KZ];}
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function setState(t){var e=$('state');if(t){e.textContent=t;e.style.display='block';}else e.style.display='none';}
+function showRetryBar(v){var e=$('retryBar');if(e)e.style.display=v?'flex':'none';}
+function updateOffline(){var e=$('offlineBar');if(!e)return;var off=(typeof navigator!=='undefined'&&navigator.onLine===false);e.style.display=off?'flex':'none';}
 async function jget(u){var r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json();}
 
 function initGL(){
@@ -92,6 +101,7 @@ function initGL(){
   scene.background=new THREE.Color(0xa6cdea);scene.fog=new THREE.Fog(0xbcd9ee,3000,9500);
   camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,5,20000);
   renderer=new THREE.WebGLRenderer({antialias:true});
+  window.__renderer=renderer;
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);
   $('gl').appendChild(renderer.domElement);
   renderer.domElement.addEventListener('webglcontextlost',function(e){e.preventDefault();setState('화면을 복구하고 있어요. 잠시만 기다려 주세요.');},false);
@@ -119,6 +129,24 @@ function bindTouch(el){
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
 var LN=[];
+function clearRegionGeometry(){
+  if(curMesh){scene.remove(curMesh);if(curMesh.geometry)curMesh.geometry.dispose();if(curMesh.material)curMesh.material.dispose();curMesh=null;}
+  if(curLines.length){curLines.forEach(function(l){scene.remove(l);});curLines=[];}
+  if(curLineGeo){curLineGeo.dispose();curLineGeo=null;}
+  if(curLineMat){curLineMat.dispose();curLineMat=null;}
+}
+function clearMarkers(){
+  markers.forEach(function(m){
+    scene.remove(m);
+    m.children.forEach(function(ch){
+      if(ch.material){
+        if(ch.material.map&&!(ch.userData&&ch.userData.sharedIcon))ch.material.map.dispose();
+        ch.material.dispose();
+      }
+    });
+  });
+  markers=[];
+}
 function poly(ring,h,col,pos,nor,cl){
   var c=[],i;for(i=0;i<ring.length;i++){var p=xz(ring[i][0],ring[i][1]);c.push(new THREE.Vector2(p[0],p[1]));}
   if(c.length<3)return;var A=0;for(i=0;i<c.length;i++){var a=c[i],b=c[(i+1)%c.length];A+=a.x*b.y-b.x*a.y;}
@@ -130,25 +158,57 @@ function poly(ring,h,col,pos,nor,cl){
     pos.push(a2.x,0,a2.y,b2.x,0,b2.y,b2.x,h,b2.y,a2.x,0,a2.y,b2.x,h,b2.y,a2.x,h,a2.y);
     var shBase=(CODE==='11380')?0.65:0.55;var sh=shBase+(1-shBase)*Math.max(0,nx*-0.6+nz*0.8);for(var k=0;k<6;k++){nor.push(nx,0,nz);cl.push(col.r*sh,col.g*sh,col.b*Math.min(1,sh+0.03));}}
 }
-async function loadTiles(){
+async function getRetry(u){for(var t=0;t<3;t++){try{return await jget(u);}catch(e){await new Promise(function(r){setTimeout(r,400*(t+1));});}}return null;}
+async function loadTiles(seq){
+  LN=[];window.__bld=0;window.__tiles=0;window.__failedTiles=0;showRetryBar(false);CUR_TILES=null;
   var base='../b/'+CODE+'/tiles_1000m/',m;
-  try{m=await jget(base+'tiles_manifest.json');}catch(e){return 0;}
+  try{m=await getRetry(base+'tiles_manifest.json');}catch(e){m=null;}
+  if(seq!==LOAD_SEQ)return {n:0,failed:0};
+  if(!m){return {n:0,failed:0};}
   var ts=(m.tiles||[]).map(function(t){if(!t.file)t.file='tile_'+t.ti+'_'+t.tj+'_lod1.json';var b=t.bbox||[CLON,CLAT,CLON,CLAT],c=xz((b[0]+b[2])/2,(b[1]+b[3])/2);t.d=Math.hypot(c[0],c[1]);return t;}).sort(function(a,b){return a.d-b.d;});
-  var pos=[],nor=[],cl=[],n=0,warm=new THREE.Color(0xe3b08c),mid=new THREE.Color(0xeabf9f),tall=new THREE.Color(0x92b4de);
-  var mesh=null,lmesh=null,lmesh2=null,lmesh3=null;
-  function flush(){if(!pos.length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(cl),3));
-    if(mesh){scene.remove(mesh);mesh.geometry.dispose();}mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));scene.add(mesh);
-    var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(LN),3));if(lmesh){scene.remove(lmesh);lmesh.geometry.dispose();}if(lmesh2){scene.remove(lmesh2);}if(lmesh3){scene.remove(lmesh3);}var lmat=new THREE.LineBasicMaterial(CODE==='11380'?{color:0x55473e,transparent:true,opacity:0.75}:{color:0x3b2e26,transparent:true,opacity:0.95});lmesh=new THREE.LineSegments(lg,lmat);scene.add(lmesh);if(CODE!=='11380'){lmesh2=new THREE.LineSegments(lg,lmat);lmesh2.position.set(1.0,0,1.0);scene.add(lmesh2);lmesh3=new THREE.LineSegments(lg,lmat);lmesh3.position.set(1.0,0,-1.0);scene.add(lmesh3);}}
+  var pos=[],nor=[],cl=[],n=0,failed=[],warm=new THREE.Color(0xe3b08c),mid=new THREE.Color(0xeabf9f),tall=new THREE.Color(0x92b4de);
+  function flush(){
+    if(!pos.length||seq!==LOAD_SEQ)return;
+    var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(cl),3));
+    var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(LN),3));
+    clearRegionGeometry();
+    curMesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));scene.add(curMesh);
+    curLineGeo=lg;
+    curLineMat=new THREE.LineBasicMaterial(CODE==='11380'?{color:0x55473e,transparent:true,opacity:0.75}:{color:0x3b2e26,transparent:true,opacity:0.95});
+    var l1=new THREE.LineSegments(lg,curLineMat);scene.add(l1);curLines.push(l1);
+    if(CODE!=='11380'){
+      var l2=new THREE.LineSegments(lg,curLineMat);l2.position.set(1.0,0,1.0);scene.add(l2);curLines.push(l2);
+      var l3=new THREE.LineSegments(lg,curLineMat);l3.position.set(1.0,0,-1.0);scene.add(l3);curLines.push(l3);
+    }
+  }
   function addTile(d){(d.features||[]).forEach(function(f){
       if(!f.geometry||!f.geometry.coordinates)return;var pr=f.properties||{},h=pr.height||pr.h||(pr.floors?pr.floors*3.3:12);h=Math.max(3,Math.min(150,h));
       var col=h>35?tall:(h<10?warm:mid),ty=f.geometry.type||'Polygon';
       if(ty==='Polygon'&&f.geometry.coordinates[0]){poly(f.geometry.coordinates[0],h,col,pos,nor,cl);n++;}
       else if(ty==='MultiPolygon'){f.geometry.coordinates.forEach(function(p){if(p&&p[0]){poly(p[0],h,col,pos,nor,cl);n++;}});}});}
-  async function getRetry(u){for(var t=0;t<3;t++){try{return await jget(u);}catch(e){await new Promise(function(r){setTimeout(r,400*(t+1));});}}return null;}
+  CUR_TILES={token:seq,base:base,ts:ts,failed:failed,addTile:addTile,flush:flush,getN:function(){return n;}};
   var next=0,done=0,sinceFlush=0,W=Math.min(8,ts.length);
-  async function worker(){while(next<ts.length){var i=next++;var d=await getRetry(base+ts[i].file);if(d){try{addTile(d);}catch(e){}}done++;sinceFlush++;if(sinceFlush>=Math.max(4,Math.ceil(ts.length/12))||done===ts.length){sinceFlush=0;flush();}}}
-  var ws=[];for(var k=0;k<W;k++)ws.push(worker());await Promise.all(ws);flush();
-  window.__bld=n;window.__tiles=ts.length;return n;
+  async function worker(){while(next<ts.length){if(seq!==LOAD_SEQ)return;var i=next++;var d=await getRetry(base+ts[i].file);if(seq!==LOAD_SEQ)return;if(d){try{addTile(d);}catch(e){failed.push(ts[i]);}}else{failed.push(ts[i]);}done++;sinceFlush++;if(sinceFlush>=Math.max(4,Math.ceil(ts.length/12))||done===ts.length){sinceFlush=0;flush();}}}
+  var ws=[];for(var k=0;k<W;k++)ws.push(worker());await Promise.all(ws);
+  if(seq!==LOAD_SEQ)return {n:0,failed:0};
+  flush();
+  window.__bld=n;window.__tiles=ts.length;window.__failedTiles=failed.length;
+  showRetryBar(failed.length>0);
+  return {n:n,failed:failed.length};
+}
+async function retryFailedTiles(){
+  var ctx=CUR_TILES;if(!ctx||ctx.token!==LOAD_SEQ||!ctx.failed.length)return;
+  var btn=$('retryBtn');if(btn)btn.disabled=true;
+  var targets=ctx.failed.slice();ctx.failed=[];
+  var next=0,W=Math.min(4,targets.length);
+  async function worker(){while(next<targets.length){if(ctx.token!==LOAD_SEQ)return;var t=targets[next++],d=await getRetry(ctx.base+t.file);if(ctx.token!==LOAD_SEQ)return;if(d){try{ctx.addTile(d);}catch(e){ctx.failed.push(t);}}else{ctx.failed.push(t);}}}
+  var ws=[];for(var k=0;k<W;k++)ws.push(worker());await Promise.all(ws);
+  if(ctx.token!==LOAD_SEQ)return;
+  ctx.flush();
+  window.__bld=ctx.getN();window.__failedTiles=ctx.failed.length;
+  if(btn)btn.disabled=false;
+  if(ctx.failed.length){showRetryBar(true);}
+  else{showRetryBar(false);if(window.__bld>0){setState('3D 건물 '+window.__bld.toLocaleString()+'동 표시 중');setTimeout(function(){if(ctx.token===LOAD_SEQ)setState('');},3500);}}
 }
 function label(t){var c=document.createElement('canvas');c.width=300;c.height=72;var x=c.getContext('2d');x.fillStyle='rgba(255,255,255,.95)';x.strokeStyle='#0ea5e9';x.lineWidth=3;
   if(x.roundRect){x.beginPath();x.roundRect(4,6,292,52,16);x.fill();x.stroke();}else{x.fillRect(4,6,292,52);}
@@ -162,9 +222,9 @@ function normalize(b){
 var MK={};
 function mkTex(n){if(!MK[n])MK[n]=new THREE.TextureLoader().load('icons/icon_marker_'+n+'.png');return MK[n];}
 function mkKind(c){c=c||'';if(/공원|수변|생태|숲|산책/.test(c))return 'park';if(/역|교통|환승|지하철|터미널/.test(c))return 'station';if(/역사|문화재|궁|유적|전통|사찰/.test(c))return 'heritage';return 'attraction';}
-function buildMarkers(){markers.forEach(function(m){scene.remove(m);});markers=[];
+function buildMarkers(){clearMarkers();
   LM.slice(0,40).forEach(function(l){var p=xz(l.c[0],l.c[1]),g=new THREE.Group();g.position.set(p[0],0,p[1]);
-    var ic=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(mkKind(l.cat)),depthTest:false,transparent:true}));ic.scale.set(64,64,1);ic.position.y=48;g.add(ic);
+    var ic=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(mkKind(l.cat)),depthTest:false,transparent:true}));ic.userData.sharedIcon=true;ic.scale.set(64,64,1);ic.position.y=48;g.add(ic);
     var s=label(l.name);s.position.y=96;g.add(s);scene.add(g);markers.push(g);});}
 function fly(l){var p=xz(l.c[0],l.c[1]);goal={t:new THREE.Vector3(p[0],20,p[1]),d:360};pitch=0.75;
   setTab('map');$('sh-title').textContent=l.name;$('sh-sub').textContent=(l.cat?l.cat+' · ':'')+l.addr;sheet('peek');}
@@ -196,6 +256,9 @@ function renderRegions(f){
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.rg-flt button'),function(b){
     b.onclick=function(){REG_FLT=b.getAttribute('data-f');renderRegions($('q').value);};
   });
+  Array.prototype.forEach.call($('sh-body').querySelectorAll('.rg'),function(a){
+    a.onclick=function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();switchRegion(a.getAttribute('data-code'));};
+  });
   var imgs=$('sh-body').querySelectorAll('img.rg-th[data-src]');
   if('IntersectionObserver' in window){
     REG_IO=new IntersectionObserver(function(es){
@@ -218,20 +281,41 @@ function setTab(t){var prev=CUR_TAB;CUR_TAB=t;Array.prototype.forEach.call(docum
   if(t==='region'&&prev!=='region')$('q').value='';
   if(t==='list'&&prev==='region')$('q').value='';
   if(t==='map'){sheet('peek');}else{sheet('half');if(t==='list')renderList($('q').value);if(t==='region')renderRegions($('q').value);if(t==='info')renderInfo();}}
-async function main(){
-  initGL();
-  try{var r=await jget('../data/regions.json');REGIONS=r.regions||[];}catch(e){}
+async function loadRegion(code){
+  var seq=++LOAD_SEQ;
+  CODE=String(code||'11215').replace(/[^0-9]/g,'');
+  window.__bld=0;window.__tiles=0;window.__failedTiles=0;
+  clearRegionGeometry();clearMarkers();LN=[];showRetryBar(false);
   REG=REGIONS.filter(function(x){return x.code===CODE;})[0]||{code:CODE,name:'지역',status:'soon',center:[127.08,37.54]};
   CLON=REG.center[0];CLAT=REG.center[1];KX=111000*Math.cos(CLAT*Math.PI/180);
   $('regBtn').textContent=REG.name+' ▾';document.title=REG.name+' 3D 지도 · 모바일';
-  tgt.set(0,20,0);dist=1800;
-  try{LM=normalize(await jget('../b/'+CODE+'/block.json'));}catch(e){LM=[];}
-  buildMarkers();renderList('');
+  tgt.set(0,20,0);dist=1800;goal=null;
   setState('');showLd('loading','건물을 불러오는 중이에요');
-  var n=await loadTiles();hideLd();
-  if(n>0){setState('3D 건물 '+n.toLocaleString()+'동 표시 중');setTimeout(function(){setState('');},3500);}
-  else{showLd('empty_wip',REG.name+'의 3D 건물은 아직 준비 중이에요',true);}
+  try{LM=normalize(await jget('../b/'+CODE+'/block.json'));}catch(e){LM=[];}
+  if(seq!==LOAD_SEQ)return;
+  buildMarkers();renderList('');
+  var res=await loadTiles(seq);
+  if(seq!==LOAD_SEQ)return;
+  hideLd();
+  if(res.n>0){var msg='3D 건물 '+res.n.toLocaleString()+'동 표시 중';setState(msg);setTimeout(function(){if(seq===LOAD_SEQ&&$('state').textContent===msg)setState('');},3500);}
+  else if(res.failed===0){showLd('empty_wip',REG.name+'의 3D 건물은 아직 준비 중이에요',true);}
 }
+function switchRegion(code){
+  var c=String(code||'11215').replace(/[^0-9]/g,'');
+  try{history.replaceState(null,'','?r='+c);}catch(e){}
+  setTab('map');
+  return loadRegion(c);
+}
+window.__switchRegion=switchRegion;
+async function main(){
+  initGL();
+  updateOffline();
+  try{var r=await jget('../data/regions.json');REGIONS=r.regions||[];}catch(e){}
+  await loadRegion(CODE);
+}
+if($('retryBtn'))$('retryBtn').onclick=retryFailedTiles;
+window.addEventListener('offline',updateOffline);
+window.addEventListener('online',updateOffline);
 $('q').addEventListener('input',function(){if(CUR_TAB==='region'){renderRegions($('q').value);}else{if(CUR_TAB!=='list')setTab('list');renderList($('q').value);}});
 $('regBtn').onclick=function(){setTab('region');};
 Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setTab(b.getAttribute('data-t'));};});
