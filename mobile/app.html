@@ -37,6 +37,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #tabs button{flex:1;border:0;background:none;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px}
 #tabs button .ic{width:26px;height:26px;object-fit:contain}#fab button img{width:28px;height:28px;object-fit:contain;pointer-events:none}#tabs button.on{color:var(--accent2);font-weight:800}
 .info{font-size:13px;line-height:1.6;color:#334155}.info a{color:var(--accent2);font-weight:700}
+#ld{position:fixed;left:0;right:0;top:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(238,246,252,.92);text-align:center;padding:24px}
+#ld img{width:min(52vw,220px);height:auto}#ld p{margin:10px 0 0;font-size:14px;color:#334155;font-weight:700}
+#ob{position:fixed;inset:0;z-index:90;background:#eef6fc;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px 24px;text-align:center}
+#ob img{width:min(62vw,260px);height:auto;border-radius:20px}#ob h2{margin:16px 0 4px;font-size:19px}#ob p{margin:0 0 14px;font-size:14px;color:#475569;line-height:1.5}
+#ob .dots{display:flex;gap:6px;margin:6px 0 16px}#ob .dots i{width:8px;height:8px;border-radius:4px;background:#cbd5e1}#ob .dots i.on{background:var(--accent2);width:22px}
+#ob button{min-height:48px;min-width:160px;border:0;border-radius:24px;background:var(--accent2);color:#fff;font-size:16px;font-weight:800}
+#ob .skip{background:none;color:#64748b;font-size:13px;min-height:44px;margin-top:4px}
 </style>
 <script src="../vendor/three.min.js"></script>
 </head>
@@ -47,6 +54,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="fab"><button id="bHome" aria-label="처음 시점"><img src="icons/icon_return.png" alt=""></button><button id="bTilt" aria-label="2D 3D 전환" style="font-size:13px;font-weight:800">3D</button><button id="bSpin" aria-label="자동 회전"><img src="icons/icon_rotate.png" alt=""></button></div>
 <div id="sheet" data-s="peek"><div id="grip"></div><div id="sh-head"><div><div id="sh-title">명소</div><div id="sh-sub"></div></div><span id="sh-hint" style="font-size:11px;color:var(--sub)">▲ 올려서 보기</span></div><div id="sh-body"></div></div>
 <div id="tabs"><button data-t="map" class="on"><img class="ic" src="icons/icon_map.png" alt="">지도</button><button data-t="list"><img class="ic" src="icons/icon_list.png" alt="">명소</button><button data-t="region"><img class="ic" src="icons/icon_attractions.png" alt="">지역</button><button data-t="info"><img class="ic" src="icons/icon_my_info.png" alt="">정보</button></div>
+<div id="ld"><img id="ldi" src="ui/loading.png" alt=""><p id="ldt">건물을 불러오는 중이에요</p></div>
+<div id="ob"><img id="obi" src="ui/ob_1.jpg" alt=""><h2 id="obh"></h2><p id="obp"></p><div class="dots"><i></i><i></i><i></i></div><button id="obn">다음</button><button class="skip" id="obs">건너뛰기</button></div>
 <script>
 var CODE=(new URLSearchParams(location.search).get('r')||'11215').replace(/[^0-9]/g,'');
 var REG=null,REGIONS=[],LM=[],CLON=127.08,CLAT=37.54,KX=88000,KZ=111000;
@@ -157,10 +166,10 @@ async function main(){
   tgt.set(0,20,0);dist=1800;
   try{LM=normalize(await jget('../b/'+CODE+'/block.json'));}catch(e){LM=[];}
   buildMarkers();renderList('');
-  setState('건물을 불러오는 중이에요…');
-  var n=await loadTiles();
+  setState('');showLd('loading','건물을 불러오는 중이에요');
+  var n=await loadTiles();hideLd();
   if(n>0){setState('3D 건물 '+n.toLocaleString()+'동 표시 중');setTimeout(function(){setState('');},3500);}
-  else setState(REG.name+'의 3D 건물은 아직 준비 중이에요. 명소 목록은 볼 수 있어요.');
+  else{showLd('empty_wip',REG.name+'의 3D 건물은 아직 준비 중이에요',true);}
 }
 $('q').addEventListener('input',function(){setTab('list');renderList($('q').value);});
 $('regBtn').onclick=function(){setTab('region');};
@@ -172,6 +181,13 @@ $('bSpin').onclick=function(){spin=!spin;$('bSpin').style.background=spin?'#e0f2
   s.addEventListener('touchstart',function(e){if(e.target.closest('#sh-body')&&$('sh-body').scrollTop>0)return;y0=e.touches[0].clientY;},{passive:true});
   s.addEventListener('touchend',function(e){if(y0===null)return;var d=e.changedTouches[0].clientY-y0;y0=null;if(Math.abs(d)<30)return;var i=st.indexOf(s.getAttribute('data-s'));i=d<0?Math.min(2,i+1):Math.max(0,i-1);sheet(st[i]);},{passive:true});
   $('sh-head').onclick=function(){sheet(s.getAttribute('data-s')==='peek'?'half':'peek');};})();
+function showLd(k,t,tap){var d=$('ld');$('ldi').src='ui/'+(k==='loading'?'loading.png':'empty_wip.png');$('ldt').textContent=t;d.style.display='flex';d.onclick=tap?hideLd:null;}
+function hideLd(){$('ld').style.display='none';}
+(function(){var K='hm_ob_v1',seen=false;try{seen=localStorage.getItem(K)==='1';}catch(e){}if(seen)return;
+  var S=[['ob_1.jpg','건물이 3D로 서 있어요','내 동네를 입체 지도로 둘러보세요'],['ob_2.jpg','두 손가락으로 돌려 보세요','돌리고 확대하며 구석구석 살펴봐요'],['ob_3.jpg','명소를 눌러 이동해요','목록에서 명소를 고르면 바로 날아가요']],i=0,o=$('ob');
+  function draw(){$('obi').src='ui/'+S[i][0];$('obh').textContent=S[i][1];$('obp').textContent=S[i][2];Array.prototype.forEach.call(o.querySelectorAll('.dots i'),function(d,k){d.className=k===i?'on':'';});$('obn').textContent=i===2?'시작하기':'다음';}
+  function done(){o.style.display='none';try{localStorage.setItem(K,'1');}catch(e){}}
+  $('obn').onclick=function(){if(i<2){i++;draw();}else done();};$('obs').onclick=done;o.style.display='flex';draw();})();
 main();
 </script>
 </body>
