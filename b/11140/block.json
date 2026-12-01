@@ -1,372 +1,476 @@
 {
   "code": "11140",
   "name": "중구",
+  "province": "서울특별시",
   "center": [
-    126.997,
-    37.563
+    126.9875,
+    37.5577
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 25,
+  "base": "PM-M6",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 25,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "11140_B01",
-      "name": "남대문시장",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        126.979868,
-        37.561299
-      ],
-      "osm_ref": "osm-nominatim"
-    },
-    {
-      "no": 2,
-      "id": "11140_B02",
-      "name": "덕수궁 석조전",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        126.974242,
-        37.566344
-      ],
-      "osm_ref": "osm-nominatim"
-    },
-    {
-      "no": 3,
-      "id": "11140_B03",
-      "name": "동대문디자인플라자(DDP)",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        127.009899,
-        37.567069
-      ],
-      "osm_ref": "osm-nominatim"
-    },
-    {
-      "no": 4,
-      "id": "11140_B04",
-      "name": "명동성당",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        126.987156,
-        37.563159
-      ],
-      "osm_ref": "osm-nominatim"
-    },
-    {
-      "no": 5,
-      "id": "11140_B05",
-      "name": "숭례문",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        126.975356,
-        37.559992
-      ],
-      "osm_ref": "osm-nominatim"
-    },
-    {
-      "no": 6,
-      "id": "11140_B06",
-      "name": "청계천 광통교",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        126.981037,
-        37.569006
-      ],
-      "osm_ref": "osm-nominatim"
-    },
-    {
-      "no": 7,
-      "id": "11140_B07",
+      "no": 1,
       "name": "덕수궁",
-      "category": "역사/문화",
+      "category": "역사/궁궐",
+      "coords": [
+        126.975054,
+        37.566134
+      ],
       "address": "서울특별시 중구 세종대로 99",
-      "coords": [
-        126.974829,
-        37.565839
-      ],
-      "osm_ref": "way/26658458"
+      "source_url": "https://www.openstreetmap.org/way/26658458",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "덕수궁",
+      "osm_version": 54,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 8,
+      "id": "11140_B02",
+      "no": 2,
+      "name": "덕수궁 중명전",
+      "category": "역사/근대건축",
+      "coords": [
+        126.97254,
+        37.566557
+      ],
+      "address": "서울특별시 중구 정동길 41-11",
+      "source_url": "https://www.openstreetmap.org/relation/10754626",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "중명전",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11140_B03",
+      "no": 3,
+      "name": "국립현대미술관 덕수궁관",
+      "category": "문화/미술관",
+      "coords": [
+        126.973764,
+        37.565886
+      ],
+      "address": "서울특별시 중구 세종대로 99",
+      "source_url": "https://www.openstreetmap.org/relation/10718798",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "국립현대미술관 덕수궁관",
+      "osm_version": 8,
+      "address_source": "osm_addr_tag"
+    },
+    {
+      "id": "11140_B04",
+      "no": 4,
+      "name": "서울시립미술관",
+      "category": "문화/미술관",
+      "coords": [
+        126.973811,
+        37.564109
+      ],
+      "address": "서울특별시 중구 덕수궁길 61",
+      "source_url": "https://www.openstreetmap.org/way/626112515",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서울시립미술관",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag"
+    },
+    {
+      "id": "11140_B05",
+      "no": 5,
+      "name": "숭례문",
+      "category": "역사/성문",
+      "coords": [
+        126.97536,
+        37.559986
+      ],
+      "address": "서울특별시 중구 세종대로 40",
+      "source_url": "https://www.openstreetmap.org/relation/10647050",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "숭례문",
+      "osm_version": 28,
+      "address_source": "osm_addr_tag"
+    },
+    {
+      "id": "11140_B06",
+      "no": 6,
+      "name": "숭례문광장",
+      "category": "공원/광장",
+      "coords": [
+        126.975133,
+        37.55962
+      ],
+      "address": "서울특별시 중구 한양도성3코스 남산구간 일원",
+      "source_url": "https://www.openstreetmap.org/way/223298140",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "숭례문광장",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11140_B07",
+      "no": 7,
+      "name": "남대문시장",
+      "category": "상권/시장",
+      "coords": [
+        126.977442,
+        37.55935
+      ],
+      "address": "서울특별시 중구 남대문시장4길 일원",
+      "source_url": "https://www.openstreetmap.org/way/78503350",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "남대문시장",
+      "osm_version": 16,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
       "id": "11140_B08",
-      "name": "흥인지문",
-      "category": "역사/문화",
-      "address": "서울특별시 종로구 종로 288",
+      "no": 8,
+      "name": "서울특별시청",
+      "category": "공공/행정",
       "coords": [
-        127.009794,
-        37.571146
+        126.978422,
+        37.56669
       ],
-      "osm_ref": "way/765957003"
+      "address": "서울특별시 중구 세종대로 110",
+      "source_url": "https://www.openstreetmap.org/way/198561926",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서울특별시청",
+      "osm_version": 28,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 9,
       "id": "11140_B09",
+      "no": 9,
+      "name": "서울광장",
+      "category": "공원/광장",
+      "coords": [
+        126.977991,
+        37.565622
+      ],
+      "address": "서울특별시 중구 시티스타몰 일원",
+      "source_url": "https://www.openstreetmap.org/way/370019676",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "서울광장",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11140_B10",
+      "no": 10,
+      "name": "서울도서관",
+      "category": "문화/도서관",
+      "coords": [
+        126.977876,
+        37.566365
+      ],
+      "address": "서울특별시 중구 세종대로 110",
+      "source_url": "https://www.openstreetmap.org/relation/10757525",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "서울도서관",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag"
+    },
+    {
+      "id": "11140_B11",
+      "no": 11,
+      "name": "청계천 한빛광장",
+      "category": "수변/광장",
+      "coords": [
+        126.985159,
+        37.568042
+      ],
+      "address": "서울특별시 중구 청계천로 일원",
+      "source_url": "https://www.openstreetmap.org/way/358297323",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "청계천 한빛광장",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "11140_B12",
+      "no": 12,
+      "name": "동대문디자인플라자",
+      "category": "문화/복합문화",
+      "coords": [
+        127.009672,
+        37.567067
+      ],
+      "address": "서울특별시 중구 을지로 281",
+      "source_url": "https://www.openstreetmap.org/relation/10647068",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "동대문디자인플라자",
+      "osm_version": 12,
+      "address_source": "osm_addr_tag"
+    },
+    {
+      "id": "11140_B13",
+      "no": 13,
+      "name": "동대문역사문화공원",
+      "category": "공원/도시공원",
+      "coords": [
+        127.010066,
+        37.5671
+      ],
+      "address": "서울특별시 중구 을지로 281",
+      "source_url": "https://www.openstreetmap.org/relation/11069145",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "동대문역사문화공원",
+      "osm_version": 6,
+      "address_source": "osm_addr_tag"
+    },
+    {
+      "id": "11140_B14",
+      "no": 14,
+      "name": "동대문역사관1398",
+      "category": "문화/박물관",
+      "coords": [
+        127.01148,
+        37.567064
+      ],
+      "address": "서울특별시 중구 을지로 281",
+      "source_url": "https://www.openstreetmap.org/node/3547230644",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "동대문역사관1398",
+      "osm_version": 10,
+      "address_source": "osm_addr_tag"
+    },
+    {
+      "id": "11140_B15",
+      "no": 15,
       "name": "남산골한옥마을",
-      "category": "역사/문화",
-      "address": "서울특별시 중구 퇴계로34길 28",
+      "category": "문화/한옥마을",
       "coords": [
         126.994477,
         37.559284
       ],
-      "osm_ref": "node/4665630597"
-    },
-    {
-      "no": 10,
-      "id": "11140_B10",
-      "name": "서울시립미술관",
-      "category": "역사/문화",
-      "address": "서울특별시 중구 덕수궁길 61",
-      "coords": [
-        126.973825,
-        37.56411
-      ],
-      "osm_ref": "way/626112515"
-    },
-    {
-      "no": 11,
-      "id": "11140_B11",
-      "name": "서울천년타임캡슐광장",
-      "category": "역사/문화",
       "address": "서울특별시 중구 퇴계로34길 28",
-      "coords": [
-        126.993912,
-        37.557291
-      ],
-      "osm_ref": "way/369965841"
+      "source_url": "https://www.openstreetmap.org/node/4665630597",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "남산골한옥마을",
+      "osm_version": 11,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 12,
-      "id": "11140_B12",
-      "name": "중림동 약현성당",
-      "category": "역사/문화",
-      "address": "서울특별시 중구 청파로 447-1",
-      "coords": [
-        126.967541,
-        37.559088
-      ],
-      "osm_ref": "way/1456682034"
-    },
-    {
-      "no": 13,
-      "id": "11140_B13",
-      "name": "한국의집",
-      "category": "역사/문화",
-      "address": "서울특별시 중구 퇴계로36길 10",
-      "coords": [
-        126.994419,
-        37.560215
-      ],
-      "osm_ref": "way/768500162"
-    },
-    {
-      "no": 14,
-      "id": "11140_B14",
-      "name": "이재명 열사 의거비",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        126.986484,
-        37.564227
-      ],
-      "osm_ref": "node/6341282326"
-    },
-    {
-      "no": 15,
-      "id": "11140_B15",
-      "name": "조선일보미술관",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        126.975247,
-        37.567843
-      ],
-      "osm_ref": "way/223158447"
-    },
-    {
-      "no": 16,
       "id": "11140_B16",
-      "name": "초전섬유 퀼트박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
+      "no": 16,
+      "name": "남산",
+      "category": "자연/산",
       "coords": [
-        126.984157,
-        37.558144
+        126.987961,
+        37.552206
       ],
-      "osm_ref": "node/368734273"
+      "address": "서울특별시 중구 서울한양도성 3코스 남산구간 일원",
+      "source_url": "https://www.openstreetmap.org/node/288169256",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "남산",
+      "osm_version": 34,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 17,
       "id": "11140_B17",
-      "name": "한국은행 화폐박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
+      "no": 17,
+      "name": "장충단공원",
+      "category": "공원/역사공원",
       "coords": [
-        126.980608,
-        37.561997
+        127.004192,
+        37.557694
       ],
-      "osm_ref": "way/348489095"
+      "address": "서울특별시 중구 장충단로 일원",
+      "source_url": "https://www.openstreetmap.org/relation/10832105",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "장충단공원",
+      "osm_version": 5,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 18,
       "id": "11140_B18",
-      "name": "환구단",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
+      "no": 18,
+      "name": "장충체육관",
+      "category": "체육/체육관",
       "coords": [
-        126.979651,
-        37.565005
+        127.006796,
+        37.558171
       ],
-      "osm_ref": "node/7174513259"
+      "address": "서울특별시 중구 동호로 241",
+      "source_url": "https://www.openstreetmap.org/way/261343879",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "장충체육관",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 19,
       "id": "11140_B19",
-      "name": "박태준 박사 찬송비",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        126.97486,
-        37.555431
-      ],
-      "osm_ref": "node/7293780360"
-    },
-    {
-      "no": 20,
-      "id": "11140_B20",
-      "name": "남학당 Namhakdang",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        126.992098,
-        37.560157
-      ],
-      "osm_ref": "node/9025337237"
-    },
-    {
-      "no": 21,
-      "id": "11140_B21",
-      "name": "종이나라박물관",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
-      "coords": [
-        127.006075,
-        37.559668
-      ],
-      "osm_ref": "way/420335666"
-    },
-    {
-      "no": 22,
-      "id": "11140_B22",
+      "no": 19,
       "name": "국립극장",
-      "category": "역사/문화",
-      "address": "서울특별시 중구",
+      "category": "문화/공연장",
       "coords": [
-        127.000184,
-        37.552784
+        127.000103,
+        37.552903
       ],
-      "osm_ref": "way/486317493"
+      "address": "서울특별시 중구 장충단로 275",
+      "source_url": "https://www.openstreetmap.org/way/486317493",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "국립극장",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 23,
-      "id": "11140_B23",
-      "name": "환구단터",
-      "category": "역사/문화",
-      "address": "서울특별시 중구 소공로 106",
+      "id": "11140_B20",
+      "no": 20,
+      "name": "명동대성당",
+      "category": "문화/근대건축",
       "coords": [
-        126.97968,
-        37.565006
+        126.987262,
+        37.563269
       ],
-      "osm_ref": "way/487584156"
+      "address": "서울특별시 중구 명동길 74",
+      "source_url": "https://www.openstreetmap.org/way/355630939",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "명동대성당",
+      "osm_version": 36,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 24,
-      "id": "11140_B24",
-      "name": "버티고개",
-      "category": "교통/역",
-      "address": "서울특별시 중구 다산로 지하38",
+      "id": "11140_B21",
+      "no": 21,
+      "name": "명동예술극장",
+      "category": "문화/공연장",
       "coords": [
-        127.006588,
-        37.548232
+        126.984144,
+        37.564004
       ],
-      "osm_ref": "node/6041673060"
+      "address": "서울특별시 중구 명동길 35",
+      "source_url": "https://www.openstreetmap.org/way/355626334",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "명동예술극장",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 25,
-      "id": "11140_B25",
+      "id": "11140_B22",
+      "no": 22,
       "name": "서울역",
-      "category": "교통/역",
-      "address": "서울특별시 중구 세종대로 지하2",
+      "category": "교통/철도역",
       "coords": [
-        126.97236,
-        37.556072
+        126.972586,
+        37.555417
       ],
-      "osm_ref": "node/8829280690"
+      "address": "서울특별시 중구 세종대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/8574527311",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "서울역",
+      "osm_version": 12,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 26,
-      "id": "11140_B26",
-      "name": "시청",
-      "category": "교통/역",
-      "address": "서울특별시 중구 세종대로 지하101",
+      "id": "11140_B23",
+      "no": 23,
+      "name": "한국은행 화폐박물관",
+      "category": "문화/박물관",
       "coords": [
-        126.977138,
-        37.565477
+        126.98047,
+        37.562063
       ],
-      "osm_ref": "node/5935738063"
+      "address": "서울특별시 중구 소공로 일원",
+      "source_url": "https://www.openstreetmap.org/way/348489095",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "한국은행 화폐박물관",
+      "osm_version": 13,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 27,
-      "id": "11140_B27",
-      "name": "신당",
-      "category": "교통/역",
-      "address": "서울특별시 중구 퇴계로 지하431-1",
+      "id": "11140_B24",
+      "no": 24,
+      "name": "황학동 도깨비시장",
+      "category": "상권/시장",
       "coords": [
-        127.01621,
-        37.565929
+        127.018497,
+        37.569414
       ],
-      "osm_ref": "node/5935738288"
+      "address": "서울특별시 중구 퇴계로85길 37",
+      "source_url": "https://www.openstreetmap.org/way/905998810",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "황학동 도깨비시장",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 28,
-      "id": "11140_B28",
-      "name": "을지로3가",
-      "category": "교통/역",
-      "address": "서울특별시 중구 을지로 지하106",
+      "id": "11140_B25",
+      "no": 25,
+      "name": "중림동 약현성당",
+      "category": "문화/근대건축",
       "coords": [
-        126.992618,
-        37.566516
+        126.967444,
+        37.559014
       ],
-      "osm_ref": "node/5930698985"
-    },
-    {
-      "no": 29,
-      "id": "11140_B29",
-      "name": "을지로4가",
-      "category": "교통/역",
-      "address": "서울특별시 중구 을지로 지하178",
-      "coords": [
-        126.998169,
-        37.566643
-      ],
-      "osm_ref": "node/5935738067"
-    },
-    {
-      "no": 30,
-      "id": "11140_B30",
-      "name": "을지로입구",
-      "category": "교통/역",
-      "address": "서울특별시 중구 을지로 지하42",
-      "coords": [
-        126.982617,
-        37.565949
-      ],
-      "osm_ref": "node/5935738064"
+      "address": "서울특별시 중구 청파로 447-1",
+      "source_url": "https://www.openstreetmap.org/way/1456682034",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "중림동 약현성당",
+      "osm_version": 2,
+      "address_source": "osm_addr_tag"
     }
   ]
 }

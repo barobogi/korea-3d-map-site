@@ -18,7 +18,7 @@
       "name": "중구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         126.997,
         37.563
@@ -281,7 +281,7 @@
       "name": "송파구",
       "province": "서울특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 25,
       "center": [
         127.105,
         37.514
