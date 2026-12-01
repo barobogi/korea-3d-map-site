@@ -5,52 +5,52 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="../../manifest.json">
-<meta name="theme-color" content="#0b111e">
+<meta name="theme-color" content="#cde3f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="종로 3D 지도">
 <link rel="icon" href="data:,">
 <title>종로구 3D 지도 · 대한민국 3D 지도</title>
 <style>
 
-  html, body { margin:0; height:100%; overflow:hidden; background:#0b111e; color:#e2e8f0; font-family:'Malgun Gothic', -apple-system, sans-serif; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#d9e9f5; color:#1e293b; font-family:'Malgun Gothic', -apple-system, sans-serif; }
   canvas { display:block; width:100vw; height:100vh; touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
 
   
   #header-bar {
     position:absolute; top:0; left:0; right:0; height:58px;
-    background:linear-gradient(180deg, rgba(11,17,30,0.96) 0%, rgba(11,17,30,0.8) 80%, rgba(11,17,30,0) 100%);
+    background:linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.8) 80%, rgba(255,255,255,0) 100%);
     display:flex; align-items:center; justify-content:space-between; padding:0 20px; z-index:20;
     pointer-events:none;
   }
-  .brand-title { font-size:16px; font-weight:bold; color:#7fd1ff; letter-spacing:0.5px; pointer-events:auto; display:flex; align-items:center; gap:8px; }
-  .brand-badge { background:#1e293b; color:#38bdf8; font-size:11px; padding:3px 9px; border-radius:12px; border:1px solid #0284c7; font-weight:600; }
+  .brand-title { font-size:16px; font-weight:bold; color:#0f172a; letter-spacing:0.5px; pointer-events:auto; display:flex; align-items:center; gap:8px; }
+  .brand-badge { background:#e0f2fe; color:#0369a1; font-size:11px; padding:3px 9px; border-radius:12px; border:1px solid #7dd3fc; font-weight:700; }
 
   
   #top-tab-bar {
     position:absolute; top:68px; left:50%; transform:translateX(-50%); z-index:25;
-    background:rgba(15,23,42,0.92); backdrop-filter:blur(12px);
-    border:1px solid rgba(56,189,248,0.3); border-radius:24px;
-    padding:5px; display:flex; gap:6px; box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    background:rgba(255,255,255,0.92); backdrop-filter:blur(12px);
+    border:1px solid rgba(15,23,42,0.14); border-radius:24px;
+    padding:5px; display:flex; gap:6px; box-shadow:0 8px 24px rgba(15,23,42,0.14);
   }
   .main-tab-btn {
-    background:transparent; color:#94a3b8; border:none; border-radius:18px;
+    background:transparent; color:#475569; border:none; border-radius:18px;
     padding:8px 16px; font-size:13px; font-weight:bold; cursor:pointer;
     display:flex; align-items:center; gap:6px; transition:all 0.2s ease;
   }
-  .main-tab-btn:hover { background:rgba(51,65,85,0.7); color:#f8fafc; }
+  .main-tab-btn:hover { background:#e2e8f0; color:#0f172a; }
   .main-tab-btn.active {
     background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-    color:#ffffff; box-shadow:0 4px 12px rgba(2,132,199,0.4);
+    color:#ffffff; box-shadow:0 4px 12px rgba(2,132,199,0.3);
   }
 
   
   #sidebar {
     position:fixed; top:70px; left:0; bottom:20px; width:240px; max-width:240px; box-sizing:border-box !important;
-    background:rgba(15,23,42,0.92); backdrop-filter:blur(16px);
-    border:1px solid rgba(148,163,184,0.18); border-radius:0 16px 16px 0;
+    background:rgba(255,255,255,0.93); backdrop-filter:blur(16px);
+    border:1px solid rgba(15,23,42,0.12); border-radius:0 16px 16px 0;
     display:flex; flex-direction:column; z-index:50; overflow:hidden;
-    box-shadow:0 12px 32px rgba(0,0,0,0.5);
+    box-shadow:0 10px 28px rgba(15,23,42,0.14);
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
   #sidebar.collapsed {
@@ -67,31 +67,31 @@
   }
   #collapse-btn {
     position: fixed; left: 0; top: 130px; width: 24px; height: 110px; z-index: 9999;
-    background: rgba(2, 132, 199, 0.90); color: #fff; border: 1px solid rgba(56, 189, 248, 0.6);
+    background: rgba(2, 132, 199, 0.92); color: #fff; border: 1px solid rgba(2, 132, 199, 0.8);
     border-radius: 0 12px 12px 0; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    writing-mode: vertical-lr; font-size: 11px; font-weight: 800; box-shadow: 2px 0 12px rgba(0,0,0,0.4);
+    writing-mode: vertical-lr; font-size: 11px; font-weight: 800; box-shadow: 2px 0 12px rgba(15,23,42,0.16);
     transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
   body:not(.ui-collapsed) #collapse-btn {
     left: 240px;
   }
   .sidebar-header {
-    padding:16px 20px; background:rgba(30,41,59,0.7); border-bottom:1px solid rgba(148,163,184,0.1);
+    padding:16px 20px; background:rgba(241,245,249,0.9); border-bottom:1px solid rgba(15,23,42,0.08);
     display:flex; justify-content:space-between; align-items:center;
   }
-  .sidebar-title { font-size:14px; font-weight:bold; color:#f1f5f9; display:flex; align-items:center; gap:6px; }
+  .sidebar-title { font-size:14px; font-weight:bold; color:#0f172a; display:flex; align-items:center; gap:6px; }
   .sidebar-count { font-size:11px; background:#0284c7; color:#fff; padding:2px 7px; border-radius:10px; }
   .poi-list { flex:1; overflow-y:auto; padding:10px; display:flex; flex-direction:column; gap:8px; }
   
   .poi-item {
-    padding:12px 14px; background:rgba(30,41,59,0.5); border:1px solid rgba(148,163,184,0.1);
+    padding:12px 14px; background:#f8fafc; border:1px solid rgba(15,23,42,0.08);
     border-radius:10px; cursor:pointer; transition:all 0.2s;
   }
-  .poi-item:hover { background:rgba(51,65,85,0.8); border-color:#38bdf8; transform:translateY(-2px); }
-  .poi-item.active { background:rgba(2,132,199,0.25); border-color:#0284c7; }
-  .poi-name { font-size:13px; font-weight:bold; color:#f8fafc; margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+  .poi-item:hover { background:#e0f2fe; border-color:#0284c7; transform:translateY(-2px); }
+  .poi-item.active { background:#dbeafe; border-color:#0284c7; }
+  .poi-name { font-size:13px; font-weight:bold; color:#0f172a; margin-bottom:4px; display:flex; align-items:center; gap:6px; }
   .poi-dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
-  .poi-desc { font-size:11.5px; color:#94a3b8; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .poi-desc { font-size:11.5px; color:#475569; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 
   
   #controls {
@@ -818,7 +818,7 @@
 let POI_DATA = [], BLOCK = null, OFFICE = null, ROUTES = [], FACTS = [], HISTORY = [];
 const PERF = { start: performance.now(), blockMs: 0, tilesMs: 0, firstFrameMs: 0, expandMs: 0 };
 
-const VIEW = { initialKm: 0.7, fullKm: 2.2, expandIdleMs: 1000, initialLod: 'lod2' };
+const VIEW = { initialKm: 0.7, fullKm: 16.0, expandIdleMs: 350, initialLod: 'lod2' };
 let viewExpanded = false;
 const KIND_LABEL = { office:'행정', landmark:'역사', market:'전통시장', local:'골목', healing:'힐링' };
 const LON = 88000, LAT = 111000;
@@ -1004,7 +1004,8 @@ async function loadGround(km, half){
   G_PLANE = new THREE.Mesh(pg, new THREE.MeshLambertMaterial({color:0xe6eae6}));
   G_PLANE.rotation.x = -Math.PI/2; G_PLANE.position.y = -0.4; G_PLANE.visible=false; scene.add(G_PLANE);
   if (!GMAN) return {tiles:0, features:0};
-  const need = GMAN.tiles.filter(t=>inView(t.bbox, half));
+  const gHalf = Math.min(half, 3000);
+  const need = GMAN.tiles.filter(t=>inView(t.bbox, gHalf));
   const gpos=[], gcol=[], lpos=[], lcol=[]; let features=0; const TREE_RINGS=[];
   const gGot = await Promise.all(need.map(function(t){
     return fetch('tiles_1000m/ground/tile_g_'+t.ti+'_'+t.tj+'.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
@@ -1199,7 +1200,7 @@ async function loadTiles(km, forcedLod, includeGround){
     const c=toXZ((t.bbox[0]+t.bbox[2])/2,(t.bbox[1]+t.bbox[3])/2);
     const d=Math.hypot(c[0],c[1]);
     let lod=forcedLod || 'lod0';
-    if (!forcedLod) { if (d>km*1000*0.66) lod='lod2'; else if (d>km*1000*0.33) lod='lod1'; }
+    if (!forcedLod) { if (d > 1600) lod='lod2'; else if (d > 800) lod='lod1'; }
     return {ti:t.ti, tj:t.tj, lod:lod};
   });
   const got=await Promise.all(jobs.map(function(j){
@@ -1250,6 +1251,10 @@ async function loadTiles(km, forcedLod, includeGround){
   const gt=includeGround ? await loadGround(km, half) : {tiles:0, features:0};
   const ms=(performance.now()-t0).toFixed(0);
   lastBuildingCount=buildings; lastTileCount=need.length;
+  window.loadedTileCount = need.length;
+  window.totalTileCount = MAN.tiles.length;
+  window.loadedBuildingCount = buildings;
+  window.allTilesLoaded = (need.length >= MAN.tiles.length);
   stat.innerHTML='타일 '+need.length+'개 · 건물 '+buildings.toLocaleString()+'동(실측) · 인스턴스 '+boxes.length.toLocaleString()+'동 · 바닥 '+gt.features.toLocaleString()+'개 · '+ms+'ms';
 }
 
