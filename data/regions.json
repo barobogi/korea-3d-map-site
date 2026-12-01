@@ -1513,6 +1513,76 @@
       ],
       "terrain": "farmland",
       "buildings": 2514
+    },
+    {
+      "code": "41220",
+      "name": "평택시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 115,
+      "center": [
+        127.0849,
+        36.9974
+      ],
+      "terrain": "city",
+      "buildings": 33345
+    },
+    {
+      "code": "41480",
+      "name": "파주시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 141,
+      "center": [
+        126.7747,
+        37.7625
+      ],
+      "terrain": "newtown",
+      "buildings": 8868
+    },
+    {
+      "code": "41360",
+      "name": "남양주시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 95,
+      "center": [
+        127.1554,
+        37.6078
+      ],
+      "terrain": "newtown",
+      "buildings": 16198
+    },
+    {
+      "code": "41570",
+      "name": "김포시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 76,
+      "center": [
+        126.5827,
+        37.6523
+      ],
+      "terrain": "newtown",
+      "buildings": 35709
+    },
+    {
+      "code": "41500",
+      "name": "이천시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 82,
+      "center": [
+        127.4502,
+        37.2823
+      ],
+      "terrain": "farmland",
+      "buildings": 2775
     }
   ]
 }
