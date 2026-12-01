@@ -35,7 +35,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .tag.open{background:#dcfce7;color:#166534}.tag.soon{background:#f1f5f9;color:#64748b}
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid var(--line);display:flex}
 #tabs button{flex:1;border:0;background:none;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px}
-#tabs button .ic{font-size:19px}#tabs button.on{color:var(--accent2);font-weight:800}
+#tabs button .ic{width:26px;height:26px;object-fit:contain}#fab button img{width:28px;height:28px;object-fit:contain;pointer-events:none}#tabs button.on{color:var(--accent2);font-weight:800}
 .info{font-size:13px;line-height:1.6;color:#334155}.info a{color:var(--accent2);font-weight:700}
 </style>
 <script src="../vendor/three.min.js"></script>
@@ -44,9 +44,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="gl" aria-label="3D 지도 화면"></div>
 <div id="top"><input id="q" type="search" placeholder="명소 검색" aria-label="명소 검색"><button class="reg" id="regBtn" aria-label="지역 선택">지역</button></div>
 <div id="state"></div>
-<div id="fab"><button id="bHome" aria-label="처음 시점">⟲</button><button id="bTilt" aria-label="2D 3D 전환">◩</button><button id="bSpin" aria-label="자동 회전">↺</button></div>
+<div id="fab"><button id="bHome" aria-label="처음 시점"><img src="icons/icon_return.png" alt=""></button><button id="bTilt" aria-label="2D 3D 전환" style="font-size:13px;font-weight:800">3D</button><button id="bSpin" aria-label="자동 회전"><img src="icons/icon_rotate.png" alt=""></button></div>
 <div id="sheet" data-s="peek"><div id="grip"></div><div id="sh-head"><div><div id="sh-title">명소</div><div id="sh-sub"></div></div><span id="sh-hint" style="font-size:11px;color:var(--sub)">▲ 올려서 보기</span></div><div id="sh-body"></div></div>
-<div id="tabs"><button data-t="map" class="on"><span class="ic">🗺️</span>지도</button><button data-t="list"><span class="ic">📍</span>명소</button><button data-t="region"><span class="ic">🏙️</span>지역</button><button data-t="info"><span class="ic">ℹ️</span>정보</button></div>
+<div id="tabs"><button data-t="map" class="on"><img class="ic" src="icons/icon_map.png" alt="">지도</button><button data-t="list"><img class="ic" src="icons/icon_list.png" alt="">명소</button><button data-t="region"><img class="ic" src="icons/icon_attractions.png" alt="">지역</button><button data-t="info"><img class="ic" src="icons/icon_my_info.png" alt="">정보</button></div>
 <script>
 var CODE=(new URLSearchParams(location.search).get('r')||'11215').replace(/[^0-9]/g,'');
 var REG=null,REGIONS=[],LM=[],CLON=127.08,CLAT=37.54,KX=88000,KZ=111000;
@@ -125,10 +125,13 @@ function normalize(b){
   else if(b&&b.landmarks){b.landmarks.forEach(function(x,i){if(x.coords)out.push({no:i+1,name:x.name,cat:'랜드마크',addr:(x.story||'').slice(0,60),c:x.coords});});}
   return out;
 }
+var MK={};
+function mkTex(n){if(!MK[n])MK[n]=new THREE.TextureLoader().load('icons/icon_marker_'+n+'.png');return MK[n];}
+function mkKind(c){c=c||'';if(/공원|수변|생태|숲|산책/.test(c))return 'park';if(/역|교통|환승|지하철|터미널/.test(c))return 'station';if(/역사|문화재|궁|유적|전통|사찰/.test(c))return 'heritage';return 'attraction';}
 function buildMarkers(){markers.forEach(function(m){scene.remove(m);});markers=[];
   LM.slice(0,40).forEach(function(l){var p=xz(l.c[0],l.c[1]),g=new THREE.Group();g.position.set(p[0],0,p[1]);
-    var pin=new THREE.Mesh(new THREE.CylinderGeometry(1.6,5,34,8),new THREE.MeshBasicMaterial({color:0x0ea5e9}));pin.position.y=17;g.add(pin);
-    var s=label(l.name);s.position.y=62;g.add(s);scene.add(g);markers.push(g);});}
+    var ic=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(mkKind(l.cat)),depthTest:false,transparent:true}));ic.scale.set(64,64,1);ic.position.y=48;g.add(ic);
+    var s=label(l.name);s.position.y=96;g.add(s);scene.add(g);markers.push(g);});}
 function fly(l){var p=xz(l.c[0],l.c[1]);goal={t:new THREE.Vector3(p[0],20,p[1]),d:360};pitch=0.75;
   setTab('map');$('sh-title').textContent=l.name;$('sh-sub').textContent=(l.cat?l.cat+' · ':'')+l.addr;sheet('peek');}
 function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s==='peek'?'▲ 올려서 보기':'▼ 내려서 닫기';}
@@ -160,7 +163,7 @@ $('q').addEventListener('input',function(){setTab('list');renderList($('q').valu
 $('regBtn').onclick=function(){setTab('region');};
 Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setTab(b.getAttribute('data-t'));};});
 $('bHome').onclick=function(){goal={t:new THREE.Vector3(0,20,0),d:1800};pitch=0.85;yaw=0.6;};
-$('bTilt').onclick=function(){pitch=pitch>1.2?0.9:1.45;};
+$('bTilt').onclick=function(){var top=pitch>1.2;pitch=top?0.85:1.45;$('bTilt').textContent=top?'3D':'2D';};
 $('bSpin').onclick=function(){spin=!spin;$('bSpin').style.background=spin?'#e0f2fe':'';};
 (function(){var s=$('sheet'),y0=null,st=['peek','half','full'];
   s.addEventListener('touchstart',function(e){if(e.target.closest('#sh-body')&&$('sh-body').scrollTop>0)return;y0=e.touches[0].clientY;},{passive:true});
