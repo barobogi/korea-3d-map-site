@@ -1,0 +1,312 @@
+{
+  "code": "26530",
+  "name": "사상구",
+  "center": [
+    128.9786,
+    35.1527
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26530_B01",
+      "name": "사상역",
+      "category": "교통/도시철도",
+      "address": "부산광역시 사상구 백양대로646번나길 일원",
+      "coords": [
+        128.989003,
+        35.162485
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173789"
+    },
+    {
+      "no": 2,
+      "id": "26530_B02",
+      "name": "주례역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사상구 가야대로 일원",
+      "coords": [
+        129.00314,
+        35.150485
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501764"
+    },
+    {
+      "no": 3,
+      "id": "26530_B03",
+      "name": "감전역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사상구 사상로 일원",
+      "coords": [
+        128.990871,
+        35.155688
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501763"
+    },
+    {
+      "no": 4,
+      "id": "26530_B04",
+      "name": "덕포역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사상구 사상로 일원",
+      "coords": [
+        128.983974,
+        35.173867
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173787"
+    },
+    {
+      "no": 5,
+      "id": "26530_B05",
+      "name": "모라역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사상구 사상로 일원",
+      "coords": [
+        128.988423,
+        35.189303
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173790"
+    },
+    {
+      "no": 6,
+      "id": "26530_B06",
+      "name": "냉정역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사상구 가야대로 일원",
+      "coords": [
+        129.012417,
+        35.151267
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501783"
+    },
+    {
+      "no": 7,
+      "id": "26530_B07",
+      "name": "괘법르네시떼역",
+      "category": "교통/도시철도",
+      "address": "부산광역시 사상구 광장로 일원",
+      "coords": [
+        128.977588,
+        35.163282
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5194520289"
+    },
+    {
+      "no": 8,
+      "id": "26530_B08",
+      "name": "모덕역",
+      "category": "교통/철도역",
+      "address": "부산광역시 사상구 사상로 일원",
+      "coords": [
+        128.985672,
+        35.18038
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/625186756"
+    },
+    {
+      "no": 9,
+      "id": "26530_B09",
+      "name": "삼락공원",
+      "category": "공원/생태공원",
+      "address": "부산광역시 사상구 강변대로 일원",
+      "coords": [
+        128.972699,
+        35.173091
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/415939885"
+    },
+    {
+      "no": 10,
+      "id": "26530_B10",
+      "name": "백양산",
+      "category": "자연/산",
+      "address": "부산광역시 사상구 낙동정맥 일원",
+      "coords": [
+        129.02185,
+        35.183305
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5750035942"
+    },
+    {
+      "no": 11,
+      "id": "26530_B11",
+      "name": "구덕산",
+      "category": "자연/산",
+      "address": "부산광역시 사상구 당리동소방도로 일원",
+      "coords": [
+        128.993744,
+        35.123364
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8567075469"
+    },
+    {
+      "no": 12,
+      "id": "26530_B12",
+      "name": "승학산",
+      "category": "자연/산",
+      "address": "부산광역시 사상구 대동로140번길 일원",
+      "coords": [
+        128.985514,
+        35.130919
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250270865"
+    },
+    {
+      "no": 13,
+      "id": "26530_B13",
+      "name": "석탑봉",
+      "category": "자연/산",
+      "address": "부산광역시 사상구 둘랫길 일원",
+      "coords": [
+        128.999333,
+        35.140606
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10213468223"
+    },
+    {
+      "no": 14,
+      "id": "26530_B14",
+      "name": "신라대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 사상구 백양대로700번길 일원",
+      "coords": [
+        128.99794,
+        35.167319
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/761279680"
+    },
+    {
+      "no": 15,
+      "id": "26530_B15",
+      "name": "동서대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 사상구 가야대로366번길 일원",
+      "coords": [
+        129.009654,
+        35.144625
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/477703502"
+    },
+    {
+      "no": 16,
+      "id": "26530_B16",
+      "name": "경남정보대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 사상구 가야대로366번길 일원",
+      "coords": [
+        129.012092,
+        35.147013
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/477703501"
+    },
+    {
+      "no": 17,
+      "id": "26530_B17",
+      "name": "신라대학교박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 사상구 백양대로700번길 일원",
+      "coords": [
+        128.997281,
+        35.167202
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368734433"
+    },
+    {
+      "no": 18,
+      "id": "26530_B18",
+      "name": "구덕민속촌",
+      "category": "여가/민속촌",
+      "address": "부산광역시 사상구 학감대로39번안길 일원",
+      "coords": [
+        128.997881,
+        35.132521
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368733511"
+    },
+    {
+      "no": 19,
+      "id": "26530_B19",
+      "name": "사상근린공원",
+      "category": "공원/근린공원",
+      "address": "부산광역시 사상구 감전동 일원",
+      "coords": [
+        128.99357,
+        35.159422
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/472323281"
+    },
+    {
+      "no": 20,
+      "id": "26530_B20",
+      "name": "창신공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 사상구 양지로22번길 일원",
+      "coords": [
+        129.004665,
+        35.155973
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/468223592"
+    },
+    {
+      "no": 21,
+      "id": "26530_B21",
+      "name": "부산서부시외버스터미널",
+      "category": "교통/버스터미널",
+      "address": "부산광역시 사상구 사상로 201",
+      "coords": [
+        128.983045,
+        35.163169
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/471714279"
+    },
+    {
+      "no": 22,
+      "id": "26530_B22",
+      "name": "감전동",
+      "category": "마을/지명",
+      "address": "부산광역시 사상구 새벽로137번길 47",
+      "coords": [
+        128.980071,
+        35.154108
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145173"
+    },
+    {
+      "no": 23,
+      "id": "26530_B23",
+      "name": "괘법동",
+      "category": "마을/지명",
+      "address": "부산광역시 사상구 사상로202번길 일원",
+      "coords": [
+        128.985521,
+        35.163545
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145191"
+    },
+    {
+      "no": 24,
+      "id": "26530_B24",
+      "name": "엄궁동",
+      "category": "마을/지명",
+      "address": "부산광역시 사상구 엄궁로179번길 일원",
+      "coords": [
+        128.972534,
+        35.125356
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/436871354"
+    },
+    {
+      "no": 25,
+      "id": "26530_B25",
+      "name": "학장동",
+      "category": "마을/지명",
+      "address": "부산광역시 사상구 학장로 일원",
+      "coords": [
+        128.984318,
+        35.142219
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145177"
+    }
+  ]
+}

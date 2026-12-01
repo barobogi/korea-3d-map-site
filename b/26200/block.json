@@ -1,0 +1,312 @@
+{
+  "code": "26200",
+  "name": "영도구",
+  "center": [
+    129.0725,
+    35.075
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26200_B01",
+      "name": "국립해양박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 영도구 해양로301번길 45",
+      "coords": [
+        129.080322,
+        35.078564
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/243644910"
+    },
+    {
+      "no": 2,
+      "id": "26200_B02",
+      "name": "태종대 유원지 전망대",
+      "category": "관광/전망",
+      "address": "부산광역시 영도구 전망로 일원",
+      "coords": [
+        129.088288,
+        35.050391
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1480695712"
+    },
+    {
+      "no": 3,
+      "id": "26200_B03",
+      "name": "흰여울문화마을",
+      "category": "마을/문화마을",
+      "address": "부산광역시 영도구 갈맷길 일원",
+      "coords": [
+        129.045651,
+        35.077396
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5450264422"
+    },
+    {
+      "no": 4,
+      "id": "26200_B04",
+      "name": "흰여울전망대",
+      "category": "관광/전망",
+      "address": "부산광역시 영도구 절영로 일원",
+      "coords": [
+        129.048571,
+        35.075757
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10647920294"
+    },
+    {
+      "no": 5,
+      "id": "26200_B05",
+      "name": "감지해변",
+      "category": "자연/해변",
+      "address": "부산광역시 영도구 감지해변길 일원",
+      "coords": [
+        129.07658,
+        35.060554
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/268369689"
+    },
+    {
+      "no": 6,
+      "id": "26200_B06",
+      "name": "아치해변",
+      "category": "자연/해변",
+      "address": "부산광역시 영도구 동삼오션로 일원",
+      "coords": [
+        129.091324,
+        35.075214
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1576657907"
+    },
+    {
+      "no": 7,
+      "id": "26200_B07",
+      "name": "부산대교",
+      "category": "교량/해협",
+      "address": "부산광역시 영도구 Busandaegyo Bridge 일원",
+      "coords": [
+        129.038763,
+        35.096219
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/496277559"
+    },
+    {
+      "no": 8,
+      "id": "26200_B08",
+      "name": "남항대교 수변공원",
+      "category": "공원/수변공원",
+      "address": "부산광역시 영도구 남항서로 일원",
+      "coords": [
+        129.037066,
+        35.083156
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/494083933"
+    },
+    {
+      "no": 9,
+      "id": "26200_B09",
+      "name": "봉래산",
+      "category": "자연/산",
+      "address": "부산광역시 영도구 봉래산둘렛길 일원",
+      "coords": [
+        129.055173,
+        35.08254
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4879865874"
+    },
+    {
+      "no": 10,
+      "id": "26200_B10",
+      "name": "75광장",
+      "category": "수변/광장",
+      "address": "부산광역시 영도구 절영로 일원",
+      "coords": [
+        129.058062,
+        35.070634
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/474941532"
+    },
+    {
+      "no": 11,
+      "id": "26200_B11",
+      "name": "한국해양대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 영도구 동삼오션로 일원",
+      "coords": [
+        129.08908,
+        35.076188
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/761589234"
+    },
+    {
+      "no": 12,
+      "id": "26200_B12",
+      "name": "동삼동패총전시관",
+      "category": "역사/유적",
+      "address": "부산광역시 영도구 태종로 일원",
+      "coords": [
+        129.079702,
+        35.071228
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/458097449"
+    },
+    {
+      "no": 13,
+      "id": "26200_B13",
+      "name": "태종사",
+      "category": "문화/사찰",
+      "address": "부산광역시 영도구 전망로 일원",
+      "coords": [
+        129.088102,
+        35.055972
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/268369641"
+    },
+    {
+      "no": 14,
+      "id": "26200_B14",
+      "name": "조도",
+      "category": "자연/섬",
+      "address": "부산광역시 영도구 동삼오션로 일원",
+      "coords": [
+        129.090818,
+        35.07667
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/13885058"
+    },
+    {
+      "no": 15,
+      "id": "26200_B15",
+      "name": "순직선원위령탑",
+      "category": "역사/기념물",
+      "address": "부산광역시 영도구 태종로793번길 일원",
+      "coords": [
+        129.083241,
+        35.06589
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368604117"
+    },
+    {
+      "no": 16,
+      "id": "26200_B16",
+      "name": "영도해녀문화전시관",
+      "category": "문화/전시관",
+      "address": "부산광역시 영도구 갈맷길 일원",
+      "coords": [
+        129.066022,
+        35.067037
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1377201015"
+    },
+    {
+      "no": 17,
+      "id": "26200_B17",
+      "name": "아르떼뮤지엄 부산",
+      "category": "문화/미술관",
+      "address": "부산광역시 영도구 해양로 일원",
+      "coords": [
+        129.075906,
+        35.086525
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12686934293"
+    },
+    {
+      "no": 18,
+      "id": "26200_B18",
+      "name": "영도하늘전망대",
+      "category": "관광/전망",
+      "address": "부산광역시 영도구 절영로 일원",
+      "coords": [
+        129.054833,
+        35.071956
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/474942095"
+    },
+    {
+      "no": 19,
+      "id": "26200_B19",
+      "name": "영도",
+      "category": "자연/섬",
+      "address": "부산광역시 영도구 와치로 일원",
+      "coords": [
+        129.063831,
+        35.076821
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/13885056"
+    },
+    {
+      "no": 20,
+      "id": "26200_B20",
+      "name": "부산항 국제크루즈터미널",
+      "category": "교통/여객터미널",
+      "address": "부산광역시 영도구 해양로195번길 일원",
+      "coords": [
+        129.081547,
+        35.083623
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/455997154"
+    },
+    {
+      "no": 21,
+      "id": "26200_B21",
+      "name": "삼진어묵 체험역사관",
+      "category": "문화/체험관",
+      "address": "부산광역시 영도구 전망로 일원",
+      "coords": [
+        129.079945,
+        35.059652
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/3785255111"
+    },
+    {
+      "no": 22,
+      "id": "26200_B22",
+      "name": "국립해양박물관 해양도서관",
+      "category": "문화/도서관",
+      "address": "부산광역시 영도구 해양로301번길 45",
+      "coords": [
+        129.080118,
+        35.078687
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12686934292"
+    },
+    {
+      "no": 23,
+      "id": "26200_B23",
+      "name": "청학성당",
+      "category": "문화/근대건축",
+      "address": "부산광역시 영도구 청학동로 일원",
+      "coords": [
+        129.063102,
+        35.091248
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368864763"
+    },
+    {
+      "no": 24,
+      "id": "26200_B24",
+      "name": "태종산",
+      "category": "자연/산",
+      "address": "부산광역시 영도구 전망로 24",
+      "coords": [
+        129.09169,
+        35.05828
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250221265"
+    },
+    {
+      "no": 25,
+      "id": "26200_B25",
+      "name": "한국해양대학교 혁신지구캠퍼스",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 영도구 해양로 일원",
+      "coords": [
+        129.081607,
+        35.073551
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/890243649"
+    }
+  ]
+}

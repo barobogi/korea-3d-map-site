@@ -1,0 +1,312 @@
+{
+  "code": "26110",
+  "name": "중구",
+  "center": [
+    129.0299,
+    35.0996
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26110_B01",
+      "name": "부산근대역사관",
+      "category": "문화/박물관",
+      "address": "부산광역시 중구 대청로 일원",
+      "coords": [
+        129.031478,
+        35.10275
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368871416"
+    },
+    {
+      "no": 2,
+      "id": "26110_B02",
+      "name": "용두산공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 중구 용두산길 37-55",
+      "coords": [
+        129.032788,
+        35.100492
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/382696295"
+    },
+    {
+      "no": 3,
+      "id": "26110_B03",
+      "name": "부산타워",
+      "category": "관광/랜드마크",
+      "address": "부산광역시 중구 대청로116번길 13",
+      "coords": [
+        129.03223,
+        35.101294
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/480601129"
+    },
+    {
+      "no": 4,
+      "id": "26110_B04",
+      "name": "영도대교",
+      "category": "교량/해협",
+      "address": "부산광역시 중구 태종로 일원",
+      "coords": [
+        129.036455,
+        35.095574
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/496277558"
+    },
+    {
+      "no": 5,
+      "id": "26110_B05",
+      "name": "자갈치시장",
+      "category": "상권/시장",
+      "address": "부산광역시 중구 자갈치로 일원",
+      "coords": [
+        129.028868,
+        35.097092
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4807672423"
+    },
+    {
+      "no": 6,
+      "id": "26110_B06",
+      "name": "국제시장",
+      "category": "상권/시장",
+      "address": "부산광역시 중구 국제시장2길 55",
+      "coords": [
+        129.028016,
+        35.100624
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/13926173002"
+    },
+    {
+      "no": 7,
+      "id": "26110_B07",
+      "name": "남포동",
+      "category": "상권/거리",
+      "address": "부산광역시 중구 구덕로 3-16",
+      "coords": [
+        129.035038,
+        35.097341
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415144929"
+    },
+    {
+      "no": 8,
+      "id": "26110_B08",
+      "name": "비프광장",
+      "category": "관광/명소",
+      "address": "부산광역시 중구 비프광장로 일원",
+      "coords": [
+        129.02898,
+        35.098765
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4524166889"
+    },
+    {
+      "no": 9,
+      "id": "26110_B09",
+      "name": "40계단 테마거리",
+      "category": "관광/명소",
+      "address": "부산광역시 중구 40계단길 일원",
+      "coords": [
+        129.034861,
+        35.103898
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4939629122"
+    },
+    {
+      "no": 10,
+      "id": "26110_B10",
+      "name": "보수동책방골목",
+      "category": "관광/명소",
+      "address": "부산광역시 중구 책방골목길 일원",
+      "coords": [
+        129.026021,
+        35.103868
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/684518587"
+    },
+    {
+      "no": 11,
+      "id": "26110_B11",
+      "name": "깡통야시장",
+      "category": "상권/야시장",
+      "address": "부산광역시 중구 중구로39번길 일원",
+      "coords": [
+        129.025739,
+        35.101381
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4807670225"
+    },
+    {
+      "no": 12,
+      "id": "26110_B12",
+      "name": "중앙공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 중구 망양로 일원",
+      "coords": [
+        129.029141,
+        35.115677
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/475751904"
+    },
+    {
+      "no": 13,
+      "id": "26110_B13",
+      "name": "민주공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 중구 민주공원길 일원",
+      "coords": [
+        129.027938,
+        35.109231
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/6994888"
+    },
+    {
+      "no": 14,
+      "id": "26110_B14",
+      "name": "부산항",
+      "category": "수변/항만",
+      "address": "부산광역시 중구 이순신대로 일원",
+      "coords": [
+        129.040511,
+        35.1026
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10956829897"
+    },
+    {
+      "no": 15,
+      "id": "26110_B15",
+      "name": "연안여객터미널 (연안부두)",
+      "category": "교통/여객터미널",
+      "address": "부산광역시 중구 충장대로 24",
+      "coords": [
+        129.041117,
+        35.10308
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/324948372"
+    },
+    {
+      "no": 16,
+      "id": "26110_B16",
+      "name": "신동아수산물종합시장",
+      "category": "상권/수산시장",
+      "address": "부산광역시 중구 자갈치로 일원",
+      "coords": [
+        129.029136,
+        35.096882
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/500097065"
+    },
+    {
+      "no": 17,
+      "id": "26110_B17",
+      "name": "자갈치역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 중구 구덕로 지하 80",
+      "coords": [
+        129.026768,
+        35.097346
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173840"
+    },
+    {
+      "no": 18,
+      "id": "26110_B18",
+      "name": "남포역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 중구 구덕로 지하 12",
+      "coords": [
+        129.034947,
+        35.097924
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173841"
+    },
+    {
+      "no": 19,
+      "id": "26110_B19",
+      "name": "중앙역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 중구 중앙대로 지하 83",
+      "coords": [
+        129.036327,
+        35.103843
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173843"
+    },
+    {
+      "no": 20,
+      "id": "26110_B20",
+      "name": "용두산미술전시관",
+      "category": "문화/미술관",
+      "address": "부산광역시 중구 용두산길 일원",
+      "coords": [
+        129.03252,
+        35.100955
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368898457"
+    },
+    {
+      "no": 21,
+      "id": "26110_B21",
+      "name": "백산기념관",
+      "category": "문화/기념관",
+      "address": "부산광역시 중구 대청로134번길 일원",
+      "coords": [
+        129.034646,
+        35.101642
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368635721"
+    },
+    {
+      "no": 22,
+      "id": "26110_B22",
+      "name": "부산근현대역사관",
+      "category": "문화/박물관",
+      "address": "부산광역시 중구 광복중앙로 일원",
+      "coords": [
+        129.031179,
+        35.1027
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/739750563"
+    },
+    {
+      "no": 23,
+      "id": "26110_B23",
+      "name": "이순신장군동상",
+      "category": "역사/기념물",
+      "address": "부산광역시 중구 용두산길 일원",
+      "coords": [
+        129.032785,
+        35.100489
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/11219081137"
+    },
+    {
+      "no": 24,
+      "id": "26110_B24",
+      "name": "광복지하쇼핑센터",
+      "category": "상권/지하상가",
+      "address": "부산광역시 중구 구덕로 일원",
+      "coords": [
+        129.03542,
+        35.098231
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/13798209221"
+    },
+    {
+      "no": 25,
+      "id": "26110_B25",
+      "name": "보산항 북항마리나",
+      "category": "수변/마리나",
+      "address": "부산광역시 중구 이순신대로 일원",
+      "coords": [
+        129.044204,
+        35.105995
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1431516584"
+    }
+  ]
+}

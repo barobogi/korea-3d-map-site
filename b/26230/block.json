@@ -1,0 +1,312 @@
+{
+  "code": "26230",
+  "name": "부산진구",
+  "center": [
+    129.0585,
+    35.1559
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26230_B01",
+      "name": "부산시민공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 부산진구 부산시민공원 말굽거리 일원",
+      "coords": [
+        129.057665,
+        35.168916
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/399660588"
+    },
+    {
+      "no": 2,
+      "id": "26230_B02",
+      "name": "송상현광장",
+      "category": "공원/광장",
+      "address": "부산광역시 부산진구 전포2동 일원",
+      "coords": [
+        129.066275,
+        35.166613
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/6994899"
+    },
+    {
+      "no": 3,
+      "id": "26230_B03",
+      "name": "서면역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 부산진구 서전로 일원",
+      "coords": [
+        129.059259,
+        35.157774
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5782717000"
+    },
+    {
+      "no": 4,
+      "id": "26230_B04",
+      "name": "전포동",
+      "category": "상권/거리",
+      "address": "부산광역시 부산진구 진남로328번길 일원",
+      "coords": [
+        129.074502,
+        35.157283
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145034"
+    },
+    {
+      "no": 5,
+      "id": "26230_B05",
+      "name": "부전시장",
+      "category": "상권/시장",
+      "address": "부산광역시 부산진구 중앙대로783번길 23",
+      "coords": [
+        129.060906,
+        35.162613
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4671998162"
+    },
+    {
+      "no": 6,
+      "id": "26230_B06",
+      "name": "부전역",
+      "category": "교통/철도역",
+      "address": "부산광역시 부산진구 부전로 일원",
+      "coords": [
+        129.060416,
+        35.163986
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/165267655"
+    },
+    {
+      "no": 7,
+      "id": "26230_B07",
+      "name": "서면시장",
+      "category": "상권/시장",
+      "address": "부산광역시 부산진구 서면로68번길 일원",
+      "coords": [
+        129.058148,
+        35.155663
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/244282514"
+    },
+    {
+      "no": 8,
+      "id": "26230_B08",
+      "name": "부산어린이대공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 부산진구 성지곡로33번길 일원",
+      "coords": [
+        129.042693,
+        35.185771
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/475754835"
+    },
+    {
+      "no": 9,
+      "id": "26230_B09",
+      "name": "성지곡수원지",
+      "category": "자연/수원지",
+      "address": "부산광역시 부산진구 성지곡로33번길 일원",
+      "coords": [
+        129.040731,
+        35.18693
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/130869764"
+    },
+    {
+      "no": 10,
+      "id": "26230_B10",
+      "name": "황령산",
+      "category": "자연/산",
+      "address": "부산광역시 부산진구 황령산 봉수대 일원",
+      "coords": [
+        129.081909,
+        35.157335
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1432293082"
+    },
+    {
+      "no": 11,
+      "id": "26230_B11",
+      "name": "황령산 봉수대",
+      "category": "역사/유적",
+      "address": "부산광역시 부산진구 황령산 봉수대 일원",
+      "coords": [
+        129.081917,
+        35.157281
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/6745076159"
+    },
+    {
+      "no": 12,
+      "id": "26230_B12",
+      "name": "동의대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 부산진구 엄광로 176",
+      "coords": [
+        129.034164,
+        35.143096
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368651030"
+    },
+    {
+      "no": 13,
+      "id": "26230_B13",
+      "name": "동의과학대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 부산진구 양지로 54",
+      "coords": [
+        129.07252,
+        35.165407
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/756752637"
+    },
+    {
+      "no": 14,
+      "id": "26230_B14",
+      "name": "부산여자대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 부산진구 진남로 506",
+      "coords": [
+        129.073218,
+        35.168352
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/500548829"
+    },
+    {
+      "no": 15,
+      "id": "26230_B15",
+      "name": "부산광역시립시민도서관",
+      "category": "문화/도서관",
+      "address": "부산광역시 부산진구 월드컵대로 일원",
+      "coords": [
+        129.050184,
+        35.183406
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/784727418"
+    },
+    {
+      "no": 16,
+      "id": "26230_B16",
+      "name": "KT&G 상상마당",
+      "category": "문화/예술공간",
+      "address": "부산광역시 부산진구 중앙대로691번길 일원",
+      "coords": [
+        129.057586,
+        35.154323
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9542967819"
+    },
+    {
+      "no": 17,
+      "id": "26230_B17",
+      "name": "삼광사",
+      "category": "문화/사찰",
+      "address": "부산광역시 부산진구 초읍천로61번길 일원",
+      "coords": [
+        129.043639,
+        35.174784
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/787326290"
+    },
+    {
+      "no": 18,
+      "id": "26230_B18",
+      "name": "부산포민속박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 부산진구 중앙대로702번길 21",
+      "coords": [
+        129.060376,
+        35.15556
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368735545"
+    },
+    {
+      "no": 19,
+      "id": "26230_B19",
+      "name": "부산롯데호텔",
+      "category": "관광/호텔",
+      "address": "부산광역시 부산진구 가야대로 772",
+      "coords": [
+        129.055514,
+        35.156906
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368952147"
+    },
+    {
+      "no": 20,
+      "id": "26230_B20",
+      "name": "송상현 동상",
+      "category": "역사/기념물",
+      "address": "부산광역시 부산진구 중앙대로 일원",
+      "coords": [
+        129.06767,
+        35.169205
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4637480704"
+    },
+    {
+      "no": 21,
+      "id": "26230_B21",
+      "name": "범내골역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 부산진구 중앙대로 일원",
+      "coords": [
+        129.059202,
+        35.147401
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173726"
+    },
+    {
+      "no": 22,
+      "id": "26230_B22",
+      "name": "양정역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 부산진구 중앙대로 일원",
+      "coords": [
+        129.071411,
+        35.173173
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173720"
+    },
+    {
+      "no": 23,
+      "id": "26230_B23",
+      "name": "부암역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 부산진구 가야대로 일원",
+      "coords": [
+        129.050502,
+        35.157421
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14105187125"
+    },
+    {
+      "no": 24,
+      "id": "26230_B24",
+      "name": "가야동",
+      "category": "마을/지명",
+      "address": "부산광역시 부산진구 대학로46번길 일원",
+      "coords": [
+        129.034353,
+        35.151845
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145013"
+    },
+    {
+      "no": 25,
+      "id": "26230_B25",
+      "name": "당감동",
+      "category": "마을/지명",
+      "address": "부산광역시 부산진구 백양순환로18번길 일원",
+      "coords": [
+        129.033972,
+        35.166683
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415144979"
+    }
+  ]
+}

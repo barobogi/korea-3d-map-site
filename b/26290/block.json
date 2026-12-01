@@ -1,0 +1,312 @@
+{
+  "code": "26290",
+  "name": "남구",
+  "center": [
+    129.0872,
+    35.1347
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26290_B01",
+      "name": "부산박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 남구 유엔평화로 63",
+      "coords": [
+        129.094342,
+        35.12939
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/477293035"
+    },
+    {
+      "no": 2,
+      "id": "26290_B02",
+      "name": "유엔평화기념관",
+      "category": "역사/기념관",
+      "address": "부산광역시 남구 홍곡로320번길 일원",
+      "coords": [
+        129.093307,
+        35.124652
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1052169463"
+    },
+    {
+      "no": 3,
+      "id": "26290_B03",
+      "name": "유엔기념공원",
+      "category": "공원/기념공원",
+      "address": "부산광역시 남구 조각공원로11번길 일원",
+      "coords": [
+        129.097476,
+        35.12769
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/476626810"
+    },
+    {
+      "no": 4,
+      "id": "26290_B04",
+      "name": "유엔군위령탑",
+      "category": "역사/기념물",
+      "address": "부산광역시 남구 무명용사의 길 일원",
+      "coords": [
+        129.098392,
+        35.12732
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/476626908"
+    },
+    {
+      "no": 5,
+      "id": "26290_B05",
+      "name": "이기대해안산책로",
+      "category": "관광/해안산책로",
+      "address": "부산광역시 남구 오륙도로 일원",
+      "coords": [
+        129.121692,
+        35.101397
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4807672421"
+    },
+    {
+      "no": 6,
+      "id": "26290_B06",
+      "name": "오륙도 스카이워크",
+      "category": "관광/전망",
+      "address": "부산광역시 남구 오륙도로 일원",
+      "coords": [
+        129.124731,
+        35.100572
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4197185189"
+    },
+    {
+      "no": 7,
+      "id": "26290_B07",
+      "name": "부산항대교",
+      "category": "교량/해협",
+      "address": "부산광역시 남구 감만1동 일원",
+      "coords": [
+        129.063992,
+        35.105089
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7241587087"
+    },
+    {
+      "no": 8,
+      "id": "26290_B08",
+      "name": "경성대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 남구 수영로 일원",
+      "coords": [
+        129.098045,
+        35.140668
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/420009893"
+    },
+    {
+      "no": 9,
+      "id": "26290_B09",
+      "name": "부경대학교 용당캠퍼스",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 남구 신선로337번길 일원",
+      "coords": [
+        129.090633,
+        35.115978
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/10414578"
+    },
+    {
+      "no": 10,
+      "id": "26290_B10",
+      "name": "동명대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 남구 신선로 428",
+      "coords": [
+        129.101856,
+        35.122158
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/164607879"
+    },
+    {
+      "no": 11,
+      "id": "26290_B11",
+      "name": "국제금융센터·부산은행역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 남구 동서고가로 일원",
+      "coords": [
+        129.066693,
+        35.145719
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501751"
+    },
+    {
+      "no": 12,
+      "id": "26290_B12",
+      "name": "경성대·부경대역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 남구 수영로 일원",
+      "coords": [
+        129.100524,
+        35.137539
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501758"
+    },
+    {
+      "no": 13,
+      "id": "26290_B13",
+      "name": "대연역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 남구 수영로 일원",
+      "coords": [
+        129.092166,
+        35.135132
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501757"
+    },
+    {
+      "no": 14,
+      "id": "26290_B14",
+      "name": "못골역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 남구 수영로 일원",
+      "coords": [
+        129.084777,
+        35.13474
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501756"
+    },
+    {
+      "no": 15,
+      "id": "26290_B15",
+      "name": "문현역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 남구 전포대로 일원",
+      "coords": [
+        129.067309,
+        35.139136
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501750"
+    },
+    {
+      "no": 16,
+      "id": "26290_B16",
+      "name": "지게골역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 남구 수영로 일원",
+      "coords": [
+        129.074217,
+        35.13565
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501755"
+    },
+    {
+      "no": 17,
+      "id": "26290_B17",
+      "name": "경성대 문화골목",
+      "category": "상권/문화거리",
+      "address": "부산광역시 남구 용소로13번길 일원",
+      "coords": [
+        129.103504,
+        35.137524
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4807661421"
+    },
+    {
+      "no": 18,
+      "id": "26290_B18",
+      "name": "부경대학교 박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 남구 용소로 45",
+      "coords": [
+        129.104971,
+        35.134444
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10171755725"
+    },
+    {
+      "no": 19,
+      "id": "26290_B19",
+      "name": "부산예술회관",
+      "category": "문화/공연장",
+      "address": "부산광역시 남구 유엔로 일원",
+      "coords": [
+        129.102629,
+        35.130758
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1229940546"
+    },
+    {
+      "no": 20,
+      "id": "26290_B20",
+      "name": "장산봉",
+      "category": "자연/산",
+      "address": "부산광역시 남구 이기대공원로 일원",
+      "coords": [
+        129.121886,
+        35.117429
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7972724197"
+    },
+    {
+      "no": 21,
+      "id": "26290_B21",
+      "name": "동생말 전망대",
+      "category": "관광/전망",
+      "address": "부산광역시 남구 이기대공원로 일원",
+      "coords": [
+        129.121193,
+        35.131994
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4537682606"
+    },
+    {
+      "no": 22,
+      "id": "26290_B22",
+      "name": "용호삼성시장",
+      "category": "상권/시장",
+      "address": "부산광역시 남구 용호로196번길 일원",
+      "coords": [
+        129.110567,
+        35.123958
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1294812242"
+    },
+    {
+      "no": 23,
+      "id": "26290_B23",
+      "name": "이기대 산책로",
+      "category": "관광/해안산책로",
+      "address": "부산광역시 남구 이기대공원로 일원",
+      "coords": [
+        129.123591,
+        35.122837
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4537650264"
+    },
+    {
+      "no": 24,
+      "id": "26290_B24",
+      "name": "웅비탑",
+      "category": "기념/조형물",
+      "address": "부산광역시 남구 용소로21번길 일원",
+      "coords": [
+        129.104306,
+        35.133615
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1288665916"
+    },
+    {
+      "no": 25,
+      "id": "26290_B25",
+      "name": "일제강제동원역사관",
+      "category": "역사/기념관",
+      "address": "부산광역시 남구 홍곡로320번길 100",
+      "coords": [
+        129.092074,
+        35.124623
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/468920841"
+    }
+  ]
+}

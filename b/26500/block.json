@@ -1,0 +1,312 @@
+{
+  "code": "26500",
+  "name": "수영구",
+  "center": [
+    129.1242,
+    35.1573
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26500_B01",
+      "name": "광안대교",
+      "category": "교량/해협",
+      "address": "부산광역시 수영구 광안대로 일원",
+      "coords": [
+        129.12838,
+        35.145683
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/382760140"
+    },
+    {
+      "no": 2,
+      "id": "26500_B02",
+      "name": "광안리해수욕장",
+      "category": "자연/해변",
+      "address": "부산광역시 수영구 광안해변로 일원",
+      "coords": [
+        129.119099,
+        35.150887
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/107642460"
+    },
+    {
+      "no": 3,
+      "id": "26500_B03",
+      "name": "금련산",
+      "category": "자연/산",
+      "address": "부산광역시 수영구 등산로 일원",
+      "coords": [
+        129.095258,
+        35.161433
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1432286149"
+    },
+    {
+      "no": 4,
+      "id": "26500_B04",
+      "name": "수영사적공원",
+      "category": "공원/사적공원",
+      "address": "부산광역시 수영구 놀이마당 일원",
+      "coords": [
+        129.114132,
+        35.171057
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/234958709"
+    },
+    {
+      "no": 5,
+      "id": "26500_B05",
+      "name": "좌수영성지 곰솔",
+      "category": "자연/노거수",
+      "address": "부산광역시 수영구 망미번영로70번길 일원",
+      "coords": [
+        129.114695,
+        35.170276
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10840970551"
+    },
+    {
+      "no": 6,
+      "id": "26500_B06",
+      "name": "광안리 M 드론 라이트쇼",
+      "category": "관광/야간명소",
+      "address": "부산광역시 수영구 축제의 광장 일원",
+      "coords": [
+        129.122731,
+        35.154848
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12503880201"
+    },
+    {
+      "no": 7,
+      "id": "26500_B07",
+      "name": "밀락 더 마켓",
+      "category": "상권/복합문화",
+      "address": "부산광역시 수영구 광안해변로294번길 일원",
+      "coords": [
+        129.127014,
+        35.154235
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1163332365"
+    },
+    {
+      "no": 8,
+      "id": "26500_B08",
+      "name": "광안해변공원",
+      "category": "공원/해변공원",
+      "address": "부산광역시 수영구 축제의 광장 일원",
+      "coords": [
+        129.123328,
+        35.155243
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/483470930"
+    },
+    {
+      "no": 9,
+      "id": "26500_B09",
+      "name": "남천해변공원",
+      "category": "공원/해변공원",
+      "address": "부산광역시 수영구 광안해변로 133",
+      "coords": [
+        129.114735,
+        35.146582
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1565666786"
+    },
+    {
+      "no": 10,
+      "id": "26500_B10",
+      "name": "수영 수영강변공원",
+      "category": "공원/수변공원",
+      "address": "부산광역시 수영구 민락수변로 일원",
+      "coords": [
+        129.127493,
+        35.165235
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/9788251"
+    },
+    {
+      "no": 11,
+      "id": "26500_B11",
+      "name": "광안역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 수영구 수영로 일원",
+      "coords": [
+        129.113118,
+        35.157914
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501775"
+    },
+    {
+      "no": 12,
+      "id": "26500_B12",
+      "name": "남천역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 수영구 수영로 일원",
+      "coords": [
+        129.107857,
+        35.142121
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14102501765"
+    },
+    {
+      "no": 13,
+      "id": "26500_B13",
+      "name": "망미역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 수영구 연수로 일원",
+      "coords": [
+        129.107523,
+        35.171753
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173973"
+    },
+    {
+      "no": 14,
+      "id": "26500_B14",
+      "name": "민락역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 수영구 수영로 일원",
+      "coords": [
+        129.121719,
+        35.167395
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173875"
+    },
+    {
+      "no": 15,
+      "id": "26500_B15",
+      "name": "수영역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 수영구 수영로 일원",
+      "coords": [
+        129.114705,
+        35.165414
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5277755939"
+    },
+    {
+      "no": 16,
+      "id": "26500_B16",
+      "name": "광안동",
+      "category": "마을/지명",
+      "address": "부산광역시 수영구 수영로595번길 일원",
+      "coords": [
+        129.113064,
+        35.159013
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145039"
+    },
+    {
+      "no": 17,
+      "id": "26500_B17",
+      "name": "망미동",
+      "category": "마을/지명",
+      "address": "부산광역시 수영구 과정로41번길 일원",
+      "coords": [
+        129.105014,
+        35.175185
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145040"
+    },
+    {
+      "no": 18,
+      "id": "26500_B18",
+      "name": "수영동",
+      "category": "마을/지명",
+      "address": "부산광역시 수영구 수영성로 일원",
+      "coords": [
+        129.11705,
+        35.1706
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145062"
+    },
+    {
+      "no": 19,
+      "id": "26500_B19",
+      "name": "좌수영 남문 자리",
+      "category": "역사/유적",
+      "address": "부산광역시 수영구 망미번영로70번길 일원",
+      "coords": [
+        129.115421,
+        35.169232
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/11342635638"
+    },
+    {
+      "no": 20,
+      "id": "26500_B20",
+      "name": "수영성남문",
+      "category": "역사/유적",
+      "address": "부산광역시 수영구 수영성로 일원",
+      "coords": [
+        129.115155,
+        35.170449
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/2430740485"
+    },
+    {
+      "no": 21,
+      "id": "26500_B21",
+      "name": "25의용단",
+      "category": "역사/기념물",
+      "address": "부산광역시 수영구 연수로379번길 일원",
+      "coords": [
+        129.113636,
+        35.171594
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/785901236"
+    },
+    {
+      "no": 22,
+      "id": "26500_B22",
+      "name": "안용복장군 사당",
+      "category": "역사/사당",
+      "address": "부산광역시 수영구 망미번영로70번길 일원",
+      "coords": [
+        129.114154,
+        35.170357
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1049518249"
+    },
+    {
+      "no": 23,
+      "id": "26500_B23",
+      "name": "민락골목시장",
+      "category": "상권/시장",
+      "address": "부산광역시 수영구 광안해변로277번길 일원",
+      "coords": [
+        129.123712,
+        35.157831
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1164031744"
+    },
+    {
+      "no": 24,
+      "id": "26500_B24",
+      "name": "수영팔도시장",
+      "category": "상권/시장",
+      "address": "부산광역시 수영구 수영로705번길 일원",
+      "coords": [
+        129.117187,
+        35.169637
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1050907355"
+    },
+    {
+      "no": 25,
+      "id": "26500_B25",
+      "name": "KBS 부산홀",
+      "category": "문화/공연장",
+      "address": "부산광역시 수영구 수영로 429",
+      "coords": [
+        129.108836,
+        35.145126
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/2362916220"
+    }
+  ]
+}

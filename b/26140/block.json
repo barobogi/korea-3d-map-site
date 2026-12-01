@@ -1,0 +1,312 @@
+{
+  "code": "26140",
+  "name": "서구",
+  "center": [
+    129.0133,
+    35.0992
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26140_B01",
+      "name": "임시수도기념관",
+      "category": "역사/기념관",
+      "address": "부산광역시 서구 임시수도기념로 일원",
+      "coords": [
+        129.017357,
+        35.103356
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/174899298"
+    },
+    {
+      "no": 2,
+      "id": "26140_B02",
+      "name": "구덕운동장",
+      "category": "체육/경기장",
+      "address": "부산광역시 서구 대신로 일원",
+      "coords": [
+        129.01449,
+        35.116523
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/611748800"
+    },
+    {
+      "no": 3,
+      "id": "26140_B03",
+      "name": "송도해수욕장",
+      "category": "자연/해변",
+      "address": "부산광역시 서구 송도해변로 일원",
+      "coords": [
+        129.018814,
+        35.075637
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/474957001"
+    },
+    {
+      "no": 4,
+      "id": "26140_B04",
+      "name": "구봉산",
+      "category": "자연/산",
+      "address": "부산광역시 서구 둘랫길 일원",
+      "coords": [
+        129.025675,
+        35.125405
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1435041189"
+    },
+    {
+      "no": 5,
+      "id": "26140_B05",
+      "name": "남항대교",
+      "category": "교량/해협",
+      "address": "부산광역시 서구 영도구 남항대교 일원",
+      "coords": [
+        129.031953,
+        35.080361
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/496277560"
+    },
+    {
+      "no": 6,
+      "id": "26140_B06",
+      "name": "동대신역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 서구 구덕로 지하 290",
+      "coords": [
+        129.017761,
+        35.110345
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173836"
+    },
+    {
+      "no": 7,
+      "id": "26140_B07",
+      "name": "서대신역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 서구 대영로 지하 1",
+      "coords": [
+        129.012041,
+        35.110861
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173834"
+    },
+    {
+      "no": 8,
+      "id": "26140_B08",
+      "name": "토성역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 서구 구덕로 지하 170",
+      "coords": [
+        129.019844,
+        35.100764
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173838"
+    },
+    {
+      "no": 9,
+      "id": "26140_B09",
+      "name": "대신공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 서구 대신공원로 일원",
+      "coords": [
+        129.017874,
+        35.123756
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/6994887"
+    },
+    {
+      "no": 10,
+      "id": "26140_B10",
+      "name": "거북섬",
+      "category": "관광/명소",
+      "address": "부산광역시 서구 송도해변로 일원",
+      "coords": [
+        129.022336,
+        35.075188
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10143287217"
+    },
+    {
+      "no": 11,
+      "id": "26140_B11",
+      "name": "광복기념관",
+      "category": "역사/기념관",
+      "address": "부산광역시 서구 중구 망양로319번길 일원",
+      "coords": [
+        129.027645,
+        35.111042
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368636004"
+    },
+    {
+      "no": 12,
+      "id": "26140_B12",
+      "name": "동아대학교 박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 서구 구덕로315번길 일원",
+      "coords": [
+        129.01628,
+        35.111967
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368734675"
+    },
+    {
+      "no": 13,
+      "id": "26140_B13",
+      "name": "동아대학교 석당미술관",
+      "category": "문화/미술관",
+      "address": "부산광역시 서구 구덕로 일원",
+      "coords": [
+        129.019252,
+        35.104857
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/13294595053"
+    },
+    {
+      "no": 14,
+      "id": "26140_B14",
+      "name": "송도용궁구름다리",
+      "category": "관광/명소",
+      "address": "부산광역시 서구 암남공원로 일원",
+      "coords": [
+        129.021948,
+        35.061921
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/11247798205"
+    },
+    {
+      "no": 15,
+      "id": "26140_B15",
+      "name": "송도유원지",
+      "category": "관광/유원지",
+      "address": "부산광역시 서구 송도해변로 일원",
+      "coords": [
+        129.018686,
+        35.075766
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/474958008"
+    },
+    {
+      "no": 16,
+      "id": "26140_B16",
+      "name": "닥밭골 벽화마을",
+      "category": "마을/벽화마을",
+      "address": "부산광역시 서구 중구 망양로 일원",
+      "coords": [
+        129.024702,
+        35.113994
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1334480799"
+    },
+    {
+      "no": 17,
+      "id": "26140_B17",
+      "name": "대청공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 서구 중구 중앙공원로 일원",
+      "coords": [
+        129.028069,
+        35.11307
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4467443289"
+    },
+    {
+      "no": 18,
+      "id": "26140_B18",
+      "name": "부산공동어시장",
+      "category": "상권/수산시장",
+      "address": "부산광역시 서구 충무대로 일원",
+      "coords": [
+        129.025189,
+        35.088417
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368867849"
+    },
+    {
+      "no": 19,
+      "id": "26140_B19",
+      "name": "송림공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 서구 송도해변로 일원",
+      "coords": [
+        129.022946,
+        35.076886
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/474956999"
+    },
+    {
+      "no": 20,
+      "id": "26140_B20",
+      "name": "암남동 팽나무",
+      "category": "자연/노거수",
+      "address": "부산광역시 서구 사하구 원양로 일원",
+      "coords": [
+        129.0135,
+        35.065072
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10724793806"
+    },
+    {
+      "no": 21,
+      "id": "26140_B21",
+      "name": "암남공원",
+      "category": "공원/해안공원",
+      "address": "부산광역시 서구 원양로 일원",
+      "coords": [
+        129.016043,
+        35.058152
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/153160017"
+    },
+    {
+      "no": 22,
+      "id": "26140_B22",
+      "name": "구덕골목시장",
+      "category": "상권/시장",
+      "address": "부산광역시 서구 보수대로 일원",
+      "coords": [
+        129.018196,
+        35.11549
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12801940582"
+    },
+    {
+      "no": 23,
+      "id": "26140_B23",
+      "name": "남부민동",
+      "category": "마을/지명",
+      "address": "부산광역시 서구 천마로 일원",
+      "coords": [
+        129.02288,
+        35.086645
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415144916"
+    },
+    {
+      "no": 24,
+      "id": "26140_B24",
+      "name": "송도스카이파크",
+      "category": "관광/전망",
+      "address": "부산광역시 서구 암남공원로 일원",
+      "coords": [
+        129.020441,
+        35.061531
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5209159295"
+    },
+    {
+      "no": 25,
+      "id": "26140_B25",
+      "name": "구덕산",
+      "category": "자연/산",
+      "address": "부산광역시 서구 사상구 낙동정맥 일원",
+      "coords": [
+        128.999575,
+        35.123135
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7465315218"
+    }
+  ]
+}

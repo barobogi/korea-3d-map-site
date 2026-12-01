@@ -1,0 +1,312 @@
+{
+  "code": "30200",
+  "name": "유성구",
+  "center": [
+    127.3192,
+    36.3738
+  ],
+  "count": 25,
+  "source": "Pimang PM-M4 PR #13372 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "30200_B01",
+      "name": "엑스포과학공원 한빛탑",
+      "category": "과학/랜드마크",
+      "address": "대전광역시 유성구 대덕대로 480",
+      "coords": [
+        127.388055,
+        36.376638
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/469022520"
+    },
+    {
+      "no": 2,
+      "id": "30200_B02",
+      "name": "엑스포과학공원",
+      "category": "공원/수변",
+      "address": "대전광역시 유성구 대덕대로 480",
+      "coords": [
+        127.388008,
+        36.376042
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/32660867"
+    },
+    {
+      "no": 3,
+      "id": "30200_B03",
+      "name": "국립중앙과학관",
+      "category": "과학/과학관",
+      "address": "대전광역시 유성구 대덕대로 481",
+      "coords": [
+        127.376196,
+        36.375594
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/12662149"
+    },
+    {
+      "no": 4,
+      "id": "30200_B04",
+      "name": "대전 엑스포 아쿠아리움",
+      "category": "문화/아쿠아리움",
+      "address": "대전광역시 유성구 엑스포로 1",
+      "coords": [
+        127.380824,
+        36.375374
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12777369036"
+    },
+    {
+      "no": 5,
+      "id": "30200_B05",
+      "name": "세계엑스포기념품박물관",
+      "category": "문화/박물관",
+      "address": "대전광역시 유성구 엑스포로97번길 일원",
+      "coords": [
+        127.388733,
+        36.376939
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/3714943689"
+    },
+    {
+      "no": 6,
+      "id": "30200_B06",
+      "name": "대전시립박물관",
+      "category": "문화/박물관",
+      "address": "대전광역시 유성구 도안대로 398",
+      "coords": [
+        127.335395,
+        36.336835
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14262523508"
+    },
+    {
+      "no": 7,
+      "id": "30200_B07",
+      "name": "대전선사박물관",
+      "category": "문화/박물관",
+      "address": "대전광역시 유성구 노은동로 126",
+      "coords": [
+        127.323838,
+        36.371844
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1527440488"
+    },
+    {
+      "no": 8,
+      "id": "30200_B08",
+      "name": "화폐박물관",
+      "category": "문화/박물관",
+      "address": "대전광역시 유성구 과학로 80-67",
+      "coords": [
+        127.370555,
+        36.377518
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/224833341"
+    },
+    {
+      "no": 9,
+      "id": "30200_B09",
+      "name": "지질박물관",
+      "category": "과학/박물관",
+      "address": "대전광역시 유성구 과학로 124",
+      "coords": [
+        127.362247,
+        36.377581
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/539424088"
+    },
+    {
+      "no": 10,
+      "id": "30200_B10",
+      "name": "대전시민천문대",
+      "category": "과학/천문대",
+      "address": "대전광역시 유성구 과학로 213-48",
+      "coords": [
+        127.353806,
+        36.381632
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368927965"
+    },
+    {
+      "no": 11,
+      "id": "30200_B11",
+      "name": "대전수학문화관",
+      "category": "과학/체험관",
+      "address": "대전광역시 유성구 장대로 99-1(장대동)",
+      "coords": [
+        127.334914,
+        36.361391
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1527379503"
+    },
+    {
+      "no": 12,
+      "id": "30200_B12",
+      "name": "여진불교미술관",
+      "category": "문화/미술관",
+      "address": "대전광역시 유성구 엑스포로 624",
+      "coords": [
+        127.406671,
+        36.410426
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/469675542"
+    },
+    {
+      "no": 13,
+      "id": "30200_B13",
+      "name": "대전컨벤션센터",
+      "category": "문화/전시컨벤션",
+      "address": "대전광역시 유성구 엑스포로 107",
+      "coords": [
+        127.391717,
+        36.375018
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/367584484"
+    },
+    {
+      "no": 14,
+      "id": "30200_B14",
+      "name": "한국과학기술원 (KAIST)",
+      "category": "교육/캠퍼스",
+      "address": "대전광역시 유성구 대학로 291",
+      "coords": [
+        127.362605,
+        36.370126
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/73679850"
+    },
+    {
+      "no": 15,
+      "id": "30200_B15",
+      "name": "유성온천공원",
+      "category": "공원/온천공원",
+      "address": "대전광역시 유성구 봉명동 일원",
+      "coords": [
+        127.345676,
+        36.355018
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/18026883"
+    },
+    {
+      "no": 16,
+      "id": "30200_B16",
+      "name": "유성온천역",
+      "category": "교통/도시철도역",
+      "address": "대전광역시 유성구 계룡로 일원",
+      "coords": [
+        127.341649,
+        36.353704
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9271804088"
+    },
+    {
+      "no": 17,
+      "id": "30200_B17",
+      "name": "유림공원",
+      "category": "공원/근린",
+      "address": "대전광역시 유성구 어은로 27",
+      "coords": [
+        127.357712,
+        36.360963
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/49323607"
+    },
+    {
+      "no": 18,
+      "id": "30200_B18",
+      "name": "대전월드컵경기장",
+      "category": "체육/경기장",
+      "address": "대전광역시 유성구 월드컵대로 32",
+      "coords": [
+        127.325106,
+        36.365278
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/27770920"
+    },
+    {
+      "no": 19,
+      "id": "30200_B19",
+      "name": "국립대전현충원",
+      "category": "공원/현충원",
+      "address": "대전광역시 유성구 현충원로 251",
+      "coords": [
+        127.294497,
+        36.370685
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/41939757"
+    },
+    {
+      "no": 20,
+      "id": "30200_B20",
+      "name": "진잠향교",
+      "category": "문화유산/향교",
+      "address": "대전광역시 유성구 교촌로 67",
+      "coords": [
+        127.3153,
+        36.303775
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/499250516"
+    },
+    {
+      "no": 21,
+      "id": "30200_B21",
+      "name": "수운교 천단",
+      "category": "문화유산/종교유적",
+      "address": "대전광역시 유성구 자운로245번길 80",
+      "coords": [
+        127.341182,
+        36.420394
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/767876511"
+    },
+    {
+      "no": 22,
+      "id": "30200_B22",
+      "name": "노은농수산물도매시장",
+      "category": "상권/도매시장",
+      "address": "대전광역시 유성구 노은동로 33",
+      "coords": [
+        127.320657,
+        36.364963
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1098227635"
+    },
+    {
+      "no": 23,
+      "id": "30200_B23",
+      "name": "대전반려동물공원",
+      "category": "공원/테마공원",
+      "address": "대전광역시 유성구 금고길 7",
+      "coords": [
+        127.384022,
+        36.45895
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1230585200"
+    },
+    {
+      "no": 24,
+      "id": "30200_B24",
+      "name": "유성구청",
+      "category": "공공/행정",
+      "address": "대전광역시 유성구 대학로 211(어은동)",
+      "coords": [
+        127.356274,
+        36.36223
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/481320999"
+    },
+    {
+      "no": 25,
+      "id": "30200_B25",
+      "name": "대전교통문화연수원",
+      "category": "체험/교육",
+      "address": "대전광역시 유성구 대덕대로 480 교통문화센터",
+      "coords": [
+        127.386863,
+        36.378047
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/447348953"
+    }
+  ]
+}

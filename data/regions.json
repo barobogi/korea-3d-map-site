@@ -455,6 +455,474 @@
         126.4858,
         37.2763
       ]
+    },
+    {
+      "code": "27110",
+      "name": "중구",
+      "province": "대구광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 7,
+      "center": [
+        128.5962,
+        35.8628
+      ]
+    },
+    {
+      "code": "27140",
+      "name": "동구",
+      "province": "대구광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 103,
+      "center": [
+        128.6377,
+        35.8955
+      ]
+    },
+    {
+      "code": "27170",
+      "name": "서구",
+      "province": "대구광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 16,
+      "center": [
+        128.5426,
+        35.8637
+      ]
+    },
+    {
+      "code": "27200",
+      "name": "남구",
+      "province": "대구광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 17,
+      "center": [
+        128.5823,
+        35.8557
+      ]
+    },
+    {
+      "code": "27230",
+      "name": "북구",
+      "province": "대구광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 63,
+      "center": [
+        128.5714,
+        35.9443
+      ]
+    },
+    {
+      "code": "27260",
+      "name": "수성구",
+      "province": "대구광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 58,
+      "center": [
+        128.6355,
+        35.8568
+      ]
+    },
+    {
+      "code": "27290",
+      "name": "달서구",
+      "province": "대구광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 55,
+      "center": [
+        128.5603,
+        35.8398
+      ]
+    },
+    {
+      "code": "27710",
+      "name": "달성군",
+      "province": "대구광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 103,
+      "center": [
+        128.4728,
+        35.7902
+      ]
+    },
+    {
+      "code": "27720",
+      "name": "군위군",
+      "province": "대구광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 85,
+      "center": [
+        128.7173,
+        36.1745
+      ]
+    },
+    {
+      "code": "31110",
+      "name": "중구",
+      "province": "울산광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 29,
+      "center": [
+        129.3394,
+        35.564
+      ]
+    },
+    {
+      "code": "31140",
+      "name": "남구",
+      "province": "울산광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 55,
+      "center": [
+        129.258,
+        35.5438
+      ]
+    },
+    {
+      "code": "31170",
+      "name": "동구",
+      "province": "울산광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 29,
+      "center": [
+        129.4178,
+        35.4898
+      ]
+    },
+    {
+      "code": "31200",
+      "name": "북구",
+      "province": "울산광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 97,
+      "center": [
+        129.3528,
+        35.6283
+      ]
+    },
+    {
+      "code": "31710",
+      "name": "울주군",
+      "province": "울산광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 167,
+      "center": [
+        129.2855,
+        35.4089
+      ]
+    },
+    {
+      "code": "30110",
+      "name": "동구",
+      "province": "대전광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 48,
+      "center": [
+        127.4259,
+        36.3495
+      ]
+    },
+    {
+      "code": "30140",
+      "name": "중구",
+      "province": "대전광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 32,
+      "center": [
+        127.3902,
+        36.3068
+      ]
+    },
+    {
+      "code": "30170",
+      "name": "서구",
+      "province": "대전광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 53,
+      "center": [
+        127.3725,
+        36.3656
+      ]
+    },
+    {
+      "code": "30200",
+      "name": "유성구",
+      "province": "대전광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 119,
+      "center": [
+        127.3192,
+        36.3738
+      ]
+    },
+    {
+      "code": "30230",
+      "name": "대덕구",
+      "province": "대전광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 55,
+      "center": [
+        127.412,
+        36.4474
+      ]
+    },
+    {
+      "code": "12210",
+      "name": "동구",
+      "province": "광주광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 39,
+      "center": [
+        126.9322,
+        35.1281
+      ]
+    },
+    {
+      "code": "12240",
+      "name": "서구",
+      "province": "광주광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 44,
+      "center": [
+        126.8681,
+        35.153
+      ]
+    },
+    {
+      "code": "12270",
+      "name": "남구",
+      "province": "광주광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 31,
+      "center": [
+        126.8928,
+        35.132
+      ]
+    },
+    {
+      "code": "12300",
+      "name": "북구",
+      "province": "광주광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 115,
+      "center": [
+        126.9163,
+        35.1859
+      ]
+    },
+    {
+      "code": "12330",
+      "name": "광산구",
+      "province": "광주광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 124,
+      "center": [
+        126.8213,
+        35.2225
+      ]
+    },
+    {
+      "code": "26110",
+      "name": "중구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 5,
+      "center": [
+        129.0299,
+        35.0996
+      ]
+    },
+    {
+      "code": "26140",
+      "name": "서구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 15,
+      "center": [
+        129.0133,
+        35.0992
+      ]
+    },
+    {
+      "code": "26170",
+      "name": "동구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 10,
+      "center": [
+        129.0401,
+        35.1169
+      ]
+    },
+    {
+      "code": "26200",
+      "name": "영도구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 19,
+      "center": [
+        129.0725,
+        35.075
+      ]
+    },
+    {
+      "code": "26230",
+      "name": "부산진구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 29,
+      "center": [
+        129.0585,
+        35.1559
+      ]
+    },
+    {
+      "code": "26260",
+      "name": "동래구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 19,
+      "center": [
+        129.0992,
+        35.1977
+      ]
+    },
+    {
+      "code": "26290",
+      "name": "남구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 27,
+      "center": [
+        129.0872,
+        35.1347
+      ]
+    },
+    {
+      "code": "26320",
+      "name": "북구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 30,
+      "center": [
+        129.0396,
+        35.2066
+      ]
+    },
+    {
+      "code": "26380",
+      "name": "사하구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 40,
+      "center": [
+        129.0088,
+        35.0968
+      ]
+    },
+    {
+      "code": "26410",
+      "name": "금정구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 45,
+      "center": [
+        129.0856,
+        35.2349
+      ]
+    },
+    {
+      "code": "26440",
+      "name": "강서구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 99,
+      "center": [
+        128.8302,
+        35.1473
+      ]
+    },
+    {
+      "code": "26470",
+      "name": "연제구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 16,
+      "center": [
+        129.0814,
+        35.1853
+      ]
+    },
+    {
+      "code": "26500",
+      "name": "수영구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 13,
+      "center": [
+        129.1242,
+        35.1573
+      ]
+    },
+    {
+      "code": "26530",
+      "name": "사상구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 29,
+      "center": [
+        128.9786,
+        35.1527
+      ]
+    },
+    {
+      "code": "26710",
+      "name": "기장군",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 91,
+      "center": [
+        129.19,
+        35.3254
+      ]
     }
   ]
 }

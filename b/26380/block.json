@@ -1,0 +1,312 @@
+{
+  "code": "26380",
+  "name": "사하구",
+  "center": [
+    129.0088,
+    35.0968
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26380_B01",
+      "name": "을숙도",
+      "category": "자연/하구섬",
+      "address": "부산광역시 사하구 낙동강 자전거길 일원",
+      "coords": [
+        128.942381,
+        35.10189
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/11827254"
+    },
+    {
+      "no": 2,
+      "id": "26380_B02",
+      "name": "감천문화마을",
+      "category": "마을/문화마을",
+      "address": "부산광역시 사하구 148계단 일원",
+      "coords": [
+        129.008798,
+        35.09629
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/382693934"
+    },
+    {
+      "no": 3,
+      "id": "26380_B03",
+      "name": "다대포항",
+      "category": "수변/항구",
+      "address": "부산광역시 사하구 다대로 지하 548",
+      "coords": [
+        128.971328,
+        35.057758
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5773432737"
+    },
+    {
+      "no": 4,
+      "id": "26380_B04",
+      "name": "다대포해수욕장",
+      "category": "자연/해변",
+      "address": "부산광역시 사하구 다대로 지하 692",
+      "coords": [
+        128.966019,
+        35.048195
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5585724252"
+    },
+    {
+      "no": 5,
+      "id": "26380_B05",
+      "name": "을숙도대교",
+      "category": "교량/해협",
+      "address": "부산광역시 사하구 을숙도대로 일원",
+      "coords": [
+        128.938344,
+        35.090061
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1447738369"
+    },
+    {
+      "no": 6,
+      "id": "26380_B06",
+      "name": "부산현대미술관",
+      "category": "문화/미술관",
+      "address": "부산광역시 사하구 낙동남로 1191",
+      "coords": [
+        128.942732,
+        35.109348
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/554488408"
+    },
+    {
+      "no": 7,
+      "id": "26380_B07",
+      "name": "몰운대",
+      "category": "관광/명소",
+      "address": "부산광역시 사하구 낙동정맥 일원",
+      "coords": [
+        128.97135,
+        35.03747
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250203593"
+    },
+    {
+      "no": 8,
+      "id": "26380_B08",
+      "name": "몰운대전망대",
+      "category": "관광/전망",
+      "address": "부산광역시 사하구 낙동정맥 일원",
+      "coords": [
+        128.970829,
+        35.037968
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/13860061062"
+    },
+    {
+      "no": 9,
+      "id": "26380_B09",
+      "name": "낙동강 하굿둑",
+      "category": "수변/하굿둑",
+      "address": "부산광역시 사하구 낙동강 하굿둑 (낙동강 자전거길) 일원",
+      "coords": [
+        128.952785,
+        35.10698
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5171228022"
+    },
+    {
+      "no": 10,
+      "id": "26380_B10",
+      "name": "승학산",
+      "category": "자연/산",
+      "address": "부산광역시 사하구 사상구 승학산 등산로 일원",
+      "coords": [
+        128.979817,
+        35.116828
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5346184206"
+    },
+    {
+      "no": 11,
+      "id": "26380_B11",
+      "name": "동매산",
+      "category": "자연/산",
+      "address": "부산광역시 사하구 장평로299번안길 일원",
+      "coords": [
+        128.971318,
+        35.097651
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5346184205"
+    },
+    {
+      "no": 12,
+      "id": "26380_B12",
+      "name": "두송산",
+      "category": "자연/산",
+      "address": "부산광역시 사하구 구평동 일원",
+      "coords": [
+        128.99649,
+        35.0486
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250221300"
+    },
+    {
+      "no": 13,
+      "id": "26380_B13",
+      "name": "봉화산",
+      "category": "자연/산",
+      "address": "부산광역시 사하구 낙동정맥 일원",
+      "coords": [
+        128.981828,
+        35.081044
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250228384"
+    },
+    {
+      "no": 14,
+      "id": "26380_B14",
+      "name": "아미산 전망대공원",
+      "category": "공원/전망공원",
+      "address": "부산광역시 사하구 다대낙조2길 일원",
+      "coords": [
+        128.960887,
+        35.052606
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/553393393"
+    },
+    {
+      "no": 15,
+      "id": "26380_B15",
+      "name": "동아대학교 승학캠퍼스",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 사하구 108계단 일원",
+      "coords": [
+        128.967327,
+        35.116194
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/551196510"
+    },
+    {
+      "no": 16,
+      "id": "26380_B16",
+      "name": "괴정역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사하구 낙동대로 지하 221",
+      "coords": [
+        128.992862,
+        35.099931
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173831"
+    },
+    {
+      "no": 17,
+      "id": "26380_B17",
+      "name": "하단역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사하구 낙동남로 지하 1415",
+      "coords": [
+        128.966761,
+        35.106235
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173825"
+    },
+    {
+      "no": 18,
+      "id": "26380_B18",
+      "name": "신평역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사하구 하신번영로 140",
+      "coords": [
+        128.960681,
+        35.095215
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5585871601"
+    },
+    {
+      "no": 19,
+      "id": "26380_B19",
+      "name": "당리역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사하구 낙동대로 지하 405",
+      "coords": [
+        128.973826,
+        35.103475
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173827"
+    },
+    {
+      "no": 20,
+      "id": "26380_B20",
+      "name": "사하역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사하구 낙동대로 일원",
+      "coords": [
+        128.983094,
+        35.09984
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173829"
+    },
+    {
+      "no": 21,
+      "id": "26380_B21",
+      "name": "장림역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 사하구 다대로 지하 230",
+      "coords": [
+        128.977383,
+        35.081865
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5581116350"
+    },
+    {
+      "no": 22,
+      "id": "26380_B22",
+      "name": "감천동",
+      "category": "마을/지명",
+      "address": "부산광역시 사하구 감천로117번길 일원",
+      "coords": [
+        129.004687,
+        35.088586
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415144914"
+    },
+    {
+      "no": 23,
+      "id": "26380_B23",
+      "name": "다대동",
+      "category": "마을/지명",
+      "address": "부산광역시 사하구 다대로 일원",
+      "coords": [
+        128.971382,
+        35.058236
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145185"
+    },
+    {
+      "no": 24,
+      "id": "26380_B24",
+      "name": "원불교 부산역사기념관",
+      "category": "문화/기념관",
+      "address": "부산광역시 사하구 괴정로15번길 일원",
+      "coords": [
+        128.968572,
+        35.10387
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/594859996"
+    },
+    {
+      "no": 25,
+      "id": "26380_B25",
+      "name": "관음사",
+      "category": "문화/사찰",
+      "address": "부산광역시 사하구 제석로95번길 일원",
+      "coords": [
+        128.976292,
+        35.109341
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8392474783"
+    }
+  ]
+}

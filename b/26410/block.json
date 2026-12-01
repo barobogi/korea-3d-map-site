@@ -1,0 +1,312 @@
+{
+  "code": "26410",
+  "name": "금정구",
+  "center": [
+    129.0856,
+    35.2349
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26410_B01",
+      "name": "범어사",
+      "category": "문화/사찰",
+      "address": "부산광역시 금정구 범어사로 250",
+      "coords": [
+        129.068642,
+        35.283984
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/131922091"
+    },
+    {
+      "no": 2,
+      "id": "26410_B02",
+      "name": "부산대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 금정구 콰이강의 다리 일원",
+      "coords": [
+        129.079269,
+        35.234243
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/472067907"
+    },
+    {
+      "no": 3,
+      "id": "26410_B03",
+      "name": "부산대학교박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 금정구 콰이강의 다리 일원",
+      "coords": [
+        129.080192,
+        35.233984
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368734537"
+    },
+    {
+      "no": 4,
+      "id": "26410_B04",
+      "name": "성보박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 금정구 범어사로 일원",
+      "coords": [
+        129.074387,
+        35.278417
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1414079552"
+    },
+    {
+      "no": 5,
+      "id": "26410_B05",
+      "name": "부산외국어대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 금정구 금샘로 485번길 65",
+      "coords": [
+        129.078773,
+        35.267205
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/471470940"
+    },
+    {
+      "no": 6,
+      "id": "26410_B06",
+      "name": "금정산성광장",
+      "category": "역사/성곽",
+      "address": "부산광역시 금정구 산성로 일원",
+      "coords": [
+        129.05686,
+        35.245757
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1227706875"
+    },
+    {
+      "no": 7,
+      "id": "26410_B07",
+      "name": "부산 남산동 자기요지",
+      "category": "역사/유적",
+      "address": "부산광역시 금정구 금샘로 485 857-7",
+      "coords": [
+        129.079129,
+        35.268415
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4679662515"
+    },
+    {
+      "no": 8,
+      "id": "26410_B08",
+      "name": "온천장역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 금정구 온천천 자전거길 일원",
+      "coords": [
+        129.086427,
+        35.220244
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4632583162"
+    },
+    {
+      "no": 9,
+      "id": "26410_B09",
+      "name": "장전역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 금정구 금정로 일원",
+      "coords": [
+        129.088098,
+        35.238212
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173740"
+    },
+    {
+      "no": 10,
+      "id": "26410_B10",
+      "name": "구서역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 금정구 금정로233번길 일원",
+      "coords": [
+        129.091268,
+        35.247227
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/289245618"
+    },
+    {
+      "no": 11,
+      "id": "26410_B11",
+      "name": "두실역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 금정구 중앙대로 1927-1",
+      "coords": [
+        129.091393,
+        35.25703
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5425835737"
+    },
+    {
+      "no": 12,
+      "id": "26410_B12",
+      "name": "노포역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 금정구 중앙대로 일원",
+      "coords": [
+        129.095115,
+        35.283972
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173757"
+    },
+    {
+      "no": 13,
+      "id": "26410_B13",
+      "name": "남산역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 금정구 중앙대로 2019-1",
+      "coords": [
+        129.092566,
+        35.265426
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5425853202"
+    },
+    {
+      "no": 14,
+      "id": "26410_B14",
+      "name": "금사역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 금정구 반송로 일원",
+      "coords": [
+        129.115314,
+        35.215756
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1708284677"
+    },
+    {
+      "no": 15,
+      "id": "26410_B15",
+      "name": "아홉산",
+      "category": "자연/산",
+      "address": "부산광역시 금정구 개좌로 일원",
+      "coords": [
+        129.135589,
+        35.251856
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1451950135"
+    },
+    {
+      "no": 16,
+      "id": "26410_B16",
+      "name": "원효봉",
+      "category": "자연/산",
+      "address": "경상남도 부산광역시 금정구 낙동정맥 일원",
+      "coords": [
+        129.060738,
+        35.269766
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/6421179028"
+    },
+    {
+      "no": 17,
+      "id": "26410_B17",
+      "name": "의상봉",
+      "category": "자연/산",
+      "address": "경상남도 부산광역시 금정구 낙동정맥 일원",
+      "coords": [
+        129.062539,
+        35.264497
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7642571031"
+    },
+    {
+      "no": 18,
+      "id": "26410_B18",
+      "name": "파리봉",
+      "category": "자연/산",
+      "address": "부산광역시 금정구 북구 화명대로 일원",
+      "coords": [
+        129.048033,
+        35.237282
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1431970790"
+    },
+    {
+      "no": 19,
+      "id": "26410_B19",
+      "name": "동제봉",
+      "category": "자연/산",
+      "address": "부산광역시 금정구 낙동정맥 일원",
+      "coords": [
+        129.059702,
+        35.230146
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7642571032"
+    },
+    {
+      "no": 20,
+      "id": "26410_B20",
+      "name": "계명산",
+      "category": "자연/산",
+      "address": "경상남도 부산광역시 금정구 낙동정맥 일원",
+      "coords": [
+        129.073661,
+        35.290089
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250323421"
+    },
+    {
+      "no": 21,
+      "id": "26410_B21",
+      "name": "금정 수영강변공원",
+      "category": "공원/수변공원",
+      "address": "부산광역시 금정구 갈맷길 일원",
+      "coords": [
+        129.121286,
+        35.226479
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/475846958"
+    },
+    {
+      "no": 22,
+      "id": "26410_B22",
+      "name": "요산 김정한 문학관",
+      "category": "문화/문학관",
+      "address": "부산광역시 금정구 팔송로 60-6",
+      "coords": [
+        129.085736,
+        35.272387
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12000738393"
+    },
+    {
+      "no": 23,
+      "id": "26410_B23",
+      "name": "디오티미술관",
+      "category": "문화/미술관",
+      "address": "부산광역시 금정구 금샘로 35",
+      "coords": [
+        129.076778,
+        35.228862
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12000276169"
+    },
+    {
+      "no": 24,
+      "id": "26410_B24",
+      "name": "장전 온천천시민공원",
+      "category": "공원/수변공원",
+      "address": "부산광역시 금정구 장전3동 일원",
+      "coords": [
+        129.089081,
+        35.231054
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/9788331"
+    },
+    {
+      "no": 25,
+      "id": "26410_B25",
+      "name": "구서동",
+      "category": "마을/지명",
+      "address": "부산광역시 금정구 구서동 일원",
+      "coords": [
+        129.088438,
+        35.253482
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145042"
+    }
+  ]
+}

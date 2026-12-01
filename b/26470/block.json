@@ -1,0 +1,312 @@
+{
+  "code": "26470",
+  "name": "연제구",
+  "center": [
+    129.0814,
+    35.1853
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26470_B01",
+      "name": "부산 아시아드 주경기장",
+      "category": "체육/주경기장",
+      "address": "부산광역시 연제구 체육공원로 일원",
+      "coords": [
+        129.058332,
+        35.190093
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/10952708"
+    },
+    {
+      "no": 2,
+      "id": "26470_B02",
+      "name": "부산광역시청",
+      "category": "공공/행정",
+      "address": "부산광역시 연제구 시청로 일원",
+      "coords": [
+        129.075205,
+        35.179942
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/468977727"
+    },
+    {
+      "no": 3,
+      "id": "26470_B03",
+      "name": "부산시청공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 연제구 거제시장로 일원",
+      "coords": [
+        129.073883,
+        35.180362
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1042186196"
+    },
+    {
+      "no": 4,
+      "id": "26470_B04",
+      "name": "부산교육대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 연제구 교대로24번길 일원",
+      "coords": [
+        129.074791,
+        35.196024
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/468453995"
+    },
+    {
+      "no": 5,
+      "id": "26470_B05",
+      "name": "부산경상대학교",
+      "category": "교육/캠퍼스",
+      "address": "부산광역시 연제구 고분로170번길 일원",
+      "coords": [
+        129.099826,
+        35.18403
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/498993920"
+    },
+    {
+      "no": 6,
+      "id": "26470_B06",
+      "name": "연제구청",
+      "category": "공공/행정",
+      "address": "부산광역시 연제구 연제로 일원",
+      "coords": [
+        129.07972,
+        35.176208
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/474398877"
+    },
+    {
+      "no": 7,
+      "id": "26470_B07",
+      "name": "연산동고분군",
+      "category": "역사/고분",
+      "address": "부산광역시 연제구 연산터널 일원",
+      "coords": [
+        129.091797,
+        35.186658
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/658850765"
+    },
+    {
+      "no": 8,
+      "id": "26470_B08",
+      "name": "거제시장",
+      "category": "상권/시장",
+      "address": "부산광역시 연제구 거제천로 일원",
+      "coords": [
+        129.072868,
+        35.181943
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/468955979"
+    },
+    {
+      "no": 9,
+      "id": "26470_B09",
+      "name": "아시아드 공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 연제구 월드컵대로 일원",
+      "coords": [
+        129.075155,
+        35.188259
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/6994904"
+    },
+    {
+      "no": 10,
+      "id": "26470_B10",
+      "name": "연제문화체육공원",
+      "category": "공원/체육공원",
+      "address": "부산광역시 연제구 묘봉산로 일원",
+      "coords": [
+        129.091021,
+        35.184838
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/470522807"
+    },
+    {
+      "no": 11,
+      "id": "26470_B11",
+      "name": "연천공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 연제구 안연로23번길 일원",
+      "coords": [
+        129.099674,
+        35.189741
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1586397952"
+    },
+    {
+      "no": 12,
+      "id": "26470_B12",
+      "name": "토곡근린공원",
+      "category": "공원/근린공원",
+      "address": "부산광역시 연제구 토현로 일원",
+      "coords": [
+        129.1097,
+        35.179936
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/658611620"
+    },
+    {
+      "no": 13,
+      "id": "26470_B13",
+      "name": "시청역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 연제구 중앙대로 일원",
+      "coords": [
+        129.076521,
+        35.179751
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173718"
+    },
+    {
+      "no": 14,
+      "id": "26470_B14",
+      "name": "연산역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 연제구 반송로 일원",
+      "coords": [
+        129.081509,
+        35.186155
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5277767273"
+    },
+    {
+      "no": 15,
+      "id": "26470_B15",
+      "name": "교대역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 연제구 중앙대로 일원",
+      "coords": [
+        129.080032,
+        35.195218
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8724477916"
+    },
+    {
+      "no": 16,
+      "id": "26470_B16",
+      "name": "배산역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 연제구 연수로 일원",
+      "coords": [
+        129.095751,
+        35.173473
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173972"
+    },
+    {
+      "no": 17,
+      "id": "26470_B17",
+      "name": "물만골역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 연제구 월드컵대로 일원",
+      "coords": [
+        129.085839,
+        35.17664
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173971"
+    },
+    {
+      "no": 18,
+      "id": "26470_B18",
+      "name": "종합운동장역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 연제구 월드컵대로 일원",
+      "coords": [
+        129.067571,
+        35.190888
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8850172482"
+    },
+    {
+      "no": 19,
+      "id": "26470_B19",
+      "name": "거제해맞이역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 연제구 거제대로 123",
+      "coords": [
+        129.069091,
+        35.181409
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368636824"
+    },
+    {
+      "no": 20,
+      "id": "26470_B20",
+      "name": "부산고등법원",
+      "category": "공공/법원",
+      "address": "부산광역시 연제구 법원로 31",
+      "coords": [
+        129.073305,
+        35.192507
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/784152887"
+    },
+    {
+      "no": 21,
+      "id": "26470_B21",
+      "name": "부산광역시립연산도서관",
+      "category": "문화/도서관",
+      "address": "부산광역시 연제구 과정로251번길 일원",
+      "coords": [
+        129.104029,
+        35.185762
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368655615"
+    },
+    {
+      "no": 22,
+      "id": "26470_B22",
+      "name": "연제도서관",
+      "category": "문화/도서관",
+      "address": "부산광역시 연제구 황령산로 612",
+      "coords": [
+        129.082993,
+        35.174126
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/782033994"
+    },
+    {
+      "no": 23,
+      "id": "26470_B23",
+      "name": "금용산",
+      "category": "자연/산",
+      "address": "부산광역시 연제구 부산진구 월드컵대로 일원",
+      "coords": [
+        129.051169,
+        35.184908
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250227903"
+    },
+    {
+      "no": 24,
+      "id": "26470_B24",
+      "name": "화지산",
+      "category": "자연/산",
+      "address": "부산광역시 연제구 부산진구 성지로94번길 일원",
+      "coords": [
+        129.06124,
+        35.1839
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250287509"
+    },
+    {
+      "no": 25,
+      "id": "26470_B25",
+      "name": "고씨네민속촌",
+      "category": "여가/민속촌",
+      "address": "부산광역시 연제구 연안로8번길 일원",
+      "coords": [
+        129.103135,
+        35.188229
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368733528"
+    }
+  ]
+}

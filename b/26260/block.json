@@ -1,0 +1,312 @@
+{
+  "code": "26260",
+  "name": "동래구",
+  "center": [
+    129.0992,
+    35.1977
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26260_B01",
+      "name": "복천박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 동래구 복천로59번길 일원",
+      "coords": [
+        129.091173,
+        35.208754
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/475825256"
+    },
+    {
+      "no": 2,
+      "id": "26260_B02",
+      "name": "부산해양자연사박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 동래구 우장춘로 일원",
+      "coords": [
+        129.075816,
+        35.221844
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/475829815"
+    },
+    {
+      "no": 3,
+      "id": "26260_B03",
+      "name": "금강공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 동래구 우장춘로 일원",
+      "coords": [
+        129.074818,
+        35.220737
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/475772699"
+    },
+    {
+      "no": 4,
+      "id": "26260_B04",
+      "name": "금강공원케이블카",
+      "category": "관광/케이블카",
+      "address": "부산광역시 동래구 우장춘로 일원",
+      "coords": [
+        129.074527,
+        35.219562
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/238865616"
+    },
+    {
+      "no": 5,
+      "id": "26260_B05",
+      "name": "사직야구장",
+      "category": "체육/야구장",
+      "address": "부산광역시 동래구 사직로 일원",
+      "coords": [
+        129.061486,
+        35.194184
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/175902789"
+    },
+    {
+      "no": 6,
+      "id": "26260_B06",
+      "name": "사직실내체육관",
+      "category": "체육/체육관",
+      "address": "부산광역시 동래구 체육공원로 일원",
+      "coords": [
+        129.060705,
+        35.192342
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/175902779"
+    },
+    {
+      "no": 7,
+      "id": "26260_B07",
+      "name": "사직역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 동래구 아시아드대로 일원",
+      "coords": [
+        129.0651,
+        35.199057
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14084785179"
+    },
+    {
+      "no": 8,
+      "id": "26260_B08",
+      "name": "동래역",
+      "category": "교통/철도역",
+      "address": "부산광역시 동래구 낙민로 27",
+      "coords": [
+        129.091048,
+        35.197275
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/453196112"
+    },
+    {
+      "no": 9,
+      "id": "26260_B09",
+      "name": "충렬사역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 동래구 반송로 일원",
+      "coords": [
+        129.097652,
+        35.199716
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1708284771"
+    },
+    {
+      "no": 10,
+      "id": "26260_B10",
+      "name": "동래읍성역사관",
+      "category": "문화/박물관",
+      "address": "부산광역시 동래구 복천로41번나길 일원",
+      "coords": [
+        129.08935,
+        35.209199
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/785264513"
+    },
+    {
+      "no": 11,
+      "id": "26260_B11",
+      "name": "동래읍성 동장대",
+      "category": "역사/유적",
+      "address": "부산광역시 동래구 칠산로39번가길 일원",
+      "coords": [
+        129.093829,
+        35.203932
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/569351888"
+    },
+    {
+      "no": 12,
+      "id": "26260_B12",
+      "name": "동래부 동헌 충신당",
+      "category": "역사/유적",
+      "address": "부산광역시 동래구 명륜로112번길 일원",
+      "coords": [
+        129.08621,
+        35.203282
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/477118860"
+    },
+    {
+      "no": 13,
+      "id": "26260_B13",
+      "name": "북장대",
+      "category": "역사/성곽",
+      "address": "부산광역시 동래구 복천로 일원",
+      "coords": [
+        129.092445,
+        35.209913
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/475826971"
+    },
+    {
+      "no": 14,
+      "id": "26260_B14",
+      "name": "동래읍성",
+      "category": "역사/성곽",
+      "address": "부산광역시 동래구 복천로5번길 일원",
+      "coords": [
+        129.086993,
+        35.209144
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/475757200"
+    },
+    {
+      "no": 15,
+      "id": "26260_B15",
+      "name": "동래시장",
+      "category": "상권/시장",
+      "address": "부산광역시 동래구 동래시장길 일원",
+      "coords": [
+        129.08594,
+        35.203813
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/785264518"
+    },
+    {
+      "no": 16,
+      "id": "26260_B16",
+      "name": "동래향교",
+      "category": "역사/향교",
+      "address": "부산광역시 동래구 동래로 일원",
+      "coords": [
+        129.084096,
+        35.207745
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/785254420"
+    },
+    {
+      "no": 17,
+      "id": "26260_B17",
+      "name": "복천동 고분군",
+      "category": "역사/고분",
+      "address": "부산광역시 동래구 동래로159번길 일원",
+      "coords": [
+        129.089783,
+        35.205961
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4695161166"
+    },
+    {
+      "no": 18,
+      "id": "26260_B18",
+      "name": "동래패총",
+      "category": "역사/유적",
+      "address": "부산광역시 동래구 온천천로319번길 일원",
+      "coords": [
+        129.088824,
+        35.197272
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4632523380"
+    },
+    {
+      "no": 19,
+      "id": "26260_B19",
+      "name": "우장춘기념관",
+      "category": "문화/기념관",
+      "address": "부산광역시 동래구 금강로13번길 일원",
+      "coords": [
+        129.072047,
+        35.213437
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368635964"
+    },
+    {
+      "no": 20,
+      "id": "26260_B20",
+      "name": "동래문화회관",
+      "category": "문화/공연장",
+      "address": "부산광역시 동래구 문화로 일원",
+      "coords": [
+        129.090185,
+        35.212048
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/474950836"
+    },
+    {
+      "no": 21,
+      "id": "26260_B21",
+      "name": "허심청",
+      "category": "관광/온천",
+      "address": "부산광역시 동래구 온천장로107번길 32",
+      "coords": [
+        129.082686,
+        35.221131
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/642069129"
+    },
+    {
+      "no": 22,
+      "id": "26260_B22",
+      "name": "미남공원",
+      "category": "공원/도시공원",
+      "address": "부산광역시 동래구 석사북로 일원",
+      "coords": [
+        129.066155,
+        35.205739
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/783105079"
+    },
+    {
+      "no": 23,
+      "id": "26260_B23",
+      "name": "거제 온천천시민공원",
+      "category": "공원/수변공원",
+      "address": "부산광역시 동래구 명륜로129번길 일원",
+      "coords": [
+        129.080729,
+        35.205375
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/9775285"
+    },
+    {
+      "no": 24,
+      "id": "26260_B24",
+      "name": "명륜역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 동래구 온천천 자전거길 일원",
+      "coords": [
+        129.079721,
+        35.212646
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4115279791"
+    },
+    {
+      "no": 25,
+      "id": "26260_B25",
+      "name": "안락동",
+      "category": "마을/지명",
+      "address": "부산광역시 동래구 연안로81번길 일원",
+      "coords": [
+        129.106224,
+        35.19556
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145053"
+    }
+  ]
+}

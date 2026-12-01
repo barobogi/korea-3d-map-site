@@ -1,0 +1,312 @@
+{
+  "code": "26170",
+  "name": "동구",
+  "center": [
+    129.0401,
+    35.1169
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26170_B01",
+      "name": "부산역",
+      "category": "교통/철도역",
+      "address": "부산광역시 동구 중앙대로 지하200",
+      "coords": [
+        129.039903,
+        35.115726
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1768537544"
+    },
+    {
+      "no": 2,
+      "id": "26170_B02",
+      "name": "부산진역",
+      "category": "교통/철도역",
+      "address": "부산광역시 동구 중앙대로 일원",
+      "coords": [
+        129.049221,
+        35.129028
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173848"
+    },
+    {
+      "no": 3,
+      "id": "26170_B03",
+      "name": "초량역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 동구 중앙대로 일원",
+      "coords": [
+        129.04297,
+        35.121202
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173846"
+    },
+    {
+      "no": 4,
+      "id": "26170_B04",
+      "name": "범일역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 동구 범일로 일원",
+      "coords": [
+        129.059365,
+        35.140947
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173728"
+    },
+    {
+      "no": 5,
+      "id": "26170_B05",
+      "name": "좌천역",
+      "category": "교통/지하철역",
+      "address": "부산광역시 동구 중앙대로 일원",
+      "coords": [
+        129.05435,
+        35.134336
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/355173730"
+    },
+    {
+      "no": 6,
+      "id": "26170_B06",
+      "name": "부산 구 백제병원",
+      "category": "역사/근대건축",
+      "address": "부산광역시 동구 중앙대로209번길 16",
+      "coords": [
+        129.039173,
+        35.116317
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14143466664"
+    },
+    {
+      "no": 7,
+      "id": "26170_B07",
+      "name": "168계단",
+      "category": "관광/명소",
+      "address": "부산광역시 동구 168계단 일원",
+      "coords": [
+        129.035168,
+        35.117167
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/895269261"
+    },
+    {
+      "no": 8,
+      "id": "26170_B08",
+      "name": "초량이바구길",
+      "category": "관광/명소",
+      "address": "부산광역시 동구 망양로533번길 0514670289",
+      "coords": [
+        129.028386,
+        35.119155
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/6899897386"
+    },
+    {
+      "no": 9,
+      "id": "26170_B09",
+      "name": "민주공원 충혼탑",
+      "category": "역사/기념물",
+      "address": "부산광역시 동구 중구 중앙공원로 일원",
+      "coords": [
+        129.028142,
+        35.115748
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1334480789"
+    },
+    {
+      "no": 10,
+      "id": "26170_B10",
+      "name": "일본군 위안부 평화비",
+      "category": "역사/기념물",
+      "address": "부산광역시 동구 중앙대로 일원",
+      "coords": [
+        129.042705,
+        35.120946
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5473302022"
+    },
+    {
+      "no": 11,
+      "id": "26170_B11",
+      "name": "부산시민회관",
+      "category": "문화/공연장",
+      "address": "부산광역시 동구 자성로141번길 일원",
+      "coords": [
+        129.065231,
+        35.138915
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/498993949"
+    },
+    {
+      "no": 12,
+      "id": "26170_B12",
+      "name": "조선통신사역사관",
+      "category": "문화/박물관",
+      "address": "부산광역시 동구 자성로 일원",
+      "coords": [
+        129.062049,
+        35.135784
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1223155574"
+    },
+    {
+      "no": 13,
+      "id": "26170_B13",
+      "name": "초량시장",
+      "category": "상권/시장",
+      "address": "부산광역시 동구 중앙대로231번길 일원",
+      "coords": [
+        129.039907,
+        35.118216
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14279262701"
+    },
+    {
+      "no": 14,
+      "id": "26170_B14",
+      "name": "구봉산전망대",
+      "category": "관광/전망",
+      "address": "부산광역시 동구 서구 둘랫길 일원",
+      "coords": [
+        129.025801,
+        35.125193
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/13097329658"
+    },
+    {
+      "no": 15,
+      "id": "26170_B15",
+      "name": "부산진성공원",
+      "category": "역사/공원",
+      "address": "부산광역시 동구 자성로89번길 일원",
+      "coords": [
+        129.061227,
+        35.136051
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/469942530"
+    },
+    {
+      "no": 16,
+      "id": "26170_B16",
+      "name": "수정산 가족체육공원",
+      "category": "공원/체육공원",
+      "address": "부산광역시 동구 둘랫길 일원",
+      "coords": [
+        129.037929,
+        35.132884
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/475869663"
+    },
+    {
+      "no": 17,
+      "id": "26170_B17",
+      "name": "부산항북항크루즈터미널",
+      "category": "교통/여객터미널",
+      "address": "부산광역시 동구 AH1 일원",
+      "coords": [
+        129.051482,
+        35.112543
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1563776141"
+    },
+    {
+      "no": 18,
+      "id": "26170_B18",
+      "name": "부산항 전도등",
+      "category": "항만/등대",
+      "address": "부산광역시 동구 서구 둘랫길 일원",
+      "coords": [
+        129.025906,
+        35.127848
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/13231413884"
+    },
+    {
+      "no": 19,
+      "id": "26170_B19",
+      "name": "부산광역시동구도서관",
+      "category": "문화/도서관",
+      "address": "부산광역시 동구 성북로36번길 일원",
+      "coords": [
+        129.052415,
+        35.138019
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368655437"
+    },
+    {
+      "no": 20,
+      "id": "26170_B20",
+      "name": "오초량",
+      "category": "관광/명소",
+      "address": "부산광역시 동구 고관로29번길 22",
+      "coords": [
+        129.041878,
+        35.121879
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/14147219562"
+    },
+    {
+      "no": 21,
+      "id": "26170_B21",
+      "name": "범일동",
+      "category": "마을/지명",
+      "address": "부산광역시 동구 자성로 일원",
+      "coords": [
+        129.0612,
+        35.13408
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145029"
+    },
+    {
+      "no": 22,
+      "id": "26170_B22",
+      "name": "부산항 제5부두",
+      "category": "수변/부두",
+      "address": "부산광역시 동구 충장대로 일원",
+      "coords": [
+        129.059323,
+        35.123977
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1138758183"
+    },
+    {
+      "no": 23,
+      "id": "26170_B23",
+      "name": "초량동",
+      "category": "마을/지명",
+      "address": "부산광역시 동구 고관로13번길 일원",
+      "coords": [
+        129.04098,
+        35.12144
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145015"
+    },
+    {
+      "no": 24,
+      "id": "26170_B24",
+      "name": "불교서적전시관",
+      "category": "문화/전시관",
+      "address": "부산광역시 동구 범일로 일원",
+      "coords": [
+        129.059841,
+        35.134899
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368898318"
+    },
+    {
+      "no": 25,
+      "id": "26170_B25",
+      "name": "부산진교회",
+      "category": "문화/근대건축",
+      "address": "부산광역시 동구 정공단로21번가길 일원",
+      "coords": [
+        129.053116,
+        35.135253
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1471719690"
+    }
+  ]
+}

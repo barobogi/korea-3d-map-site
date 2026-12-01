@@ -1,0 +1,312 @@
+{
+  "code": "26320",
+  "name": "북구",
+  "center": [
+    129.0396,
+    35.2066
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26320_B01",
+      "name": "구포역",
+      "category": "교통/철도역",
+      "address": "부산광역시 북구 구포만세길 82",
+      "coords": [
+        128.996885,
+        35.205368
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/164774279"
+    },
+    {
+      "no": 2,
+      "id": "26320_B02",
+      "name": "구포시장",
+      "category": "상권/전통시장",
+      "address": "부산광역시 북구 구포시장길 일원",
+      "coords": [
+        129.003424,
+        35.208541
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4807614523"
+    },
+    {
+      "no": 3,
+      "id": "26320_B03",
+      "name": "구포왜성",
+      "category": "문화유산/유적",
+      "address": "부산광역시 북구 금곡대로92번길 일원",
+      "coords": [
+        129.007025,
+        35.216881
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/4642056788"
+    },
+    {
+      "no": 4,
+      "id": "26320_B04",
+      "name": "구포성당",
+      "category": "문화유산/근대건축",
+      "address": "부산광역시 북구 가람로52번길 44",
+      "coords": [
+        129.001693,
+        35.206001
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1125316391"
+    },
+    {
+      "no": 5,
+      "id": "26320_B05",
+      "name": "구포생태공원",
+      "category": "공원/생태",
+      "address": "부산광역시 북구 시랑로182번길 일원",
+      "coords": [
+        129.014208,
+        35.194439
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1188029610"
+    },
+    {
+      "no": 6,
+      "id": "26320_B06",
+      "name": "부산솔로몬로파크",
+      "category": "체험/법과학",
+      "address": "부산광역시 북구 낙동북로 755",
+      "coords": [
+        129.002129,
+        35.200796
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/877334225"
+    },
+    {
+      "no": 7,
+      "id": "26320_B07",
+      "name": "구포어린이교통공원",
+      "category": "체험/교육",
+      "address": "부산광역시 북구 낙동북로 일원",
+      "coords": [
+        129.000467,
+        35.200768
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/617294135"
+    },
+    {
+      "no": 8,
+      "id": "26320_B08",
+      "name": "화명생태공원",
+      "category": "공원/생태",
+      "address": "부산광역시 북구 화명동 일원",
+      "coords": [
+        129.005518,
+        35.238265
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/468696651"
+    },
+    {
+      "no": 9,
+      "id": "26320_B09",
+      "name": "화명오토캠핑장",
+      "category": "여가/캠핑",
+      "address": "부산광역시 북구 낙동강 자전거길 일원",
+      "coords": [
+        128.999604,
+        35.217226
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1350276863"
+    },
+    {
+      "no": 10,
+      "id": "26320_B10",
+      "name": "화명수목원",
+      "category": "공원/수목원",
+      "address": "부산광역시 북구 산성로 일원",
+      "coords": [
+        129.040808,
+        35.252525
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/472036529"
+    },
+    {
+      "no": 11,
+      "id": "26320_B11",
+      "name": "화명장미원",
+      "category": "공원/정원",
+      "address": "부산광역시 북구 화명신도시로 일원",
+      "coords": [
+        129.009868,
+        35.233391
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/165583324"
+    },
+    {
+      "no": 12,
+      "id": "26320_B12",
+      "name": "부산어촌민속관",
+      "category": "문화/박물관",
+      "address": "부산광역시 북구 학사로 일원",
+      "coords": [
+        129.008535,
+        35.233796
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368735685"
+    },
+    {
+      "no": 13,
+      "id": "26320_B13",
+      "name": "북구문화빙상센터",
+      "category": "체육/빙상",
+      "address": "부산광역시 북구 만덕대로27번길 일원",
+      "coords": [
+        129.005666,
+        35.213485
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/117754832"
+    },
+    {
+      "no": 14,
+      "id": "26320_B14",
+      "name": "북구보건소",
+      "category": "공공/보건",
+      "address": "부산광역시 북구 산성로 일원",
+      "coords": [
+        129.014731,
+        35.239248
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1770185393"
+    },
+    {
+      "no": 15,
+      "id": "26320_B15",
+      "name": "만덕역",
+      "category": "교통/도시철도역",
+      "address": "부산광역시 북구 만덕2로 일원",
+      "coords": [
+        129.036448,
+        35.212766
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/474617425"
+    },
+    {
+      "no": 16,
+      "id": "26320_B16",
+      "name": "만덕사지",
+      "category": "문화유산/사지",
+      "address": "부산광역시 북구 만덕고개길 일원",
+      "coords": [
+        129.044685,
+        35.215785
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/474006684"
+    },
+    {
+      "no": 17,
+      "id": "26320_B17",
+      "name": "석불사 (만덕 마애불)",
+      "category": "문화유산/사찰",
+      "address": "부산광역시 북구 만덕고개길 일원",
+      "coords": [
+        129.048827,
+        35.221462
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1474050891"
+    },
+    {
+      "no": 18,
+      "id": "26320_B18",
+      "name": "대천천",
+      "category": "자연/도심하천",
+      "address": "부산광역시 북구 양달로4번길 7",
+      "coords": [
+        129.014774,
+        35.241305
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/164805277"
+    },
+    {
+      "no": 19,
+      "id": "26320_B19",
+      "name": "구포도서관",
+      "category": "문화/도서관",
+      "address": "부산광역시 북구 백양대로1016번다길 43",
+      "coords": [
+        128.996009,
+        35.193999
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/397436800"
+    },
+    {
+      "no": 20,
+      "id": "26320_B20",
+      "name": "금곡도서관",
+      "category": "문화/도서관",
+      "address": "부산광역시 북구 효열로203번길 34",
+      "coords": [
+        129.016703,
+        35.263195
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/461099378"
+    },
+    {
+      "no": 21,
+      "id": "26320_B21",
+      "name": "부산광역시 화명도서관",
+      "category": "문화/도서관",
+      "address": "부산광역시 북구 화명대로12번길 59",
+      "coords": [
+        129.009385,
+        35.232298
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/397426200"
+    },
+    {
+      "no": 22,
+      "id": "26320_B22",
+      "name": "낙타봉",
+      "category": "산/자연",
+      "address": "부산광역시 북구 시랑로185번길 일원",
+      "coords": [
+        129.02342,
+        35.19772
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250289214"
+    },
+    {
+      "no": 23,
+      "id": "26320_B23",
+      "name": "범방산",
+      "category": "산/자연",
+      "address": "부산광역시 북구 낙동북로772번가길 일원",
+      "coords": [
+        129.00409,
+        35.19031
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250289241"
+    },
+    {
+      "no": 24,
+      "id": "26320_B24",
+      "name": "관음사",
+      "category": "문화유산/사찰",
+      "address": "부산광역시 북구 팽나무로 일원",
+      "coords": [
+        129.010829,
+        35.205509
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/471329663"
+    },
+    {
+      "no": 25,
+      "id": "26320_B25",
+      "name": "금정산서문",
+      "category": "역사/성곽",
+      "address": "부산광역시 북구 산성로 일원",
+      "coords": [
+        129.045431,
+        35.251492
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7100822985"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "code": "26440",
+  "name": "강서구",
+  "center": [
+    128.8302,
+    35.1473
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26440_B01",
+      "name": "가덕대교",
+      "category": "교량/해협",
+      "address": "부산광역시 강서구 거가대로 일원",
+      "coords": [
+        128.838983,
+        35.077965
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1448161301"
+    },
+    {
+      "no": 2,
+      "id": "26440_B02",
+      "name": "강서구청역",
+      "category": "교통/도시철도",
+      "address": "부산광역시 강서구 대저로274번길 일원",
+      "coords": [
+        128.981953,
+        35.211226
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/12786615857"
+    },
+    {
+      "no": 3,
+      "id": "26440_B03",
+      "name": "연대봉",
+      "category": "자연/산",
+      "address": "부산광역시 강서구 갈맷길 일원",
+      "coords": [
+        128.834007,
+        35.026851
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/8254225267"
+    },
+    {
+      "no": 4,
+      "id": "26440_B04",
+      "name": "대죽도",
+      "category": "자연/섬",
+      "address": "부산광역시 강서구 거가대로 일원",
+      "coords": [
+        128.773531,
+        35.012909
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/6193904873"
+    },
+    {
+      "no": 5,
+      "id": "26440_B05",
+      "name": "중죽도",
+      "category": "자연/섬",
+      "address": "부산광역시 강서구 거가대로 일원",
+      "coords": [
+        128.767351,
+        35.014696
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/6193904872"
+    },
+    {
+      "no": 6,
+      "id": "26440_B06",
+      "name": "진우도",
+      "category": "자연/섬",
+      "address": "부산광역시 강서구 녹산동 일원",
+      "coords": [
+        128.871679,
+        35.067308
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/711052698"
+    },
+    {
+      "no": 7,
+      "id": "26440_B07",
+      "name": "대저도",
+      "category": "자연/섬",
+      "address": "부산광역시 강서구 공항로791번길 일원",
+      "coords": [
+        128.955338,
+        35.17541
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/13889619"
+    },
+    {
+      "no": 8,
+      "id": "26440_B08",
+      "name": "명지도",
+      "category": "자연/섬",
+      "address": "부산광역시 강서구 명지동 일원",
+      "coords": [
+        128.913045,
+        35.106822
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/13885495"
+    },
+    {
+      "no": 9,
+      "id": "26440_B09",
+      "name": "풍상산",
+      "category": "자연/산",
+      "address": "부산광역시 강서구 강서2터널 일원",
+      "coords": [
+        128.849899,
+        35.148035
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10213468230"
+    },
+    {
+      "no": 10,
+      "id": "26440_B10",
+      "name": "갈맷길 (녹산)",
+      "category": "관광/둘레길",
+      "address": "부산광역시 강서구 녹산산단484로 일원",
+      "coords": [
+        128.866691,
+        35.08337
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/6566766585"
+    },
+    {
+      "no": 11,
+      "id": "26440_B11",
+      "name": "녹산동",
+      "category": "마을/지명",
+      "address": "부산광역시 강서구 낙동남로 일원",
+      "coords": [
+        128.869001,
+        35.111697
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145129"
+    },
+    {
+      "no": 12,
+      "id": "26440_B12",
+      "name": "대저1동",
+      "category": "마을/지명",
+      "address": "부산광역시 강서구 대저1동 일원",
+      "coords": [
+        128.968696,
+        35.213581
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145169"
+    },
+    {
+      "no": 13,
+      "id": "26440_B13",
+      "name": "대저2동",
+      "category": "마을/지명",
+      "address": "부산광역시 강서구 남해2지선고속도로 일원",
+      "coords": [
+        128.94218,
+        35.156677
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/415145172"
+    },
+    {
+      "no": 14,
+      "id": "26440_B14",
+      "name": "가덕도 장항 신석기 유적지",
+      "category": "역사/유적",
+      "address": "부산광역시 강서구 가덕해안로 일원",
+      "coords": [
+        128.80689,
+        35.058224
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1219006712"
+    },
+    {
+      "no": 15,
+      "id": "26440_B15",
+      "name": "가덕도 등대",
+      "category": "관광/등대",
+      "address": "부산광역시 강서구 말길 일원",
+      "coords": [
+        128.829081,
+        34.990361
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10689844016"
+    },
+    {
+      "no": 16,
+      "id": "26440_B16",
+      "name": "가덕진성",
+      "category": "역사/성곽",
+      "address": "부산광역시 강서구 갈맷길 일원",
+      "coords": [
+        128.830265,
+        35.05129
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10689843730"
+    },
+    {
+      "no": 17,
+      "id": "26440_B17",
+      "name": "눌차대교",
+      "category": "교량/해협",
+      "address": "부산광역시 강서구 거가대로 일원",
+      "coords": [
+        128.835435,
+        35.068521
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1448161306"
+    },
+    {
+      "no": 18,
+      "id": "26440_B18",
+      "name": "가덕도 동백군락",
+      "category": "자연/군락지",
+      "address": "부산광역시 강서구 말길 일원",
+      "coords": [
+        128.834688,
+        35.002362
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/11295544866"
+    },
+    {
+      "no": 19,
+      "id": "26440_B19",
+      "name": "갈마봉",
+      "category": "자연/산",
+      "address": "부산광역시 강서구 거가대로 일원",
+      "coords": [
+        128.828722,
+        35.062361
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/10250221251"
+    },
+    {
+      "no": 20,
+      "id": "26440_B20",
+      "name": "강서낙동강교",
+      "category": "교량/하천",
+      "address": "부산광역시 강서구 공항로1181번길 일원",
+      "coords": [
+        128.978117,
+        35.207559
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1415710974"
+    },
+    {
+      "no": 21,
+      "id": "26440_B21",
+      "name": "맥도자연생태공원",
+      "category": "공원/생태공원",
+      "address": "부산광역시 강서구 공항로 일원",
+      "coords": [
+        128.954854,
+        35.148848
+      ],
+      "osm_ref": "https://www.openstreetmap.org/relation/13889627"
+    },
+    {
+      "no": 22,
+      "id": "26440_B22",
+      "name": "대저생태공원",
+      "category": "공원/생태공원",
+      "address": "경상남도 부산광역시 강서구 공항로 일원",
+      "coords": [
+        128.988976,
+        35.210745
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/478011620"
+    },
+    {
+      "no": 23,
+      "id": "26440_B23",
+      "name": "명지시장 활어센타",
+      "category": "상권/수산시장",
+      "address": "부산광역시 강서구 신포길 일원",
+      "coords": [
+        128.931762,
+        35.11258
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/704158159"
+    },
+    {
+      "no": 24,
+      "id": "26440_B24",
+      "name": "스타필드시티명지",
+      "category": "상권/쇼핑몰",
+      "address": "부산광역시 강서구 명지국제6로 일원",
+      "coords": [
+        128.918171,
+        35.093143
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/657865825"
+    },
+    {
+      "no": 25,
+      "id": "26440_B25",
+      "name": "명지 오션시티 근린공원",
+      "category": "공원/근린공원",
+      "address": "부산광역시 강서구 명지오션시티7로 일원",
+      "coords": [
+        128.908014,
+        35.087673
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/553176150"
+    }
+  ]
+}

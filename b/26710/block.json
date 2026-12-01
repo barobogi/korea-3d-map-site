@@ -1,0 +1,312 @@
+{
+  "code": "26710",
+  "name": "기장군",
+  "center": [
+    129.19,
+    35.3254
+  ],
+  "count": 25,
+  "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
+  "blocks": [
+    {
+      "no": 1,
+      "id": "26710_B01",
+      "name": "국립부산과학관",
+      "category": "문화/과학관",
+      "address": "부산광역시 기장군 동부산관광6로 59",
+      "coords": [
+        129.212796,
+        35.204427
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/474308749"
+    },
+    {
+      "no": 2,
+      "id": "26710_B02",
+      "name": "국립수산과학관",
+      "category": "문화/과학관",
+      "address": "부산광역시 기장군 기장읍 갈맷길 일원",
+      "coords": [
+        129.22402,
+        35.19354
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/368632936"
+    },
+    {
+      "no": 3,
+      "id": "26710_B03",
+      "name": "해동용궁사",
+      "category": "문화/사찰",
+      "address": "부산광역시 기장군 기장읍 해돋이 바위 일원",
+      "coords": [
+        129.223074,
+        35.188401
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/382701819"
+    },
+    {
+      "no": 4,
+      "id": "26710_B04",
+      "name": "장안사",
+      "category": "문화/사찰",
+      "address": "부산광역시 기장군 장안읍 장안로 일원",
+      "coords": [
+        129.232767,
+        35.374267
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1069641520"
+    },
+    {
+      "no": 5,
+      "id": "26710_B05",
+      "name": "기장산성",
+      "category": "역사/성곽",
+      "address": "부산광역시 기장군 기장읍 부산포항고속도로 일원",
+      "coords": [
+        129.19367,
+        35.241875
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9739868378"
+    },
+    {
+      "no": 6,
+      "id": "26710_B06",
+      "name": "기장 죽성리왜성",
+      "category": "역사/왜성",
+      "address": "부산광역시 기장군 기장읍 월전1길 일원",
+      "coords": [
+        129.241847,
+        35.241576
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9739246185"
+    },
+    {
+      "no": 7,
+      "id": "26710_B07",
+      "name": "기장읍성 남문",
+      "category": "역사/읍성",
+      "address": "부산광역시 기장군 기장읍 차성로287번길 일원",
+      "coords": [
+        129.211914,
+        35.243151
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9739246183"
+    },
+    {
+      "no": 8,
+      "id": "26710_B08",
+      "name": "기장향교",
+      "category": "역사/향교",
+      "address": "부산광역시 기장군 차성로417번길 35",
+      "coords": [
+        129.215765,
+        35.257616
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/892833088"
+    },
+    {
+      "no": 9,
+      "id": "26710_B09",
+      "name": "기장척화비",
+      "category": "역사/유적",
+      "address": "부산광역시 기장군 기장읍 기장해안로 577",
+      "coords": [
+        129.227303,
+        35.224609
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9744046898"
+    },
+    {
+      "no": 10,
+      "id": "26710_B10",
+      "name": "두모포진성",
+      "category": "역사/진성",
+      "address": "부산광역시 기장군 기장읍 죽성로 일원",
+      "coords": [
+        129.24176,
+        35.243758
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9739246187"
+    },
+    {
+      "no": 11,
+      "id": "26710_B11",
+      "name": "임랑포 왜성",
+      "category": "역사/왜성",
+      "address": "부산광역시 기장군 장안읍 부족골길 일원",
+      "coords": [
+        129.258919,
+        35.319062
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9748227837"
+    },
+    {
+      "no": 12,
+      "id": "26710_B12",
+      "name": "기장시장",
+      "category": "상권/시장",
+      "address": "부산광역시 기장군 기장읍 읍내로104번길 16",
+      "coords": [
+        129.215238,
+        35.243571
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1065131664"
+    },
+    {
+      "no": 13,
+      "id": "26710_B13",
+      "name": "기장근대역사관",
+      "category": "문화/박물관",
+      "address": "부산광역시 기장군 기장읍 차성로299번길 일원",
+      "coords": [
+        129.212713,
+        35.243934
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/1569353886"
+    },
+    {
+      "no": 14,
+      "id": "26710_B14",
+      "name": "정관박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 기장군 정관읍 정관중앙로 일원",
+      "coords": [
+        129.183418,
+        35.327085
+      ],
+      "osm_ref": "https://www.openstreetmap.org/way/477117205"
+    },
+    {
+      "no": 15,
+      "id": "26710_B15",
+      "name": "대룡역사박물관",
+      "category": "문화/박물관",
+      "address": "부산광역시 기장군 장안읍 대룡1길 일원",
+      "coords": [
+        129.263998,
+        35.370821
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/6054849127"
+    },
+    {
+      "no": 16,
+      "id": "26710_B16",
+      "name": "오시리아역",
+      "category": "교통/도시철도",
+      "address": "부산광역시 기장군 동부산관광5로 14",
+      "coords": [
+        129.208317,
+        35.196284
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5786705227"
+    },
+    {
+      "no": 17,
+      "id": "26710_B17",
+      "name": "기장역",
+      "category": "교통/철도역",
+      "address": "부산광역시 기장군 차성로288번길 86",
+      "coords": [
+        129.218874,
+        35.244435
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5786705261"
+    },
+    {
+      "no": 18,
+      "id": "26710_B18",
+      "name": "일광역",
+      "category": "교통/도시철도",
+      "address": "부산광역시 기장군 일광로 111-10",
+      "coords": [
+        129.233297,
+        35.268279
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5786705259"
+    },
+    {
+      "no": 19,
+      "id": "26710_B19",
+      "name": "좌천역",
+      "category": "교통/철도역",
+      "address": "부산광역시 기장군 장안읍 해맞이로 일원",
+      "coords": [
+        129.245186,
+        35.311762
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1668440061"
+    },
+    {
+      "no": 20,
+      "id": "26710_B20",
+      "name": "월내역",
+      "category": "교통/철도역",
+      "address": "부산광역시 기장군 장안읍 월내길 일원",
+      "coords": [
+        129.276559,
+        35.328083
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/9143869764"
+    },
+    {
+      "no": 21,
+      "id": "26710_B21",
+      "name": "안평역",
+      "category": "교통/도시철도",
+      "address": "부산광역시 기장군 철마면 반송로 일원",
+      "coords": [
+        129.171763,
+        35.237391
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/5589034151"
+    },
+    {
+      "no": 22,
+      "id": "26710_B22",
+      "name": "고촌역",
+      "category": "교통/도시철도",
+      "address": "부산광역시 기장군 철마면 반송로 일원",
+      "coords": [
+        129.160532,
+        35.236002
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/1708284956"
+    },
+    {
+      "no": 23,
+      "id": "26710_B23",
+      "name": "일광산",
+      "category": "자연/산",
+      "address": "부산광역시 기장군 기장읍 일광산테마임도 MTB코스 일원",
+      "coords": [
+        129.206864,
+        35.269112
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7608221249"
+    },
+    {
+      "no": 24,
+      "id": "26710_B24",
+      "name": "달음산",
+      "category": "자연/산",
+      "address": "부산광역시 기장군 정관읍 산단5로 일원",
+      "coords": [
+        129.210971,
+        35.307805
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7608221250"
+    },
+    {
+      "no": 25,
+      "id": "26710_B25",
+      "name": "아홉산",
+      "category": "자연/산",
+      "address": "부산광역시 기장군 철마면 부산외곽순환고속도로 일원",
+      "coords": [
+        129.184061,
+        35.284961
+      ],
+      "osm_ref": "https://www.openstreetmap.org/node/7614392019"
+    }
+  ]
+}
