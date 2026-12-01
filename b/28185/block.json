@@ -1,372 +1,476 @@
 {
   "code": "28185",
   "name": "연수구",
+  "province": "인천광역시",
   "center": [
-    126.654,
-    37.385
+    126.6684,
+    37.4224
   ],
-  "count": 30,
-  "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
+  "count": 25,
+  "base": "PM-M6",
+  "updated": "2026-12-02",
+  "source_policy": {
+    "allowed": [
+      "OSM (ODbL 1.0)",
+      "공공누리 제1유형(KOGL Type 1)"
+    ],
+    "used_distribution": {
+      "ODbL 1.0": 25,
+      "KOGL Type 1": 0
+    },
+    "coordinate_policy": "좌표는 개별 재조회한 OSM 요소에서만 취했다(node=노드 좌표, way/relation=구성 노드 전체의 bbox 중심). 확인 불가 항목은 수록하지 않았다(추정 좌표 0건)."
+  },
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0 — https://www.openstreetmap.org/copyright",
   "blocks": [
     {
-      "no": 1,
       "id": "28185_B01",
-      "name": "국제업무지구",
-      "category": "교통/역",
-      "address": "인천광역시 연수구 인천타워대로 지하334",
+      "no": 1,
+      "name": "송도 센트럴파크",
+      "category": "수상공원/미래건축",
       "coords": [
-        126.630412,
-        37.399787
+        126.63101,
+        37.394093
       ],
-      "osm_ref": "node/2444013648"
+      "address": "인천광역시 연수구 인천타워대로 257",
+      "source_url": "https://www.openstreetmap.org/way/311884721",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "송도 센트럴파크",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 2,
       "id": "28185_B02",
-      "name": "동막",
-      "category": "교통/역",
-      "address": "인천광역시 연수구 경원대로 80",
+      "no": 2,
+      "name": "포스코타워 (동북아무역타워)",
+      "category": "초고층/국제업무",
       "coords": [
-        126.673541,
-        37.398623
+        126.64422,
+        37.389257
       ],
-      "osm_ref": "node/8390030403"
+      "address": "인천광역시 연수구 컨벤시아대로 165",
+      "source_url": "https://www.openstreetmap.org/way/312895052",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "포스코타워-송도",
+      "osm_version": 12,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 3,
       "id": "28185_B03",
-      "name": "센트럴파크",
-      "category": "교통/역",
-      "address": "인천광역시 연수구 인천타워대로 지하240",
+      "no": 3,
+      "name": "송도컨벤시아",
+      "category": "전시컨벤션/MICE",
       "coords": [
-        126.634561,
-        37.393507
+        126.646729,
+        37.3888
       ],
-      "osm_ref": "node/8390030398"
+      "address": "인천광역시 연수구 센트럴로 123",
+      "source_url": "https://www.openstreetmap.org/way/228781845",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "송도컨벤시아",
+      "osm_version": 9,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 4,
       "id": "28185_B04",
-      "name": "송도",
-      "category": "교통/역",
-      "address": "인천광역시 연수구 비류대로 175",
+      "no": 4,
+      "name": "G타워 (IFEZ 본청사)",
+      "category": "공공행정청사/전망",
       "coords": [
-        126.654715,
-        37.429938
+        126.634282,
+        37.396089
       ],
-      "osm_ref": "node/5910775653"
+      "address": "인천광역시 연수구 아트센터대로 175",
+      "source_url": "https://www.openstreetmap.org/way/314752454",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "G타워",
+      "osm_version": 10,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 5,
       "id": "28185_B05",
-      "name": "연수",
-      "category": "교통/역",
-      "address": "인천광역시 연수구 벚꽃로 115",
+      "no": 5,
+      "name": "아트센터 인천",
+      "category": "문화예술/콘서트홀",
       "coords": [
-        126.678967,
-        37.417795
+        126.626891,
+        37.39389
       ],
-      "osm_ref": "node/5910775694"
+      "address": "인천광역시 연수구 아트센터대로 222",
+      "source_url": "https://www.openstreetmap.org/way/376712704",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "아트센터 인천",
+      "osm_version": 11,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 6,
       "id": "28185_B06",
-      "name": "원인재",
-      "category": "교통/역",
-      "address": "인천광역시 연수구 벚꽃로 195",
+      "no": 6,
+      "name": "경원재 앰배서더 인천 (한옥마을)",
+      "category": "전통문화/한옥",
       "coords": [
-        126.688156,
-        37.412626
+        126.63757,
+        37.391633
       ],
-      "osm_ref": "node/5807729379"
+      "address": "인천광역시 연수구 테크노파크로 200",
+      "source_url": "https://www.openstreetmap.org/way/1035501454",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "경원재 앰배서더 인천",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 7,
       "id": "28185_B07",
-      "name": "인천대입구",
-      "category": "교통/역",
-      "address": "인천광역시 연수구 인천타워대로",
+      "no": 7,
+      "name": "송도달빛축제공원",
+      "category": "문화공원/축제광장",
       "coords": [
-        126.639447,
-        37.386116
+        126.637165,
+        37.406062
       ],
-      "osm_ref": "node/8390030399"
+      "address": "인천광역시 연수구 송도2동 일원",
+      "source_url": "https://www.openstreetmap.org/way/376714835",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "송도달빛축제 공원",
+      "osm_version": 9,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 8,
       "id": "28185_B08",
-      "name": "지식정보단지",
-      "category": "교통/역",
-      "address": "인천광역시 연수구 인천타워대로 지하57",
+      "no": 8,
+      "name": "현대프리미엄아울렛 송도",
+      "category": "복합쇼핑/아울렛",
       "coords": [
-        126.645923,
-        37.377471
+        126.657974,
+        37.381464
       ],
-      "osm_ref": "node/8390030400"
+      "address": "인천광역시 연수구 송도국제대로 123",
+      "source_url": "https://www.openstreetmap.org/relation/10147599",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "현대프리미엄 아울렛 송도",
+      "osm_version": 3,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 9,
       "id": "28185_B09",
-      "name": "캠퍼스타운",
-      "category": "교통/역",
-      "address": "인천광역시 연수구 송도국제대로 지하66",
+      "no": 9,
+      "name": "송도 트리플스트리트",
+      "category": "상권/스트리트몰",
       "coords": [
-        126.661893,
-        37.388174
+        126.661234,
+        37.379643
       ],
-      "osm_ref": "node/8390030402"
+      "address": "인천광역시 연수구 송도문화로 33-3",
+      "source_url": "https://www.openstreetmap.org/way/624085480",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "송도 트리플스트리트",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 10,
       "id": "28185_B10",
-      "name": "테크노파크",
-      "category": "교통/역",
-      "address": "인천광역시 연수구 송도국제대로 지하150",
+      "no": 10,
+      "name": "인천글로벌캠퍼스 (IGC)",
+      "category": "글로벌캠퍼스/대학도시",
       "coords": [
-        126.656254,
-        37.382302
+        126.666524,
+        37.375602
       ],
-      "osm_ref": "node/8390030401"
+      "address": "인천광역시 연수구 송도문화로 119",
+      "source_url": "https://www.openstreetmap.org/way/384532063",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "인천글로벌캠퍼스",
+      "osm_version": 8,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 11,
       "id": "28185_B11",
-      "name": "송도달빛축제 공원",
-      "category": "공원/자연",
-      "address": "인천광역시 연수구",
+      "no": 11,
+      "name": "연세대학교 국제캠퍼스",
+      "category": "교육/캠퍼스",
       "coords": [
-        126.637609,
-        37.407101
+        126.673204,
+        37.381645
       ],
-      "osm_ref": "way/376714835"
+      "address": "인천광역시 연수구 송도과학로 85",
+      "source_url": "https://www.openstreetmap.org/way/314908138",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "연세대학교 국제캠퍼스",
+      "osm_version": 19,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 12,
       "id": "28185_B12",
-      "name": "갯벌문화관",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구 해송로 59",
+      "no": 12,
+      "name": "인천대학교 송도캠퍼스",
+      "category": "교육/캠퍼스",
       "coords": [
-        126.649464,
-        37.382358
+        126.632603,
+        37.375046
       ],
-      "osm_ref": "way/313804363"
+      "address": "인천광역시 연수구 아카데미로 119",
+      "source_url": "https://www.openstreetmap.org/relation/19249532",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_relation_bbox_center",
+      "osm_name": "인천대학교 송도캠퍼스",
+      "osm_version": 2,
+      "address_source": "osm_addr_tag"
     },
     {
-      "no": 13,
       "id": "28185_B13",
-      "name": "인천도시역사관",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구 인천타워대로 238",
+      "no": 13,
+      "name": "채드윅 송도 국제학교",
+      "category": "국제학교/교육시설",
       "coords": [
-        126.635677,
-        37.392987
+        126.643938,
+        37.399888
       ],
-      "osm_ref": "way/1035508064"
+      "address": "인천광역시 연수구 아트센터대로97번길 45",
+      "source_url": "https://www.openstreetmap.org/way/313031070",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "채드윅 송도 국제학교",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 14,
       "id": "28185_B14",
+      "no": 14,
+      "name": "삼성바이오로직스 송도",
+      "category": "바이오의약/CDMO",
+      "coords": [
+        126.657946,
+        37.365867
+      ],
+      "address": "인천광역시 연수구 첨단대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/11379636587",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "삼성바이오로직스",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "28185_B15",
+      "no": 15,
+      "name": "송도국제교",
+      "category": "교량/관문랜드마크",
+      "coords": [
+        126.665407,
+        37.391369
+      ],
+      "address": "인천광역시 연수구 송도국제교 일원",
+      "source_url": "https://www.openstreetmap.org/way/228781856",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "송도국제교",
+      "osm_version": 8,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "28185_B16",
+      "no": 16,
+      "name": "연수구청",
+      "category": "행정/지방자치청사",
+      "coords": [
+        126.678183,
+        37.40978
+      ],
+      "address": "인천광역시 연수구 원인재로 일원",
+      "source_url": "https://www.openstreetmap.org/node/1969457987",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "연수구청",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "28185_B17",
+      "no": 17,
+      "name": "원인재",
+      "category": "역사문화유산/전통고택",
+      "coords": [
+        126.691208,
+        37.414417
+      ],
+      "address": "인천광역시 연수구 승기천 자전거길 일원",
+      "source_url": "https://www.openstreetmap.org/way/400722398",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "원인재",
+      "osm_version": 1,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "28185_B18",
+      "no": 18,
       "name": "인천상륙작전기념관",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
+      "category": "역사/기념관",
       "coords": [
         126.65385,
         37.419703
       ],
-      "osm_ref": "node/368635620"
+      "address": "인천광역시 연수구 청량로 일원",
+      "source_url": "https://www.openstreetmap.org/node/368635620",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "인천상륙작전기념관",
+      "osm_version": 11,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 15,
-      "id": "28185_B15",
-      "name": "동춘",
-      "category": "교통/역",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.680271,
-        37.40482
-      ],
-      "osm_ref": "node/8390030404"
-    },
-    {
-      "no": 16,
-      "id": "28185_B16",
-      "name": "문학경기장",
-      "category": "교통/역",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.697795,
-        37.435105
-      ],
-      "osm_ref": "node/8390030409"
-    },
-    {
-      "no": 17,
-      "id": "28185_B17",
-      "name": "가천박물관",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.657551,
-        37.418354
-      ],
-      "osm_ref": "node/4111447145"
-    },
-    {
-      "no": 18,
-      "id": "28185_B18",
-      "name": "국립세계문자박물관",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.638233,
-        37.394584
-      ],
-      "osm_ref": "way/1035289826"
-    },
-    {
-      "no": 19,
       "id": "28185_B19",
-      "name": "국제캠퍼스 기념관",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.668476,
-        37.380902
-      ],
-      "osm_ref": "way/377505233"
-    },
-    {
-      "no": 20,
-      "id": "28185_B20",
-      "name": "송암미술관",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.642254,
-        37.434352
-      ],
-      "osm_ref": "way/757538114"
-    },
-    {
-      "no": 21,
-      "id": "28185_B21",
+      "no": 19,
       "name": "인천시립박물관",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
+      "category": "문화/박물관",
       "coords": [
         126.653217,
         37.420826
       ],
-      "osm_ref": "node/4111557431"
+      "address": "인천광역시 연수구 청량로160번길 일원",
+      "source_url": "https://www.openstreetmap.org/node/4111557431",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "인천시립박물관",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 22,
+      "id": "28185_B20",
+      "no": 20,
+      "name": "흥륜사 (청량산)",
+      "category": "문화/사찰",
+      "coords": [
+        126.660072,
+        37.416825
+      ],
+      "address": "인천광역시 연수구 흥륜사길 일원",
+      "source_url": "https://www.openstreetmap.org/way/446827088",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "흥륜사",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "id": "28185_B21",
+      "no": 21,
+      "name": "능허대공원",
+      "category": "역사기념물/공원",
+      "coords": [
+        126.643031,
+        37.422759
+      ],
+      "address": "인천광역시 연수구 능허대로 일원",
+      "source_url": "https://www.openstreetmap.org/way/409272080",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "능허대공원",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
       "id": "28185_B22",
-      "name": "콘서트홀",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구 아트센터대로 222",
+      "no": 22,
+      "name": "솔찬공원 (케이슨24 일원)",
+      "category": "복합문화공간/전망",
       "coords": [
-        126.626145,
-        37.393146
+        126.638388,
+        37.366471
       ],
-      "osm_ref": "way/376714091"
+      "address": "인천광역시 연수구 송도국제대로372번길 일원",
+      "source_url": "https://www.openstreetmap.org/way/314809032",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "솔찬공원",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 23,
       "id": "28185_B23",
-      "name": "트라이볼",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구 인천타워대로 250",
+      "no": 23,
+      "name": "인천신항",
+      "category": "스마트항만/물류",
       "coords": [
-        126.634843,
-        37.394286
+        126.631734,
+        37.344146
       ],
-      "osm_ref": "way/313555557"
+      "address": "인천광역시 연수구 인천신항대로 일원",
+      "source_url": "https://www.openstreetmap.org/way/313806963",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "인천신항",
+      "osm_version": 7,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 24,
       "id": "28185_B24",
-      "name": "Celltrion Symbolic Sculpture",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
+      "no": 24,
+      "name": "테크노파크역",
+      "category": "광역환승/도시철도",
       "coords": [
-        126.639582,
-        37.372281
+        126.656858,
+        37.381777
       ],
-      "osm_ref": "node/4675844446"
+      "address": "인천광역시 연수구 송도국제대로 일원",
+      "source_url": "https://www.openstreetmap.org/node/10054973159",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_node",
+      "osm_name": "테크노파크역",
+      "osm_version": 2,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     },
     {
-      "no": 25,
       "id": "28185_B25",
-      "name": "백제우물터",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
+      "no": 25,
+      "name": "송도 랜드마크시티 수변공원",
+      "category": "공원/생태공원",
       "coords": [
-        126.670601,
-        37.425856
+        126.61069,
+        37.411699
       ],
-      "osm_ref": "way/471113256"
-    },
-    {
-      "no": 26,
-      "id": "28185_B26",
-      "name": "십자바위",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.670123,
-        37.431537
-      ],
-      "osm_ref": "way/940885950"
-    },
-    {
-      "no": 27,
-      "id": "28185_B27",
-      "name": "제자리 돌",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.648895,
-        37.376825
-      ],
-      "osm_ref": "node/4642278197"
-    },
-    {
-      "no": 28,
-      "id": "28185_B28",
-      "name": "꽃사슴정원",
-      "category": "명소/관광",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.639268,
-        37.392365
-      ],
-      "osm_ref": "way/1037031078"
-    },
-    {
-      "no": 29,
-      "id": "28185_B29",
-      "name": "토끼섬",
-      "category": "명소/관광",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.639624,
-        37.392031
-      ],
-      "osm_ref": "way/1035290548"
-    },
-    {
-      "no": 30,
-      "id": "28185_B30",
-      "name": "송도 꽃게거리",
-      "category": "역사/문화",
-      "address": "인천광역시 연수구",
-      "coords": [
-        126.652316,
-        37.418213
-      ],
-      "osm_ref": "node/4386921703"
+      "address": "인천광역시 연수구 송도5동 일원",
+      "source_url": "https://www.openstreetmap.org/way/1103242488",
+      "license": "ODbL 1.0",
+      "source_checked_at": "2026-12-02",
+      "coord_basis": "osm_way_bbox_center",
+      "osm_name": "송도랜드마크시티1호수변공원",
+      "osm_version": 4,
+      "address_source": "nominatim_reverse(ODbL 1.0)"
     }
   ]
 }
