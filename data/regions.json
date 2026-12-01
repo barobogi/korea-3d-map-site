@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-10T20:15:00+09:00",
+  "updated": "2026-12-01",
   "note": "전국 주요 자치구 3D 공간 지도 포털 (광진·종로 오픈, 24개 구 12/6 순차 오픈)",
   "regions": [
     {
@@ -149,12 +149,13 @@
       "code": "11440",
       "name": "마포구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         126.901,
         37.566
-      ]
+      ],
+      "tiles": 33
     },
     {
       "code": "11470",
@@ -237,23 +238,25 @@
       "code": "11650",
       "name": "서초구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
-        127.032,
-        37.483
-      ]
+        127.02,
+        37.502
+      ],
+      "tiles": 55
     },
     {
       "code": "11680",
       "name": "강남구",
       "province": "서울특별시",
-      "status": "soon",
-      "blocks": 50,
+      "status": "open",
+      "blocks": 30,
       "center": [
         127.047,
         37.517
-      ]
+      ],
+      "tiles": 50
     },
     {
       "code": "11710",
@@ -286,6 +289,30 @@
       "center": [
         126.654,
         37.385
+      ]
+    },
+    {
+      "code": "26350",
+      "name": "해운대구",
+      "province": "부산광역시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 53,
+      "center": [
+        129.1635,
+        35.1631
+      ]
+    },
+    {
+      "code": "50110",
+      "name": "제주시",
+      "province": "제주특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 386,
+      "center": [
+        126.5312,
+        33.4996
       ]
     }
   ]
