@@ -114,10 +114,10 @@ async function loadTiles(){
   try{m=await jget(base+'tiles_manifest.json');}catch(e){return 0;}
   var ts=(m.tiles||[]).map(function(t){if(!t.file)t.file='tile_'+t.ti+'_'+t.tj+'_lod1.json';var b=t.bbox||[CLON,CLAT,CLON,CLAT],c=xz((b[0]+b[2])/2,(b[1]+b[3])/2);t.d=Math.hypot(c[0],c[1]);return t;}).sort(function(a,b){return a.d-b.d;});
   var pos=[],nor=[],cl=[],n=0,warm=new THREE.Color(0xe3b08c),mid=new THREE.Color(0xeabf9f),tall=new THREE.Color(0x92b4de);
-  var mesh=null,lmesh=null;
+  var mesh=null,lmesh=null,lmesh2=null,lmesh3=null;
   function flush(){if(!pos.length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(nor),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(cl),3));
     if(mesh){scene.remove(mesh);mesh.geometry.dispose();}mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));scene.add(mesh);
-    var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(LN),3));if(lmesh){scene.remove(lmesh);lmesh.geometry.dispose();}lmesh=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x5b4a40,transparent:true,opacity:0.7}));scene.add(lmesh);}
+    var lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(LN),3));if(lmesh){scene.remove(lmesh);lmesh.geometry.dispose();}if(lmesh2){scene.remove(lmesh2);}if(lmesh3){scene.remove(lmesh3);}var lmat=new THREE.LineBasicMaterial({color:0x3b2e26,transparent:true,opacity:0.95});lmesh=new THREE.LineSegments(lg,lmat);scene.add(lmesh);lmesh2=new THREE.LineSegments(lg,lmat);lmesh2.position.set(1.0,0,1.0);scene.add(lmesh2);lmesh3=new THREE.LineSegments(lg,lmat);lmesh3.position.set(1.0,0,-1.0);scene.add(lmesh3);}
   function addTile(d){(d.features||[]).forEach(function(f){
       if(!f.geometry||!f.geometry.coordinates)return;var pr=f.properties||{},h=pr.height||pr.h||(pr.floors?pr.floors*3.3:12);h=Math.max(3,Math.min(150,h));
       var col=h>35?tall:(h<10?warm:mid),ty=f.geometry.type||'Polygon';
