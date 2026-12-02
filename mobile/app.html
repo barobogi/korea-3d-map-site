@@ -88,6 +88,13 @@ function inferTerrain(r){
 }
 var scene,camera,renderer,tgt=new THREE.Vector3(),yaw=0.6,pitch=0.85,dist=1800,goal=null,spin=false,markers=[];
 var curMesh=null,curLines=[],curLineGeo=null,curLineMat=null,CUR_TILES=null,LOAD_SEQ=0;
+var DRAGGING=false,BIG=false,BIG_N=15000,CUR_RATIO=Math.min(devicePixelRatio||1,1.5);
+var SH_BASE={'11380':0.65,'50110':0.60};/* 지역별 측면 음영 하한(기본 0.55): 은평·제주 CODE 한정 보정 */
+function setQuality(drag){/* 드래그 중 픽셀비 1.0(+큰 지역 외곽선 숨김), 정지 시 복원 */
+  var r=drag?1.0:Math.min(devicePixelRatio||1,1.5);
+  if(renderer&&Math.abs(r-CUR_RATIO)>0.01){CUR_RATIO=r;renderer.setPixelRatio(r);renderer.setSize(innerWidth,innerHeight);}
+  curLines.forEach(function(l){l.visible=!(drag&&BIG);});
+}
 function xz(lon,lat){return [(lon-CLON)*KX,-(lat-CLAT)*KZ];}
 function $(i){return document.getElementById(i);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -120,12 +127,12 @@ function bindTouch(el){
   var P=new Map(),last=0;
   function pd(){var a=Array.from(P.values());return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;}
   el.addEventListener('pointerdown',function(e){try{el.setPointerCapture(e.pointerId);}catch(_){}P.set(e.pointerId,{x:e.clientX,y:e.clientY});goal=null;if(P.size==2)last=pd();});
-  el.addEventListener('pointermove',function(e){var p=P.get(e.pointerId);if(!p)return;var dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  el.addEventListener('pointermove',function(e){var p=P.get(e.pointerId);if(!p)return;var dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;if(!DRAGGING&&(dx||dy)){DRAGGING=true;setQuality(true);}
     if(P.size==1){yaw-=dx*0.006;pitch=Math.max(0.25,Math.min(1.45,pitch+dy*0.005));}
     else if(P.size==2){var n=pd();if(last)dist=Math.max(120,Math.min(6000,dist*(last/n)));last=n;
       var s=dist*0.0016,rx=Math.cos(yaw),rz=-Math.sin(yaw);tgt.x-=dx*s*rx;tgt.z-=dx*s*rz;tgt.x-=dy*s*Math.sin(yaw);tgt.z-=dy*s*Math.cos(yaw);}
   });
-  function up(e){P.delete(e.pointerId);last=0;}
+  function up(e){P.delete(e.pointerId);last=0;if(P.size===0&&DRAGGING){DRAGGING=false;setQuality(false);}}
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
 }
 var LN=[];
@@ -156,7 +163,7 @@ function poly(ring,h,col,pos,nor,cl){
   var sg=A>=0?1:-1;
   for(i=0;i<c.length;i++){var a2=c[i],b2=c[(i+1)%c.length],dx=b2.x-a2.x,dz=b2.y-a2.y,L=Math.hypot(dx,dz)||1,nx=sg*dz/L,nz=-sg*dx/L;
     pos.push(a2.x,0,a2.y,b2.x,0,b2.y,b2.x,h,b2.y,a2.x,0,a2.y,b2.x,h,b2.y,a2.x,h,a2.y);
-    var shBase=(CODE==='11380')?0.65:0.55;var sh=shBase+(1-shBase)*Math.max(0,nx*-0.6+nz*0.8);for(var k=0;k<6;k++){nor.push(nx,0,nz);cl.push(col.r*sh,col.g*sh,col.b*Math.min(1,sh+0.03));}}
+    var shBase=SH_BASE[CODE]||0.55;var sh=shBase+(1-shBase)*Math.max(0,nx*-0.6+nz*0.8);for(var k=0;k<6;k++){nor.push(nx,0,nz);cl.push(col.r*sh,col.g*sh,col.b*Math.min(1,sh+0.03));}}
 }
 async function getRetry(u){for(var t=0;t<3;t++){try{return await jget(u);}catch(e){await new Promise(function(r){setTimeout(r,400*(t+1));});}}return null;}
 async function loadTiles(seq){
@@ -180,6 +187,7 @@ async function loadTiles(seq){
       var l2=new THREE.LineSegments(lg,curLineMat);l2.position.set(1.0,0,1.0);scene.add(l2);curLines.push(l2);
       var l3=new THREE.LineSegments(lg,curLineMat);l3.position.set(1.0,0,-1.0);scene.add(l3);curLines.push(l3);
     }
+    curLines.forEach(function(l){l.visible=!(DRAGGING&&BIG);});
   }
   function addTile(d){(d.features||[]).forEach(function(f){
       if(!f.geometry||!f.geometry.coordinates)return;var pr=f.properties||{},h=pr.height||pr.h||(pr.floors?pr.floors*3.3:12);h=Math.max(3,Math.min(150,h));
@@ -192,7 +200,7 @@ async function loadTiles(seq){
   var ws=[];for(var k=0;k<W;k++)ws.push(worker());await Promise.all(ws);
   if(seq!==LOAD_SEQ)return {n:0,failed:0};
   flush();
-  window.__bld=n;window.__tiles=ts.length;window.__failedTiles=failed.length;
+  BIG=n>BIG_N;window.__bld=n;window.__tiles=ts.length;window.__failedTiles=failed.length;
   showRetryBar(failed.length>0);
   return {n:n,failed:failed.length};
 }
