@@ -1765,6 +1765,258 @@
       ],
       "terrain": "island",
       "buildings": 8888
+    },
+    {
+      "code": "51110",
+      "name": "춘천시",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 90,
+      "center": [
+        127.7399,
+        37.8824
+      ],
+      "terrain": "mountain",
+      "buildings": 5784
+    },
+    {
+      "code": "51130",
+      "name": "원주시",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 85,
+      "center": [
+        127.9327,
+        37.3399
+      ],
+      "terrain": "mountain",
+      "buildings": 13417
+    },
+    {
+      "code": "51150",
+      "name": "강릉시",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 80,
+      "center": [
+        128.9027,
+        37.7626
+      ],
+      "terrain": "mountain",
+      "buildings": 6973
+    },
+    {
+      "code": "51170",
+      "name": "동해시",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 47,
+      "center": [
+        129.1077,
+        37.485
+      ],
+      "terrain": "mountain",
+      "buildings": 668
+    },
+    {
+      "code": "51190",
+      "name": "태백시",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 55,
+      "center": [
+        128.9922,
+        37.1671
+      ],
+      "terrain": "mountain",
+      "buildings": 470
+    },
+    {
+      "code": "51210",
+      "name": "속초시",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 46,
+      "center": [
+        128.5972,
+        38.1947
+      ],
+      "terrain": "mountain",
+      "buildings": 3732
+    },
+    {
+      "code": "51230",
+      "name": "삼척시",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 86,
+      "center": [
+        129.1668,
+        37.4445
+      ],
+      "terrain": "mountain",
+      "buildings": 3218
+    },
+    {
+      "code": "51720",
+      "name": "홍천군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 100,
+      "center": [
+        128.3898,
+        37.7725
+      ],
+      "terrain": "mountain",
+      "buildings": 1894
+    },
+    {
+      "code": "51730",
+      "name": "횡성군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 115,
+      "center": [
+        127.9898,
+        37.4921
+      ],
+      "terrain": "mountain",
+      "buildings": 2696
+    },
+    {
+      "code": "51750",
+      "name": "영월군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 65,
+      "center": [
+        128.4178,
+        37.217
+      ],
+      "terrain": "mountain",
+      "buildings": 562
+    },
+    {
+      "code": "51760",
+      "name": "평창군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 142,
+      "center": [
+        128.705,
+        37.6727
+      ],
+      "terrain": "mountain",
+      "buildings": 1523
+    },
+    {
+      "code": "51770",
+      "name": "정선군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 90,
+      "center": [
+        128.6722,
+        37.3827
+      ],
+      "terrain": "mountain",
+      "buildings": 1337
+    },
+    {
+      "code": "51780",
+      "name": "철원군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 106,
+      "center": [
+        127.3975,
+        38.3025
+      ],
+      "terrain": "mountain",
+      "buildings": 551
+    },
+    {
+      "code": "51790",
+      "name": "화천군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 111,
+      "center": [
+        127.7068,
+        38.1095
+      ],
+      "terrain": "mountain",
+      "buildings": 1317
+    },
+    {
+      "code": "51800",
+      "name": "양구군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 54,
+      "center": [
+        127.9897,
+        38.1098
+      ],
+      "terrain": "mountain",
+      "buildings": 659
+    },
+    {
+      "code": "51810",
+      "name": "인제군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 96,
+      "center": [
+        128.203,
+        38.1224
+      ],
+      "terrain": "mountain",
+      "buildings": 1137
+    },
+    {
+      "code": "51820",
+      "name": "고성군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 27,
+      "tiles": 84,
+      "center": [
+        128.4018,
+        38.5393
+      ],
+      "terrain": "mountain",
+      "buildings": 601
+    },
+    {
+      "code": "51830",
+      "name": "양양군",
+      "province": "강원특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 77,
+      "center": [
+        128.6247,
+        38.0777
+      ],
+      "terrain": "mountain",
+      "buildings": 1216
     }
   ]
 }
