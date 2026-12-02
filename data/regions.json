@@ -2437,6 +2437,216 @@
       ],
       "terrain": "plain",
       "buildings": 1787
+    },
+    {
+      "code": "52111",
+      "name": "전주시 완산구",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 57,
+      "center": [
+        127.1208,
+        35.8257
+      ],
+      "terrain": "plain",
+      "buildings": 18876
+    },
+    {
+      "code": "52113",
+      "name": "전주시 덕진구",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 64,
+      "center": [
+        127.0778,
+        35.8724
+      ],
+      "terrain": "plain",
+      "buildings": 6753
+    },
+    {
+      "code": "52130",
+      "name": "군산시",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 119,
+      "center": [
+        126.71,
+        35.9575
+      ],
+      "terrain": "plain",
+      "buildings": 62763
+    },
+    {
+      "code": "52140",
+      "name": "익산시",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 124,
+      "center": [
+        126.9754,
+        35.9593
+      ],
+      "terrain": "plain",
+      "buildings": 8570
+    },
+    {
+      "code": "52180",
+      "name": "정읍시",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 72,
+      "center": [
+        126.7919,
+        35.6457
+      ],
+      "terrain": "plain",
+      "buildings": 828
+    },
+    {
+      "code": "52190",
+      "name": "남원시",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 97,
+      "center": [
+        127.3919,
+        35.4151
+      ],
+      "terrain": "plain",
+      "buildings": 617
+    },
+    {
+      "code": "52210",
+      "name": "김제시",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 138,
+      "center": [
+        126.8899,
+        35.8051
+      ],
+      "terrain": "plain",
+      "buildings": 65040
+    },
+    {
+      "code": "52710",
+      "name": "완주군",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 116,
+      "center": [
+        127.1598,
+        35.9225
+      ],
+      "terrain": "plain",
+      "buildings": 2043
+    },
+    {
+      "code": "52720",
+      "name": "진안군",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 72,
+      "center": [
+        127.5496,
+        35.8981
+      ],
+      "terrain": "plain",
+      "buildings": 566
+    },
+    {
+      "code": "52730",
+      "name": "무주군",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 53,
+      "center": [
+        127.6637,
+        36.009
+      ],
+      "terrain": "plain",
+      "buildings": 1212
+    },
+    {
+      "code": "52740",
+      "name": "장수군",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 47,
+      "center": [
+        127.5843,
+        35.7311
+      ],
+      "terrain": "plain",
+      "buildings": 303
+    },
+    {
+      "code": "52750",
+      "name": "임실군",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 42,
+      "center": [
+        127.2828,
+        35.6123
+      ],
+      "terrain": "plain",
+      "buildings": 446
+    },
+    {
+      "code": "52770",
+      "name": "순창군",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 38,
+      "center": [
+        127.2353,
+        35.4318
+      ],
+      "terrain": "plain",
+      "buildings": 328
+    },
+    {
+      "code": "52790",
+      "name": "고창군",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 59,
+      "center": [
+        126.705,
+        35.4354
+      ],
+      "terrain": "plain",
+      "buildings": 1423
+    },
+    {
+      "code": "52800",
+      "name": "부안군",
+      "province": "전북특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 72,
+      "center": [
+        126.735,
+        35.7276
+      ],
+      "terrain": "plain",
+      "buildings": 13274
     }
   ]
 }
