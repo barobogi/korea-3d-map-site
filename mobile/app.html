@@ -54,6 +54,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #ob .dots{display:flex;gap:6px;margin:6px 0 16px}#ob .dots i{width:8px;height:8px;border-radius:4px;background:#cbd5e1}#ob .dots i.on{background:var(--accent2);width:22px}
 #ob button{min-height:48px;min-width:160px;border:0;border-radius:24px;background:var(--accent2);color:#fff;font-size:16px;font-weight:800}
 #ob .skip{background:none;color:#64748b;font-size:13px;min-height:44px;margin-top:4px}
+#splash{position:fixed;inset:0;z-index:95;background:#eef6fc url('ui/splash_1080x1920.webp') center/cover no-repeat;display:none;transition:opacity .25s ease}
 </style>
 <script src="../vendor/three.min.js"></script>
 </head>
@@ -67,6 +68,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="sheet" data-s="peek"><div id="grip"></div><div id="sh-head"><div><div id="sh-title">명소</div><div id="sh-sub"></div></div><span id="sh-hint" style="font-size:11px;color:var(--sub)">▲ 올려서 보기</span></div><div id="sh-body"></div></div>
 <div id="tabs"><button data-t="map" class="on"><img class="ic" src="icons/icon_map.png" alt="">지도</button><button data-t="list"><img class="ic" src="icons/icon_list.png" alt="">명소</button><button data-t="region"><img class="ic" src="icons/icon_attractions.png" alt="">지역</button><button data-t="info"><img class="ic" src="icons/icon_my_info.png" alt="">정보</button></div>
 <div id="ld"><img id="ldi" src="ui/loading.png" alt=""><p id="ldt">건물을 불러오는 중이에요</p></div>
+<div id="splash" aria-hidden="true"></div>
 <div id="ob"><img id="obi" src="ui/ob_1.jpg" alt=""><h2 id="obh"></h2><p id="obp"></p><div class="dots"><i></i><i></i><i></i></div><button id="obn">다음</button><button class="skip" id="obs">건너뛰기</button></div>
 <script>
 var CODE=(new URLSearchParams(location.search).get('r')||'11215').replace(/[^0-9]/g,'');
@@ -90,6 +92,23 @@ var scene,camera,renderer,tgt=new THREE.Vector3(),yaw=0.6,pitch=0.85,dist=1800,g
 var curMesh=null,curLines=[],curLineGeo=null,curLineMat=null,CUR_TILES=null,LOAD_SEQ=0;
 var DRAGGING=false,BIG=false,BIG_N=15000,CUR_RATIO=Math.min(devicePixelRatio||1,1.5);
 var SH_BASE={'11380':0.65,'50110':0.60};/* 지역별 측면 음영 하한(기본 0.55): 은평·제주 CODE 한정 보정 */
+var MK_RULES=[
+  ['palace',/궁|왕궁|행궁|경복|창덕|덕수|창경|경희/],
+  ['temple',/사찰|절|암자|불교|성당|교회|향교|서원/],
+  ['museum',/박물관|미술관|기념관|전시관|과학관|아카이브/],
+  ['library',/도서관|북카페|책방/],
+  ['campus',/대학|캠퍼스|학교|고교|중학|초등/],
+  ['stadium',/경기장|스타디움|체육관|운동장|아레나|돔|야구|축구/],
+  ['themepark',/테마파크|놀이공원|랜드|아쿠아리움|동물원|식물원|워터파크/],
+  ['spa',/온천|스파|찜질|사우나|족욕/],
+  ['beach',/해수욕장|해변|백사장|모래사장|해안/],
+  ['bridge',/대교|교량|다리|출렁다리|구름다리/],
+  ['market',/시장|전통시장|야시장|먹거리|상가|아케이드/],
+  ['viewpoint',/전망대|타워|스카이|야경|정상|봉우리|루프탑/],
+  ['park',/공원|수변|생태|숲|산책|정원|호수/],
+  ['station',/역|교통|환승|지하철|터미널|공항|항구/],
+  ['heritage',/역사|문화재|유적|전통|한옥|성곽|고택|능|묘/]
+];
 function setQuality(drag){/* 드래그 중 픽셀비 1.0(+큰 지역 외곽선 숨김), 정지 시 복원 */
   var r=drag?1.0:Math.min(devicePixelRatio||1,1.5);
   if(renderer&&Math.abs(r-CUR_RATIO)>0.01){CUR_RATIO=r;renderer.setPixelRatio(r);renderer.setSize(innerWidth,innerHeight);}
@@ -229,7 +248,7 @@ function normalize(b){
 }
 var MK={};
 function mkTex(n){if(!MK[n])MK[n]=new THREE.TextureLoader().load('icons/icon_marker_'+n+'.png');return MK[n];}
-function mkKind(c){c=c||'';if(/공원|수변|생태|숲|산책/.test(c))return 'park';if(/역|교통|환승|지하철|터미널/.test(c))return 'station';if(/역사|문화재|궁|유적|전통|사찰/.test(c))return 'heritage';return 'attraction';}
+function mkKind(c){c=c||'';for(var i=0;i<MK_RULES.length;i++){if(MK_RULES[i][1].test(c))return MK_RULES[i][0];}return 'attraction';}
 function buildMarkers(){clearMarkers();
   LM.slice(0,40).forEach(function(l){var p=xz(l.c[0],l.c[1]),g=new THREE.Group();g.position.set(p[0],0,p[1]);
     var ic=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(mkKind(l.cat)),depthTest:false,transparent:true}));ic.userData.sharedIcon=true;ic.scale.set(64,64,1);ic.position.y=48;g.add(ic);
@@ -304,7 +323,7 @@ async function loadRegion(code){
   buildMarkers();renderList('');
   var res=await loadTiles(seq);
   if(seq!==LOAD_SEQ)return;
-  hideLd();
+  hideLd();if(window.__hideSplash)window.__hideSplash();
   if(res.n>0){var msg='3D 건물 '+res.n.toLocaleString()+'동 표시 중';setState(msg);setTimeout(function(){if(seq===LOAD_SEQ&&$('state').textContent===msg)setState('');},3500);}
   else if(res.failed===0){showLd('empty_wip',REG.name+'의 3D 건물은 아직 준비 중이에요',true);}
 }
@@ -341,6 +360,7 @@ function hideLd(){$('ld').style.display='none';}
   function draw(){$('obi').src='ui/'+S[i][0];$('obh').textContent=S[i][1];$('obp').textContent=S[i][2];Array.prototype.forEach.call(o.querySelectorAll('.dots i'),function(d,k){d.className=k===i?'on':'';});$('obn').textContent=i===2?'시작하기':'다음';}
   function done(){o.style.display='none';try{localStorage.setItem(K,'1');}catch(e){}}
   $('obn').onclick=function(){if(i<2){i++;draw();}else done();};$('obs').onclick=done;o.style.display='flex';draw();})();
+(function(){var sp=$('splash'),K='hm_sp_v1',seen=false;try{seen=sessionStorage.getItem(K)==='1';}catch(e){}if(!sp||seen)return;try{sessionStorage.setItem(K,'1');}catch(e){}sp.style.display='block';var t0=performance.now();function hide(){sp.style.opacity='0';setTimeout(function(){sp.style.display='none';},260);}var maxT=setTimeout(hide,1500);window.__hideSplash=function(){clearTimeout(maxT);var el=performance.now()-t0;if(el>=600)hide();else setTimeout(hide,600-el);};})();
 main();
 </script>
 </body>
