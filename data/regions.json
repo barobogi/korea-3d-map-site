@@ -2969,6 +2969,314 @@
       ],
       "terrain": "island",
       "buildings": 321
+    },
+    {
+      "code": "48121",
+      "name": "창원시 의창구",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 79,
+      "center": [
+        128.5793,
+        35.318
+      ],
+      "terrain": "city",
+      "buildings": 1734
+    },
+    {
+      "code": "48123",
+      "name": "창원시 성산구",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 55,
+      "center": [
+        128.685,
+        35.2225
+      ],
+      "terrain": "industrial",
+      "buildings": 3026
+    },
+    {
+      "code": "48125",
+      "name": "창원시 마산합포구",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 51,
+      "center": [
+        128.5824,
+        35.2096
+      ],
+      "terrain": "port",
+      "buildings": 1329
+    },
+    {
+      "code": "48127",
+      "name": "창원시 마산회원구",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 45,
+      "center": [
+        128.5203,
+        35.2526
+      ],
+      "terrain": "city",
+      "buildings": 1196
+    },
+    {
+      "code": "48129",
+      "name": "창원시 진해구",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 76,
+      "center": [
+        128.6626,
+        35.1518
+      ],
+      "terrain": "port",
+      "buildings": 1658
+    },
+    {
+      "code": "48170",
+      "name": "진주시",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 73,
+      "center": [
+        128.0726,
+        35.1976
+      ],
+      "terrain": "river",
+      "buildings": 10411
+    },
+    {
+      "code": "48220",
+      "name": "통영시",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 65,
+      "center": [
+        128.4241,
+        34.8596
+      ],
+      "terrain": "port",
+      "buildings": 2041
+    },
+    {
+      "code": "48240",
+      "name": "사천시",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 79,
+      "center": [
+        128.0829,
+        34.9373
+      ],
+      "terrain": "industrial",
+      "buildings": 2449
+    },
+    {
+      "code": "48250",
+      "name": "김해시",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 140,
+      "center": [
+        128.8075,
+        35.2028
+      ],
+      "terrain": "city",
+      "buildings": 3872
+    },
+    {
+      "code": "48270",
+      "name": "밀양시",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 79,
+      "center": [
+        128.7545,
+        35.5051
+      ],
+      "terrain": "farmland",
+      "buildings": 704
+    },
+    {
+      "code": "48310",
+      "name": "거제시",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 144,
+      "center": [
+        128.6124,
+        34.8899
+      ],
+      "terrain": "island",
+      "buildings": 38094
+    },
+    {
+      "code": "48330",
+      "name": "양산시",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 75,
+      "center": [
+        129.0375,
+        35.3373
+      ],
+      "terrain": "industrial",
+      "buildings": 10252
+    },
+    {
+      "code": "48720",
+      "name": "의령군",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 27,
+      "center": [
+        128.2674,
+        35.3202
+      ],
+      "terrain": "farmland",
+      "buildings": 134
+    },
+    {
+      "code": "48730",
+      "name": "함안군",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 71,
+      "center": [
+        128.4757,
+        35.3897
+      ],
+      "terrain": "farmland",
+      "buildings": 820
+    },
+    {
+      "code": "48740",
+      "name": "창녕군",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 74,
+      "center": [
+        128.4654,
+        35.5592
+      ],
+      "terrain": "farmland",
+      "buildings": 518
+    },
+    {
+      "code": "48820",
+      "name": "고성군",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 62,
+      "center": [
+        128.2154,
+        34.9524
+      ],
+      "terrain": "coast",
+      "buildings": 1255
+    },
+    {
+      "code": "48840",
+      "name": "남해군",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 61,
+      "center": [
+        127.8927,
+        34.8393
+      ],
+      "terrain": "island",
+      "buildings": 1288
+    },
+    {
+      "code": "48850",
+      "name": "하동군",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 69,
+      "center": [
+        127.7494,
+        35.0678
+      ],
+      "terrain": "river",
+      "buildings": 476
+    },
+    {
+      "code": "48860",
+      "name": "산청군",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 121,
+      "center": [
+        127.9702,
+        35.3025
+      ],
+      "terrain": "mountain",
+      "buildings": 1376
+    },
+    {
+      "code": "48870",
+      "name": "함양군",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 107,
+      "center": [
+        127.7298,
+        35.5181
+      ],
+      "terrain": "mountain",
+      "buildings": 3594
+    },
+    {
+      "code": "48880",
+      "name": "거창군",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 82,
+      "center": [
+        127.9074,
+        35.6896
+      ],
+      "terrain": "basin",
+      "buildings": 649
+    },
+    {
+      "code": "48890",
+      "name": "합천군",
+      "province": "경상남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 60,
+      "center": [
+        128.0975,
+        35.802
+      ],
+      "terrain": "mountain",
+      "buildings": 483
     }
   ]
 }
