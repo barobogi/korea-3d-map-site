@@ -38,15 +38,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .rg:active{background:#f0f9ff}
 .rg-th{width:80px;height:54px;border-radius:8px;object-fit:cover;flex:0 0 80px;background:#e2e8f0;display:block}
 .rg-info{flex:1;min-width:0}
-.rg b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tag{font-size:11px;padding:3px 9px;border-radius:10px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.rg b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tag{font-size:12px;padding:4px 9px;border-radius:10px;font-weight:700;white-space:nowrap;flex-shrink:0}
 .tag.open{background:#dcfce7;color:#166534}.tag.soon{background:#f1f5f9;color:#64748b}
 .rg-flt{display:flex;gap:6px;margin:0 0 8px}
 .rg-flt button{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:16px;padding:0 14px;font-size:12px;font-weight:700;min-height:44px}
 .rg-flt button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid var(--line);display:flex}
-#tabs button{flex:1;border:0;background:none;font-size:11px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px}
+#tabs button{flex:1;border:0;background:none;font-size:12px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px}
 #tabs button .ic{width:26px;height:26px;object-fit:contain}#fab button img{width:28px;height:28px;object-fit:contain;pointer-events:none}#tabs button.on{color:var(--accent2);font-weight:800}
-.info{font-size:13px;line-height:1.6;color:#334155}.info a{color:var(--accent2);font-weight:700}
+.info{font-size:13px;line-height:1.6;color:#334155}.info a{color:var(--accent2);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
 #ld{position:fixed;left:0;right:0;top:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(238,246,252,.92);text-align:center;padding:24px}
 #ld img{width:min(52vw,220px);height:auto}#ld p{margin:10px 0 0;font-size:14px;color:#334155;font-weight:700}
 #ob{position:fixed;inset:0;z-index:90;background:#eef6fc;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px 24px;text-align:center}
@@ -65,7 +65,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="offlineBar" role="status"><img src="ui/state_offline.png" alt="" onerror="this.style.display='none'"><span>오프라인 상태예요 · 인터넷 연결을 확인한 뒤 다시 시도해 주세요</span></div>
 <div id="retryBar" role="alert"><span>일부 건물을 불러오지 못했어요 · </span><button id="retryBtn" type="button">다시 시도</button></div>
 <div id="fab"><button id="bHome" aria-label="처음 시점"><img src="icons/icon_return.png" alt=""></button><button id="bTilt" aria-label="2D 3D 전환" style="font-size:13px;font-weight:800">3D</button><button id="bSpin" aria-label="자동 회전"><img src="icons/icon_rotate.png" alt=""></button></div>
-<div id="sheet" data-s="peek"><div id="grip"></div><div id="sh-head"><div><div id="sh-title">명소</div><div id="sh-sub"></div></div><span id="sh-hint" style="font-size:11px;color:var(--sub)">▲ 올려서 보기</span></div><div id="sh-body"></div></div>
+<div id="sheet" data-s="peek"><div id="grip"></div><div id="sh-head"><div><div id="sh-title">명소</div><div id="sh-sub"></div></div><span id="sh-hint" style="font-size:12px;color:var(--sub)">▲ 올려서 보기</span></div><div id="sh-body"></div></div>
 <div id="tabs"><button data-t="map" class="on"><img class="ic" src="icons/icon_map.png" alt="">지도</button><button data-t="list"><img class="ic" src="icons/icon_list.png" alt="">명소</button><button data-t="region"><img class="ic" src="icons/icon_attractions.png" alt="">지역</button><button data-t="info"><img class="ic" src="icons/icon_my_info.png" alt="">정보</button></div>
 <div id="ld"><img id="ldi" src="ui/loading.png" alt=""><p id="ldt">건물을 불러오는 중이에요</p></div>
 <div id="splash" aria-hidden="true"></div>
@@ -302,7 +302,7 @@ function renderRegions(f){
   }
 }
 function renderInfo(){$('sh-title').textContent='정보';$('sh-sub').textContent='';
-  $('sh-body').innerHTML='<div class="info">건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형)<br><a href="../terms.html#sources">출처·라이선스 전문</a> · <a href="../privacy.html">개인정보 처리방침</a><br><br>한 손가락: 회전 · 두 손가락: 확대/이동 · 명소를 누르면 그 위치로 이동해요.</div>';}
+  $('sh-body').innerHTML='<div class="info">건물 정보: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL 1.0) · 건축물대장 표제부(공공누리 제1유형)<br><a href="../terms.html#sources">출처·라이선스 전문</a> · <a href="../privacy.html">개인정보 처리방침</a><br><br>한 손가락: 회전 · 두 손가락: 확대/이동 · 명소를 누르면 그 위치로 이동해요.</div>';}
 function setTab(t){var prev=CUR_TAB;CUR_TAB=t;Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
   $('q').placeholder=t==='region'?'지역·시도 검색':'명소 검색';$('q').setAttribute('aria-label',$('q').placeholder);
   if(t==='region'&&prev!=='region')$('q').value='';
