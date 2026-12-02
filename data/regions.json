@@ -461,7 +461,7 @@
         126.7232,
         37.4937
       ],
-      "terrain": "port",
+      "terrain": "industrial",
       "buildings": 4838
     },
     {
@@ -475,7 +475,7 @@
         126.7426,
         37.5466
       ],
-      "terrain": "port",
+      "terrain": "city",
       "buildings": 1419
     },
     {
@@ -503,7 +503,7 @@
         126.6565,
         37.6014
       ],
-      "terrain": "port",
+      "terrain": "newtown",
       "buildings": 1605
     },
     {
@@ -937,7 +937,7 @@
         129.0585,
         35.1559
       ],
-      "terrain": "port",
+      "terrain": "city",
       "buildings": 2677
     },
     {
@@ -951,7 +951,7 @@
         129.0992,
         35.1977
       ],
-      "terrain": "port",
+      "terrain": "city",
       "buildings": 2040
     },
     {
@@ -1035,7 +1035,7 @@
         129.0814,
         35.1853
       ],
-      "terrain": "port",
+      "terrain": "city",
       "buildings": 1590
     },
     {
@@ -1063,7 +1063,7 @@
         128.9786,
         35.1527
       ],
-      "terrain": "port",
+      "terrain": "industrial",
       "buildings": 2582
     },
     {
@@ -1077,7 +1077,7 @@
         129.19,
         35.3254
       ],
-      "terrain": "plain",
+      "terrain": "sea",
       "buildings": 1816
     },
     {
