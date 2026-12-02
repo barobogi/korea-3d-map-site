@@ -2647,6 +2647,328 @@
       ],
       "terrain": "plain",
       "buildings": 13274
+    },
+    {
+      "code": "47111",
+      "name": "포항시 남구",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 100,
+      "center": [
+        129.3628,
+        36.0142
+      ],
+      "terrain": "industrial",
+      "buildings": 1717
+    },
+    {
+      "code": "47113",
+      "name": "포항시 북구",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 101,
+      "center": [
+        129.3776,
+        36.0602
+      ],
+      "terrain": "port",
+      "buildings": 2581
+    },
+    {
+      "code": "47130",
+      "name": "경주시",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 137,
+      "center": [
+        129.2099,
+        35.8351
+      ],
+      "terrain": "city",
+      "buildings": 7850
+    },
+    {
+      "code": "47150",
+      "name": "김천시",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 110,
+      "center": [
+        128.113,
+        36.1234
+      ],
+      "terrain": "plain",
+      "buildings": 2492
+    },
+    {
+      "code": "47170",
+      "name": "안동시",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 117,
+      "center": [
+        128.7397,
+        36.565
+      ],
+      "terrain": "basin",
+      "buildings": 3243
+    },
+    {
+      "code": "47190",
+      "name": "구미시",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 76,
+      "center": [
+        128.33,
+        36.1298
+      ],
+      "terrain": "industrial",
+      "buildings": 7242
+    },
+    {
+      "code": "47210",
+      "name": "영주시",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 87,
+      "center": [
+        128.6024,
+        36.8302
+      ],
+      "terrain": "basin",
+      "buildings": 2126
+    },
+    {
+      "code": "47230",
+      "name": "영천시",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 108,
+      "center": [
+        128.855,
+        36.0195
+      ],
+      "terrain": "plain",
+      "buildings": 1055
+    },
+    {
+      "code": "47250",
+      "name": "상주시",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 126,
+      "center": [
+        128.1597,
+        36.4198
+      ],
+      "terrain": "farmland",
+      "buildings": 1379
+    },
+    {
+      "code": "47280",
+      "name": "문경시",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 77,
+      "center": [
+        128.2073,
+        36.6031
+      ],
+      "terrain": "mountain",
+      "buildings": 877
+    },
+    {
+      "code": "47290",
+      "name": "경산시",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 113,
+      "center": [
+        128.7651,
+        35.8397
+      ],
+      "terrain": "city",
+      "buildings": 2453
+    },
+    {
+      "code": "47730",
+      "name": "의성군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 92,
+      "center": [
+        128.8207,
+        36.4401
+      ],
+      "terrain": "farmland",
+      "buildings": 734
+    },
+    {
+      "code": "47750",
+      "name": "청송군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 40,
+      "center": [
+        129.0452,
+        36.4359
+      ],
+      "terrain": "mountain",
+      "buildings": 203
+    },
+    {
+      "code": "47760",
+      "name": "영양군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 69,
+      "center": [
+        129.1176,
+        36.6626
+      ],
+      "terrain": "mountain",
+      "buildings": 1160
+    },
+    {
+      "code": "47770",
+      "name": "영덕군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 34,
+      "center": [
+        129.3746,
+        36.4096
+      ],
+      "terrain": "coast",
+      "buildings": 139
+    },
+    {
+      "code": "47820",
+      "name": "청도군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 59,
+      "center": [
+        128.7375,
+        35.647
+      ],
+      "terrain": "farmland",
+      "buildings": 408
+    },
+    {
+      "code": "47830",
+      "name": "고령군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 25,
+      "tiles": 20,
+      "center": [
+        128.2655,
+        35.7291
+      ],
+      "terrain": "farmland",
+      "buildings": 139
+    },
+    {
+      "code": "47840",
+      "name": "성주군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 68,
+      "center": [
+        128.1652,
+        35.885
+      ],
+      "terrain": "farmland",
+      "buildings": 1146
+    },
+    {
+      "code": "47850",
+      "name": "칠곡군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 70,
+      "center": [
+        128.3497,
+        36.0552
+      ],
+      "terrain": "city",
+      "buildings": 1070
+    },
+    {
+      "code": "47900",
+      "name": "예천군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 85,
+      "center": [
+        128.4597,
+        36.6578
+      ],
+      "terrain": "farmland",
+      "buildings": 1317
+    },
+    {
+      "code": "47920",
+      "name": "봉화군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 67,
+      "center": [
+        128.7351,
+        36.8901
+      ],
+      "terrain": "forest",
+      "buildings": 519
+    },
+    {
+      "code": "47930",
+      "name": "울진군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 82,
+      "center": [
+        129.4022,
+        36.9999
+      ],
+      "terrain": "coast",
+      "buildings": 1315
+    },
+    {
+      "code": "47940",
+      "name": "울릉군",
+      "province": "경상북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 32,
+      "center": [
+        130.9081,
+        37.5391
+      ],
+      "terrain": "island",
+      "buildings": 321
     }
   ]
 }
