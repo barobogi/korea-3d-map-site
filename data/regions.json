@@ -3277,6 +3277,314 @@
       ],
       "terrain": "mountain",
       "buildings": 483
+    },
+    {
+      "code": "12110",
+      "name": "목포시",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 44,
+      "center": [
+        126.385,
+        34.7926
+      ],
+      "terrain": "port",
+      "buildings": 3090
+    },
+    {
+      "code": "12130",
+      "name": "여수시",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 79,
+      "center": [
+        127.67,
+        34.7601
+      ],
+      "terrain": "industrial",
+      "buildings": 39040
+    },
+    {
+      "code": "12150",
+      "name": "순천시",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 142,
+      "center": [
+        127.525,
+        34.9473
+      ],
+      "terrain": "city",
+      "buildings": 2873
+    },
+    {
+      "code": "12170",
+      "name": "나주시",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 109,
+      "center": [
+        126.7547,
+        35.0323
+      ],
+      "terrain": "plain",
+      "buildings": 1401
+    },
+    {
+      "code": "12190",
+      "name": "광양시",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 97,
+      "center": [
+        127.6925,
+        34.9406
+      ],
+      "terrain": "industrial",
+      "buildings": 5263
+    },
+    {
+      "code": "12710",
+      "name": "담양군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 122,
+      "center": [
+        126.985,
+        35.3199
+      ],
+      "terrain": "farmland",
+      "buildings": 45042
+    },
+    {
+      "code": "12720",
+      "name": "곡성군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 32,
+      "center": [
+        127.1351,
+        35.2754
+      ],
+      "terrain": "mountain",
+      "buildings": 189
+    },
+    {
+      "code": "12730",
+      "name": "구례군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 48,
+      "center": [
+        127.4978,
+        35.2571
+      ],
+      "terrain": "mountain",
+      "buildings": 281
+    },
+    {
+      "code": "12740",
+      "name": "고흥군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 130,
+      "center": [
+        127.1352,
+        34.5322
+      ],
+      "terrain": "coast",
+      "buildings": 842
+    },
+    {
+      "code": "12750",
+      "name": "보성군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 54,
+      "center": [
+        127.2729,
+        34.8428
+      ],
+      "terrain": "farmland",
+      "buildings": 437
+    },
+    {
+      "code": "12760",
+      "name": "화순군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 64,
+      "center": [
+        126.986,
+        35.0653
+      ],
+      "terrain": "mountain",
+      "buildings": 2526
+    },
+    {
+      "code": "12770",
+      "name": "장흥군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 30,
+      "center": [
+        126.8756,
+        34.8417
+      ],
+      "terrain": "coast",
+      "buildings": 145
+    },
+    {
+      "code": "12780",
+      "name": "강진군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 43,
+      "center": [
+        126.8147,
+        34.4542
+      ],
+      "terrain": "coast",
+      "buildings": 458
+    },
+    {
+      "code": "12790",
+      "name": "해남군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 99,
+      "center": [
+        126.6356,
+        34.645
+      ],
+      "terrain": "farmland",
+      "buildings": 1170
+    },
+    {
+      "code": "12800",
+      "name": "영암군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 138,
+      "center": [
+        126.6126,
+        34.918
+      ],
+      "terrain": "farmland",
+      "buildings": 1056
+    },
+    {
+      "code": "12810",
+      "name": "무안군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 76,
+      "center": [
+        126.4287,
+        34.9098
+      ],
+      "terrain": "newtown",
+      "buildings": 1950
+    },
+    {
+      "code": "12820",
+      "name": "함평군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 24,
+      "center": [
+        126.5945,
+        35.1501
+      ],
+      "terrain": "farmland",
+      "buildings": 123
+    },
+    {
+      "code": "12830",
+      "name": "영광군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 61,
+      "center": [
+        126.4468,
+        35.3976
+      ],
+      "terrain": "coast",
+      "buildings": 1042
+    },
+    {
+      "code": "12840",
+      "name": "장성군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 82,
+      "center": [
+        126.8327,
+        35.2355
+      ],
+      "terrain": "farmland",
+      "buildings": 1205
+    },
+    {
+      "code": "12850",
+      "name": "완도군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 44,
+      "center": [
+        126.5952,
+        34.1054
+      ],
+      "terrain": "island",
+      "buildings": 323
+    },
+    {
+      "code": "12860",
+      "name": "진도군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 81,
+      "center": [
+        126.2648,
+        34.4828
+      ],
+      "terrain": "island",
+      "buildings": 872
+    },
+    {
+      "code": "12870",
+      "name": "신안군",
+      "province": "전라남도/광주",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 109,
+      "center": [
+        126.1695,
+        34.6874
+      ],
+      "terrain": "island",
+      "buildings": 1577
     }
   ]
 }
