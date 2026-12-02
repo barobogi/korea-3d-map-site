@@ -1583,6 +1583,188 @@
       ],
       "terrain": "farmland",
       "buildings": 2775
+    },
+    {
+      "code": "41591",
+      "name": "화성시 만세구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 87,
+      "center": [
+        126.9149,
+        37.1303
+      ],
+      "terrain": "city",
+      "buildings": 5061
+    },
+    {
+      "code": "41593",
+      "name": "화성시 효행구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 70,
+      "center": [
+        126.9296,
+        37.1649
+      ],
+      "terrain": "city",
+      "buildings": 2161
+    },
+    {
+      "code": "41595",
+      "name": "화성시 병점구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 25,
+      "center": [
+        127.0415,
+        37.2121
+      ],
+      "terrain": "city",
+      "buildings": 2052
+    },
+    {
+      "code": "41597",
+      "name": "화성시 동탄구",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 55,
+      "center": [
+        127.065,
+        37.21
+      ],
+      "terrain": "newtown",
+      "buildings": 4591
+    },
+    {
+      "code": "41610",
+      "name": "광주시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 77,
+      "center": [
+        127.1625,
+        37.3549
+      ],
+      "terrain": "city",
+      "buildings": 7731
+    },
+    {
+      "code": "41630",
+      "name": "양주시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 82,
+      "center": [
+        126.9977,
+        37.8
+      ],
+      "terrain": "newtown",
+      "buildings": 14441
+    },
+    {
+      "code": "41650",
+      "name": "포천시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 104,
+      "center": [
+        127.1978,
+        37.8973
+      ],
+      "terrain": "mountain",
+      "buildings": 3978
+    },
+    {
+      "code": "41670",
+      "name": "여주시",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 123,
+      "center": [
+        127.6129,
+        37.2426
+      ],
+      "terrain": "farmland",
+      "buildings": 1069
+    },
+    {
+      "code": "41800",
+      "name": "연천군",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 125,
+      "center": [
+        127.1071,
+        38.1852
+      ],
+      "terrain": "mountain",
+      "buildings": 1081
+    },
+    {
+      "code": "41820",
+      "name": "가평군",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 143,
+      "center": [
+        127.4177,
+        37.7372
+      ],
+      "terrain": "mountain",
+      "buildings": 4553
+    },
+    {
+      "code": "41830",
+      "name": "양평군",
+      "province": "경기도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 127,
+      "center": [
+        127.499,
+        37.4888
+      ],
+      "terrain": "mountain",
+      "buildings": 2526
+    },
+    {
+      "code": "36110",
+      "name": "세종시",
+      "province": "세종특별자치시",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 116,
+      "center": [
+        127.3001,
+        36.6049
+      ],
+      "terrain": "newtown",
+      "buildings": 26950
+    },
+    {
+      "code": "50130",
+      "name": "서귀포시",
+      "province": "제주특별자치도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 163,
+      "center": [
+        126.255,
+        33.2226
+      ],
+      "terrain": "island",
+      "buildings": 8888
     }
   ]
 }
