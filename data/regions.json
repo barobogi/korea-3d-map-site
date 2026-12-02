@@ -2017,6 +2017,202 @@
       ],
       "terrain": "mountain",
       "buildings": 1216
+    },
+    {
+      "code": "43111",
+      "name": "청주시 상당구",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 76,
+      "center": [
+        127.5098,
+        36.61
+      ],
+      "terrain": "basin",
+      "buildings": 1495
+    },
+    {
+      "code": "43112",
+      "name": "청주시 서원구",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 64,
+      "center": [
+        127.4725,
+        36.628
+      ],
+      "terrain": "basin",
+      "buildings": 1851
+    },
+    {
+      "code": "43113",
+      "name": "청주시 흥덕구",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 100,
+      "center": [
+        127.4285,
+        36.6204
+      ],
+      "terrain": "basin",
+      "buildings": 3381
+    },
+    {
+      "code": "43114",
+      "name": "청주시 청원구",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 77,
+      "center": [
+        127.4867,
+        36.6704
+      ],
+      "terrain": "basin",
+      "buildings": 6683
+    },
+    {
+      "code": "43130",
+      "name": "충주시",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 108,
+      "center": [
+        127.9246,
+        36.99
+      ],
+      "terrain": "basin",
+      "buildings": 8269
+    },
+    {
+      "code": "43150",
+      "name": "제천시",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 108,
+      "center": [
+        128.2004,
+        37.1255
+      ],
+      "terrain": "basin",
+      "buildings": 2216
+    },
+    {
+      "code": "43720",
+      "name": "보은군",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 68,
+      "center": [
+        127.6325,
+        36.567
+      ],
+      "terrain": "basin",
+      "buildings": 588
+    },
+    {
+      "code": "43730",
+      "name": "옥천군",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 44,
+      "center": [
+        127.6254,
+        36.2493
+      ],
+      "terrain": "basin",
+      "buildings": 530
+    },
+    {
+      "code": "43740",
+      "name": "영동군",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 67,
+      "center": [
+        127.9321,
+        36.1903
+      ],
+      "terrain": "basin",
+      "buildings": 614
+    },
+    {
+      "code": "43745",
+      "name": "증평군",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 29,
+      "tiles": 28,
+      "center": [
+        127.5702,
+        36.7774
+      ],
+      "terrain": "basin",
+      "buildings": 1195
+    },
+    {
+      "code": "43750",
+      "name": "진천군",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 43,
+      "center": [
+        127.5302,
+        36.9027
+      ],
+      "terrain": "basin",
+      "buildings": 440
+    },
+    {
+      "code": "43760",
+      "name": "괴산군",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 107,
+      "center": [
+        127.7923,
+        36.8077
+      ],
+      "terrain": "basin",
+      "buildings": 844
+    },
+    {
+      "code": "43770",
+      "name": "음성군",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 113,
+      "center": [
+        127.5447,
+        36.91
+      ],
+      "terrain": "basin",
+      "buildings": 1284
+    },
+    {
+      "code": "43800",
+      "name": "단양군",
+      "province": "충청북도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 64,
+      "center": [
+        128.3675,
+        36.9792
+      ],
+      "terrain": "basin",
+      "buildings": 1108
     }
   ]
 }
