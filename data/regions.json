@@ -2213,6 +2213,230 @@
       ],
       "terrain": "basin",
       "buildings": 1108
+    },
+    {
+      "code": "44131",
+      "name": "천안시 동남구",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 67,
+      "center": [
+        127.1398,
+        36.7979
+      ],
+      "terrain": "plain",
+      "buildings": 5532
+    },
+    {
+      "code": "44133",
+      "name": "천안시 서북구",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 57,
+      "center": [
+        127.13,
+        36.9175
+      ],
+      "terrain": "plain",
+      "buildings": 13132
+    },
+    {
+      "code": "44150",
+      "name": "공주시",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 95,
+      "center": [
+        127.1349,
+        36.4724
+      ],
+      "terrain": "plain",
+      "buildings": 4893
+    },
+    {
+      "code": "44180",
+      "name": "보령시",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 116,
+      "center": [
+        126.6085,
+        36.3497
+      ],
+      "terrain": "plain",
+      "buildings": 3531
+    },
+    {
+      "code": "44200",
+      "name": "아산시",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 91,
+      "center": [
+        127.0471,
+        36.9177
+      ],
+      "terrain": "plain",
+      "buildings": 5803
+    },
+    {
+      "code": "44210",
+      "name": "서산시",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 101,
+      "center": [
+        126.4551,
+        36.7826
+      ],
+      "terrain": "plain",
+      "buildings": 4095
+    },
+    {
+      "code": "44230",
+      "name": "논산시",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 113,
+      "center": [
+        127.0201,
+        36.162
+      ],
+      "terrain": "plain",
+      "buildings": 4918
+    },
+    {
+      "code": "44250",
+      "name": "계룡시",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 29,
+      "center": [
+        127.2401,
+        36.2899
+      ],
+      "terrain": "plain",
+      "buildings": 1163
+    },
+    {
+      "code": "44270",
+      "name": "당진시",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 99,
+      "center": [
+        126.6914,
+        36.9045
+      ],
+      "terrain": "plain",
+      "buildings": 2322
+    },
+    {
+      "code": "44710",
+      "name": "금산군",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 46,
+      "center": [
+        127.4572,
+        36.1945
+      ],
+      "terrain": "plain",
+      "buildings": 277
+    },
+    {
+      "code": "44760",
+      "name": "부여군",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 74,
+      "center": [
+        126.9274,
+        36.2824
+      ],
+      "terrain": "plain",
+      "buildings": 486
+    },
+    {
+      "code": "44770",
+      "name": "서천군",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 89,
+      "center": [
+        126.6969,
+        36.0105
+      ],
+      "terrain": "plain",
+      "buildings": 3180
+    },
+    {
+      "code": "44790",
+      "name": "청양군",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 63,
+      "center": [
+        126.9475,
+        36.4196
+      ],
+      "terrain": "plain",
+      "buildings": 710
+    },
+    {
+      "code": "44800",
+      "name": "홍성군",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 77,
+      "center": [
+        126.6243,
+        36.5039
+      ],
+      "terrain": "plain",
+      "buildings": 1341
+    },
+    {
+      "code": "44810",
+      "name": "예산군",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 96,
+      "center": [
+        126.8348,
+        36.6857
+      ],
+      "terrain": "plain",
+      "buildings": 900
+    },
+    {
+      "code": "44825",
+      "name": "태안군",
+      "province": "충청남도",
+      "status": "open",
+      "blocks": 30,
+      "tiles": 97,
+      "center": [
+        126.3039,
+        36.7504
+      ],
+      "terrain": "plain",
+      "buildings": 1787
     }
   ]
 }
