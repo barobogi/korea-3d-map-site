@@ -820,5 +820,27 @@ function toggleReportMsg(){
   if(el) el.style.display = (el.style.display === 'none' ? 'block' : 'none');
 }
 </script>
+<script>
+/* 마커를 누르면 장소 상세 패널을 연다 (루 PR #423 기반, 만복 수정). 드래그는 무시, 지도 캔버스를 누른 경우만 처리 */
+(function(){
+  var downX=0, downY=0;
+  window.addEventListener('pointerdown',function(e){downX=e.clientX;downY=e.clientY;},true);
+  window.addEventListener('pointerup',function(e){
+    if(!renderer || e.target!==renderer.domElement) return;
+    if(Math.hypot(e.clientX-downX,e.clientY-downY)>6) return;
+    var r=renderer.domElement.getBoundingClientRect(), best=null, bestD=32;
+    var v=new THREE.Vector3();
+    markerObjects.forEach(function(m){
+      [50,75].forEach(function(h){
+        v.set(0,h,0); m.group.localToWorld(v); v.project(camera);
+        if(v.z>1) return;
+        var d=Math.hypot(r.left+(v.x*0.5+0.5)*r.width-e.clientX, r.top+(-v.y*0.5+0.5)*r.height-e.clientY);
+        if(d<bestD){bestD=d; best=m;}
+      });
+    });
+    if(best) window.flyToBlock(best.block);
+  },true);
+})();
+</script>
 </body>
 </html>
