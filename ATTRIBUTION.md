@@ -19,7 +19,11 @@
 - **출처**: Copernicus DEM GLO-30 (European Space Agency) 및 AWS Terrain Tiles
 - **Copernicus DEM 표기(라이선스 제6조 원문)**: © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. 본 서비스 지형은 이 데이터로 가공한 파생물입니다(produced using Copernicus WorldDEM-30).
 - **면책**: The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
-- **AWS Terrain Tiles**: 원천별 필수 표기는 https://github.com/tilezen/joerd/blob/master/docs/attribution.md 를 따릅니다.
+- **AWS Terrain Tiles**: AWS에서 배포되는 Mapzen Terrain Tiles 데이터셋이며, 조립 원천에 대한 필수 표기는 tilezen/joerd 문서(https://github.com/tilezen/joerd/blob/master/docs/attribution.md)를 따릅니다.
+- **AWS Terrain Tiles — 한국 지역에 해당하는 원천의 필수 표기(원문 그대로)**:
+  - `Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration`
+  - `United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.`
+  - 한국 지역 판정 근거: joerd 원천 커버리지 문서상 GMTED2010은 전 지구 육지, SRTM은 고위도 제외 전 지구 육지 30m, ETOPO1은 전 지구 해역이며, 지역 한정 원천(EU-DEM 등)은 유럽 국가 목록만 기재되어 한국을 포함하지 않습니다.
 - **고지 사항**: 오픈 데이터셋 기반의 순수 지형 고도 격자 데이터입니다.
 
 ---
