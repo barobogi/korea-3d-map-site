@@ -2991,6 +2991,11 @@ function updateIntroInfo(){
   body.ui-collapsed #sidebar {
     transform: translateX(calc(-100% + 24px)) !important;
   }
+  /* 접힌 첫 화면에서 마커를 눌러 연 설명창은 보이게 한다 */
+  body.ui-collapsed.sheet-open #commercial-bottom-ui {
+    display: flex !important;
+  }
+  .ar-callout .ar-sub:empty, .spot-mini-badge:empty { display: none; }
 
   
   #quick-mode-dock {
@@ -3420,6 +3425,7 @@ function updateIntroInfo(){
           <span class="sheet-live-badge" id="sh-badge">🟢 실시간 공간 연동</span>
         </div>
         <div class="sheet-title" id="sh-title">경복궁 근정전·광화문</div>
+        <div id="sh-addr" style="display:none;font-size:11px;color:#94a3b8;margin-top:2px;"></div>
       </div>
       <button class="sheet-close" onclick="closeSpatialSheet()">✕</button>
     </div>
@@ -4685,6 +4691,16 @@ function updateIntroInfo(){
     }
   }
 
+  /* 근거 URL이 없는 접근성·편의시설 단정 문구와 내부 점검 표현은 화면에 보이지 않게 거른다 */
+  var ACC_RE = /♿|무장애|접근성|엘리베이터|점자|휠체어|경사로|장애인/;
+  var INTERNAL_RE = /재검증|재확인|확인 필요/;
+  function nodeHasUrl(nd){ return /https?:\/\//.test(String(nd.source || '')) || !!nd.source_url; }
+  function dropRe(nd){ return nodeHasUrl(nd) ? INTERNAL_RE : new RegExp(ACC_RE.source + '|' + INTERNAL_RE.source); }
+  function keepSentences(t, re){ var a = String(t || '').match(/[^.!?。]+[.!?。]?\s*/g) || []; return a.filter(function(x){ return !re.test(x); }).join('').trim(); }
+  function spBadge(nd, en){ var b = en ? nd.badge_en : nd.badge; return dropRe(nd).test(b || '') ? '' : (b || ''); }
+  /* 주소는 번지 또는 도로명 번호가 있을 때만 표시(우편번호·메모 제외) */
+  function plainAddr(a){ var t = String(a || '').split(' · ')[0].replace(/\(우편[^)]*\)/g, '').trim(); return (/\d+(-\d+)?\s*번지/.test(t) || /[로길]\s?\d+(-\d+)?(\s|$|,|\))/.test(t) || /[동가리]\s\d+(-\d+)?(\s|$|,)/.test(t)) ? t : ''; }
+
   var calloutDOMMap = {};
   function buildARCalloutDOM(){
     var container = document.getElementById('ar-callout-layer');
@@ -4697,7 +4713,7 @@ function updateIntroInfo(){
         '<span class="ar-dot" style="background:' + nd.color + '"></span>' +
         '<span class="ar-ico">' + nd.icon + '</span>' +
         '<span class="ar-name">' + (nd.short || nd.name) + '</span>' +
-        '<span class="ar-sub">' + nd.badge + '</span>';
+        '<span class="ar-sub">' + spBadge(nd, false) + '</span>';
       el.onclick = function(e){
         e.stopPropagation();
         focusSpatialNode(nd.id);
@@ -4895,18 +4911,25 @@ function updateIntroInfo(){
     }[nd.cat] || { ko: '📍 공간거점', en: '📍 Spatial Node' };
 
     document.getElementById('sh-cat').textContent = (currentLang === 'en') ? catMeta.en : catMeta.ko;
-    document.getElementById('sh-badge').textContent = (currentLang === 'en') ? nd.badge_en : nd.badge;
+    var dr = dropRe(nd), badgeEl = document.getElementById('sh-badge');
+    badgeEl.textContent = spBadge(nd, currentLang === 'en'); badgeEl.style.display = badgeEl.textContent ? '' : 'none';
     document.getElementById('sh-title').textContent = (currentLang === 'en') ? nd.name_en : nd.name;
-    document.getElementById('sh-desc').textContent = (currentLang === 'en') ? nd.story_en : nd.story;
-    document.getElementById('sh-source').textContent = '출처: ' + nd.source + ' · 확인일: 2026-11-06';
-    document.getElementById('sh-hours').textContent = '🕒 ' + nd.hours;
+    document.getElementById('sh-desc').textContent = keepSentences((currentLang === 'en') ? nd.story_en : nd.story, dr);
+    var fd = document.getElementById('sh-full-details'); if(fd){ if(fd.getAttribute('data-orig') === null) fd.setAttribute('data-orig', fd.textContent); fd.textContent = keepSentences(fd.getAttribute('data-orig'), dr); }
+    var srEl = document.getElementById('sh-source'); srEl.textContent = INTERNAL_RE.test(nd.source || '') ? '' : ('출처: ' + nd.source + ' · 확인일: 2026-11-06'); srEl.style.display = srEl.textContent ? '' : 'none';
+    var hrEl = document.getElementById('sh-hours'); hrEl.textContent = INTERNAL_RE.test(nd.hours || '') ? '' : ('🕒 ' + nd.hours); hrEl.style.display = hrEl.textContent ? '' : 'none';
 
     var specsWrap = document.getElementById('sh-specs');
-    specsWrap.innerHTML = (nd.specs || []).map(function(sp){
+    specsWrap.innerHTML = (nd.specs || []).filter(function(sp){ return !dr.test(sp); }).map(function(sp){
       return '<span class="spec-chip">' + sp + '</span>';
     }).join('');
 
     sheet.style.display = 'flex';
+    document.body.classList.add('sheet-open');
+    var addrEl = document.getElementById('sh-addr'), addrBest = null, addrD = 1e9;
+    if(typeof BLOCKS !== 'undefined' && nd.coords){ BLOCKS.forEach(function(b){ if(!b.coords || !b.addr) return; var d = haversineM(nd.coords, b.coords); if(d < addrD){ addrD = d; addrBest = b; } }); }
+    var addrTxt = (addrBest && addrD <= 30) ? plainAddr(addrBest.addr) : '';
+    if(addrEl){ addrEl.textContent = addrTxt ? ('주소: ' + addrTxt) : ''; addrEl.style.display = addrTxt ? 'block' : 'none'; }
     if(typeof liveTransitGroup !== 'undefined' && nd.cat !== 'transit'){
       liveTransitGroup.visible = false;
       document.querySelectorAll('.ar-transit-tag').forEach(function(t){ t.style.display = 'none'; });
@@ -4953,6 +4976,7 @@ function updateIntroInfo(){
     customOrbitTarget = null;
     var sheet = document.getElementById('inapp-detail-sheet');
     if(sheet) sheet.style.display = 'none';
+    document.body.classList.remove('sheet-open');
     if(typeof liveTransitGroup !== 'undefined'){
       liveTransitGroup.visible = true;
       document.querySelectorAll('.ar-transit-tag').forEach(function(t){ t.style.display = ''; });
@@ -5021,7 +5045,7 @@ function updateIntroInfo(){
 
     wrap.innerHTML = list.map(function(nd){
       var title = (currentLang === 'en') ? nd.name_en : nd.name;
-      var badge = (currentLang === 'en') ? nd.badge_en : nd.badge;
+      var badge = spBadge(nd, currentLang === 'en');
       var isAct = (selectedNode && selectedNode.id === nd.id) ? ' active' : '';
       return '<div class="spot-mini-card' + isAct + '" data-id="' + nd.id + '" onclick="focusSpatialNode(\'' + nd.id + '\')">' +
         '<div class="spot-mini-top">' +
@@ -5257,7 +5281,7 @@ function updateIntroInfo(){
       var el = calloutDOMMap[nd.id];
       if(!el) return;
       el.querySelector('.ar-name').textContent = (currentLang === 'en') ? (nd.short_en || nd.name_en) : (nd.short || nd.name);
-      el.querySelector('.ar-sub').textContent = (currentLang === 'en') ? nd.badge_en : nd.badge;
+      el.querySelector('.ar-sub').textContent = spBadge(nd, currentLang === 'en');
     });
     TRANSIT_VEHICLES.forEach(function(tv){
       var sp = tv.tag.querySelector('.t-lbl');
@@ -5864,7 +5888,7 @@ function updateIntroInfo(){
     window.__blockInfo = function(m){
       var src = (m.sources && m.sources[0] && (m.sources[0].title || m.sources[0].id)) || (m.references && m.references[0] && (m.references[0].title || m.references[0].url)) || (m.heritage && (m.heritage.designation || m.heritage.name)) || '';
       var ver = m.verified_at || (m.sources && m.sources[0] && m.sources[0].verified_at) || '';
-      info.textContent = (m.name || '') + ' · 출처: ' + (src || '확인 필요') + ' · 확인일: ' + (ver || '확인 필요');
+      info.textContent = (m.name || '') + (src ? (' · 출처: ' + src) : '') + (ver ? (' · 확인일: ' + ver) : '');
       info.style.display = 'block';
     };
     bar.insertBefore(tog, bar.firstChild);
