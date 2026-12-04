@@ -1059,5 +1059,60 @@ function toggleReportMsg(){
   },true);
 })();
 </script>
+<script>
+/* RU_35 첫 화면 마커 보정: 첫 화면에 클릭 가능한 마커가 min(3,전체)개 미만이면 카메라를 마커 쪽으로 한 번 옮긴다. 이미 충분하면 바꾸지 않는다. 사용자가 먼저 만지면 중단. */
+(function(){
+  var fitCam=null, fitLook=null, touched=false;
+  window.addEventListener('pointerdown',function(e){ if(e.target && e.target.tagName==='CANVAS') touched=true; },true);
+  function sbRect(){
+    var sb=document.getElementById('sidebar'); if(!sb) return null;
+    var b=sb.getBoundingClientRect(), cs=getComputedStyle(sb);
+    if(cs.display==='none'||cs.visibility==='hidden'||b.width<=0||b.right<=0||b.left>=window.innerWidth) return null;
+    return b;
+  }
+  function countVisible(){
+    var r=renderer.domElement.getBoundingClientRect(), sr=sbRect(), v=new THREE.Vector3(), n=0;
+    markerObjects.forEach(function(m){
+      v.set(0,50,0); m.group.localToWorld(v); v.project(camera);
+      if(v.z>1) return;
+      var x=r.left+(v.x*0.5+0.5)*r.width, y=r.top+(-v.y*0.5+0.5)*r.height;
+      if(x<12||y<12||x>window.innerWidth-12||y>window.innerHeight-12) return;
+      if(sr && x>=sr.left-12 && x<=sr.right+12 && y>=sr.top && y<=sr.bottom) return;
+      n++;
+    });
+    return n;
+  }
+  function median(a){ a=a.slice().sort(function(p,q){return p-q;}); return a[Math.floor(a.length/2)]; }
+  function fit(){
+    var total=markerObjects.length, need=Math.min(3,total);
+    if(!total || countVisible()>=need) return;
+    var P=markerObjects.map(function(m){ var p=new THREE.Vector3(); m.group.getWorldPosition(p); return p; });
+    var cx=0,cz=0; P.forEach(function(p){cx+=p.x;cz+=p.z;}); cx/=P.length; cz/=P.length;
+    var targets=[[cx,cz],[median(P.map(function(p){return p.x;})),median(P.map(function(p){return p.z;}))]];
+    P.forEach(function(p){
+      var d=P.map(function(q){return {q:q,d:Math.hypot(q.x-p.x,q.z-p.z)};}).sort(function(u,w){return u.d-w.d;}).slice(0,Math.max(need,1));
+      var mx=0,mz=0; d.forEach(function(o){mx+=o.q.x;mz+=o.q.z;}); targets.push([mx/d.length,mz/d.length]);
+    });
+    var savedPos=camera.position.clone(), best=null;
+    [0.6,0.8,1,1.3,1.7,2.2,3,4,5.5,8,12,18].forEach(function(s){
+      targets.forEach(function(t){
+        camera.position.set(t[0],430*s,t[1]+700*s); camera.lookAt(t[0],30,t[1]); camera.updateMatrixWorld(true);
+        var c=countVisible();
+        if(c>=need && (!best || s<best.s)) best={s:s,t:t};
+      });
+    });
+    if(!best){ camera.position.copy(savedPos); camera.lookAt(currentLook); camera.updateMatrixWorld(true); return; }
+    fitCam=new THREE.Vector3(best.t[0],430*best.s,best.t[1]+700*best.s); fitLook=new THREE.Vector3(best.t[0],30,best.t[1]);
+    camera.position.copy(fitCam); currentLook.copy(fitLook); camera.lookAt(fitLook);
+  }
+  var _reset=window.resetView;
+  window.resetView=function(){ _reset(); if(fitCam){ targetCam=fitCam.clone(); targetLook=fitLook.clone(); } };
+  var tries=0, iv=setInterval(function(){
+    tries++;
+    if(touched || tries>60){ clearInterval(iv); return; }
+    if(typeof markerObjects!=='undefined' && markerObjects.length && typeof renderer!=='undefined' && renderer){ clearInterval(iv); setTimeout(function(){ if(!touched && !targetCam) fit(); },300); }
+  },250);
+})();
+</script>
 </body>
 </html>
