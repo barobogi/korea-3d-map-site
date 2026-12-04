@@ -1857,6 +1857,10 @@ function haversineM(a,b){
   return 2*R*Math.asin(Math.min(1,Math.sqrt(s)));
 }
 
+/* 근거 없는 접근성·편의시설 단정은 숨긴다. 출처 인용문(quote)에 같은 말이 있을 때만 보인다 */
+const POI_CLAIM_RE=/♿|무장애|접근성|엘리베이터|점자|휠체어|경사로|장애인/;
+function noClaim(t, q){ if(q && POI_CLAIM_RE.test(q)) return t; var a=String(t||'').match(/[^.!?。]+[.!?。]?\s*/g)||[]; return a.filter(function(x){ return !POI_CLAIM_RE.test(x); }).join('').trim(); }
+function noClaimParts(t){ return String(t||'').split(' · ').filter(function(x){ return !POI_CLAIM_RE.test(x); }).join(' · '); }
 function normBlock(b){
   BLOCK=b;
   FACTS=(b.basic&&b.basic.facts)||[];
@@ -1869,7 +1873,7 @@ function normBlock(b){
     source:FACTS.length?FACTS[0].source:null
   };
   POI_DATA=[OFFICE];
-  const add=function(o){ if(o&&o.id&&o.coords) POI_DATA.push(o); };
+  const add=function(o){ if(o&&o.id&&o.coords){ if(o.story) o.story=noClaim(o.story, o.source&&o.source.quote); POI_DATA.push(o); } };
   (b.landmarks||[]).forEach(function(l){
     add({id:l.id,name:l.name,coords:l.coords,story:l.story,source:l.source,
       tab:'heritage',color:'#eab308',kind:'landmark',radius:l.highlight_radius_m||60});
@@ -3379,7 +3383,7 @@ function updateIntroInfo(){
     <div class="indoor-info-bar">
       <div>
         <span style="color:#38bdf8;font-weight:700;" id="indoor-info-floor">1F 지상 로비·상설전시실</span> ·
-        <span id="indoor-info-spec">높이 4.2m · 무장애 휠체어 램프 구축</span>
+        <span id="indoor-info-spec">높이 4.2m</span>
       </div>
       <div style="font-size:10px;color:#64748b;">
         abirdcity 2.5D 실시간 단면 압출 아키텍처
@@ -4907,7 +4911,7 @@ function updateIntroInfo(){
       transit:  { ko: '🚇 실시간 교통·EV', en: '🚇 Live Transit & EV' },
       night:    { ko: '🏮 청계천·야경·축제', en: '🏮 Night & Lanterns' },
       street:   { ko: '🚶 거리뷰·맛집·시장', en: '🚶 Street & Dining' },
-      safety:   { ko: '🛡️ 안심·무장애·행정', en: '🛡️ Safety & Civic' }
+      safety:   { ko: '🛡️ 안심·행정', en: '🛡️ Safety & Civic' }
     }[nd.cat] || { ko: '📍 공간거점', en: '📍 Spatial Node' };
 
     document.getElementById('sh-cat').textContent = (currentLang === 'en') ? catMeta.en : catMeta.ko;
@@ -6374,7 +6378,7 @@ function updateIntroInfo(){
         item.mesh.visible = true;
         if(floorKey === k && infoFloor && infoSpec){
           infoFloor.textContent = item.def.name;
-          infoSpec.textContent = item.def.spec;
+          infoSpec.textContent = noClaimParts(item.def.spec);
         }
       } else {
         // 단일 층 집중 뷰일 때 다른 층은 고스트 반투명
