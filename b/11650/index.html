@@ -1082,7 +1082,7 @@ function toggleReportMsg(){
       v.set(0,50,0); m.group.localToWorld(v); v.project(camera);
       if(v.z>1) return;
       var x=r.left+(v.x*0.5+0.5)*r.width, y=r.top+(-v.y*0.5+0.5)*r.height;
-      if(x<12||y<12||x>window.innerWidth-12||y>window.innerHeight-12) return;
+      if(x<12||y<76||x>window.innerWidth-12||y>window.innerHeight-48) return;
       if(sr && x>=sr.left-12 && x<=sr.right+12 && y>=sr.top && y<=sr.bottom) return;
       n++;
     });
