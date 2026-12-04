@@ -530,7 +530,7 @@ function initThree(){
   }, false);
   renderer.domElement.addEventListener('webglcontextrestored', () => {
     console.log('[3AI 안티] WebGL Context Restored - 씬 복구');
-    initThree();
+    document.getElementById('fallback-banner').style.display = 'none';
   }, false);
 
   const ambLight = new THREE.AmbientLight(0xffffff, 0.45);
@@ -1058,6 +1058,7 @@ function toggleReportMsg(){
     var r=renderer.domElement.getBoundingClientRect(), best=null, bestD=32;
     var v=new THREE.Vector3();
     markerObjects.forEach(function(m){
+      if(!m.group.visible) return;
       [50,75].forEach(function(h){
         v.set(0,h,0); m.group.localToWorld(v); v.project(camera);
         if(v.z>1) return;
@@ -1124,5 +1125,58 @@ function toggleReportMsg(){
   },250);
 })();
 </script>
-</body>
+
+<style id="ru31-style">
+  #hm-chips { display:flex; flex-wrap:wrap; flex-shrink:0; gap:6px; padding:8px 12px; border-bottom:1px solid rgba(15,23,42,0.08); -webkit-overflow-scrolling:touch; }
+  #hm-chips::-webkit-scrollbar { height:4px; }
+  .hm-chip { flex:0 0 auto; min-height:44px; box-sizing:border-box; padding:0 12px; border:1px solid rgba(15,23,42,0.16); border-radius:22px; background:#f8fafc; color:#334155; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+  .hm-chip i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .hm-chip[aria-pressed="true"] { background:#0f172a; color:#fff; border-color:#0f172a; }
+</style>
+<script id="ru31-script">
+/* 분류별 필터 칩 + 마커 색 구분 (1204_RU_31). 분류 앞부분을 6개 묶음으로 합침. 칩이 목록과 마커를 함께 거름. */
+window.addEventListener('DOMContentLoaded',function(){
+  var GROUPS=[
+    {k:'hist',l:'역사·문화',c:0xb45309,p:['역사','문화','문화유산','고분군','유적','사찰','왕릉']},
+    {k:'nature',l:'공원·자연',c:0x16a34a,p:['공원','자연','산','수변','섬','하천','해변','여가','수변공원']},
+    {k:'trans',l:'교통',c:0x2563eb,p:['교통','교량']},
+    {k:'shop',l:'상권·시장',c:0xea580c,p:['상권','시장','상업','거리','복합쇼핑']},
+    {k:'pub',l:'공공·교육',c:0x7c3aed,p:['공공','공공청사','행정','교육','체육','체육관','수영장','의료','과학']},
+    {k:'etc',l:'관광·기타',c:0xdb2777,p:[]}
+  ];
+  var byPre={}; GROUPS.forEach(function(g){ g.p.forEach(function(x){ byPre[x]=g; }); });
+  function grpOf(b){ return byPre[String(b.cat||'').split('/')[0]] || GROUPS[GROUPS.length-1]; }
+  var active='all';
+  var counts={}; BLOCKS.forEach(function(b){ var g=grpOf(b); counts[g.k]=(counts[g.k]||0)+1; });
+  /* 마커 색 */
+  markerObjects.forEach(function(m){
+    var g=grpOf(m.block);
+    m.group.children.slice(0,3).forEach(function(ch){ if(ch.material&&ch.material.color) ch.material.color.setHex(g.c); });
+  });
+  /* 칩 */
+  var box=document.querySelector('#sidebar .search-box'); if(!box) return;
+  var wrap=document.createElement('div'); wrap.id='hm-chips'; wrap.setAttribute('role','group'); wrap.setAttribute('aria-label','분류별 보기');
+  function hex(c){ return '#'+('000000'+c.toString(16)).slice(-6); }
+  var defs=[{k:'all',l:'전체',c:null,n:BLOCKS.length}].concat(GROUPS.filter(function(g){return counts[g.k];}).map(function(g){return {k:g.k,l:g.l,c:g.c,n:counts[g.k]};}));
+  defs.forEach(function(d){
+    var b=document.createElement('button'); b.type='button'; b.className='hm-chip'; b.setAttribute('data-k',d.k);
+    b.setAttribute('aria-pressed', d.k==='all'?'true':'false');
+    b.innerHTML=(d.c!==null?'<i style="background:'+hex(d.c)+'"></i>':'')+d.l+' '+d.n;
+    b.onclick=function(){ active=d.k; wrap.querySelectorAll('.hm-chip').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-k')===active?'true':'false'); }); window.filterBlocks(); };
+    wrap.appendChild(b);
+  });
+  box.parentNode.insertBefore(wrap, box.nextSibling);
+  /* 목록·마커 함께 거르기 (검색어와 함께 적용) */
+  window.filterBlocks=function(){
+    var q=document.getElementById('searchInput').value.trim().toLowerCase();
+    var list=BLOCKS.filter(function(b){
+      if(active!=='all' && grpOf(b).k!==active) return false;
+      return !q || b.name.toLowerCase().indexOf(q)>-1 || b.cat.toLowerCase().indexOf(q)>-1 || b.addr.toLowerCase().indexOf(q)>-1;
+    });
+    renderBlockList(list);
+    var on={}; list.forEach(function(b){ on[b.no]=1; });
+    markerObjects.forEach(function(m){ m.group.visible=!!on[m.block.no]; });
+  };
+});
+</script></body>
 </html>
