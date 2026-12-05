@@ -35,7 +35,7 @@
   };
 
   var S = {
-    enabled: true, ready: false, variant: 'pc', order: { paint: -7.6, cars: -5.2 },
+    enabled: true, ready: false, variant: 'pc', order: { paint: 10.5, cars: -5.2 },
     paint: null, cars: null, raf: 0, last: 0, routes: [], list: [], scene: null,
     n: { lines: 0, dashes: 0, crosswalks: 0, stops: 0, cars: 0, tris: 0, paintVerts: 0 }
   };
@@ -557,7 +557,7 @@
     g.computeBoundingSphere();
     var pm = new T.Mesh(g, new T.MeshBasicMaterial({
       vertexColors: true, side: T.DoubleSide, depthWrite: false,
-      transparent: false, fog: true
+      transparent: true, opacity: 1, fog: true /* 길(투명 5~10) 위에 그리기 */
     }));
     pm.frustumCulled = false;
     pm.renderOrder = (order.paint != null ? order.paint : S.order.paint);

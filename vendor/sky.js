@@ -35,7 +35,8 @@ function raw(h){return new THREE.Vector3(((h>>16)&255)/255,((h>>8)&255)/255,(h&2
 function dir(az,el){/* az: 남서 방향(x,z), el: 고도(도) */
   var m=Math.cos(el*Math.PI/180),v=new THREE.Vector3(az[0],0,az[1]).normalize().multiplyScalar(m);
   v.y=Math.sin(el*Math.PI/180);return v.normalize();}
-var SZA=[-0.607,0.795];/* 태양 방위(남서) · 건물 그림자 SUN_X/SUN_Z 와 같은 방향 */
+var SZA=[-0.607,0.795];/* 태양 방위(남서) 기본값 — 1205_PM_17 그림자 모드가 들어오면 그 반대쪽으로 옮겨 준다 */
+var AZ=SZA.slice(),lastMode='day';/* 현재 태양 방위·마지막 시간대(방위만 바꿔 다시 적용할 때 사용) */
 var PRESETS={
   day:{zen:0x2a63a8,mid:0x74a8d4,hor:0xdfe9ee,warm:0xfff3dc,band:0.0,bandFall:2.5,
     sun:0xfffdf2,rim:0xffd39a,el:13,size:1.2,soft:0.0009,I:1.9,glow:0.30,stars:0},
@@ -89,12 +90,20 @@ function build(scene,camera){
 }
 function apply(mode){
   var P=PRESETS[mode]||PRESETS.day,u=uni;if(!u)return;
+  lastMode=mode||'day';
   u.uZen.value.copy(raw(P.zen));u.uMid.value.copy(raw(P.mid));u.uHor.value.copy(raw(P.hor));
   u.uWarm.value.copy(raw(P.warm));u.uBand.value=P.band;u.uBandFall.value=P.bandFall;
-  u.uSunC.value.copy(raw(P.sun));u.uRim.value.copy(raw(P.rim));u.uSunD.value.copy(dir(SZA,P.el));
+  u.uSunC.value.copy(raw(P.sun));u.uRim.value.copy(raw(P.rim));u.uSunD.value.copy(dir(AZ,P.el));
   u.uSunH.value.set(u.uSunD.value.x,u.uSunD.value.z).normalize();
   u.uSunCos.value=Math.cos(P.size*Math.PI/180);u.uSunSoft.value=P.soft;u.uSunI.value=P.I;u.uGlow.value=P.glow;
   if(stars){stars.userData.want=!!P.stars;stars.visible=!!P.stars&&(!mesh||mesh.visible);}
+}
+/* 1205_PM_17: 태양·달의 수평 방위를 바꿔 건물 그림자 방향과 맞춘다. az=[x,z] 또는 null(기본 남서) */
+function setAzimuth(az){
+  AZ=(az&&az.length===2)?[az[0],az[1]]:SZA.slice();
+  var u=uni;if(!u)return;
+  var P=PRESETS[lastMode]||PRESETS.day,d=dir(AZ,P.el);
+  u.uSunD.value.copy(d);u.uSunH.value.set(d.x,d.z).normalize();
 }
 window.SKY={
   set:function(scene,mode,camera){
@@ -113,6 +122,7 @@ window.SKY={
     if(stars)stars.visible=!!v&&!!stars.userData.want;
   },
   preset:function(mode){return PRESETS[mode]||null;},
+  setSunAzimuth:function(az){setAzimuth(az);},/* 1205_PM_17: 그림자 모드에 맞춘 태양 방위 */
   version:'1205pm16'
 };
 })();

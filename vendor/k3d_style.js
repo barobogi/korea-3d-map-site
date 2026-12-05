@@ -7,13 +7,45 @@ var SELF=(document.currentScript&&document.currentScript.src)||'';
   function boot(){try{if(typeof scene!=='undefined'&&scene)tintScene();}catch(e){}}
   if(window.SKY){boot();return;}
   var s=document.createElement('script');s.src=base+'sky.js?v=1';s.onload=boot;s.onerror=function(){};document.head.appendChild(s);})();
-var SUN_X=0.55,SUN_Z=-0.42;
+/* 1205_PM_17 시간대별 해 방향 건물 그림자 — x(동)/z(남) 방향, 높이 1m당 길이, 알파·색, 해 쪽 수평 방향 */
+var SHADOW_ORDER=-10.5,SHADOW_MESHES=[];
+var SUN_MODES={
+  day:{x:0.22,z:-0.62,op:0.44,col:0x3f4a5c,light:[0.33,0,0.94]},
+  dusk:{x:1.68,z:-0.45,op:0.46,col:0x37425a,light:[-0.97,0,0.26]},
+  night:{x:-0.38,z:-0.40,op:0.38,col:0x070b14,light:[0.69,0,0.72]}
+};
+var SUN_MODE=(function(){try{var t=new URLSearchParams(location.search).get('t');if(t&&SUN_MODES[t])return t;}catch(e){}return 'day';})();
+try{if(new URLSearchParams(location.search).get('lp')==='1')window.__LOWPOWER=true;}catch(e){}
+try{var shf=new URLSearchParams(location.search).get('sh');if(shf==='1')window.__SHADOW_FORCE='on';else if(shf==='0')window.__SHADOW_FORCE='off';}catch(e){}
+function sunShadowsOff(){
+  if(window.__SHADOW_FORCE==='off')return true;
+  if(window.__SHADOW_FORCE==='on')return false;
+  if(window.__LOWPOWER===true)return true;
+  try{if(window.LowPower&&window.LowPower.isLow&&window.LowPower.isLow())return true;}catch(e){}
+  try{if(document.documentElement.getAttribute('data-power')==='low')return true;}catch(e){}
+  try{var v=localStorage.getItem('hm_lowpower')||localStorage.getItem('hm_low_power');if(v==='on'||v==='1')return true;}catch(e){}
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return true;}catch(e){}
+  try{if((navigator.hardwareConcurrency||8)<=4&&(navigator.deviceMemory||8)<=4)return true;}catch(e){}
+  return false;
+}
+function sunLight(){var S=SUN_MODES[SUN_MODE]||SUN_MODES.day;return new THREE.Vector3(S.light[0],S.light[1],S.light[2]).normalize();}
+function applySunMode(){
+  var off=sunShadowsOff(),S=SUN_MODES[SUN_MODE]||SUN_MODES.day;
+  SHADOW_MESHES.forEach(function(m){m.visible=!off&&m.userData.sunMode===SUN_MODE;});
+  if(MATS)MATS.forEach(function(m){if(m.uniforms&&m.uniforms.sunL)m.uniforms.sunL.value.copy(sunLight());});
+  /* 하늘의 해(달)도 그림자 반대쪽으로 옮겨 해·벽면 음영·그림자 방향을 한 세트로 맞춘다 */
+  try{if(window.SKY&&SKY.setSunAzimuth)SKY.setSunAzimuth(off?null:[-S.x,-S.z]);}catch(e){}
+  window.__sunShadowState={mode:SUN_MODE,off:off,built:SHADOW_MESHES.length,visible:SHADOW_MESHES.filter(function(m){return m.visible;}).length};
+}
+window.__setSunShadow=function(m){if(SUN_MODES[m]){SUN_MODE=m;applySunMode();}};
+window.__sunShadowRefresh=applySunMode;
+setInterval(function(){if(typeof applySunMode==='function')applySunMode();},1000);/* 저사양 토글이 바뀌면 그림자도 따라 끔 */
 var BLD_VS='attribute vec3 color;attribute vec3 info;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;void main(){vC=color;vN=normal;vI=info;vY=position.y;vec4 m=modelViewMatrix*vec4(position,1.0);vD=-m.z;gl_Position=projectionMatrix*m;}';
 var BLD_FS=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;uniform vec3 fogC;',
  'float band(float x,float a,float b){float w=fwidth(x)+0.0001;return smoothstep(a-w,a+w,x)-smoothstep(b-w,b+w,x);}',
  'void main(){vec3 c=vC;',
  ' if(vN.y>0.5){c*=1.04;}else{',
- '  vec3 L=normalize(vec3(-0.55,0.0,0.72));float d=max(0.0,dot(normalize(vN),L));c*=0.70+0.30*d;c.b*=1.0+0.05*(1.0-d);',
+ '  vec3 L=normalize(sunL);float d=max(0.0,dot(normalize(vN),L));c*=0.70+0.30*d;c.b*=1.0+0.05*(1.0-d);',
  '  float H=vI.y;float fy=vY/3.2;float ux=vI.x/3.4;',
  '  float vis=1.0-smoothstep(0.30,0.75,fwidth(fy));float visx=1.0-smoothstep(0.30,0.75,fwidth(ux));',
  '  float inWall=step(1.0,vY)*step(vY,H-1.2);',
@@ -24,7 +56,7 @@ var BLD_FS=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 
  '  c=mix(c,c*1.10,step(H-0.9,vY));',
  ' }',
  ' c=mix(c,fogC,smoothstep(4000.0,11000.0,vD));gl_FragColor=vec4(min(c,vec3(1.0)),1.0);}'].join('\n');
-function bldMaterial(){return new THREE.ShaderMaterial({vertexShader:BLD_VS,fragmentShader:BLD_FS,uniforms:{fogC:{value:rawColor(0xdfe9ee)}},side:THREE.DoubleSide,extensions:{derivatives:true}});}
+function bldMaterial(){return new THREE.ShaderMaterial({vertexShader:BLD_VS,fragmentShader:BLD_FS,uniforms:{fogC:{value:rawColor(0xdfe9ee)},sunL:{value:sunLight()}},side:THREE.DoubleSide,extensions:{derivatives:true}});}
 function rawColor(h){var c=new THREE.Color();c.r=((h>>16)&255)/255;c.g=((h>>8)&255)/255;c.b=(h&255)/255;return c;}
 function hull(p){p=p.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});function cr(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);}
   var lo=[],up=[],i;for(i=0;i<p.length;i++){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p[i])<=0)lo.pop();lo.push(p[i]);}
@@ -68,12 +100,12 @@ function applyLowPower(low){
 }
 /* 1205_PM_26 도로 표식·차량 모듈: 공용 파일(vendor/roadfx.js)을 한 번만 받아 쓴다 */
 function roadDetail(G,P){
-  var job={layers:G,conv:P,bridges:window.__bridgeLines||[],variant:'pc',order:{paint:-7.6,cars:-5.2},
+  var job={layers:G,conv:P,bridges:window.__bridgeLines||[],variant:'pc',order:{paint:10.5,cars:-5.2},
     scene:(typeof scene!=='undefined'?scene:null)};
   if(window.RoadFX){window.RoadFX.build(job);return;}
   if(window.__roadfxLoading)return;window.__roadfxLoading=1;
   var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
-  var s=document.createElement('script');s.src=base+'roadfx.js?v=1';
+  var s=document.createElement('script');s.src=base+'roadfx.js?v=2';
   s.onload=function(){if(window.RoadFX)window.RoadFX.build(job);};
   s.onerror=function(){window.__roadfxLoading=0;};
   document.head.appendChild(s);
@@ -94,9 +126,12 @@ window.loadGroundPolygons=async function(){
   ['landuse','forest','green','sand','water'].forEach(function(k){L[k]=[];(G[k]||[]).forEach(function(a){fill(L[k],a);n++;});});
   var W={stream:9,svc:4,minor:7,road:13,major:21};
   ['stream','svc','minor','road','major'].forEach(function(k){L[k]=[];L[k+'_e']=[];(G[k]||[]).forEach(function(a){var q=P(a);ribbon(q,W[k],L[k]);if(k==='road'||k==='major')ribbon(q,W[k]+3,L[k+'_e']);n++;});});
+  /* 길 계열은 투명 패스에서 그림자(renderOrder -10.5) 뒤에 그려 도로 위에는 그림자가 남지 않게 한다 */
+  var ROAD_ORDS={svc:5,minor:6,road_e:7,major_e:8,road:9,major:10};
   [['landuse',0xe3e2da],['forest',0xaccf9b],['green',0xbfdcaa],['sand',0xf4e0a8],['water',0x9cc9ec],['stream',0x9cc9ec],['svc',0xf7f7f4],['minor',0xffffff],['road_e',0xd6d4cc],['major_e',0xe3bd66],['road',0xffffff],['major',0xfcdc86]].forEach(function(d,i){
     if(!L[d[0]]||!L[d[0]].length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(L[d[0]]),3));
-    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=-19+i;scene.add(m);});
+    var isRoad=ROAD_ORDS[d[0]]!==undefined;
+    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false,transparent:isRoad,opacity:1,forceSinglePass:true}));m.renderOrder=isRoad?ROAD_ORDS[d[0]]:-19+i;scene.add(m);});
   try{var _bc=location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop();if(await bridgesInRegion(_bc,'../')){var rb=await fetch('bridges_m.json');if(rb.ok)renderBridges(await rb.json(),P);}else window.__bridge_skip=1;}catch(e){}
   if(window.addLandmarks)addLandmarks('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);});
   if(window.addBlocks)addBlocks('../../',location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),toXZ,function(m){scene.add(m);});
@@ -134,10 +169,12 @@ function renderBridges(j,P){
       pier.push(c[0][0],h,c[0][1],c[1][0],h,c[1][1],c[2][0],h,c[2][1],c[0][0],h,c[0][1],c[2][0],h,c[2][1],c[3][0],h,c[3][1]);
     });
   });
-  [['mask',0x9cc9ec,-6.6],['top',0xece7db,-6.2],['side',0xb9c0c8,-6.1],['pier',0x9aa2ac,-6.4]].forEach(function(d){
+  /* 1205_PM_17: 길(투명 5~10)·그림자(-10.5)·교량의 그리기 순서를 맞춤 — 물밑 mask는 길보다 아래(4.5),
+     상판·교각은 길보다 위(11.8~12.1)로 올려 그림자가 상판을 덮지 않고 다리가 길 위에 그려지게 한다 */
+  [['mask',0x9cc9ec,4.5],['top',0xece7db,12.0],['side',0xb9c0c8,12.1],['pier',0x9aa2ac,11.8]].forEach(function(d){
     var a=d[0]==='top'?top:(d[0]==='side'?side:(d[0]==='mask'?mask:pier));if(!a.length)return;
     var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(a),3));
-    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=d[2];m.frustumCulled=false;scene.add(m);});
+    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false,transparent:true,opacity:1,forceSinglePass:true}));m.renderOrder=d[2];m.frustumCulled=false;scene.add(m);});
   var np=0;(j.bridges||[]).forEach(function(b){np+=(b.piers||[]).length;});
   window.__bridges=(j.bridges||[]).length;window.__piers=np;
 }
@@ -149,7 +186,7 @@ window.addPolygonToBuffer=function(ring,h,base,pos,norm,col,edgePos){
   var c=[],i;for(i=0;i<ring.length;i++){var p=toXZ(ring[i][0],ring[i][1]);c.push(new THREE.Vector2(p[0],p[1]));}
   if(c.length<3)return;var A=0;for(i=0;i<c.length;i++){var a=c[i],b=c[(i+1)%c.length];A+=a.x*b.y-b.x*a.y;}
   var f=[];try{f=THREE.ShapeUtils.triangulateShape(c,[]);}catch(e){return;}
-  var UV=pos.uv||(pos.uv=[]),SHD=pos.shd||(pos.shd=[]);
+  var UV=pos.uv||(pos.uv=[]),SHDS=pos.shdM||(pos.shdM={day:[],dusk:[],night:[]});
   var base_=h>35?[0xd3,0xe1,0xf2]:(h<10?[0xf7,0xf1,0xe8]:[0xef,0xe3,0xd3]);
   var seed=Math.abs(Math.sin(c[0].x*12.9898+c[0].y*78.233)*43758.5453)%1,tint=0.93+seed*0.11,warm=(Math.floor(seed*97)%3-1)*0.025;
   var rr=Math.min(1,base_[0]/255*tint+warm),rg=Math.min(1,base_[1]/255*tint),rb=Math.min(1,base_[2]/255*tint-warm);
@@ -161,8 +198,8 @@ window.addPolygonToBuffer=function(ring,h,base,pos,norm,col,edgePos){
     pos.push(a2.x,0,a2.y,b2.x,0,b2.y,b2.x,h,b2.y,a2.x,0,a2.y,b2.x,h,b2.y,a2.x,h,a2.y);
     UV.push(u0,h,0,u1,h,0,u1,h,0,u0,h,0,u1,h,0,u0,h,0);
     for(var k=0;k<6;k++){norm.push(nx,0,nz);col.push(rr,rg,rb);}}
-  var hs=Math.min(h,60),pts=[];c.forEach(function(v){pts.push([v.x,v.y],[v.x+SUN_X*hs,v.y+SUN_Z*hs]);});var u=hull(pts);
-  for(i=1;i<u.length-1;i++)SHD.push(u[0][0],0,u[0][1],u[i][0],0,u[i][1],u[i+1][0],0,u[i+1][1]);
+  var hs=Math.min(h,60);for(var mk in SHDS){if(!SHDS.hasOwnProperty(mk))continue;var S=SUN_MODES[mk],pts=[],a=SHDS[mk];c.forEach(function(v){pts.push([v.x,v.y],[v.x+S.x*hs,v.y+S.z*hs]);});var u=hull(pts);
+    for(i=1;i<u.length-1;i++)a.push(u[0][0],0,u[0][1],u[i][0],0,u[i][1],u[i+1][0],0,u[i+1][1]);}
 };
 window.appendBuffersToScene=function(pos,norm,col,edgePos){
   if(!pos.length)return;
@@ -173,9 +210,11 @@ window.appendBuffersToScene=function(pos,norm,col,edgePos){
   geo.setAttribute('info',new THREE.BufferAttribute(new Float32Array(pos.uv),3));
   geo.computeBoundingSphere();
   buildingGroup.add(new THREE.Mesh(geo,bldMaterial()));
-  var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos.shd),3));
-  var sm=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({color:0x4a5568,transparent:true,opacity:0.20,depthWrite:false,side:THREE.DoubleSide,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilZPass:THREE.ReplaceStencilOp}));
-  sm.renderOrder=-1;buildingGroup.add(sm);
+  for(var mk in pos.shdM){if(!pos.shdM.hasOwnProperty(mk))continue;var arr=pos.shdM[mk];if(!arr||!arr.length)continue;
+    var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(arr),3));
+    var S=SUN_MODES[mk],sm=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({color:S.col,transparent:true,opacity:S.op,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilZPass:THREE.ReplaceStencilOp}));
+    sm.renderOrder=SHADOW_ORDER;sm.userData.sunMode=mk;sm.visible=(mk===SUN_MODE);buildingGroup.add(sm);SHADOW_MESHES.push(sm);}
+  applySunMode();
   if(edgePos&&edgePos.length){var e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.BufferAttribute(new Float32Array(edgePos),3));
     buildingGroup.add(new THREE.LineSegments(e,new THREE.LineBasicMaterial({color:0x8d8479,transparent:true,opacity:0.40})));}
 };
@@ -201,16 +240,16 @@ window.createLandmarkMarkers=function(){_mk();markerObjects.forEach(function(m){
 
 /* ── PC 아이템: 낮·노을·밤 · 드론 투어 · 장소 공유 · 전국 통합 검색 ── */
 var MODES={day:{ic:'☀️ 낮',sky:0xdcebf6,fog:0xdfe9ee,tone:[1,1,1],night:0},dusk:{ic:'🌇 노을',sky:0xf6c9a8,fog:0xeec6ae,tone:[1.0,0.84,0.74],night:0.35},night:{ic:'🌙 밤',sky:0x111a30,fog:0x18223a,tone:[0.30,0.36,0.52],night:1}};
-var mode='day',U={uTone:{value:new THREE.Vector3(1,1,1)},uNight:{value:0}},MATS=[];
-BLD_FS=BLD_FS.replace('uniform vec3 fogC;','uniform vec3 fogC;uniform vec3 uTone;uniform float uNight;')
+var mode=(function(){try{var t=new URLSearchParams(location.search).get('t');if(t&&MODES[t])return t;}catch(e){}return 'day';})(),U={uTone:{value:new THREE.Vector3(1,1,1)},uNight:{value:0}},MATS=[];
+BLD_FS=BLD_FS.replace('uniform vec3 fogC;','uniform vec3 fogC;uniform vec3 sunL;uniform vec3 uTone;uniform float uNight;')
  .replace(' c=mix(c,fogC,',' c*=uTone;if(vN.y<0.5&&uNight>0.0){float cell=fract(sin(dot(floor(vec2(vI.x/3.4,vY/3.2)),vec2(12.9898,78.233)))*43758.5453);float lw=band(fract(vY/3.2),0.30,0.80)*band(fract(vI.x/3.4),0.20,0.80)*step(1.0,vY)*step(vY,vI.y-1.2);float far=smoothstep(0.30,0.75,fwidth(vY/3.2));c=mix(c,vec3(1.0,0.82,0.45),uNight*mix(lw*step(0.55,cell),0.07,far));}\n c=mix(c,fogC,');
 var _mat=bldMaterial;
 bldMaterial=function(){var m=_mat();m.uniforms.uTone=U.uTone;m.uniforms.uNight=U.uNight;m.uniforms.fogC.value=rawColor(MODES[mode].fog);if(window.LowPower&&window.LowPower.isLow()){m.fragmentShader=BLD_FS_LOW;m.needsUpdate=true;}MATS.push(m);return m;};
 /* 1205_PM_13 저사양 모드 창문 단순화 셰이더: 창 격자(band·fwidth·fract) 계산을 뺀다 */
-var BLD_FS_LOW=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;uniform vec3 fogC;uniform vec3 uTone;uniform float uNight;',
+var BLD_FS_LOW=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;uniform vec3 fogC;uniform vec3 sunL;uniform vec3 uTone;uniform float uNight;',
  'void main(){vec3 c=vC;',
  ' if(vN.y>0.5){c*=1.04;}else{',
- '  vec3 L=normalize(vec3(-0.55,0.0,0.72));float d=max(0.0,dot(normalize(vN),L));c*=0.70+0.30*d;c.b*=1.0+0.05*(1.0-d);',
+ '  vec3 L=normalize(sunL);float d=max(0.0,dot(normalize(vN),L));c*=0.70+0.30*d;c.b*=1.0+0.05*(1.0-d);',
  '  float H=vI.y;',
  '  c*=0.80+0.20*smoothstep(0.0,9.0,vY);',
  '  c=mix(c,c*1.10,step(H-0.9,vY));',
@@ -221,13 +260,16 @@ function tintScene(){if(typeof scene==='undefined'||!scene)return;var M=MODES[mo
   scene.traverse(function(o){var m=o.material;if(!m||o.isSprite||m.isShaderMaterial||!m.color||!(m.isMeshBasicMaterial||m.isLineBasicMaterial))return;if(!m.userData.base)m.userData.base=m.color.clone();
     m.color.copy(m.userData.base);m.color.r*=M.tone[0];m.color.g*=M.tone[1];m.color.b*=M.tone[2];});
   U.uTone.value.set(M.tone[0],M.tone[1],M.tone[2]);U.uNight.value=M.night;MATS.forEach(function(m){m.uniforms.fogC.value=rawColor(M.fog);});
-  if(window.SKY)SKY.set(scene,mode);/* 하늘 그라데이션·태양·별 */}
+  if(window.SKY)SKY.set(scene,mode);/* 하늘 그라데이션·태양·별 */
+  window.__setSunShadow(mode);/* 1205_PM_17: 시간대에 맞춰 건물 그림자 방향·길이 전환 */}
 window.addEventListener('DOMContentLoaded',function(){
   tintScene();/* 처음 화면도 낮 하늘을 그린다 */
+  /* 이름표(스프라이트)는 길(투명 5~10)·차선(10.5)·교량(~12)보다 나중에 그린다 */
+  setInterval(function(){if(typeof scene!=='undefined'&&scene)scene.traverse(function(o){if(o.isSprite&&o.renderOrder<19)o.renderOrder=20;});},800);
   var orbit=document.getElementById('btnOrbit'),detail=document.getElementById('block-detail'),input=document.getElementById('searchInput'),list=document.getElementById('blockList');
   var seen=-1;setInterval(function(){if(mode!=='day'&&scene.children.length!==seen){seen=scene.children.length;tintScene();}},900);
   function btn(id,text,fn){if(!orbit)return null;var b=document.createElement('button');b.type='button';b.id=id;b.className=orbit.className;b.textContent=text;b.onclick=fn;orbit.parentNode.appendChild(b);return b;}
-  var bt=btn('btnTime',MODES.day.ic,function(){var k=['day','dusk','night'];mode=k[(k.indexOf(mode)+1)%3];bt.textContent=MODES[mode].ic;tintScene();});
+  var bt=btn('btnTime',MODES[mode].ic,function(){var k=['day','dusk','night'];mode=k[(k.indexOf(mode)+1)%3];bt.textContent=MODES[mode].ic;tintScene();});
   var tour=null;
   function stop(){if(!tour)return;clearInterval(tour.t);cancelAnimationFrame(tour.raf);tour=null;tb.textContent='▶ 투어';}
   var tb=btn('btnTour','▶ 투어',function(){

@@ -5,7 +5,7 @@
 var MODES={day:{ic:'☀️',nm:'낮',sky:0xdcebf6,fog:0xdfe9ee,tone:[1,1,1],night:0},
   dusk:{ic:'🌇',nm:'노을',sky:0xf6c9a8,fog:0xeec6ae,tone:[1.0,0.84,0.74],night:0.35},
   night:{ic:'🌙',nm:'밤',sky:0x111a30,fog:0x18223a,tone:[0.30,0.36,0.52],night:1}};
-var mode='day',U={uTone:{value:new THREE.Vector3(1,1,1)},uNight:{value:0}};
+var mode=(function(){try{var t=new URLSearchParams(location.search).get('t');if(t&&MODES[t])return t;}catch(e){}return 'day';})(),U={uTone:{value:new THREE.Vector3(1,1,1)},uNight:{value:0}};
 BLD_FS=BLD_FS.replace('uniform vec3 fogC;','uniform vec3 fogC;uniform vec3 uTone;uniform float uNight;')
  .replace(' c=mix(c,fogC,',' c*=uTone;if(vN.y<0.5&&uNight>0.0){float cell=fract(sin(dot(floor(vec2(vI.x/3.4,vY/3.2)),vec2(12.9898,78.233)))*43758.5453);float lw=band(fract(vY/3.2),0.30,0.80)*band(fract(vI.x/3.4),0.20,0.80)*step(1.0,vY)*step(vY,vI.y-1.2);float far=smoothstep(0.30,0.75,fwidth(vY/3.2));c=mix(c,vec3(1.0,0.82,0.45),uNight*mix(lw*step(0.55,cell),0.07,far));}\n c=mix(c,fogC,');
 var _mat=bldMaterial;
@@ -16,15 +16,17 @@ function tintScene(){
   scene.traverse(function(o){var m=o.material;if(!m||o.isSprite||m.isShaderMaterial||!m.color)return;
     if(!m.userData.base)m.userData.base=m.color.clone();
     m.color.copy(m.userData.base);m.color.r*=M.tone[0];m.color.g*=M.tone[1];m.color.b*=M.tone[2];
-    if(mode==='night'&&o.renderOrder>=-9&&o.renderOrder<-1&&m.userData.base.r>0.9&&m.userData.base.b<0.4){m.color.setHex(0x8a6a2a);}});
+    if(mode==='night'&&((o.renderOrder>=-9&&o.renderOrder<-1)||(o.renderOrder>=5&&o.renderOrder<=10))&&m.userData.base.r>0.9&&m.userData.base.b<0.4){m.color.setHex(0x8a6a2a);}});/* 1205_PM_17: 길 레이어 renderOrder 5~10도 포함 */
   U.uTone.value.set(M.tone[0],M.tone[1],M.tone[2]);U.uNight.value=M.night;
   if(curMesh&&curMesh.material.uniforms)curMesh.material.uniforms.fogC.value=rawColor(M.fog);
   if(window.SKY)SKY.set(scene,mode);/* 하늘 그라데이션·태양·별 */
+  if(window.__setSunShadow)window.__setSunShadow(mode);/* 1205_PM_17: 시간대에 맞춰 건물 그림자 방향·길이 전환 */
 }
 var seenKids=-1;setInterval(function(){if(scene&&scene.children.length!==seenKids){seenKids=scene.children.length;tintScene();}},700);
 
 function fab(id,label,text){var b=document.createElement('button');b.id=id;b.type='button';b.setAttribute('aria-label',label);b.textContent=text;b.style.fontSize='19px';$('fab').appendChild(b);return b;}
-var bTime=fab('bTime','낮 노을 밤 전환','☀️');
+var bTime=fab('bTime','낮 노을 밤 전환','☀️');bTime.textContent=MODES[mode].ic;
+setInterval(function(){if(window.__sunShadowRefresh)window.__sunShadowRefresh();},1000);/* 저사양 토글이 바뀌면 그림자도 따라 끄고 켠다 */
 bTime.onclick=function(){var k=['day','dusk','night'];mode=k[(k.indexOf(mode)+1)%3];bTime.textContent=MODES[mode].ic;tintScene();toast(MODES[mode].nm+' 화면');};
 function toast(t){setState(t);setTimeout(function(){if($('state').textContent===t)setState('');},1800);}
 

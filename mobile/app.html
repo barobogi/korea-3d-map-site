@@ -74,7 +74,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="splash" aria-hidden="true"></div>
 <div id="ob"><img id="obi" src="ui/ob_1.jpg" alt=""><h2 id="obh"></h2><p id="obp"></p><div class="dots"><i></i><i></i><i></i></div><button id="obn">다음</button><button class="skip" id="obs">건너뛰기</button></div>
 <script src="../vendor/lowpower.js?v=2"></script>
-<script src="../vendor/roadfx.js?v=1"></script>
+<script src="../vendor/roadfx.js?v=2"></script>
 <script src="../vendor/landmarks.js?v=3"></script>
 <script src="../blocks3d/boxes.js?v=5"></script>
 <script src="../vendor/blocks3d.js?v=2"></script>
@@ -165,7 +165,8 @@ function bindTouch(el){
 }
 var LN=[];
 function clearRegionGeometry(){
-  if(shadowMesh){scene.remove(shadowMesh);shadowMesh.geometry.dispose();shadowMesh.material.dispose();shadowMesh=null;}
+  if(shadowMeshes.length){shadowMeshes.forEach(function(e){scene.remove(e.mesh);if(e.mesh.geometry)e.mesh.geometry.dispose();if(e.mesh.material)e.mesh.material.dispose();});shadowMeshes=[];}
+  shadowMesh=null;
   if(curMesh){scene.remove(curMesh);if(curMesh.geometry)curMesh.geometry.dispose();if(curMesh.material)curMesh.material.dispose();curMesh=null;}
   if(curLines.length){curLines.forEach(function(l){scene.remove(l);});curLines=[];}
   if(curLineGeo){curLineGeo.dispose();curLineGeo=null;}
@@ -183,14 +184,47 @@ function clearMarkers(){
   });
   markers=[];
 }
-var UV=[],SHD=[],shadowMesh=null;
-var SUN_X=0.55,SUN_Z=-0.42;/* 높이 1m당 그림자 이동량(남서쪽 해) */
+var UV=[],SHD={day:[],dusk:[],night:[]},shadowMeshes=[],shadowMesh=null;
+/* 1205_PM_17 시간대별 해 방향 그림자 — x(동)/z(남) 방향, 높이 1m당 길이, 알파·색, 해 쪽 수평 방향(벽면 광원) */
+var SHADOW_ORDER=-6.2;/* 길(renderOrder 5~10, 투명)보다 먼저 그려 그림자가 도로를 덮지 않게 한다 */
+var SUN_MODES={
+  day:{x:0.22,z:-0.62,op:0.44,col:0x3f4a5c,light:[0.33,0,0.94]},     /* 낮: 해 남남서(고도 52°) → 그림자 북북서 0.66h */
+  dusk:{x:1.68,z:-0.45,op:0.46,col:0x37425a,light:[-0.97,0,0.26]},    /* 노을: 해 서쪽(고도 9°) → 그림자 동쪽으로 길게 1.74h */
+  night:{x:-0.38,z:-0.40,op:0.38,col:0x070b14,light:[0.69,0,0.72]}    /* 밤: 달 남동(고도 38°) → 그림자 북서로 짧고 옅게 0.55h */
+};
+var SUN_MODE=(function(){try{var t=new URLSearchParams(location.search).get('t');if(t&&SUN_MODES[t])return t;}catch(e){}return 'day';})();
+try{if(new URLSearchParams(location.search).get('lp')==='1')window.__LOWPOWER=true;}catch(e){}
+try{var shf=new URLSearchParams(location.search).get('sh');if(shf==='1')window.__SHADOW_FORCE='on';else if(shf==='0')window.__SHADOW_FORCE='off';}catch(e){}
+/* 저사양이면 그림자를 끈다: PM_13 저사양 모드(vendor/lowpower.js)·설정 플래그·기기 성능·동작 줄이기 */
+function sunShadowsOff(){
+  if(window.__SHADOW_FORCE==='off')return true;
+  if(window.__SHADOW_FORCE==='on')return false;
+  if(window.__LOWPOWER===true)return true;
+  try{if(window.LowPower&&window.LowPower.isLow&&window.LowPower.isLow())return true;}catch(e){}
+  try{if(document.documentElement.getAttribute('data-power')==='low')return true;}catch(e){}
+  try{var v=localStorage.getItem('hm_lowpower')||localStorage.getItem('hm_low_power');if(v==='on'||v==='1')return true;}catch(e){}
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return true;}catch(e){}
+  try{if((navigator.hardwareConcurrency||8)<=4&&(navigator.deviceMemory||8)<=4)return true;}catch(e){}
+  return false;
+}
+function sunLight(){var S=SUN_MODES[SUN_MODE]||SUN_MODES.day;return new THREE.Vector3(S.light[0],S.light[1],S.light[2]).normalize();}
+function applySunShadow(){
+  var off=sunShadowsOff(),S=SUN_MODES[SUN_MODE]||SUN_MODES.day;
+  shadowMeshes.forEach(function(e){e.mesh.visible=!off&&e.mode===SUN_MODE;});
+  if(curMesh&&curMesh.material&&curMesh.material.uniforms&&curMesh.material.uniforms.sunL)curMesh.material.uniforms.sunL.value.copy(sunLight());
+  /* 하늘의 해(달)도 그림자 반대쪽으로 옮겨 해·벽면 음영·그림자 방향을 한 세트로 맞춘다 */
+  try{if(window.SKY&&SKY.setSunAzimuth)SKY.setSunAzimuth(off?null:[-S.x,-S.z]);}catch(e){}
+  window.__sunShadowState={mode:SUN_MODE,off:off,built:shadowMeshes.length,visible:shadowMeshes.filter(function(e){return e.mesh.visible;}).length};
+}
+window.__setSunShadow=function(m){if(SUN_MODES[m]){SUN_MODE=m;applySunShadow();}};
+window.__sunShadowRefresh=applySunShadow;
+function resetShadows(){SHD={day:[],dusk:[],night:[]};}
 var BLD_VS='attribute vec3 color;attribute vec3 info;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;void main(){vC=color;vN=normal;vI=info;vY=position.y;vec4 m=modelViewMatrix*vec4(position,1.0);vD=-m.z;gl_Position=projectionMatrix*m;}';
-var BLD_FS=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;uniform vec3 fogC;',
+var BLD_FS=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;uniform vec3 fogC;uniform vec3 sunL;',
  'float band(float x,float a,float b){float w=fwidth(x)+0.0001;return smoothstep(a-w,a+w,x)-smoothstep(b-w,b+w,x);}',
  'void main(){vec3 c=vC;',
  ' if(vN.y>0.5){c*=1.04;}else{',
- '  vec3 L=normalize(vec3(-0.55,0.0,0.72));float d=max(0.0,dot(normalize(vN),L));c*=0.70+0.30*d;c.b*=1.0+0.05*(1.0-d);',
+ '  vec3 L=normalize(sunL);float d=max(0.0,dot(normalize(vN),L));c*=0.70+0.30*d;c.b*=1.0+0.05*(1.0-d);',
  '  float H=vI.y;float fy=vY/3.2;float ux=vI.x/3.4;',
  '  float vis=1.0-smoothstep(0.30,0.75,fwidth(fy));float visx=1.0-smoothstep(0.30,0.75,fwidth(ux));',
  '  float inWall=step(1.0,vY)*step(vY,H-1.2);',
@@ -201,21 +235,35 @@ var BLD_FS=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 
  '  c=mix(c,c*1.10,step(H-0.9,vY));',
  ' }',
  ' c=mix(c,fogC,smoothstep(3500.0,9000.0,vD));gl_FragColor=vec4(min(c,vec3(1.0)),1.0);}'].join('\n');
-var BLD_FS_LOW=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;uniform vec3 fogC;',
+var BLD_FS_LOW=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;uniform vec3 fogC;uniform vec3 sunL;',
  'void main(){vec3 c=vC;',
  ' if(vN.y>0.5){c*=1.04;}else{',
- '  vec3 L=normalize(vec3(-0.55,0.0,0.72));float d=max(0.0,dot(normalize(vN),L));c*=0.70+0.30*d;c.b*=1.0+0.05*(1.0-d);',
+ '  vec3 L=normalize(sunL);float d=max(0.0,dot(normalize(vN),L));c*=0.70+0.30*d;c.b*=1.0+0.05*(1.0-d);',
  '  float H=vI.y;',
  '  c*=0.80+0.20*smoothstep(0.0,9.0,vY);',
  '  c=mix(c,c*1.10,step(H-0.9,vY));',
  ' }',
  ' c=mix(c,fogC,smoothstep(3500.0,9000.0,vD));gl_FragColor=vec4(min(c,vec3(1.0)),1.0);}'].join('\n');
-function bldMaterial(){return new THREE.ShaderMaterial({vertexShader:BLD_VS,fragmentShader:(window.LowPower&&LowPower.isLow())?BLD_FS_LOW:BLD_FS,uniforms:{fogC:{value:rawColor(0xdfe9ee)}},side:THREE.DoubleSide,extensions:{derivatives:true}});}
+/* 1205_PM_17: 저사양 셰이더(BLD_FS_LOW)도 같은 해 방향 uniform을 쓰므로 두 셰이더 모두 sunL을 선언한다 */
+function bldMaterial(){return new THREE.ShaderMaterial({vertexShader:BLD_VS,fragmentShader:(window.LowPower&&LowPower.isLow())?BLD_FS_LOW:BLD_FS,uniforms:{fogC:{value:rawColor(0xdfe9ee)},sunL:{value:sunLight()}},side:THREE.DoubleSide,extensions:{derivatives:true}});}
 function rawColor(h){var c=new THREE.Color();c.r=((h>>16)&255)/255;c.g=((h>>8)&255)/255;c.b=(h&255)/255;return c;}
 function hull(p){p=p.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});function cr(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);}
   var lo=[],up=[],i;for(i=0;i<p.length;i++){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p[i])<=0)lo.pop();lo.push(p[i]);}
   for(i=p.length-1;i>=0;i--){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p[i])<=0)up.pop();up.push(p[i]);}lo.pop();up.pop();return lo.concat(up);}
-function addShadow(c,h){var k=Math.min(h,60),q=[];c.forEach(function(v){q.push([v.x,v.y],[v.x+SUN_X*k,v.y+SUN_Z*k]);});var u=hull(q);for(var i=1;i<u.length-1;i++)SHD.push(u[0][0],0,u[0][1],u[i][0],0,u[i][1],u[i+1][0],0,u[i+1][1]);}
+function addShadow(c,h){/* 시간대 3종의 그림자 꼭짓점을 미리 만들어 두고 모드에 따라 하나만 보여 준다(프레임 비용 동일) */
+  var k=Math.min(h,60);for(var mk in SHD){if(!SHD.hasOwnProperty(mk))continue;var S=SUN_MODES[mk],q=[],a=SHD[mk];
+    c.forEach(function(v){q.push([v.x,v.y],[v.x+S.x*k,v.y+S.z*k]);});var u=hull(q);
+    for(var i=1;i<u.length-1;i++)a.push(u[0][0],0,u[0][1],u[i][0],0,u[i][1],u[i+1][0],0,u[i+1][1]);}}
+function buildShadowMeshes(){
+  shadowMeshes.forEach(function(e){scene.remove(e.mesh);if(e.mesh.geometry)e.mesh.geometry.dispose();if(e.mesh.material)e.mesh.material.dispose();});
+  shadowMeshes=[];shadowMesh=null;
+  ['day','dusk','night'].forEach(function(mk){var a=SHD[mk];if(!a||!a.length)return;var S=SUN_MODES[mk],sgeo=new THREE.BufferGeometry();
+    sgeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(a),3));
+    var sm=new THREE.Mesh(sgeo,new THREE.MeshBasicMaterial({color:S.col,transparent:true,opacity:S.op,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,
+      stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilZPass:THREE.ReplaceStencilOp}));
+    sm.renderOrder=SHADOW_ORDER;sm.visible=(mk===SUN_MODE);scene.add(sm);shadowMeshes.push({mode:mk,mesh:sm});});
+  shadowMesh=shadowMeshes.length?shadowMeshes[0].mesh:null;applySunShadow();
+}
 function poly(ring,h,col,pos,nor,cl){
   if(window.lmHit&&lmHit(ring))return;
   var c=[],i;for(i=0;i<ring.length;i++){var p=xz(ring[i][0],ring[i][1]);c.push(new THREE.Vector2(p[0],p[1]));}
@@ -235,7 +283,7 @@ function poly(ring,h,col,pos,nor,cl){
 }
 async function getRetry(u){for(var t=0;t<3;t++){try{return await jget(u);}catch(e){await new Promise(function(r){setTimeout(r,400*(t+1));});}}return null;}
 async function loadTiles(seq){
-  LN=[];UV=[];SHD=[];window.__bld=0;window.__tiles=0;window.__failedTiles=0;showRetryBar(false);CUR_TILES=null;
+  LN=[];UV=[];resetShadows();window.__bld=0;window.__tiles=0;window.__failedTiles=0;showRetryBar(false);CUR_TILES=null;
   var base='../b/'+CODE+'/tiles_1000m/',m;
   try{m=await getRetry(base+'tiles_manifest.json');}catch(e){m=null;}
   if(seq!==LOAD_SEQ)return {n:0,failed:0};
@@ -249,10 +297,7 @@ async function loadTiles(seq){
     clearRegionGeometry();
     g.setAttribute('info',new THREE.BufferAttribute(new Float32Array(UV),3));
     curMesh=new THREE.Mesh(g,bldMaterial());scene.add(curMesh);
-    var sgeo=new THREE.BufferGeometry();sgeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(SHD),3));
-    shadowMesh=new THREE.Mesh(sgeo,new THREE.MeshBasicMaterial({color:0x4a5568,transparent:true,opacity:0.20,depthWrite:false,side:THREE.DoubleSide,
-      stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilZPass:THREE.ReplaceStencilOp}));
-    shadowMesh.renderOrder=-1;scene.add(shadowMesh);
+    buildShadowMeshes();
     curLineGeo=lg;
     curLineMat=new THREE.LineBasicMaterial({color:0x8d8479,transparent:true,opacity:0.40});
     var l1=new THREE.LineSegments(lg,curLineMat);scene.add(l1);curLines.push(l1);
@@ -333,9 +378,13 @@ async function loadGround(seq){
   var W={stream:9,svc:4,minor:7,road:13,major:21};
   ['stream','svc','minor','road','major'].forEach(function(k){L[k]=[];L[k+'_e']=[];(G[k]||[]).forEach(function(a){var q=P(a);ribbon(q,W[k],L[k]);if(k==='road'||k==='major')ribbon(q,W[k]+3,L[k+'_e']);n++;});});
   
+  /* 길 계열은 투명 패스에서 그림자(renderOrder -6.2) 뒤에 그려 도로 위에는 그림자가 남지 않게 한다 */
+  var ROAD_ORDS={svc:5,minor:6,road_e:7,major_e:8,road:9,major:10};
   [['landuse',0xe3e2da],['forest',0xaccf9b],['green',0xbfdcaa],['sand',0xf4e0a8],['water',0x9cc9ec],['stream',0x9cc9ec],['svc',0xf7f7f4],['minor',0xffffff],['road_e',0xd6d4cc],['major_e',0xe3bd66],['road',0xffffff],['major',0xfcdc86]].forEach(function(d,i){
     if(!L[d[0]]||!L[d[0]].length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(L[d[0]]),3));
-    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=-9+i*0.5;scene.add(m);GROUND.push(m);});
+    var isRoad=ROAD_ORDS[d[0]]!==undefined;
+    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false,transparent:isRoad,opacity:1,forceSinglePass:true}));
+    m.renderOrder=isRoad?ROAD_ORDS[d[0]]:-9+i*0.5;scene.add(m);GROUND.push(m);});
   await loadBridges(seq);
   if(window.addLandmarks)addLandmarks('../',CLON,CLAT,xz,function(m){if(seq!==LOAD_SEQ)return;scene.add(m);GROUND.push(m);});
   if(window.addBlocks)addBlocks('../',CODE,xz,function(m){scene.add(m);GROUND.push(m);},function(){return seq===LOAD_SEQ;});
@@ -378,10 +427,11 @@ function bridgeGeometry(j,conv){
   return {top:top,side:side,pier:pier,mask:mask};
 }
 function addBridgeMeshes(G){
-  [['mask',0x9cc9ec,5.0],['top',0xece7db,6.0],['side',0xb9c0c8,6.1],['pier',0x9aa2ac,5.8]].forEach(function(d){
+  /* 1205_PM_17: 그림자가 상판을 덮지 않게 그리기 순서 조정 */
+  [['mask',0x9cc9ec,4.5],['top',0xece7db,12.0],['side',0xb9c0c8,12.1],['pier',0x9aa2ac,11.8]].forEach(function(d){
     var a=G[d[0]];if(!a.length)return;
     var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(a),3));
-    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=d[2];m.frustumCulled=false;scene.add(m);BRIDGES.push(m);});
+    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false,transparent:true,opacity:1,forceSinglePass:true}));m.renderOrder=d[2];m.frustumCulled=false;scene.add(m);BRIDGES.push(m);});
 }
 async function loadBridges(seq){
   clearBridges();window.__bridges=0;window.__piers=0;window.__bridge_skip=0;window.__bridgeLines=[];
@@ -508,7 +558,7 @@ async function loadRegion(code){
   var seq=++LOAD_SEQ;
   CODE=String(code||'11215').replace(/[^0-9]/g,'');
   window.__bld=0;window.__tiles=0;window.__failedTiles=0;
-  clearRegionGeometry();clearMarkers();LN=[];UV=[];SHD=[];showRetryBar(false);
+  clearRegionGeometry();clearMarkers();LN=[];UV=[];resetShadows();showRetryBar(false);
   REG=REGIONS.filter(function(x){return x.code===CODE;})[0]||{code:CODE,name:'지역',status:'soon',center:[127.08,37.54]};
   CLON=REG.center[0];CLAT=REG.center[1];KX=111000*Math.cos(CLAT*Math.PI/180);
   $('regBtn').textContent=REG.name+' ▾';document.title=REG.name+' 3D 지도 · 모바일';
@@ -553,7 +603,7 @@ $('bSpin').onclick=function(){spin=!spin;$('bSpin').style.background=spin?'#e0f2
   $('sh-head').onclick=function(){sheet(s.getAttribute('data-s')==='peek'?'half':'peek');};})();
 /* 1205_PM_26 도로 표식·차량 모듈: 공용 파일(vendor/roadfx.js) */
 function roadDetail(G,P){
-  if(window.RoadFX)window.RoadFX.build({layers:G,conv:P,bridges:window.__bridgeLines||[],variant:'mo',order:{paint:-3.2,cars:6.5},scene:scene});
+  if(window.RoadFX)window.RoadFX.build({layers:G,conv:P,bridges:window.__bridgeLines||[],variant:'mo',order:{paint:10.5,cars:6.5},scene:scene});
 }
 /* 저사양 모드 적용: 건물 창문 셰이더 단순화 + 나무 밀도 축소 (설정/자동 전환 공통) */
 function applyLowPower(low){
@@ -572,7 +622,7 @@ function hideLd(){$('ld').style.display='none';}
 (function(){var sp=$('splash'),K='hm_sp_v1',seen=false;try{seen=sessionStorage.getItem(K)==='1';}catch(e){}if(!sp||seen)return;try{sessionStorage.setItem(K,'1');}catch(e){}sp.style.display='block';var t0=performance.now();function hide(){sp.style.opacity='0';setTimeout(function(){sp.style.display='none';},260);}var maxT=setTimeout(hide,1500);window.__hideSplash=function(){clearTimeout(maxT);var el=performance.now()-t0;if(el>=600)hide();else setTimeout(hide,600-el);};})();
 main();
 </script>
-<script src="../vendor/sky.js?v=1"></script>
-<script src="features.js?v=8"></script>
+<script src="../vendor/sky.js?v=2"></script>
+<script src="features.js?v=9"></script>
 </body>
 </html>
