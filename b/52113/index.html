@@ -215,7 +215,7 @@
 <aside id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title"><span>📍 전주시 덕진구 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">30</span>
+    <span class="sidebar-count" id="blockCount">28</span>
   </div>
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="명소 검색 (예: 전주, 전주고속버스터미널)..." oninput="filterBlocks()" />
@@ -277,16 +277,6 @@ const BLOCKS = [
     "coords": [
       127.137425,
       35.835213
-    ],
-    "addr": "전주시 권삼득로 덕진구 금암동 523-117"
-  },
-  {
-    "no": 4,
-    "name": "거북바위(구KBS)",
-    "cat": "역사/문화",
-    "coords": [
-      127.137408,
-      35.835217
     ],
     "addr": "전주시 권삼득로 덕진구 금암동 523-117"
   },
@@ -417,16 +407,6 @@ const BLOCKS = [
     "coords": [
       127.14491,
       35.856036
-    ],
-    "addr": "전북특별자치도 전주시 덕진구"
-  },
-  {
-    "no": 18,
-    "name": "전주고속터미널",
-    "cat": "교통/역",
-    "coords": [
-      127.129279,
-      35.834889
     ],
     "addr": "전북특별자치도 전주시 덕진구"
   },
@@ -579,7 +559,7 @@ function initThree(){
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('role', 'region');
-  renderer.domElement.setAttribute('aria-label', '전북특별자치도 전주시 덕진구 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 30곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('aria-label', '전북특별자치도 전주시 덕진구 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 28곳의 상세 정보를 탐색하실 수 있습니다)');
   renderer.domElement.setAttribute('tabindex', '0');
   document.body.appendChild(renderer.domElement);
 

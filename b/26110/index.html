@@ -215,10 +215,10 @@
 <aside id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title"><span>📍 중구 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">25</span>
+    <span class="sidebar-count" id="blockCount">24</span>
   </div>
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="명소 검색 (예: 부산근대역사관, 용두산공원)..." oninput="filterBlocks()" />
+    <input type="text" id="searchInput" placeholder="명소 검색 (예: 용두산공원)..." oninput="filterBlocks()" />
   </div>
   <div class="block-list" id="blockList"></div>
 </aside>
@@ -250,16 +250,6 @@ const CENTER_LON = 129.0299;
 const CENTER_LAT = 35.0996;
 
 const BLOCKS = [
-  {
-    "no": 1,
-    "name": "부산근대역사관",
-    "cat": "문화/박물관",
-    "coords": [
-      129.031478,
-      35.10275
-    ],
-    "addr": "부산광역시 중구 대청로 일원"
-  },
   {
     "no": 2,
     "name": "용두산공원",
@@ -529,7 +519,7 @@ function initThree(){
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('role', 'region');
-  renderer.domElement.setAttribute('aria-label', '부산광역시 중구 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 25곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('aria-label', '부산광역시 중구 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 24곳의 상세 정보를 탐색하실 수 있습니다)');
   renderer.domElement.setAttribute('tabindex', '0');
   document.body.appendChild(renderer.domElement);
 

@@ -215,7 +215,7 @@
 <aside id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title"><span>📍 정선군 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">30</span>
+    <span class="sidebar-count" id="blockCount">29</span>
   </div>
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="명소 검색 (예: 고한, 민둥산)..." oninput="filterBlocks()" />
@@ -521,16 +521,6 @@ const BLOCKS = [
     "addr": "강원특별자치도 정선로 1226"
   },
   {
-    "no": 28,
-    "name": "정선버스터미널",
-    "cat": "교통/역",
-    "coords": [
-      128.65034,
-      37.378876
-    ],
-    "addr": "강원특별자치도 정선로 1226"
-  },
-  {
     "no": 29,
     "name": "고한생활체육공원",
     "cat": "공원/자연",
@@ -579,7 +569,7 @@ function initThree(){
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('role', 'region');
-  renderer.domElement.setAttribute('aria-label', '강원특별자치도 정선군 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 30곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('aria-label', '강원특별자치도 정선군 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 29곳의 상세 정보를 탐색하실 수 있습니다)');
   renderer.domElement.setAttribute('tabindex', '0');
   document.body.appendChild(renderer.domElement);
 

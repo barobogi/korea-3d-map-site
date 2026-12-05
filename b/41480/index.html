@@ -215,7 +215,7 @@
 <aside id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title"><span>📍 파주시 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">30</span>
+    <span class="sidebar-count" id="blockCount">29</span>
   </div>
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="명소 검색 (예: 연천 학곡리 고인돌, 도라산전망대)..." oninput="filterBlocks()" />
@@ -461,16 +461,6 @@ const BLOCKS = [
     "addr": "경기도 파주시"
   },
   {
-    "no": 22,
-    "name": "name=운정행복센터",
-    "cat": "역사/문화",
-    "coords": [
-      126.751251,
-      37.723849
-    ],
-    "addr": "경기도 와석순환로 415"
-  },
-  {
     "no": 23,
     "name": "갤러리 헤이리스",
     "cat": "역사/문화",
@@ -579,7 +569,7 @@ function initThree(){
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('role', 'region');
-  renderer.domElement.setAttribute('aria-label', '경기도 파주시 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 30곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('aria-label', '경기도 파주시 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 29곳의 상세 정보를 탐색하실 수 있습니다)');
   renderer.domElement.setAttribute('tabindex', '0');
   document.body.appendChild(renderer.domElement);
 

@@ -5,7 +5,7 @@
     129.4022,
     36.9999
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -343,18 +343,6 @@
         36.971611
       ],
       "osm_ref": "way/1158326993"
-    },
-    {
-      "no": 29,
-      "id": "47930_B29",
-      "name": "엑스포 동물농장",
-      "category": "명소/관광",
-      "address": "경상북도 울진군",
-      "coords": [
-        129.406065,
-        36.971574
-      ],
-      "osm_ref": "node/12393188356"
     },
     {
       "no": 30,

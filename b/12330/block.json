@@ -5,7 +5,7 @@
     126.8213,
     35.2225
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -91,18 +91,6 @@
         35.124809
       ],
       "osm_ref": "node/5277694777"
-    },
-    {
-      "no": 8,
-      "id": "12330_B08",
-      "name": "별밤미술관",
-      "category": "역사/문화",
-      "address": "전남광주통합특별시 운남동 목련로",
-      "coords": [
-        126.815993,
-        35.170889
-      ],
-      "osm_ref": "node/13815119234"
     },
     {
       "no": 9,

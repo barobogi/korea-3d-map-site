@@ -5,7 +5,7 @@
     126.6085,
     36.3497
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -139,18 +139,6 @@
         36.458388
       ],
       "osm_ref": "node/14383050703"
-    },
-    {
-      "no": 12,
-      "id": "44180_B12",
-      "name": "충청수영객사",
-      "category": "역사/문화",
-      "address": "충청남도 보령시",
-      "coords": [
-        126.523955,
-        36.439067
-      ],
-      "osm_ref": "node/13411773136"
     },
     {
       "no": 13,

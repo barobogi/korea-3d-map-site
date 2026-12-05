@@ -5,7 +5,7 @@
     126.7702,
     37.687
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -103,18 +103,6 @@
         37.684348
       ],
       "osm_ref": "node/4642714063"
-    },
-    {
-      "no": 9,
-      "id": "41287_B09",
-      "name": "멱절산성 유적",
-      "category": "역사/문화",
-      "address": "경기도 고양시 일산서구",
-      "coords": [
-        126.730499,
-        37.657386
-      ],
-      "osm_ref": "node/7129397757"
     },
     {
       "no": 10,

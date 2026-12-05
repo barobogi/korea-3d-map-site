@@ -215,7 +215,7 @@
 <aside id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title"><span>📍 순천시 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">30</span>
+    <span class="sidebar-count" id="blockCount">29</span>
   </div>
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="명소 검색 (예: 순천왜성, 낙안읍성민속마을)..." oninput="filterBlocks()" />
@@ -369,16 +369,6 @@ const BLOCKS = [
       34.960426
     ],
     "addr": "매산길"
-  },
-  {
-    "no": 13,
-    "name": "순천대학교 박물관",
-    "cat": "역사/문화",
-    "coords": [
-      127.482963,
-      34.969333
-    ],
-    "addr": "전남광주통합특별시 중앙로"
   },
   {
     "no": 14,
@@ -579,7 +569,7 @@ function initThree(){
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('role', 'region');
-  renderer.domElement.setAttribute('aria-label', '전라남도/광주 순천시 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 30곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('aria-label', '전라남도/광주 순천시 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 29곳의 상세 정보를 탐색하실 수 있습니다)');
   renderer.domElement.setAttribute('tabindex', '0');
   document.body.appendChild(renderer.domElement);
 

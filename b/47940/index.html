@@ -215,7 +215,7 @@
 <aside id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title"><span>📍 울릉군 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">30</span>
+    <span class="sidebar-count" id="blockCount">29</span>
   </div>
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="명소 검색 (예: 독도 일출 전망대, 독도박물관)..." oninput="filterBlocks()" />
@@ -501,16 +501,6 @@ const BLOCKS = [
     "addr": "경상북도 울릉군"
   },
   {
-    "no": 26,
-    "name": "현포전망대(정자)",
-    "cat": "역사/문화",
-    "coords": [
-      130.816335,
-      37.520728
-    ],
-    "addr": "경상북도 울릉군"
-  },
-  {
     "no": 27,
     "name": "현포테마박물관",
     "cat": "역사/문화",
@@ -579,7 +569,7 @@ function initThree(){
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('role', 'region');
-  renderer.domElement.setAttribute('aria-label', '경상북도 울릉군 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 30곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('aria-label', '경상북도 울릉군 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 29곳의 상세 정보를 탐색하실 수 있습니다)');
   renderer.domElement.setAttribute('tabindex', '0');
   document.body.appendChild(renderer.domElement);
 

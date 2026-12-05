@@ -5,7 +5,7 @@
     127.1398,
     36.7979
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -79,18 +79,6 @@
         36.783517
       ],
       "osm_ref": "node/4396988689"
-    },
-    {
-      "no": 7,
-      "id": "44131_B07",
-      "name": "사이버 우정박물관",
-      "category": "역사/문화",
-      "address": "충청남도 천안시 동남구",
-      "coords": [
-        127.188659,
-        36.813759
-      ],
-      "osm_ref": "node/368734804"
     },
     {
       "no": 8,

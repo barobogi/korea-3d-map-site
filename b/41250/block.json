@@ -5,7 +5,7 @@
     127.0772,
     37.9243
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -115,18 +115,6 @@
         37.944689
       ],
       "osm_ref": "way/1095611768"
-    },
-    {
-      "no": 10,
-      "id": "41250_B10",
-      "name": "자유수호평화박물",
-      "category": "역사/문화",
-      "address": "경기도 평화로2910번길 96-63",
-      "coords": [
-        127.066023,
-        37.942492
-      ],
-      "osm_ref": "node/12385060571"
     },
     {
       "no": 11,

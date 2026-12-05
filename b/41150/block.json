@@ -5,7 +5,7 @@
     127.0398,
     37.7362
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -79,18 +79,6 @@
         37.748207
       ],
       "osm_ref": "way/455955678"
-    },
-    {
-      "no": 7,
-      "id": "41150_B07",
-      "name": "가능",
-      "category": "교통/역",
-      "address": "경기도 의정부시",
-      "coords": [
-        127.044363,
-        37.748321
-      ],
-      "osm_ref": "node/355172786"
     },
     {
       "no": 8,

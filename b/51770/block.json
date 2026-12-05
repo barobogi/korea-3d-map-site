@@ -5,7 +5,7 @@
     128.6722,
     37.3827
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -331,18 +331,6 @@
         37.378843
       ],
       "osm_ref": "node/359884834"
-    },
-    {
-      "no": 28,
-      "id": "51770_B28",
-      "name": "정선버스터미널",
-      "category": "교통/역",
-      "address": "강원특별자치도 정선로 1226",
-      "coords": [
-        128.65034,
-        37.378876
-      ],
-      "osm_ref": "way/471459405"
     },
     {
       "no": 29,

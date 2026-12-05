@@ -5,7 +5,7 @@
     126.8232,
     37.6257
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -235,18 +235,6 @@
         37.634646
       ],
       "osm_ref": "node/5937907124"
-    },
-    {
-      "no": 20,
-      "id": "41281_B20",
-      "name": "주한중남미문화원 부설박물관",
-      "category": "역사/문화",
-      "address": "경기도 덕양구 대양로285번길 33-15",
-      "coords": [
-        126.895599,
-        37.70369
-      ],
-      "osm_ref": "way/476326957"
     },
     {
       "no": 21,

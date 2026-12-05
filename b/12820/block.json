@@ -5,7 +5,7 @@
     126.5945,
     35.1501
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -187,18 +187,6 @@
         35.05488
       ],
       "osm_ref": "way/470094047"
-    },
-    {
-      "no": 16,
-      "id": "12820_B16",
-      "name": "함평 터미널",
-      "category": "교통/역",
-      "address": "전남광주통합특별시 함평군",
-      "coords": [
-        126.523449,
-        35.062159
-      ],
-      "osm_ref": "node/368737568"
     },
     {
       "no": 17,

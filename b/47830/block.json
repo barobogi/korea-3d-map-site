@@ -5,7 +5,7 @@
     128.2655,
     35.7291
   ],
-  "count": 25,
+  "count": 24,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -55,18 +55,6 @@
         35.723025
       ],
       "osm_ref": "node/368734798"
-    },
-    {
-      "no": 5,
-      "id": "47830_B05",
-      "name": "대가야박물관 (Daegaya Museum)",
-      "category": "역사/문화",
-      "address": "경상북도 고령군",
-      "coords": [
-        128.257226,
-        35.723085
-      ],
-      "osm_ref": "way/185276488"
     },
     {
       "no": 6,

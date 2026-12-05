@@ -5,7 +5,7 @@
     127.9074,
     35.6896
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -271,18 +271,6 @@
         35.692133
       ],
       "osm_ref": "node/468774772"
-    },
-    {
-      "no": 23,
-      "id": "48880_B23",
-      "name": "동계정온선생고택",
-      "category": "역사/문화",
-      "address": "경상남도 거창군",
-      "coords": [
-        127.828851,
-        35.755085
-      ],
-      "osm_ref": "node/9402360919"
     },
     {
       "no": 24,

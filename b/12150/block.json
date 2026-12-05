@@ -5,7 +5,7 @@
     127.525,
     34.9473
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -151,18 +151,6 @@
         34.960426
       ],
       "osm_ref": "node/12595821995"
-    },
-    {
-      "no": 13,
-      "id": "12150_B13",
-      "name": "순천대학교 박물관",
-      "category": "역사/문화",
-      "address": "전남광주통합특별시 중앙로",
-      "coords": [
-        127.482963,
-        34.969333
-      ],
-      "osm_ref": "node/12593310444"
     },
     {
       "no": 14,

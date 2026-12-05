@@ -215,7 +215,7 @@
 <aside id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title"><span>📍 나주시 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">30</span>
+    <span class="sidebar-count" id="blockCount">29</span>
   </div>
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="명소 검색 (예: 나주향교, 나주)..." oninput="filterBlocks()" />
@@ -501,16 +501,6 @@ const BLOCKS = [
     "addr": "전남광주통합특별시 나주시"
   },
   {
-    "no": 26,
-    "name": "나주문예회관",
-    "cat": "역사/문화",
-    "coords": [
-      126.712284,
-      35.022511
-    ],
-    "addr": "전남광주통합특별시 나주시"
-  },
-  {
     "no": 27,
     "name": "나주문화예술회관",
     "cat": "역사/문화",
@@ -579,7 +569,7 @@ function initThree(){
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('role', 'region');
-  renderer.domElement.setAttribute('aria-label', '전라남도/광주 나주시 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 30곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('aria-label', '전라남도/광주 나주시 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 29곳의 상세 정보를 탐색하실 수 있습니다)');
   renderer.domElement.setAttribute('tabindex', '0');
   document.body.appendChild(renderer.domElement);
 

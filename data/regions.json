@@ -567,7 +567,7 @@
       "name": "서구",
       "province": "대구광역시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 16,
       "center": [
         128.5426,
@@ -861,7 +861,7 @@
       "name": "광산구",
       "province": "전남광주통합특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 124,
       "center": [
         126.8213,
@@ -875,7 +875,7 @@
       "name": "중구",
       "province": "부산광역시",
       "status": "open",
-      "blocks": 25,
+      "blocks": 24,
       "tiles": 5,
       "center": [
         129.0299,
@@ -1225,7 +1225,7 @@
       "name": "수원시 장안구",
       "province": "경기도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 26,
       "center": [
         126.9702,
@@ -1323,7 +1323,7 @@
       "name": "고양시 덕양구",
       "province": "경기도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 145,
       "center": [
         126.8232,
@@ -1351,7 +1351,7 @@
       "name": "고양시 일산서구",
       "province": "경기도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 33,
       "center": [
         126.7702,
@@ -1407,7 +1407,7 @@
       "name": "의정부시",
       "province": "경기도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 64,
       "center": [
         127.0398,
@@ -1421,7 +1421,7 @@
       "name": "동두천시",
       "province": "경기도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 40,
       "center": [
         127.0772,
@@ -1533,7 +1533,7 @@
       "name": "파주시",
       "province": "경기도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 141,
       "center": [
         126.7747,
@@ -1911,7 +1911,7 @@
       "name": "평창군",
       "province": "강원특별자치도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 142,
       "center": [
         128.705,
@@ -1925,7 +1925,7 @@
       "name": "정선군",
       "province": "강원특별자치도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 90,
       "center": [
         128.6722,
@@ -2051,7 +2051,7 @@
       "name": "청주시 흥덕구",
       "province": "충청북도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 100,
       "center": [
         127.4285,
@@ -2079,7 +2079,7 @@
       "name": "충주시",
       "province": "충청북도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 108,
       "center": [
         127.9246,
@@ -2177,7 +2177,7 @@
       "name": "괴산군",
       "province": "충청북도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 107,
       "center": [
         127.7923,
@@ -2219,7 +2219,7 @@
       "name": "천안시 동남구",
       "province": "충청남도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 67,
       "center": [
         127.1398,
@@ -2261,7 +2261,7 @@
       "name": "보령시",
       "province": "충청남도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 116,
       "center": [
         126.6085,
@@ -2457,7 +2457,7 @@
       "name": "전주시 덕진구",
       "province": "전북특별자치도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 28,
       "tiles": 64,
       "center": [
         127.0778,
@@ -2569,7 +2569,7 @@
       "name": "무주군",
       "province": "전북특별자치도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 53,
       "center": [
         127.6637,
@@ -2877,7 +2877,7 @@
       "name": "고령군",
       "province": "경상북도",
       "status": "open",
-      "blocks": 25,
+      "blocks": 24,
       "tiles": 20,
       "center": [
         128.2655,
@@ -2947,7 +2947,7 @@
       "name": "울진군",
       "province": "경상북도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 82,
       "center": [
         129.4022,
@@ -2961,7 +2961,7 @@
       "name": "울릉군",
       "province": "경상북도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 32,
       "center": [
         130.9081,
@@ -3255,7 +3255,7 @@
       "name": "거창군",
       "province": "경상남도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 82,
       "center": [
         127.9074,
@@ -3283,7 +3283,7 @@
       "name": "목포시",
       "province": "전남광주통합특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 44,
       "center": [
         126.385,
@@ -3311,7 +3311,7 @@
       "name": "순천시",
       "province": "전남광주통합특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 142,
       "center": [
         127.525,
@@ -3325,7 +3325,7 @@
       "name": "나주시",
       "province": "전남광주통합특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 109,
       "center": [
         126.7547,
@@ -3451,7 +3451,7 @@
       "name": "강진군",
       "province": "전남광주통합특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 43,
       "center": [
         126.8147,
@@ -3493,7 +3493,7 @@
       "name": "무안군",
       "province": "전남광주통합특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 76,
       "center": [
         126.4287,
@@ -3507,7 +3507,7 @@
       "name": "함평군",
       "province": "전남광주통합특별시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 24,
       "center": [
         126.5945,

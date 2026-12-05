@@ -5,7 +5,7 @@
     126.9702,
     37.2997
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -175,18 +175,6 @@
         37.291924
       ],
       "osm_ref": "node/10718469317"
-    },
-    {
-      "no": 15,
-      "id": "41111_B15",
-      "name": "해우재",
-      "category": "역사/문화",
-      "address": "경기도 장안구",
-      "coords": [
-        126.977934,
-        37.319151
-      ],
-      "osm_ref": "way/627564752"
     },
     {
       "no": 16,

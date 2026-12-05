@@ -215,7 +215,7 @@
 <aside id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title"><span>📍 울진군 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">30</span>
+    <span class="sidebar-count" id="blockCount">29</span>
   </div>
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="명소 검색 (예: 용소, 향암미술관)..." oninput="filterBlocks()" />
@@ -531,16 +531,6 @@ const BLOCKS = [
     "addr": "경상북도 울진군"
   },
   {
-    "no": 29,
-    "name": "엑스포 동물농장",
-    "cat": "명소/관광",
-    "coords": [
-      129.406065,
-      36.971574
-    ],
-    "addr": "경상북도 울진군"
-  },
-  {
     "no": 30,
     "name": "울진문화예술회관",
     "cat": "역사/문화",
@@ -579,7 +569,7 @@ function initThree(){
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('role', 'region');
-  renderer.domElement.setAttribute('aria-label', '경상북도 울진군 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 30곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('aria-label', '경상북도 울진군 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 29곳의 상세 정보를 탐색하실 수 있습니다)');
   renderer.domElement.setAttribute('tabindex', '0');
   document.body.appendChild(renderer.domElement);
 

@@ -5,7 +5,7 @@
     128.5426,
     35.8637
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -307,18 +307,6 @@
         35.878634
       ],
       "osm_ref": "node/7877567696"
-    },
-    {
-      "no": 26,
-      "id": "27170_B26",
-      "name": "대구광역시립서부도서관 어린이도서관",
-      "category": "문화/공공",
-      "address": "대구광역시 서구",
-      "coords": [
-        128.557715,
-        35.872475
-      ],
-      "osm_ref": "node/368655673"
     },
     {
       "no": 27,

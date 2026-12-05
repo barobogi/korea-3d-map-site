@@ -215,10 +215,10 @@
 <aside id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title"><span>📍 동두천시 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">30</span>
+    <span class="sidebar-count" id="blockCount">29</span>
   </div>
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="명소 검색 (예: 소요산, 자유수호평화박물관)..." oninput="filterBlocks()" />
+    <input type="text" id="searchInput" placeholder="명소 검색 (예: 소요산)..." oninput="filterBlocks()" />
   </div>
   <div class="block-list" id="blockList"></div>
 </aside>
@@ -339,16 +339,6 @@ const BLOCKS = [
       37.944689
     ],
     "addr": "경기도 평화로2910번길 46"
-  },
-  {
-    "no": 10,
-    "name": "자유수호평화박물",
-    "cat": "역사/문화",
-    "coords": [
-      127.066023,
-      37.942492
-    ],
-    "addr": "경기도 평화로2910번길 96-63"
   },
   {
     "no": 11,
@@ -579,7 +569,7 @@ function initThree(){
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('role', 'region');
-  renderer.domElement.setAttribute('aria-label', '경기도 동두천시 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 30곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('aria-label', '경기도 동두천시 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 29곳의 상세 정보를 탐색하실 수 있습니다)');
   renderer.domElement.setAttribute('tabindex', '0');
   document.body.appendChild(renderer.domElement);
 

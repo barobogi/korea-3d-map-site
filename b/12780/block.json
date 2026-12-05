@@ -5,7 +5,7 @@
     126.8147,
     34.4542
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -271,18 +271,6 @@
         34.642158
       ],
       "osm_ref": "way/791047910"
-    },
-    {
-      "no": 23,
-      "id": "12780_B23",
-      "name": "영랑생가 마당",
-      "category": "공원/자연",
-      "address": "전남광주통합특별시 강진군",
-      "coords": [
-        126.765522,
-        34.641995
-      ],
-      "osm_ref": "way/788627005"
     },
     {
       "no": 24,

@@ -215,7 +215,7 @@
 <aside id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-title"><span>📍 광산구 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">30</span>
+    <span class="sidebar-count" id="blockCount">29</span>
   </div>
   <div class="search-box">
     <input type="text" id="searchInput" placeholder="명소 검색 (예: 취병 조형 유허비, 공항)..." oninput="filterBlocks()" />
@@ -319,16 +319,6 @@ const BLOCKS = [
       35.124809
     ],
     "addr": "전남광주통합특별시 광산구 평동로 870"
-  },
-  {
-    "no": 8,
-    "name": "별밤미술관",
-    "cat": "역사/문화",
-    "coords": [
-      126.815993,
-      35.170889
-    ],
-    "addr": "전남광주통합특별시 운남동 목련로"
   },
   {
     "no": 9,
@@ -579,7 +569,7 @@ function initThree(){
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.96;
   renderer.domElement.setAttribute('role', 'region');
-  renderer.domElement.setAttribute('aria-label', '광주광역시 광산구 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 30곳의 상세 정보를 탐색하실 수 있습니다)');
+  renderer.domElement.setAttribute('aria-label', '광주광역시 광산구 3D 도시 지도 화면 (스크린리더 이용자는 사이드바 명소 목록 대체 뷰를 통해 29곳의 상세 정보를 탐색하실 수 있습니다)');
   renderer.domElement.setAttribute('tabindex', '0');
   document.body.appendChild(renderer.domElement);
 

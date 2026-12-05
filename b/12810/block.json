@@ -5,7 +5,7 @@
     126.4287,
     34.9098
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -115,18 +115,6 @@
         34.854163
       ],
       "osm_ref": "node/4640991328"
-    },
-    {
-      "no": 10,
-      "id": "12810_B10",
-      "name": "초의선사유적지",
-      "category": "역사/문화",
-      "address": "전남광주통합특별시 무안군",
-      "coords": [
-        126.416311,
-        34.854456
-      ],
-      "osm_ref": "way/469808447"
     },
     {
       "no": 11,

@@ -5,7 +5,7 @@
     128.705,
     37.6727
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -223,18 +223,6 @@
         37.678025
       ],
       "osm_ref": "way/1472873086"
-    },
-    {
-      "no": 19,
-      "id": "51760_B19",
-      "name": "알펜시아리조트오션700워터파크",
-      "category": "명소/관광",
-      "address": "강원특별자치도 평창군",
-      "coords": [
-        128.677563,
-        37.657109
-      ],
-      "osm_ref": "node/13997726871"
     },
     {
       "no": 20,

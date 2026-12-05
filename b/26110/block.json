@@ -5,21 +5,9 @@
     129.0299,
     35.0996
   ],
-  "count": 25,
+  "count": 24,
   "source": "Pimang PM-M6 PR #13374 (OpenStreetMap ODbL 1.0 curated)",
   "blocks": [
-    {
-      "no": 1,
-      "id": "26110_B01",
-      "name": "부산근대역사관",
-      "category": "문화/박물관",
-      "address": "부산광역시 중구 대청로 일원",
-      "coords": [
-        129.031478,
-        35.10275
-      ],
-      "osm_ref": "https://www.openstreetmap.org/node/368871416"
-    },
     {
       "no": 2,
       "id": "26110_B02",

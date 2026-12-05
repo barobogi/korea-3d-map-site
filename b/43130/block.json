@@ -5,7 +5,7 @@
     127.9246,
     36.99
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -163,18 +163,6 @@
         36.974936
       ],
       "osm_ref": "node/368898283"
-    },
-    {
-      "no": 14,
-      "id": "43130_B14",
-      "name": "세계무술박물관",
-      "category": "역사/문화",
-      "address": "24",
-      "coords": [
-        127.907735,
-        36.988468
-      ],
-      "osm_ref": "node/4654006590"
     },
     {
       "no": 15,
