@@ -1168,5 +1168,42 @@ window.addEventListener('DOMContentLoaded',function(){
     markerObjects.forEach(function(m){ m.group.visible=!!on[m.block.no]; });
   };
 });
-</script></body>
+</script><script>
+/* RU_36 말풍선 겹침 정리: 화면에서 겹치는 이름 말풍선은 가까운 것 하나만 보이고 나머지는 핀만 남긴다. 카메라가 바뀔 때마다 다시 계산하므로 확대·회전으로 떨어지면 이름이 돌아온다. */
+(function(){
+  var prev='';
+  function update(){
+    if(typeof markerObjects==='undefined'||!markerObjects.length||typeof camera==='undefined'||typeof renderer==='undefined'||!renderer) return;
+    var W=renderer.domElement.clientWidth, H=renderer.domElement.clientHeight;
+    if(!W||!H) return;
+    camera.updateMatrixWorld();
+    var key=camera.matrixWorldInverse.elements.join(',')+'|'+(typeof scene!=='undefined'?scene.rotation.y:0)+'|'+W+'x'+H+'|'+markerObjects.map(function(m){return m.group.visible?1:0;}).join('');
+    if(key===prev) return; prev=key;
+    var f=H/(2*Math.tan(camera.fov*Math.PI/360)), v=new THREE.Vector3(), c=new THREE.Vector3(), items=[];
+    markerObjects.forEach(function(m){
+      var s=null; m.group.children.forEach(function(ch){ if(ch.isSprite) s=ch; });
+      if(!s) return;
+      if(!m.group.visible){ s.visible=true; return; }
+      s.getWorldPosition(v); c.copy(v).applyMatrix4(camera.matrixWorldInverse);
+      var d=-c.z; if(d<=0){ s.visible=true; return; }
+      /* 확대해도 말풍선이 화면 높이 40px 을 넘지 않게 줄인다 */
+      var b=s.userData.base||(s.userData.base=[s.scale.x,s.scale.y]);
+      var k=Math.min(1,40/(b[1]*f/d)); s.scale.set(b[0]*k,b[1]*k,1);
+      v.project(camera);
+      items.push({s:s,x:(v.x*0.5+0.5)*W,y:(-v.y*0.5+0.5)*H,w:s.scale.x*f/d,h:s.scale.y*f/d,d:d});
+    });
+    items.sort(function(a,b){ return a.d-b.d; });
+    var shown=[];
+    items.forEach(function(it){
+      var hit=false;
+      for(var i=0;i<shown.length;i++){ var o=shown[i];
+        if(Math.abs(it.x-o.x)<(it.w+o.w)/2+2 && Math.abs(it.y-o.y)<(it.h+o.h)/2+2){ hit=true; break; } }
+      it.s.visible=!hit; if(!hit) shown.push(it);
+    });
+  }
+  function tick(){ try{ update(); }catch(e){} requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
 </html>
