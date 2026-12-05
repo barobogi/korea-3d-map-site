@@ -226,7 +226,7 @@ window.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('pointerdown',function(e){if(tour&&e.target.tagName==='CANVAS')stop();},true);
   /* 공유 */
   var current=null,_f=window.flyToBlock;
-  window.flyToBlock=function(b){current=b;_f(b);};
+  window.flyToBlock=function(b){current=b;_f(b);try{var u=new URL(location.href);u.searchParams.set('p',b.no);history.replaceState(null,'',u);}catch(e){}};
   if(detail){var s=document.createElement('button');s.type='button';s.id='btnShare';s.textContent='🔗 이 장소 링크 복사';
     s.style.cssText='margin-top:8px;min-height:36px;border:1px solid #7dd3fc;border-radius:18px;background:#f0f9ff;color:#0369a1;font-weight:700;cursor:pointer;padding:0 14px';
     s.onclick=function(){if(!current)return;var u=location.origin+location.pathname+'?p='+encodeURIComponent(current.no);window.__shareUrl=u;
@@ -242,7 +242,7 @@ window.addEventListener('DOMContentLoaded',function(){
     input.addEventListener('input',function(){var q=input.value.trim().toLowerCase();box.innerHTML='';if(q.length<2)return;
       load().then(function(d){if(input.value.trim().toLowerCase()!==q)return;var R={};d[1].regions.forEach(function(r){R[r.code]=r.name;});
         var hit=d[0].items.filter(function(x){return x[0]!==here&&(x[2]+' '+(R[x[0]]||'')+' '+x[3]).toLowerCase().indexOf(q)>=0;});
-        box.innerHTML='';var h=document.createElement('div');h.style.cssText='padding:10px 12px 4px;font-weight:800;font-size:12px;color:#334155';h.textContent='다른 지역 '+hit.length+'곳'+(hit.length>30?' (30곳 표시)':'');box.appendChild(h);
+        box.innerHTML='';var h=document.createElement('div');h.style.cssText='padding:10px 12px 4px;font-weight:800;font-size:12px;color:#334155';var none=!list.querySelector('.block-item');if(none)list.parentNode.insertBefore(box,list);else list.parentNode.appendChild(box);h.textContent=none&&!hit.length?'검색 결과가 없어요':(none?'이 지역에는 없어요 · ':'')+'다른 지역 '+hit.length+'곳'+(hit.length>30?' (30곳 표시)':'');box.appendChild(h);
         hit.slice(0,30).forEach(function(x){var a=document.createElement('a');a.href=(x[0]==='11110'?'../../mobile/app.html?r=11110&p=':'../'+x[0]+'/?p=')+encodeURIComponent(x[1]);a.style.cssText='display:block;margin:6px 10px;padding:10px 12px;border:1px solid rgba(15,23,42,.1);border-radius:10px;background:#f8fafc;text-decoration:none;color:#0f172a;font-size:12.5px;font-weight:700';
           a.textContent=x[2];var m=document.createElement('div');m.style.cssText='font-weight:400;color:#64748b;font-size:11px;margin-top:2px';m.textContent=(R[x[0]]||x[0])+(x[3]?' · '+x[3]:'');a.appendChild(m);box.appendChild(a);});});});}
 });
