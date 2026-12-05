@@ -6,306 +6,160 @@
 <meta name="robots" content="noindex, nofollow">
 <title>대한민국 3D 지도</title>
 <style>
-:root{--bg:#0b111e;--panel:#111a2e;--line:#24324f;--fg:#f1f5f9;--sub:#94a3b8;--open:#38bdf8;--wait:#64748b}
+:root{--ink:#0f172a;--sub:#526077;--line:#dbe5ef;--accent:#0369a1;--bg:#f3f8fc}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.5}
-header{padding:20px 16px 8px;max-width:760px;margin:0 auto}
-h1{font-size:1.35rem;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.badge{font-size:.75rem;font-weight:600;padding:3px 8px;border-radius:6px;background:#1e293b;color:var(--open);border:1px solid var(--line)}
-p.sub{color:var(--sub);margin:0;font-size:.9rem}
-main{max-width:760px;margin:0 auto;padding:8px 16px calc(110px + env(safe-area-inset-bottom, 16px))}
-#mapwrap{position:relative;margin:12px 0 8px}
-#map{width:100%;height:auto;max-height:60vh;background:#0e1626;border:1px solid var(--line);border-radius:14px}
-#map path{fill:#243049;stroke:#0b111e;stroke-width:.5;cursor:default}
-#map path.open{fill:#38bdf8;stroke:#e0f2fe;stroke-width:1.2;cursor:pointer}
-#map path.open:hover{fill:#7dd3fc}
-#map path.soon:hover{fill:#2f3d5c}
-#tip{min-height:1.4em;margin-top:6px;font-size:.85rem;color:var(--sub)}
-
-/* Controls & Filter Chips */
-.control-panel{margin:14px 0 10px}
-label.tag{font-size:.8rem;color:var(--sub);display:block;margin-bottom:6px}
-input[type="search"]{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:1rem;margin:0 0 10px;min-height:48px}
-input[type="search"]:focus{outline:2px solid var(--open);border-color:transparent}
-.filter-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.chip{background:var(--panel);border:1px solid var(--line);color:var(--sub);padding:8px 14px;border-radius:20px;font-size:.85rem;cursor:pointer;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;transition:all .15s}
-.chip:hover{border-color:var(--open);color:var(--fg)}
-.chip.active{background:#0369a1;border-color:var(--open);color:#fff;font-weight:700}
-.chip:focus-visible{outline:3px solid #fff}
-.chip-count{margin-left:4px;font-size:.8rem;font-weight:500;opacity:.9}
-
-/* Card Lists */
-.section-title{font-size:1rem;font-weight:700;color:var(--fg);margin:16px 0 8px;display:flex;justify-content:space-between;align-items:center}
-.section-title .count{color:var(--open);font-size:.85rem;font-weight:600}
-.grid-2col{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(max-width:480px){.grid-2col{grid-template-columns:repeat(2,1fr);gap:8px}}
-.grid-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-
-a.block, div.block{display:flex;flex-direction:column;justify-content:space-between;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none;min-height:84px;transition:border-color .15s}
-a.block:hover{border-color:var(--open)}
-a.block:focus-visible{outline:3px solid #fff}
-a.block.open{border-color:#0284c7;background:#0f1d36}
-a.block.open:hover{border-color:var(--open);background:#132647}
-.card-name{font-size:1rem;font-weight:700;margin-bottom:4px;word-break:keep-all}
-.card-sub{font-size:.78rem;color:var(--sub)}
-.open .card-sub{color:var(--open);font-weight:600}
-
-/* Today Feature */
-#today{display:none;margin:12px 0;padding:16px;border-radius:14px;border:1px solid var(--open);background:linear-gradient(135deg,#0e2240,#111a2e);text-decoration:none;color:var(--fg)}
-#today:focus-visible{outline:3px solid #fff}
-.today-tag{font-size:.75rem;color:var(--open);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
-
-/* Folded 230 SGG */
-details.folded-sgg{margin-top:16px;background:transparent}
-details.folded-sgg summary{list-style:none;cursor:pointer;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:.9rem;color:var(--sub);display:flex;justify-content:space-between;align-items:center;min-height:48px}
-details.folded-sgg summary::-webkit-details-marker{display:none}
-details.folded-sgg summary:hover{border-color:var(--sub);color:var(--fg)}
-details.folded-sgg summary:focus-visible{outline:3px solid #fff}
-details.folded-sgg[open] summary{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:var(--open);color:var(--fg)}
-.folded-content{padding:12px;border:1px solid var(--open);border-top:none;border-bottom-left-radius:12px;border-bottom-right-radius:12px;background:#0b1424}
-
-#status{font-size:.85rem;color:var(--sub);margin:14px 0}
-
-/* Fixed Footer with required links */
-footer{position:fixed;bottom:0;left:0;right:0;background:#0b111ee6;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 16px;font-size:.78rem;color:var(--sub);text-align:center;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;z-index:100}
-footer a{color:var(--open);text-decoration:none;display:inline-flex;align-items:center;padding:8px;min-height:44px;min-width:44px}
-footer a:focus-visible{outline:3px solid #fff;border-radius:6px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+.hero{position:relative;margin:16px auto 0;border-radius:22px;overflow:hidden;min-height:300px;background:#cfe3f3 url('home/11140.jpg') center/cover no-repeat;display:flex;align-items:flex-end}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.86) 42%,rgba(255,255,255,.05) 75%)}
+.hero-in{position:relative;padding:30px 34px;max-width:620px;width:100%}
+h1{margin:0 0 6px;font-size:2.1rem;letter-spacing:-.5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{font-size:.75rem;padding:3px 10px;border-radius:12px;background:#e0f2fe;color:var(--accent);border:1px solid #bae6fd}
+.hero p{margin:0 0 16px;color:var(--sub)}
+.search{position:relative}
+#q{width:100%;min-height:52px;border-radius:26px;border:1px solid var(--line);padding:0 22px;font-size:1rem;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.10)}
+#q:focus{outline:3px solid #7dd3fc}
+#results{display:none;margin-top:8px;max-height:260px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px rgba(15,23,42,.14)}
+#results a{display:block;padding:10px 18px;text-decoration:none;color:var(--ink);border-bottom:1px solid #eef3f8;font-weight:700;font-size:.92rem}
+#results a:hover,#results a:focus{background:#f0f9ff}
+#results small{display:block;color:var(--sub);font-weight:400}
+.cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;text-decoration:none;font-weight:800;font-size:.9rem;border:1px solid var(--line);background:#fff;color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h2{font-size:1.15rem;margin:30px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{display:block;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,23,42,.14)}
+.card img{width:100%;height:auto;aspect-ratio:8/5;filter:saturate(1.4) contrast(1.15) brightness(.96);object-fit:cover;display:block;background:#e2e8f0}
+.card b{display:block;padding:10px 14px 0}.card span{display:block;padding:0 14px 12px;color:var(--sub);font-size:.82rem}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+#map{width:100%;height:560px;display:block;background:#eaf4fd;border-radius:12px}
+#map path{stroke:#fff;vector-effect:non-scaling-stroke;stroke-width:.8;cursor:pointer}
+#map path:hover,#map path.hl{filter:brightness(.82)}
+#map path.dim{opacity:.18;pointer-events:none}
+#map text{font-weight:800;fill:#0f172a;paint-order:stroke;stroke:#fff;pointer-events:none;text-anchor:middle}
+#tip{min-height:1.5em;font-size:.88rem;color:var(--sub);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{min-height:40px;padding:0 13px;border-radius:20px;border:1px solid var(--line);background:#fff;font-weight:700;color:var(--sub);cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:500px;overflow:auto}
+#list a{padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;background:#fff}
+#list a:hover{border-color:var(--accent);background:#f0f9ff}
+#list small{display:block;color:var(--sub);font-weight:400;font-size:.76rem}
+footer{margin-top:36px;border-top:1px solid var(--line);padding:14px 0 28px;font-size:.82rem;color:var(--sub);display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+footer a{color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px}
+@media(max-width:900px){.split{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}#map{height:440px}}
+@media(max-width:560px){.wrap{padding:0 12px}.hero{min-height:0}.hero:before{background:rgba(255,255,255,.88)}.hero-in{padding:20px 16px}h1{font-size:1.6rem}.cards{gap:8px}}
 </style>
 </head>
 <body>
-<header>
-<h1>대한민국 3D 지도 <span class="badge">오픈 프리뷰</span></h1>
-<p class="sub">동네를 눌러 입체 지도로 들어갑니다. 열린 동네는 단계적으로 늘어납니다.</p>
-</header>
-<main>
-<a id="today" href="#">
-  <div class="today-tag">★ 오늘의 한 장면</div>
-  <b id="todayName" style="font-size:1.05rem;display:block;margin:4px 0"></b>
-  <div class="card-sub" style="color:var(--open)">눌러서 3D로 바로 보기 →</div>
-</a>
+<div class="wrap">
+<header class="hero"><div class="hero-in">
+  <h1>대한민국 3D 지도 <span class="badge">오픈 프리뷰</span></h1>
+  <p>전국 <span id="nReg">256</span>개 시군구를 입체로 둘러보고, 명소를 검색해 바로 날아가 보세요.</p>
+  <div class="search"><input id="q" type="search" placeholder="동네나 명소 검색 (예: 해운대, 박물관, 향교)" aria-label="동네나 명소 검색" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <div class="cta"><a class="btn primary" id="today" href="b/11140/">서울 도심 둘러보기</a><a class="btn" href="mobile/app.html">📱 모바일 앱 화면</a></div>
+</div></header>
 
-<div id="mapwrap">
-  <svg id="map" viewBox="0 0 600 700" role="img" aria-label="대한민국 시군구 지도. 열린 동네는 하늘색"></svg>
-  <div id="tip">지도 위의 열린 동네를 터치하면 바로 이동합니다.</div>
+<h2>이런 동네부터 보세요</h2>
+<div class="cards" id="cards"></div>
+
+<h2>지도에서 고르기</h2>
+<div class="split">
+  <div class="panel"><svg id="map" role="img" aria-label="대한민국 시군구 지도. 눌러서 시도를 확대하고 동네를 고릅니다"></svg><div id="tip">시·도를 누르면 확대되고, 한 번 더 누르면 3D 지도로 들어갑니다.</div></div>
+  <div class="panel"><div class="chips" id="provs" role="group" aria-label="시도 선택"></div><div id="list"></div></div>
 </div>
-
-<div class="control-panel">
-  <label for="q" class="tag">동네 검색</label>
-  <input id="q" type="search" placeholder="동네 이름 검색 (예: 종로구, 해운대구)" autocomplete="off">
-  <div class="filter-chips" role="group" aria-label="동네 상태 필터">
-    <button class="chip active" id="chip-all" onclick="setFilter('all')">전체 <span class="chip-count" id="count-all"></span></button>
-    <button class="chip" id="chip-open" onclick="setFilter('open')">열린 곳 <span class="chip-count" id="count-open"></span></button>
-    <button class="chip" id="chip-soon" onclick="setFilter('soon')">준비 중 <span class="chip-count" id="count-soon"></span></button>
-  </div>
-</div>
-
-<!-- 1. Open 26 Districts (2-Column Priority Display) -->
-<div id="openSection">
-  <div class="section-title">
-    <span>열린 동네 (바로보기 가능)</span>
-    <span class="count" id="openCount">26곳</span>
-  </div>
-  <div class="grid-2col" id="openGrid"></div>
-</div>
-
-<!-- 2. Soon 230 Districts (Folded by Default) -->
-<div id="soonSection" style="margin-top:20px">
-  <details class="folded-sgg" id="foldedDetails">
-    <summary>
-      <span id="foldedSummaryText">준비 중인 시군구 (접힘)</span>
-      <span style="font-size:1.1rem">▾</span>
-    </summary>
-    <div class="folded-content">
-      <div class="grid-auto" id="soonGrid"></div>
-    </div>
-  </details>
-</div>
-
-<p id="status"></p>
-</main>
 
 <footer>
-<a href="terms.html">이용약관</a> · 
-<a href="privacy.html">개인정보처리방침</a> · 
-<a href="ATTRIBUTION.md">출처·라이선스</a> · 
-<a href="https://github.com/barobogi/korea-3d-map-site/issues/new?template=error_report.yml" target="_blank" rel="noopener">오류 신고</a>
+<a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="ATTRIBUTION.md">출처·라이선스</a><a href="https://github.com/barobogi/korea-3d-map-site/issues/new?template=error_report.yml" target="_blank" rel="noopener">오류 신고</a>
 </footer>
-
+</div>
 <script>
-/* 만복: 좁은 화면은 모바일 전용 앱 화면으로 연결 (?desktop=1 이면 기존 웹) */
 function regionUrl(code){var m=window.matchMedia&&matchMedia('(max-width: 820px)').matches&&location.search.indexOf('desktop=1')<0;return m?('mobile/app.html?r='+code):('b/'+code+'/');}
-</script>
-<script>
-var currentFilter = 'all';
-var allRegions = [];
+function placeUrl(code,no){var u=code==='11110'?'mobile/app.html?r=11110':regionUrl(code);return u+(u.indexOf('?')<0?'?':'&')+'p='+encodeURIComponent(no);}
+var $=function(i){return document.getElementById(i);};
+var REG=[],BY={},SGG=null,POI=null,poiP=null,prov='';
+var SHORT={'서울특별시':'서울','부산광역시':'부산','대구광역시':'대구','인천광역시':'인천','광주광역시':'광주','대전광역시':'대전','울산광역시':'울산','세종특별자치시':'세종','경기도':'경기','강원특별자치도':'강원','충청북도':'충북','충청남도':'충남','전북특별자치도':'전북','전라남도':'전남','전남광주통합특별시':'전남·광주','경상북도':'경북','경상남도':'경남','제주특별자치도':'제주'};
+function short(p){return SHORT[p]||p;}
+var FEATURED=[['11140','서울 중구','도심 고층과 골목'],['11215','서울 광진구','대학가와 공원'],['26350','부산 해운대구','마린시티 스카이라인'],['41117','수원 영통구','신도시와 호수공원'],['11560','서울 영등포구','여의도 빌딩과 한강'],['11680','서울 강남구','탄천과 빌딩 숲'],['26110','부산 중구','원도심 언덕'],['50110','제주시','낮고 넓은 도시']];
+$('cards').innerHTML=FEATURED.map(function(f){return '<a class="card" data-code="'+f[0]+'" href="b/'+f[0]+'/"><img src="home/'+f[0]+'.jpg" alt="'+f[1]+' 3D 지도 화면" loading="lazy" width="480" height="300"><b>'+f[1]+'</b><span>'+f[2]+'</span></a>';}).join('');
+Array.prototype.forEach.call(document.querySelectorAll('.card'),function(a){a.href=regionUrl(a.getAttribute('data-code'));});
+$('today').href=regionUrl('11140');
 
-function setFilter(mode){
-  currentFilter = mode;
-  document.getElementById('chip-all').className = 'chip' + (mode === 'all' ? ' active' : '');
-  document.getElementById('chip-open').className = 'chip' + (mode === 'open' ? ' active' : '');
-  document.getElementById('chip-soon').className = 'chip' + (mode === 'soon' ? ' active' : '');
-  render();
+var NS='http://www.w3.org/2000/svg',COLORS={'서울특별시':'#f2a7a0','부산광역시':'#8fb8ee','대구광역시':'#e9c46a','인천광역시':'#f7c873','광주광역시':'#d8a7d8','대전광역시':'#8ecfc9','울산광역시':'#c3a6e8','세종특별자치시':'#f6d55c','경기도':'#a5d8b4','강원특별자치도':'#b8c9f2','충청북도':'#f5b7a6','충청남도':'#c9e4a8','전북특별자치도':'#d9c2ee','전라남도':'#8fd0a8','전남광주통합특별시':'#8fd0a8','경상북도':'#a9dbe6','경상남도':'#f3c6da','제주특별자치도':'#f5b7a6'};
+var cx=Math.cos(36*Math.PI/180);
+function X(l){return (l-124.5)*cx*100;}
+function Y(a){return (38.7-a)*100;}
+var shapes=[];
+function bbox(list){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;list.forEach(function(s){var b=s.box;x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3]);});return [x0,y0,x1,y1];}
+function draw(){
+  var svg=$('map');svg.innerHTML='';
+  var provs=[];REG.forEach(function(r){if(provs.indexOf(r.province)<0)provs.push(r.province);});
+  shapes=SGG.regions.map(function(r){
+    r.province=(BY[r.code]||r).province;
+    var xs=[],ys=[],best=null;r.rings.forEach(function(g){g.forEach(function(q){xs.push(X(q[0]));ys.push(Y(q[1]));});if(!best||g.length>best.length)best=g;});
+    var p=document.createElementNS(NS,'path');
+    p.setAttribute('d',r.rings.map(function(g){return 'M'+g.map(function(q){return X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1);}).join('L')+'Z';}).join(''));
+    p.setAttribute('fill',COLORS[r.province]||'#cbd5e1');
+    var s={r:r,p:p,box:[Math.min.apply(null,xs),Math.min.apply(null,ys),Math.max.apply(null,xs),Math.max.apply(null,ys)],
+      c:[best.reduce(function(a,q){return a+X(q[0]);},0)/best.length,best.reduce(function(a,q){return a+Y(q[1]);},0)/best.length]};
+    p.addEventListener('mouseenter',function(){$('tip').textContent=prov?r.province+' '+r.name+' · 누르면 3D 지도':r.province+' · 누르면 확대';});
+    p.addEventListener('click',function(){if(prov===r.province&&BY[r.code])location.href=regionUrl(r.code);else pick(r.province);});
+    svg.appendChild(p);return s;});
+  view();
 }
-
-function render(){
-  var q = document.getElementById('q').value.trim();
-  var openGrid = document.getElementById('openGrid');
-  var soonGrid = document.getElementById('soonGrid');
-  var openSec = document.getElementById('openSection');
-  var soonSec = document.getElementById('soonSection');
-  var details = document.getElementById('foldedDetails');
-  var st = document.getElementById('status');
-
-  openGrid.innerHTML = '';
-  soonGrid.innerHTML = '';
-
-  var openList = [];
-  var soonList = [];
-
-  allRegions.forEach(function(r){
-    if(q && r.name.indexOf(q) < 0 && (r.province || '').indexOf(q) < 0) return;
-    if(r.status === 'open'){
-      openList.push(r);
-    } else {
-      soonList.push(r);
-    }
-  });
-
-  // Filter application
-  var showOpen = (currentFilter === 'all' || currentFilter === 'open');
-  var showSoon = (currentFilter === 'all' || currentFilter === 'soon');
-
-  openSec.style.display = showOpen && openList.length > 0 ? 'block' : 'none';
-  soonSec.style.display = showSoon && soonList.length > 0 ? 'block' : 'none';
-
-  // If searching, unfold automatically
-  if(q){
-    details.open = true;
+function label(x,y,t,size){var e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('font-size',size);e.setAttribute('stroke-width',size/4);e.textContent=t;e.setAttribute('data-l','1');$('map').appendChild(e);return e;}
+function view(){
+  if(!shapes.length)return;
+  var svg=$('map');Array.prototype.forEach.call(svg.querySelectorAll('[data-l]'),function(e){e.remove();});
+  var sel=shapes.filter(function(s){return !prov||s.r.province===prov;});
+  var b=bbox(prov?sel:shapes.filter(function(s){return s.box[0]>X(125.5);}));
+  var pad=Math.max(b[2]-b[0],b[3]-b[1])*0.05;
+  var w=b[2]-b[0]+pad*2,h=b[3]-b[1]+pad*2;
+  svg.setAttribute('viewBox',(b[0]-pad)+' '+(b[1]-pad)+' '+w+' '+h);
+  shapes.forEach(function(s){s.p.setAttribute('class',prov&&s.r.province!==prov?'dim':'');});
+  var rect=svg.getBoundingClientRect(),unit=Math.max(w/(rect.width||600),h/(rect.height||560));
+  var placed=[];
+  function put(x,y,t,px){var size=px*unit,wd=t.length*size,box=[x-wd/2,y-size,x+wd/2,y+size*0.2];
+    if(placed.some(function(o){return box[0]<o[2]&&box[2]>o[0]&&box[1]<o[3]&&box[3]>o[1];}))return;placed.push(box);label(x,y,t,size);}
+  if(!prov){var g={};shapes.forEach(function(s){(g[s.r.province]=g[s.r.province]||[]).push(s);});
+    Object.keys(g).sort(function(a,b){return g[b].length-g[a].length;}).forEach(function(p){var bb=bbox(g[p]);var mx=(bb[0]+bb[2])/2,my=(bb[1]+bb[3])/2;put(mx,my,short(p),14);});}
+  else sel.slice().sort(function(a,b){return (b.box[2]-b.box[0])*(b.box[3]-b.box[1])-(a.box[2]-a.box[0])*(a.box[3]-a.box[1]);}).forEach(function(s){put(s.c[0],s.c[1],s.r.name,12);});
+}
+function chips(){
+  var provs=[];REG.forEach(function(r){if(provs.indexOf(r.province)<0)provs.push(r.province);});
+  $('provs').innerHTML='';
+  [''].concat(provs).forEach(function(p){var b=document.createElement('button');b.type='button';b.textContent=p?short(p):'전국';b.setAttribute('aria-pressed',p===prov?'true':'false');b.onclick=function(){pick(p);};$('provs').appendChild(b);});
+}
+function list(){
+  var L=REG.filter(function(r){return !prov||r.province===prov;}).slice().sort(function(a,b){return a.name.localeCompare(b.name,'ko');});
+  $('list').innerHTML='';
+  L.forEach(function(r){var a=document.createElement('a');a.href=regionUrl(r.code);a.textContent=r.name;var s=document.createElement('small');s.textContent=short(r.province)+' · 명소 '+(r.blocks||0);a.appendChild(s);
+    a.onmouseenter=function(){shapes.forEach(function(x){if(x.r.code===r.code)x.p.classList.add('hl');});};a.onmouseleave=function(){shapes.forEach(function(x){x.p.classList.remove('hl');});};$('list').appendChild(a);});
+}
+function pick(p){prov=p;chips();list();view();$('tip').textContent=p?p+' · 동네를 누르면 3D 지도로 들어갑니다.':'시·도를 누르면 확대되고, 한 번 더 누르면 3D 지도로 들어갑니다.';}
+function loadPoi(){if(!poiP)poiP=fetch('data/poi_index.json').then(function(r){return r.json();}).then(function(j){POI=j.items;}).catch(function(){poiP=null;});return poiP;}
+function search(){
+  var q=$('q').value.trim().toLowerCase(),box=$('results');
+  if(!q){box.style.display='none';return;}
+  function row(href,name,sub){var a=document.createElement('a');a.href=href;a.textContent=name;var s=document.createElement('small');s.textContent=sub;a.appendChild(s);box.appendChild(a);}
+  function render(){
+    if($('q').value.trim().toLowerCase()!==q)return;
+    box.innerHTML='';box.style.display='block';
+    REG.filter(function(r){return (r.province+' '+r.name).toLowerCase().indexOf(q)>=0;}).slice(0,8).forEach(function(r){row(regionUrl(r.code),r.name,r.province+' · 동네');});
+    if(POI&&q.length>=2)POI.filter(function(x){return (x[2]+' '+x[3]).toLowerCase().indexOf(q)>=0;}).slice(0,30).forEach(function(x){var r=BY[x[0]]||{};row(placeUrl(x[0],x[1]),x[2],(r.province||'')+' '+(r.name||'')+(x[3]?' · '+x[3]:''));});
+    if(!box.children.length){var d=document.createElement('a');d.textContent='검색 결과가 없습니다';box.appendChild(d);}
   }
-
-  // Draw open items (2-column)
-  openList.forEach(function(r){
-    var el = document.createElement('a');
-    el.className = 'block open';
-    el.href = regionUrl(r.code);
-    el.setAttribute('aria-label', r.name + ' 입체 지도 열기');
-    var b = document.createElement('div');
-    b.className = 'card-name';
-    b.textContent = r.name;
-    var s = document.createElement('div');
-    s.className = 'card-sub';
-    s.textContent = '열림 · ' + (r.blocks || 0) + '개 랜드마크';
-    el.appendChild(b);
-    el.appendChild(s);
-    openGrid.appendChild(el);
-  });
-
-  // Draw soon items
-  soonList.forEach(function(r){
-    var el = document.createElement('div');
-    el.className = 'block soon';
-    el.setAttribute('aria-label', r.name + ' 준비 중');
-    var b = document.createElement('div');
-    b.className = 'card-name';
-    b.textContent = r.name;
-    var s = document.createElement('div');
-    s.className = 'card-sub';
-    s.textContent = (r.province || '') + ' · 준비중';
-    el.appendChild(b);
-    el.appendChild(s);
-    soonGrid.appendChild(el);
-  });
-
-  document.getElementById('openCount').textContent = openList.length + '곳';
-  document.getElementById('foldedSummaryText').textContent = '준비 중인 시군구 (' + soonList.length + '곳' + (details.open ? ' 펼침' : ' 접힘') + ')';
-
-  if(!openList.length && !soonList.length){
-    st.textContent = '검색 결과가 없습니다: "' + q + '"';
-  } else {
-    st.textContent = '';
-  }
+  loadPoi().then(render);
 }
-
-document.getElementById('q').addEventListener('input', render);
-
-// 1. Fetch Regions
-fetch('data/regions.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-  allRegions = d.regions || [];
-  var openTotal = allRegions.filter(function(r){return r.status==='open'}).length;
-  var soonTotal = allRegions.length - openTotal;
-  var elAll = document.getElementById('count-all'); if(elAll) elAll.textContent = '(' + allRegions.length + ')';
-  var elOpen = document.getElementById('count-open'); if(elOpen) elOpen.textContent = '(' + openTotal + ')';
-  var elSoon = document.getElementById('count-soon'); if(elSoon) elSoon.textContent = '(' + soonTotal + ')';
-  render();
-}).catch(function(){
-  document.getElementById('status').textContent = '동네 목록을 불러오지 못했습니다. 새로고침해 주세요.';
-});
-
-// 2. Fetch SGG Vector Map
-fetch('data/sgg.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-  var svg = document.getElementById('map'), tip = document.getElementById('tip'), NS = 'http://www.w3.org/2000/svg';
-  var k = 95, cx = Math.cos(36 * Math.PI / 180);
-  function X(lng){ return (lng - 124.5) * cx * k + 10; }
-  function Y(lat){ return (38.7 - lat) * k + 10; }
-  var openG = document.createDocumentFragment();
-
-  d.regions.forEach(function(r){
-    var p = document.createElementNS(NS, 'path');
-    p.setAttribute('d', r.rings.map(function(g){return 'M' + g.map(function(q){return X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1);}).join('L') + 'Z';}).join(''));
-    p.setAttribute('class', r.status === 'open' ? 'open' : 'soon');
-    var t = document.createElementNS(NS, 'title');
-    t.textContent = r.province + ' ' + r.name + (r.status === 'open' ? ' · 열림' : ' · 준비중');
-    p.appendChild(t);
-    p.addEventListener('mouseenter', function(){ tip.textContent = r.province + ' ' + r.name + (r.status === 'open' ? ' · 열림' : ' · 준비중'); });
-    p.addEventListener('click', function(){
-      if(r.status === 'open'){ location.href = regionUrl(r.code); }
-      else { tip.textContent = r.name + ': 순차 오픈 준비 중인 동네입니다.'; }
-    });
-    if(r.status === 'open') openG.appendChild(p); else svg.appendChild(p);
-  });
-  svg.appendChild(openG);
-
-  d.regions.filter(function(r){return r.status === 'open';}).forEach(function(r){
-    var xs = [], ys = [];
-    r.rings.forEach(function(g){g.forEach(function(q){xs.push(X(q[0])); ys.push(Y(q[1]));});});
-    var mx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
-    var my = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
-    var g = document.createElementNS(NS, 'g');
-    g.setAttribute('style', 'cursor:pointer');
-    var c = document.createElementNS(NS, 'circle');
-    c.setAttribute('cx', mx); c.setAttribute('cy', my); c.setAttribute('r', 9);
-    c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#38bdf8'); c.setAttribute('stroke-width', '2.5');
-    var c2 = document.createElementNS(NS, 'circle');
-    c2.setAttribute('cx', mx); c2.setAttribute('cy', my); c2.setAttribute('r', 3.5); c2.setAttribute('fill', '#38bdf8');
-    var t = document.createElementNS(NS, 'text');
-    t.setAttribute('x', mx + 13); t.setAttribute('y', my + 4);
-    t.setAttribute('fill', '#e0f2fe'); t.setAttribute('font-size', '13'); t.setAttribute('font-weight', '700');
-    t.textContent = r.name;
-    g.appendChild(c); g.appendChild(c2); g.appendChild(t);
-    g.addEventListener('click', function(){ location.href = regionUrl(r.code); });
-    svg.appendChild(g);
-  });
-});
-
-// 3. Today Landmark
-fetch('data/blocks.json', {cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
-  var base = {'03045_HERO_p01_경복궁_근정전':1, '03045_HERO_p02_경복궁_경회루':1, '03188_WATER_p21_청계천_단면음각_수로':1};
-  var pool = [];
-  d.blocks.forEach(function(b, i){ if(!base[b.id] && b.id.indexOf('cheonggye_v2') < 0) pool.push({i:i, label:b.label}); });
-  if(!pool.length) return;
-  var day = Math.floor((Date.now() + 9 * 3600e3) / 864e5);
-  var pick = pool[day % pool.length];
-  var a = document.getElementById('today');
-  document.getElementById('todayName').textContent = '종로 · ' + pick.label.replace(/^#\d+\s*/, '');
-  a.href = 'b/11110/#lego=x' + pick.i;
-  a.style.display = 'block';
-}).catch(function(){});
-</script>
-<script>
-function toggleReportMsg(){
-  var el = document.getElementById('reportNotice');
-  if(el) el.style.display = (el.style.display === 'none' ? 'block' : 'none');
-}
+$('q').addEventListener('input',search);
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){var a=$('results').querySelector('a[href]');if(a)location.href=a.href;}});
+fetch('data/regions.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+  REG=(d.regions||[]).filter(function(r){return r.status==='open';});REG.forEach(function(r){BY[r.code]=r;});$('nReg').textContent=REG.length;chips();list();
+  return fetch('data/sgg.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(s){SGG=s;draw();});
+}).catch(function(){$('tip').textContent='동네 목록을 불러오지 못했습니다. 새로고침해 주세요.';});
+window.addEventListener('resize',view);
 </script>
 </body>
 </html>
