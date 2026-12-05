@@ -65,10 +65,12 @@ window.loadGroundPolygons=async function(){
   [['landuse',0xe3e2da],['forest',0xaccf9b],['green',0xbfdcaa],['sand',0xf4e0a8],['water',0x9cc9ec],['stream',0x9cc9ec],['svc',0xf7f7f4],['minor',0xffffff],['road_e',0xd6d4cc],['major_e',0xe3bd66],['road',0xffffff],['major',0xfcdc86]].forEach(function(d,i){
     if(!L[d[0]]||!L[d[0]].length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(L[d[0]]),3));
     var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=-19+i;scene.add(m);});
+  if(window.addLandmarks)addLandmarks('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);});
   var T=plantTrees(G,18000,j.pois);if(T)scene.add(T);
   window.__ground=n;
 };
 window.addPolygonToBuffer=function(ring,h,base,pos,norm,col,edgePos){
+  if(window.lmHit&&lmHit(ring))return;
   var c=[],i;for(i=0;i<ring.length;i++){var p=toXZ(ring[i][0],ring[i][1]);c.push(new THREE.Vector2(p[0],p[1]));}
   if(c.length<3)return;var A=0;for(i=0;i<c.length;i++){var a=c[i],b=c[(i+1)%c.length];A+=a.x*b.y-b.x*a.y;}
   var f=[];try{f=THREE.ShapeUtils.triangulateShape(c,[]);}catch(e){return;}
@@ -115,6 +117,7 @@ window.addEventListener('DOMContentLoaded',function(){var c=renderer&&renderer.d
   setTimeout(function(){if(typeof dismissOnboarding==='function')dismissOnboarding();},4500);});
 var _fly=window.flyToBlock;
 window.flyToBlock=function(b){_fly(b);
+  var zk=window.lmZoom&&b.coords?lmZoom(b.coords[0],b.coords[1]):1;if(zk>1&&targetCam&&targetLook){targetCam.sub(targetLook).multiplyScalar(zk).add(targetLook);targetLook.y+=18*zk*zk;targetCam.y+=18*zk*zk;}
   /* 먼 곳은 빈 화면을 지나며 날아가지 않고 가까이로 바로 옮긴 뒤 짧게 다가간다 */
   if(targetCam&&targetLook){scene.rotation.y=0;if(currentLook.distanceTo(targetLook)>1500){camera.position.copy(targetCam).add(new THREE.Vector3(0,200,300));currentLook.copy(targetLook);camera.lookAt(currentLook);}}};
 var _mk=window.createLandmarkMarkers;
