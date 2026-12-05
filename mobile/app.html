@@ -56,7 +56,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #ob img{width:min(62vw,260px);height:auto;border-radius:20px}#ob h2{margin:16px 0 4px;font-size:19px}#ob p{margin:0 0 14px;font-size:14px;color:#475569;line-height:1.5}
 #ob .dots{display:flex;gap:6px;margin:6px 0 16px}#ob .dots i{width:8px;height:8px;border-radius:4px;background:#cbd5e1}#ob .dots i.on{background:var(--accent2);width:22px}
 #ob button{min-height:48px;min-width:160px;border:0;border-radius:24px;background:var(--accent2);color:#fff;font-size:16px;font-weight:800}
-#ob .skip{background:none;color:#64748b;font-size:13px;min-height:44px;margin-top:4px}
+#ob .skip{background:#fff;border:1.5px solid #94a3b8;color:#334155;font-size:15px;min-height:46px;margin-top:10px}
 #splash{position:fixed;inset:0;z-index:95;background:#eef6fc url('ui/splash_1080x1920.webp') center/cover no-repeat;display:none;transition:opacity .25s ease}
 </style>
 <script src="../vendor/three.min.js"></script>
@@ -500,7 +500,7 @@ function setTab(t){var prev=CUR_TAB;CUR_TAB=t;Array.prototype.forEach.call(docum
   $('q').placeholder=t==='region'?'지역·시도 검색':'명소 검색';$('q').setAttribute('aria-label',$('q').placeholder);
   if(t==='region'&&prev!=='region')$('q').value='';
   if(t==='list'&&prev==='region')$('q').value='';
-  if(t==='map'){sheet('peek');}else{sheet('half');if(t==='list')renderList($('q').value);if(t==='region')renderRegions($('q').value);if(t==='info')renderInfo();}}
+  if(t==='map'){if(prev!=='map'){$('q').value='';renderList('');var sb=$('bShare');if(sb)sb.style.display='none';}sheet('peek');}else{sheet('half');if(t==='list')renderList($('q').value);if(t==='region')renderRegions($('q').value);if(t==='info')renderInfo();}}
 async function loadRegion(code){
   var seq=++LOAD_SEQ;
   CODE=String(code||'11215').replace(/[^0-9]/g,'');
@@ -563,6 +563,6 @@ function hideLd(){$('ld').style.display='none';}
 main();
 </script>
 <script src="../vendor/sky.js?v=1"></script>
-<script src="features.js?v=4"></script>
+<script src="features.js?v=5"></script>
 </body>
 </html>

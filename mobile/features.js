@@ -74,12 +74,14 @@ renderList=function(f){
   if(q&&!$('sh-body').querySelector('.item')){Array.prototype.forEach.call($('sh-body').querySelectorAll('.info'),function(e){e.textContent='이 지역에는 일치하는 명소가 없어요.';});}
   if(q.length<2)return;
   var box=document.createElement('div');box.id='nation';$('sh-body').appendChild(box);
+  var noLocal=!$('sh-body').querySelector(':scope > .item');
   box.innerHTML='<div class="mt" style="margin:10px 2px 6px">전국에서 찾는 중…</div>';
   loadIdx().then(function(){
     if(!IDX||($('q').value||'').trim().toLowerCase()!==q)return;
     var R={};REGIONS.forEach(function(r){R[r.code]=r.name;});
     var hit=IDX.filter(function(x){return x[0]!==CODE&&(x[2]+' '+(R[x[0]]||'')+' '+x[3]).toLowerCase().indexOf(q)>=0;});
     box.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">다른 지역 '+hit.length+'곳'+(hit.length>40?' (40곳 표시)':'')+'</div>'+hit.slice(0,40).map(function(x,i){return '<div class="item" role="button" tabindex="0" data-i="'+i+'"><div><div class="nm">'+esc(x[2])+'</div><div class="mt">'+esc(R[x[0]]||x[0])+(x[3]?' · '+esc(x[3]):'')+'</div></div></div>';}).join('');
+    if(noLocal&&hit.length){$('sh-body').insertBefore(box,$('sh-body').firstChild);$('sh-title').textContent='검색 결과';$('sh-sub').textContent='다른 지역에서 '+hit.length+'곳';}
     Array.prototype.forEach.call(box.querySelectorAll('.item'),function(e){e.onclick=function(){var x=hit[+e.getAttribute('data-i')];stopTour();group='all';$('q').value='';goPlace(x[0],x[1]);};});
   });
 };
