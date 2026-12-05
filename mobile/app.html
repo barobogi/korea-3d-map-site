@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script src="../vendor/gzdata.js?v=1"></script>
+<script src="../vendor/gzdata.js?v=2"></script>
 <!-- 만복: 전 지역 공용 모바일 전용 앱 화면 (?r=지역코드). 실제 타일만 그리고, 없으면 '준비 중' 표기 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -335,10 +335,60 @@ async function loadGround(seq){
   [['landuse',0xe3e2da],['forest',0xaccf9b],['green',0xbfdcaa],['sand',0xf4e0a8],['water',0x9cc9ec],['stream',0x9cc9ec],['svc',0xf7f7f4],['minor',0xffffff],['road_e',0xd6d4cc],['major_e',0xe3bd66],['road',0xffffff],['major',0xfcdc86]].forEach(function(d,i){
     if(!L[d[0]]||!L[d[0]].length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(L[d[0]]),3));
     var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=-9+i*0.5;scene.add(m);GROUND.push(m);});
+  await loadBridges(seq);
   if(window.addLandmarks)addLandmarks('../',CLON,CLAT,xz,function(m){if(seq!==LOAD_SEQ)return;scene.add(m);GROUND.push(m);});
   if(window.addBlocks)addBlocks('../',CODE,xz,function(m){scene.add(m);GROUND.push(m);},function(){return seq===LOAD_SEQ;});
   var T=plantTrees(G,12000,j.pois);if(T){scene.add(T);GROUND.push(T);}
   window.__ground=n;
+}
+/* ── 1205_PM_15: 전국 OSM 교량을 물 위 상판 + 교각으로 (목록 파일로 다리 없는 지역은 요청하지 않음) ── */
+var BRIDGES=[],BREGS=null;
+function clearBridges(){BRIDGES.forEach(function(m){scene.remove(m);if(m.geometry)m.geometry.dispose();if(m.material)m.material.dispose();});BRIDGES=[];}
+async function bridgesInRegion(code,base){
+  if(!BREGS){try{var r=await fetch(base+'bridges_regions.json');if(r.ok){var j=await r.json();BREGS=j.regions||{};window.__bridge_regions=Object.keys(BREGS).length;}}catch(e){}}
+  return !!(BREGS&&BREGS[code]);
+}
+function bridgeGeometry(j,conv){
+  var top=[],side=[],pier=[],mask=[];
+  (j.bridges||[]).forEach(function(b){
+    var L=b.line||[];if(L.length<2)return;
+    var P=L.map(function(p){var q=conv(p);return [q[0],q[1],p[2],p[3]?1:0];}),n=P.length,w=Math.max(2,(b.width||8)/2),t=b.deck_thick||1.4,i;
+    var nx=[],nz=[];
+    for(i=0;i<n;i++){var a=P[Math.max(0,i-1)],c=P[Math.min(n-1,i+1)],dx=c[0]-a[0],dz=c[1]-a[1],d=Math.hypot(dx,dz)||1;nx.push(-dz/d);nz.push(dx/d);}
+    for(i=0;i<n-1;i++){
+      var A=P[i],C=P[i+1],ya=A[2],yb=C[2];
+      if(ya<=0.01&&yb<=0.01)continue;
+      var ax=A[0]+nx[i]*w,az=A[1]+nz[i]*w,bx=C[0]+nx[i+1]*w,bz=C[1]+nz[i+1]*w;
+      var cx=C[0]-nx[i+1]*w,cz=C[1]-nz[i+1]*w,ex=A[0]-nx[i]*w,ez=A[1]-nz[i]*w;
+      top.push(ax,ya,az,bx,yb,bz,cx,yb,cz,ax,ya,az,cx,yb,cz,ex,ya,ez);
+      if(A[3]&&C[3])mask.push(ax,0.06,az,bx,0.06,bz,cx,0.06,cz,ax,0.06,az,cx,0.06,cz,ex,0.06,ez);
+      side.push(ax,ya,az,bx,yb,bz,bx,yb-t,bz,ax,ya,az,bx,yb-t,bz,ax,ya-t,az);
+      side.push(ex,ya,ez,cx,yb,cz,cx,yb-t,cz,ex,ya,ez,cx,yb-t,cz,ex,ya-t,ez);
+    }
+    (b.piers||[]).forEach(function(p){
+      var q=conv([p.e,p.n]),x=q[0],z=q[1],r=(p.rot||0)*Math.PI/180,ux=Math.cos(r),uz=-Math.sin(r),vx=Math.sin(r),vz=Math.cos(r),hw=1.7,hd=1.1,h=p.h||0;
+      if(h<=0.2)return;
+      var c=[[x+ux*hw+vx*hd,z+uz*hw+vz*hd],[x-ux*hw+vx*hd,z-uz*hw+vz*hd],[x-ux*hw-vx*hd,z-uz*hw-vz*hd],[x+ux*hw-vx*hd,z+uz*hw-vz*hd]];
+      for(var k=0;k<4;k++){var A=c[k],B=c[(k+1)%4];pier.push(A[0],0,A[1],B[0],0,B[1],B[0],h,B[1],A[0],0,A[1],B[0],h,B[1],A[0],h,A[1]);}
+      pier.push(c[0][0],h,c[0][1],c[1][0],h,c[1][1],c[2][0],h,c[2][1],c[0][0],h,c[0][1],c[2][0],h,c[2][1],c[3][0],h,c[3][1]);
+    });
+  });
+  return {top:top,side:side,pier:pier,mask:mask};
+}
+function addBridgeMeshes(G){
+  [['mask',0x9cc9ec,5.0],['top',0xece7db,6.0],['side',0xb9c0c8,6.1],['pier',0x9aa2ac,5.8]].forEach(function(d){
+    var a=G[d[0]];if(!a.length)return;
+    var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(a),3));
+    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=d[2];m.frustumCulled=false;scene.add(m);BRIDGES.push(m);});
+}
+async function loadBridges(seq){
+  clearBridges();window.__bridges=0;window.__piers=0;window.__bridge_skip=0;
+  if(!await bridgesInRegion(CODE,'../b/')){window.__bridge_skip=1;return;}
+  var j;try{j=await jget('../b/'+CODE+'/bridges_m.json');}catch(e){return;}
+  if(seq!==LOAD_SEQ)return;
+  addBridgeMeshes(bridgeGeometry(j,function(p){return [p[0],-p[1]];}));
+  var np=0;(j.bridges||[]).forEach(function(b){np+=(b.piers||[]).length;});
+  window.__bridges=(j.bridges||[]).length;window.__piers=np;
 }
 function pxScale(px){return px*2*Math.tan(camera.fov*Math.PI/360)/innerHeight;}
 var LBL_KEY='';

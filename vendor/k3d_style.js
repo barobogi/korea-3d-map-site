@@ -79,9 +79,49 @@ window.loadGroundPolygons=async function(){
   [['landuse',0xe3e2da],['forest',0xaccf9b],['green',0xbfdcaa],['sand',0xf4e0a8],['water',0x9cc9ec],['stream',0x9cc9ec],['svc',0xf7f7f4],['minor',0xffffff],['road_e',0xd6d4cc],['major_e',0xe3bd66],['road',0xffffff],['major',0xfcdc86]].forEach(function(d,i){
     if(!L[d[0]]||!L[d[0]].length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(L[d[0]]),3));
     var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=-19+i;scene.add(m);});
+  try{var _bc=location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop();if(await bridgesInRegion(_bc,'../')){var rb=await fetch('bridges_m.json');if(rb.ok)renderBridges(await rb.json(),P);}else window.__bridge_skip=1;}catch(e){}
   if(window.addLandmarks)addLandmarks('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);});
   if(window.addBlocks)addBlocks('../../',location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),toXZ,function(m){scene.add(m);});
   var T=plantTrees(G,18000,j.pois);if(T)scene.add(T);
+/* ── 1205_PM_15: 전국 OSM 교량을 물 위 상판 + 교각으로 (목록 파일로 다리 없는 지역은 요청하지 않음) ── */
+var BREGS=null;
+async function bridgesInRegion(code,base){
+  if(!BREGS){try{var r=await fetch(base+'bridges_regions.json');if(r.ok){var j=await r.json();BREGS=j.regions||{};window.__bridge_regions=Object.keys(BREGS).length;}}catch(e){}}
+  return !!(BREGS&&BREGS[code]);
+}
+function renderBridges(j,P){
+  var top=[],side=[],pier=[],mask=[];
+  (j.bridges||[]).forEach(function(b){
+    var L=b.line||[];if(L.length<2)return;
+    var Q=L.map(function(p){var q=P([p[0],p[1]])[0];return [q[0],q[1],p[2],p[3]?1:0];}),n=Q.length,w=Math.max(2,(b.width||8)/2),t=b.deck_thick||1.4,i;
+    var nx=[],nz=[];
+    for(i=0;i<n;i++){var a=Q[Math.max(0,i-1)],c=Q[Math.min(n-1,i+1)],dx=c[0]-a[0],dz=c[1]-a[1],d=Math.hypot(dx,dz)||1;nx.push(-dz/d);nz.push(dx/d);}
+    for(i=0;i<n-1;i++){
+      var A=Q[i],C=Q[i+1],ya=A[2],yb=C[2];
+      if(ya<=0.01&&yb<=0.01)continue;
+      var ax=A[0]+nx[i]*w,az=A[1]+nz[i]*w,bx=C[0]+nx[i+1]*w,bz=C[1]+nz[i+1]*w;
+      var cx=C[0]-nx[i+1]*w,cz=C[1]-nz[i+1]*w,ex=A[0]-nx[i]*w,ez=A[1]-nz[i]*w;
+      top.push(ax,ya,az,bx,yb,bz,cx,yb,cz,ax,ya,az,cx,yb,cz,ex,ya,ez);
+      if(A[3]&&C[3])mask.push(ax,0.06,az,bx,0.06,bz,cx,0.06,cz,ax,0.06,az,cx,0.06,cz,ex,0.06,ez);
+      side.push(ax,ya,az,bx,yb,bz,bx,yb-t,bz,ax,ya,az,bx,yb-t,bz,ax,ya-t,az);
+      side.push(ex,ya,ez,cx,yb,cz,cx,yb-t,cz,ex,ya,ez,cx,yb-t,cz,ex,ya-t,ez);
+    }
+    (b.piers||[]).forEach(function(p){
+      var q=P([p.e,p.n])[0],x=q[0],z=q[1],r=(p.rot||0)*Math.PI/180,ux=Math.cos(r),uz=-Math.sin(r),vx=Math.sin(r),vz=Math.cos(r),hw=1.7,hd=1.1,h=p.h||0;
+      if(h<=0.2)return;
+      var c=[[x+ux*hw+vx*hd,z+uz*hw+vz*hd],[x-ux*hw+vx*hd,z-uz*hw+vz*hd],[x-ux*hw-vx*hd,z-uz*hw-vz*hd],[x+ux*hw-vx*hd,z+uz*hw-vz*hd]];
+      for(var k=0;k<4;k++){var A=c[k],B=c[(k+1)%4];pier.push(A[0],0,A[1],B[0],0,B[1],B[0],h,B[1],A[0],0,A[1],B[0],h,B[1],A[0],h,A[1]);}
+      pier.push(c[0][0],h,c[0][1],c[1][0],h,c[1][1],c[2][0],h,c[2][1],c[0][0],h,c[0][1],c[2][0],h,c[2][1],c[3][0],h,c[3][1]);
+    });
+  });
+  [['mask',0x9cc9ec,-6.6],['top',0xece7db,-6.2],['side',0xb9c0c8,-6.1],['pier',0x9aa2ac,-6.4]].forEach(function(d){
+    var a=d[0]==='top'?top:(d[0]==='side'?side:(d[0]==='mask'?mask:pier));if(!a.length)return;
+    var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(a),3));
+    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=d[2];m.frustumCulled=false;scene.add(m);});
+  var np=0;(j.bridges||[]).forEach(function(b){np+=(b.piers||[]).length;});
+  window.__bridges=(j.bridges||[]).length;window.__piers=np;
+}
+window.__renderBridges=renderBridges;
   window.__ground=n;
 };
 window.addPolygonToBuffer=function(ring,h,base,pos,norm,col,edgePos){

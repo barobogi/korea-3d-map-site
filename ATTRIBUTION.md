@@ -79,3 +79,7 @@
 ### 랜드마크 2차 9종 (1205_PM_09)
 
 송도 포스코타워, 대구 83타워, 대전 한빛탑, 알펜시아 스키점프대, 이응다리, 진남관, 풍남문, 울산대교, 겨레의 집: 자체 절차적 생성(외부 모델·도면 복제 없음). 좌표·방위는 © OpenStreetMap contributors (ODbL 1.0).
+
+## 교량 데이터 (b/*/bridges_m.json.gz)
+
+© OpenStreetMap contributors (ODbL 1.0). bridge=yes 도로를 상판·교각으로 가공 (1205_PM_15).

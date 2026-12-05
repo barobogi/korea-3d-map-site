@@ -1,6 +1,6 @@
 /* 지도 데이터(tiles_1000m, ground_m.json)는 용량 때문에 .gz 로 올린다. fetch 를 감싸 받아서 풀어 준다. */
 (function(){
-  var raw=window.fetch.bind(window),RE=/(tiles_1000m\/[^?#]+\.json|ground_m\.json)(\?[^#]*)?$/;
+  var raw=window.fetch.bind(window),RE=/(tiles_1000m\/[^?#]+\.json|ground_m\.json|bridges_m\.json)(\?[^#]*)?$/;
   window.fetch=function(input,init){
     if(typeof input!=='string'||!RE.test(input))return raw(input,init);
     var url=input.replace(RE,function(m,p,q){return p+'.gz'+(q||'');});
