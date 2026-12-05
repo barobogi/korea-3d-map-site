@@ -30,14 +30,14 @@ function toast(t){setState(t);setTimeout(function(){if($('state').textContent===
 
 /* ── 장소 선택 + 공유 ── */
 var current=null,_fly=fly;
-fly=function(l){current=l;_fly(l);shareBtn.style.display='inline-block';};
+fly=function(l){current=l;_fly(l);shareBtn.style.display='inline-block';try{history.replaceState(null,'','?r='+CODE+'&p='+encodeURIComponent(l.no));}catch(e){}};
 var shareBtn=document.createElement('button');shareBtn.type='button';shareBtn.id='bShare';shareBtn.textContent='🔗 공유';
 shareBtn.style.cssText='display:none;min-height:44px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--accent2);font-weight:800;padding:0 12px;margin-left:auto;margin-right:8px;white-space:nowrap;flex-shrink:0';
 $('sh-head').insertBefore(shareBtn,$('sh-hint'));
 shareBtn.onclick=function(e){e.stopPropagation();if(!current)return;var u=location.origin+location.pathname+'?r='+CODE+'&p='+encodeURIComponent(current.no);window.__shareUrl=u;
-  if(navigator.share){navigator.share({title:current.name+' · 3D 지도',url:u}).catch(function(){});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('링크를 복사했어요');},function(){prompt('아래 링크를 복사하세요',u);});}
-  else prompt('아래 링크를 복사하세요',u);};
+  var copy=function(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast('링크를 복사했어요');},function(){prompt('아래 링크를 복사하세요',u);});else prompt('아래 링크를 복사하세요',u);};
+  if(navigator.share){navigator.share({title:current.name+' · 3D 지도',url:u}).catch(function(e){if(!e||e.name!=='AbortError')copy();});}
+  else copy();};
 
 /* ── 드론 투어 ── */
 var tour=null;
@@ -57,6 +57,9 @@ document.addEventListener('pointerdown',function(e){if(tour&&e.target.tagName===
 
 /* ── 분류 필터 + 전국 검색 ── */
 var GROUPS=[['all','전체',null],['hist','역사·문화',/역사|문화|유적|고분|사찰|왕릉|박물|미술|도서/],['nature','공원·자연',/공원|자연|(?<!유)산(?!업)|수변|섬|하천|해변|여가/],['trans','교통',/교통|교량|역(?!사)/],['shop','상권·시장',/상권|시장|상업|거리|쇼핑/],['pub','공공·교육',/공공|행정|교육|체육|의료|과학|청사/]];
+GROUPS.push(['tour','관광·명소',/관광|명소|광장|전통|골목|전망|랜드마크/]);
+function inEtc(c){return !GROUPS.some(function(g){return g[2]&&g[0]!=='etc'&&g[2].test(c);});}
+GROUPS.push(['etc','기타',{test:inEtc}]);
 var group='all';
 function inGroup(l){if(group==='all')return true;var g=GROUPS.filter(function(x){return x[0]===group;})[0];return g[2].test(String(l.cat||'').split('/')[0]);}
 var IDX=null,idxP=null;
