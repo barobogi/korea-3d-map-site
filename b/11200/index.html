@@ -1031,6 +1031,7 @@ window.addEventListener('DOMContentLoaded', () => {
   animate();
 });
 </script>
+<script src="../../vendor/k3d_style.js?v=2"></script>
 <script>
 function toggleReportMsg(){
   var el = document.getElementById('reportNotice');
@@ -1095,7 +1096,8 @@ function toggleReportMsg(){
       var mx=0,mz=0; d.forEach(function(o){mx+=o.q.x;mz+=o.q.z;}); targets.push([mx/d.length,mz/d.length]);
     });
     var savedPos=camera.position.clone(), best=null;
-    [0.6,0.8,1,1.3,1.7,2.2,3,4,5.5,8,12,18].forEach(function(s){
+    targets=targets.filter(function(t){return Math.hypot(t[0],t[1])<1200;});
+    [0.6,0.8,1,1.3,1.7,2.2].forEach(function(s){
       targets.forEach(function(t){
         camera.position.set(t[0],430*s,t[1]+700*s); camera.lookAt(t[0],30,t[1]); camera.updateMatrixWorld(true);
         var c=countVisible();
