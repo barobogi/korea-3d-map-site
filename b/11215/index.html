@@ -833,9 +833,9 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <script src="../../vendor/landmarks.js?v=3"></script>
-<script src="../../blocks3d/boxes.js?v=2"></script>
+<script src="../../blocks3d/boxes.js?v=3"></script>
 <script src="../../vendor/blocks3d.js?v=2"></script>
-<script src="../../vendor/k3d_style.js?v=15"></script>
+<script src="../../vendor/k3d_style.js?v=16"></script>
 <script>
 function toggleReportMsg(){
   var el = document.getElementById('reportNotice');
@@ -976,27 +976,53 @@ window.addEventListener('DOMContentLoaded',function(){
 });
 </script><script>
 /* RU_36 말풍선 겹침 정리: 화면에서 겹치는 이름 말풍선은 가까운 것 하나만 보이고 나머지는 핀만 남긴다. 카메라가 바뀔 때마다 다시 계산하므로 확대·회전으로 떨어지면 이름이 돌아온다. */
+/* RU_20 (1205_PM_20) 휴대폰 이름표 맞춤: 좁은 화면(375px)에서 (1) 이름표가 화면 밖으로 잘리지 않게 안쪽으로 밀고,
+   (2) 이름표 폭을 화면 폭의 46% 로 제한하며, (3) 화면 밖으로 나간 이름표는 핀만 남기고, (4) 실제 화면 사각형으로 겹침을 정리한다.
+   이름표 폭을 늘린 PM_18(캔버스 256~640px)과 저사양 모드(k3d_style 96x24) 어느 쪽에서도 그대로 동작한다. */
 (function(){
   var prev='';
+  var M=2,               /* 화면 가장자리 최소 여백(px) */
+      MAXW=0.46;         /* 이름표 하나가 차지할 수 있는 화면 폭 비율 */
+  var R=new THREE.Vector3(), U=new THREE.Vector3(), v=new THREE.Vector3(), c=new THREE.Vector3(), w0=new THREE.Vector3();
   function update(){
     if(typeof markerObjects==='undefined'||!markerObjects.length||typeof camera==='undefined'||typeof renderer==='undefined'||!renderer) return;
     var W=renderer.domElement.clientWidth, H=renderer.domElement.clientHeight;
     if(!W||!H) return;
     camera.updateMatrixWorld();
-    var key=camera.matrixWorldInverse.elements.join(',')+'|'+(typeof scene!=='undefined'?scene.rotation.y:0)+'|'+W+'x'+H+'|'+markerObjects.map(function(m){return m.group.visible?1:0;}).join('');
+    var key=camera.matrixWorld.elements.join(',')+'|'+(typeof scene!=='undefined'?scene.rotation.y:0)+'|'+W+'x'+H+'|'+markerObjects.map(function(m){return m.group.visible?1:0;}).join('');
     if(key===prev) return; prev=key;
-    var f=H/(2*Math.tan(camera.fov*Math.PI/360)), v=new THREE.Vector3(), c=new THREE.Vector3(), items=[];
+    var f=H/(2*Math.tan(camera.fov*Math.PI/360));
+    R.setFromMatrixColumn(camera.matrixWorld,0); U.setFromMatrixColumn(camera.matrixWorld,1);
+    var maxH=Math.min(40,H*0.06), maxW=W*MAXW, items=[];
     markerObjects.forEach(function(m){
       var s=null; m.group.children.forEach(function(ch){ if(ch.isSprite) s=ch; });
       if(!s) return;
       if(!m.group.visible){ s.visible=true; return; }
+      /* 매번 원래 자리(lp)에서 다시 계산해야 밀어넣은 위치가 누적되지 않는다 */
+      var lp=s.userData.lp||(s.userData.lp=s.position.clone());
+      s.position.copy(lp); s.updateWorldMatrix(true,false);
       s.getWorldPosition(v); c.copy(v).applyMatrix4(camera.matrixWorldInverse);
-      var d=-c.z; if(d<=0){ s.visible=true; return; }
-      /* 확대해도 말풍선이 화면 높이 40px 을 넘지 않게 줄인다 */
+      var d=-c.z;
+      if(d<=0.1){ s.visible=false; return; }
+      /* 화면 높이 40px·화면 폭 46%를 넘지 않게 줄인다 */
       var b=s.userData.base||(s.userData.base=[s.scale.x,s.scale.y]);
-      var k=Math.min(1,40/(b[1]*f/d)); s.scale.set(b[0]*k,b[1]*k,1);
+      var k=Math.min(1, maxH/(b[1]*f/d), maxW/(b[0]*f/d));
+      s.scale.set(b[0]*k,b[1]*k,1);
+      var w=s.scale.x*f/d, h=s.scale.y*f/d;
       v.project(camera);
-      items.push({s:s,x:(v.x*0.5+0.5)*W,y:(-v.y*0.5+0.5)*H,w:s.scale.x*f/d,h:s.scale.y*f/d,d:d});
+      /* 핀 자체가 화면 밖이면 이름표는 그리지 않는다(가장자리로 끌어오지 않음) */
+      if(v.x<=-1||v.x>=1||v.y<=-1||v.y>=1){ s.visible=false; return; }
+      var x=(v.x*0.5+0.5)*W, y=(-v.y*0.5+0.5)*H, dx=0, dy=0;
+      /* 화면 밖으로 나간 만큼 안쪽으로 민다(로컬 좌표로 환산해 적용) */
+      if(x-w/2<M) dx=M-(x-w/2); else if(x+w/2>W-M) dx=(W-M)-(x+w/2);
+      if(y-h/2<M) dy=M-(y-h/2); else if(y+h/2>H-M) dy=(H-M)-(y+h/2);
+      if(dx||dy){
+        w0.setFromMatrixPosition(s.matrixWorld).addScaledVector(R,dx*d/f).addScaledVector(U,-dy*d/f);
+        s.position.copy(s.parent.worldToLocal(w0));
+        x+=dx; y+=dy;
+      }
+      if(x+w/2<=M||x-w/2>=W-M||y+h/2<=M||y-h/2>=H-M){ s.visible=false; return; }  /* 화면 밖 이름표는 핀만 남긴다 */
+      items.push({s:s,x:x,y:y,w:w,h:h,d:d});
     });
     items.sort(function(a,b){ return a.d-b.d; });
     var shown=[];
@@ -1011,5 +1037,7 @@ window.addEventListener('DOMContentLoaded',function(){
   requestAnimationFrame(tick);
 })();
 </script>
+</body>
+</html>
 </body>
 </html>

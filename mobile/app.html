@@ -75,7 +75,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="ob"><img id="obi" src="ui/ob_1.jpg" alt=""><h2 id="obh"></h2><p id="obp"></p><div class="dots"><i></i><i></i><i></i></div><button id="obn">다음</button><button class="skip" id="obs">건너뛰기</button></div>
 <script src="../vendor/lowpower.js?v=1"></script>
 <script src="../vendor/landmarks.js?v=3"></script>
-<script src="../blocks3d/boxes.js?v=2"></script>
+<script src="../blocks3d/boxes.js?v=3"></script>
 <script src="../vendor/blocks3d.js?v=2"></script>
 <script>
 var CODE=(new URLSearchParams(location.search).get('r')||'11110').replace(/[^0-9]/g,'');
@@ -392,14 +392,38 @@ async function loadBridges(seq){
 }
 function pxScale(px){return px*2*Math.tan(camera.fov*Math.PI/360)/innerHeight;}
 var LBL_KEY='';
+/* RU_20(1205_PM_20) 휴대폰 이름표 맞춤: 375px 폭에서 이름표가 화면 밖으로 잘리지 않게 안쪽으로 밀고,
+   이름표 폭을 화면 폭의 절반 이내로 줄이며, 실제 화면 사각형으로 겹침을 정리한다. 화면 밖 이름표는 핀만 남긴다. */
 function declutter(){
-  var key=camera.position.x.toFixed(0)+','+camera.position.y.toFixed(0)+','+camera.position.z.toFixed(0)+','+markers.length+','+innerHeight;
+  var key=camera.position.x.toFixed(0)+','+camera.position.y.toFixed(0)+','+camera.position.z.toFixed(0)+','+markers.length+','+innerWidth+'x'+innerHeight;
   if(key===LBL_KEY)return;LBL_KEY=key;
-  var v=new THREE.Vector3(),shown=[],items=[];
-  markers.forEach(function(g){var s=g.userData.label;if(!s)return;v.copy(g.position);v.y=2;var d=v.distanceTo(camera.position);v.project(camera);
-    items.push({s:s,d:d,x:(v.x*.5+.5)*innerWidth,y:(-v.y*.5+.5)*innerHeight-ICON_PX-LABEL_PX/2,w:s.userData.w,on:v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1});});
+  var W=innerWidth,H=innerHeight,M=2,maxW=W*0.5;
+  var fpx=H/(2*Math.tan(camera.fov*Math.PI/360));
+  var R=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),U=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);
+  var v=new THREE.Vector3(),c=new THREE.Vector3(),w0=new THREE.Vector3(),shown=[],items=[];
+  camera.updateMatrixWorld();
+  markers.forEach(function(g){
+    var s=g.userData.label;if(!s)return;
+    v.copy(g.position);v.y=2;c.copy(v).applyMatrix4(camera.matrixWorldInverse);
+    var dep=-c.z;v.project(camera);
+    var base=s.userData.base||(s.userData.base=[s.scale.x,s.scale.y]);
+    var w=s.userData.w,h=LABEL_PX,k=1;
+    if(w>maxW){k=maxW/w;w=maxW;h=LABEL_PX*k;}
+    s.scale.set(base[0]*k,base[1]*k,1);
+    s.position.copy(s.userData.lp||(s.userData.lp=s.position.clone()));
+    var x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H-ICON_PX-h/2,dx=0,dy=0;
+    if(x-w/2<M)dx=M-(x-w/2);else if(x+w/2>W-M)dx=(W-M)-(x+w/2);
+    if(y-h/2<M)dy=M-(y-h/2);else if(y+h/2>H-M)dy=(H-M)-(y+h/2);
+    if(dep>0.1&&(dx||dy)){
+      s.updateWorldMatrix(true,false);
+      w0.setFromMatrixPosition(s.matrixWorld).addScaledVector(R,dx*dep/fpx).addScaledVector(U,-dy*dep/fpx);
+      s.position.copy(s.parent.worldToLocal(w0));
+    }
+    var on=dep>0.1&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1;
+    items.push({s:s,d:dep,x:x+dx,y:y+dy,w:w,h:h,on:on});
+  });
   items.sort(function(a,b){return a.d-b.d;});
-  items.forEach(function(it){var hit=!it.on||shown.some(function(o){return Math.abs(it.x-o.x)<(it.w+o.w)/2+4&&Math.abs(it.y-o.y)<LABEL_PX+6;});it.s.visible=!hit;if(!hit)shown.push(it);});
+  items.forEach(function(it){var hit=!it.on||shown.some(function(o){return Math.abs(it.x-o.x)<(it.w+o.w)/2+4&&Math.abs(it.y-o.y)<(it.h+o.h)/2+6;});it.s.visible=!hit;if(!hit)shown.push(it);});
 }
 var ICON_PX=34,LABEL_PX=26;
 function label(t){var txt=t.length>14?t.slice(0,14)+'…':t,F=26,c=document.createElement('canvas'),x=c.getContext('2d');
@@ -538,6 +562,7 @@ function hideLd(){$('ld').style.display='none';}
 (function(){var sp=$('splash'),K='hm_sp_v1',seen=false;try{seen=sessionStorage.getItem(K)==='1';}catch(e){}if(!sp||seen)return;try{sessionStorage.setItem(K,'1');}catch(e){}sp.style.display='block';var t0=performance.now();function hide(){sp.style.opacity='0';setTimeout(function(){sp.style.display='none';},260);}var maxT=setTimeout(hide,1500);window.__hideSplash=function(){clearTimeout(maxT);var el=performance.now()-t0;if(el>=600)hide();else setTimeout(hide,600-el);};})();
 main();
 </script>
-<script src="features.js?v=2"></script>
+<script src="../vendor/sky.js?v=1"></script>
+<script src="features.js?v=4"></script>
 </body>
 </html>

@@ -2,6 +2,11 @@
 (function(){
 if(typeof THREE==='undefined'||typeof addPolygonToBuffer!=='function') return;
 var SELF=(document.currentScript&&document.currentScript.src)||'';
+/* 하늘·태양 모듈: 시간대(낮·노을·밤)에 맞춰 그라데이션 하늘·태양·별을 그린다 */
+(function(){var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
+  function boot(){try{if(typeof scene!=='undefined'&&scene)tintScene();}catch(e){}}
+  if(window.SKY){boot();return;}
+  var s=document.createElement('script');s.src=base+'sky.js?v=1';s.onload=boot;s.onerror=function(){};document.head.appendChild(s);})();
 var SUN_X=0.55,SUN_Z=-0.42;
 var BLD_VS='attribute vec3 color;attribute vec3 info;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;void main(){vC=color;vN=normal;vI=info;vY=position.y;vec4 m=modelViewMatrix*vec4(position,1.0);vD=-m.z;gl_Position=projectionMatrix*m;}';
 var BLD_FS=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;uniform vec3 fogC;',
@@ -200,8 +205,10 @@ var BLD_FS_LOW=['precision highp float;varying vec3 vC;varying vec3 vN;varying v
 function tintScene(){if(typeof scene==='undefined'||!scene)return;var M=MODES[mode];scene.background.setHex(M.sky);scene.fog.color.setHex(M.fog);
   scene.traverse(function(o){var m=o.material;if(!m||o.isSprite||m.isShaderMaterial||!m.color||!(m.isMeshBasicMaterial||m.isLineBasicMaterial))return;if(!m.userData.base)m.userData.base=m.color.clone();
     m.color.copy(m.userData.base);m.color.r*=M.tone[0];m.color.g*=M.tone[1];m.color.b*=M.tone[2];});
-  U.uTone.value.set(M.tone[0],M.tone[1],M.tone[2]);U.uNight.value=M.night;MATS.forEach(function(m){m.uniforms.fogC.value=rawColor(M.fog);});}
+  U.uTone.value.set(M.tone[0],M.tone[1],M.tone[2]);U.uNight.value=M.night;MATS.forEach(function(m){m.uniforms.fogC.value=rawColor(M.fog);});
+  if(window.SKY)SKY.set(scene,mode);/* 하늘 그라데이션·태양·별 */}
 window.addEventListener('DOMContentLoaded',function(){
+  tintScene();/* 처음 화면도 낮 하늘을 그린다 */
   var orbit=document.getElementById('btnOrbit'),detail=document.getElementById('block-detail'),input=document.getElementById('searchInput'),list=document.getElementById('blockList');
   var seen=-1;setInterval(function(){if(mode!=='day'&&scene.children.length!==seen){seen=scene.children.length;tintScene();}},900);
   function btn(id,text,fn){if(!orbit)return null;var b=document.createElement('button');b.type='button';b.id=id;b.className=orbit.className;b.textContent=text;b.onclick=fn;orbit.parentNode.appendChild(b);return b;}

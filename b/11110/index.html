@@ -739,6 +739,7 @@
 
 </style>
 <script src="../../vendor/three.min.js"></script>
+<script src="../../vendor/sky.js?v=1"></script>
 <script>
 
 (function(){
@@ -2193,6 +2194,7 @@ function applyEnv(key){
     if(c.isDirectionalLight){ c.color.setHex(P.sun[0]); c.intensity = P.sun[1]; }
   });
   (window.NIGHT_UNIS||[]).forEach(function(u){ u.value = (key==='night') ? 1.0 : (key==='golden' ? 0.35 : 0.0); });
+  if(window.SKY)SKY.set(scene,key==='night'?'night':(key==='golden'||key==='dawn'?'dusk':'day'),camera);/* 하늘 그라데이션·태양 */
   const btn = document.getElementById('btn-daynight');
   if(btn) btn.textContent = (ENV_MODE==='auto' ? '실시간 ' : '수동 ') + P.name;
 }
@@ -2207,6 +2209,7 @@ function applyWeather(cond){
   WX.cond = cond;
   if(WX.pts){ scene.remove(WX.pts); WX.pts.geometry.dispose(); WX.pts.material.dispose(); WX.pts = null; }
   const tint = {clear:0, cloudy:0.35, rain:0.5, snow:0.4}[cond] || 0;
+  if(window.SKY)SKY.setVisible(tint<=0);/* 흐림·비·눈에는 기존 배경·안개 색을 그대로 보인다 */
   if(tint>0){
     const f = scene.fog; const g = new THREE.Color(0x6b7785);
     if(scene.background && scene.background.isColor){ scene.background.lerp(g, tint); f.color.copy(scene.background); } else { f.color.lerp(g, tint); }

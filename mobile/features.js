@@ -19,6 +19,7 @@ function tintScene(){
     if(mode==='night'&&o.renderOrder>=-9&&o.renderOrder<-1&&m.userData.base.r>0.9&&m.userData.base.b<0.4){m.color.setHex(0x8a6a2a);}});
   U.uTone.value.set(M.tone[0],M.tone[1],M.tone[2]);U.uNight.value=M.night;
   if(curMesh&&curMesh.material.uniforms)curMesh.material.uniforms.fogC.value=rawColor(M.fog);
+  if(window.SKY)SKY.set(scene,mode);/* 하늘 그라데이션·태양·별 */
 }
 var seenKids=-1;setInterval(function(){if(scene&&scene.children.length!==seenKids){seenKids=scene.children.length;tintScene();}},700);
 
