@@ -56,7 +56,7 @@ bTour.onclick=function(){tour?stopTour():startTour();};
 document.addEventListener('pointerdown',function(e){if(tour&&e.target.tagName==='CANVAS')stopTour();},true);
 
 /* ── 분류 필터 + 전국 검색 ── */
-var GROUPS=[['all','전체',null],['hist','역사·문화',/역사|문화|유적|고분|사찰|왕릉|박물|미술|도서/],['nature','공원·자연',/공원|자연|산|수변|섬|하천|해변|여가/],['trans','교통',/교통|교량|역/],['shop','상권·시장',/상권|시장|상업|거리|쇼핑/],['pub','공공·교육',/공공|행정|교육|체육|의료|과학|청사/]];
+var GROUPS=[['all','전체',null],['hist','역사·문화',/역사|문화|유적|고분|사찰|왕릉|박물|미술|도서/],['nature','공원·자연',/공원|자연|(?<!유)산(?!업)|수변|섬|하천|해변|여가/],['trans','교통',/교통|교량|역(?!사)/],['shop','상권·시장',/상권|시장|상업|거리|쇼핑/],['pub','공공·교육',/공공|행정|교육|체육|의료|과학|청사/]];
 var group='all';
 function inGroup(l){if(group==='all')return true;var g=GROUPS.filter(function(x){return x[0]===group;})[0];return g[2].test(String(l.cat||'').split('/')[0]);}
 var IDX=null,idxP=null;
