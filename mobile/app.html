@@ -73,7 +73,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="splash" aria-hidden="true"></div>
 <div id="ob"><img id="obi" src="ui/ob_1.jpg" alt=""><h2 id="obh"></h2><p id="obp"></p><div class="dots"><i></i><i></i><i></i></div><button id="obn">다음</button><button class="skip" id="obs">건너뛰기</button></div>
 <script>
-var CODE=(new URLSearchParams(location.search).get('r')||'11215').replace(/[^0-9]/g,'');
+var CODE=(new URLSearchParams(location.search).get('r')||'11110').replace(/[^0-9]/g,'');
 var REG=null,REGIONS=[],LM=[],CLON=127.08,CLAT=37.54,KX=88000,KZ=111000;
 var CUR_TAB='map',REG_FLT='all',REG_IO=null;
 var LAZY_BLANK='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
@@ -339,7 +339,7 @@ function renderRegions(f){
   });
   $('sh-title').textContent='지역 선택';
   $('sh-sub').textContent='전국 '+REGIONS.length+'곳 · 3D 지원 '+openCnt+'곳'+(q||REG_FLT!=='all'?' ('+list.length+'곳 표시)':'');
-  var flt='<div class="rg-flt"><button type="button" data-f="all" class="'+(REG_FLT==='all'?'on':'')+'">전체 ('+REGIONS.length+')</button><button type="button" data-f="open" class="'+(REG_FLT==='open'?'on':'')+'">3D 지원 ('+openCnt+')</button></div>';
+  var flt=openCnt===REGIONS.length?'':'<div class="rg-flt"><button type="button" data-f="all" class="'+(REG_FLT==='all'?'on':'')+'">전체 ('+REGIONS.length+')</button><button type="button" data-f="open" class="'+(REG_FLT==='open'?'on':'')+'">3D 지원 ('+openCnt+')</button></div>';
   if(REG_IO){REG_IO.disconnect();REG_IO=null;}
   var cards=list.length?list.map(function(r){
     var tr=inferTerrain(r),src='ui/region/region_'+tr+'.png';
@@ -434,6 +434,6 @@ function hideLd(){$('ld').style.display='none';}
 (function(){var sp=$('splash'),K='hm_sp_v1',seen=false;try{seen=sessionStorage.getItem(K)==='1';}catch(e){}if(!sp||seen)return;try{sessionStorage.setItem(K,'1');}catch(e){}sp.style.display='block';var t0=performance.now();function hide(){sp.style.opacity='0';setTimeout(function(){sp.style.display='none';},260);}var maxT=setTimeout(hide,1500);window.__hideSplash=function(){clearTimeout(maxT);var el=performance.now()-t0;if(el>=600)hide();else setTimeout(hide,600-el);};})();
 main();
 </script>
-<script src="features.js?v=1"></script>
+<script src="features.js?v=2"></script>
 </body>
 </html>

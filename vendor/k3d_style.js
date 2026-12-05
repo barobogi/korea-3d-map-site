@@ -81,6 +81,17 @@ window.appendBuffersToScene=function(pos,norm,col,edgePos){
   if(edgePos&&edgePos.length){var e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.BufferAttribute(new Float32Array(edgePos),3));
     buildingGroup.add(new THREE.LineSegments(e,new THREE.LineBasicMaterial({color:0x8d8479,transparent:true,opacity:0.40})));}
 };
+/* 확대·축소(휠·두 손가락) + 상하 드래그 후에도 시선 유지, 안내 말풍선 자동 닫기 */
+function zoomBy(k){if(!camera)return;targetCam=null;targetLook=null;var v=camera.position.clone().sub(currentLook),L=Math.max(130,Math.min(6000,v.length()*k));camera.position.copy(currentLook).add(v.setLength(L));camera.lookAt(currentLook);}
+window.addEventListener('wheel',function(e){if(!e.target||e.target.tagName!=='CANVAS')return;e.preventDefault();zoomBy(Math.exp(e.deltaY*0.0012));},{passive:false});
+var PT=new Map(),pinch=0;
+function span(){var a=Array.from(PT.values());return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1;}
+window.addEventListener('pointerdown',function(e){if(e.target&&e.target.tagName==='CANVAS'){e.target.style.touchAction='none';PT.set(e.pointerId,[e.clientX,e.clientY]);pinch=0;}},true);
+window.addEventListener('pointermove',function(e){if(!PT.has(e.pointerId))return;PT.set(e.pointerId,[e.clientX,e.clientY]);
+  if(PT.size===2){e.stopImmediatePropagation();var d=span();if(pinch)zoomBy(pinch/d);pinch=d;}else if(!targetCam)camera.lookAt(currentLook);},false);
+['pointerup','pointercancel'].forEach(function(t){window.addEventListener(t,function(e){PT.delete(e.pointerId);pinch=0;},true);});
+window.addEventListener('DOMContentLoaded',function(){var c=renderer&&renderer.domElement;if(c)c.style.touchAction='none';
+  setTimeout(function(){if(typeof dismissOnboarding==='function')dismissOnboarding();},4500);});
 var _fly=window.flyToBlock;
 window.flyToBlock=function(b){_fly(b);
   /* 먼 곳은 빈 화면을 지나며 날아가지 않고 가까이로 바로 옮긴 뒤 짧게 다가간다 */
