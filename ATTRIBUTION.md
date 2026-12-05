@@ -70,3 +70,8 @@
 - 광안대교: 총연장 7,420m·폭 18~25m·현수교 900m·주경간 500m (한국학중앙연구원 향토문화대전(사실 인용)) https://www.grandculture.net/busan/toc/GC04213714; 전체 7.42km·현수교 구간 900m (부산광역시보(공공저작물)) https://www.busan.go.kr/news/snsbusan01/view?dataNo=40917; 주탑 높이 116m·주경간 500m (위키백과(부산시설공단 제원 인용)) https://en.wikipedia.org/wiki/Gwangan_Bridge; 주탑 2기 좌표(교량 축 실측) (OpenStreetMap ODbL 1.0) https://www.openstreetmap.org/way/382760140
 - 해운대 마린시티 (두산위브더제니스 3개동): 80층·300m·주거타워 3개동·위치 (두산건설 공식(사실 인용)) https://www.doosanenc.com/bsns/mastr/haeundaeInfo.do; 3개동 층수·높이·발자국 실측(A 80F/300m, B 75F/284m, C 70F/268m) (OpenStreetMap ODbL 1.0) https://www.openstreetmap.org/way/469893059
 - 성산일출봉: 높이 179m·길이 693m·둘레 2,927m·분화구 450×350m·깊이 89m (한국학중앙연구원 백과(사실 인용)) https://encykorea.aks.ac.kr/Article/E0047331; 천연기념물 제420호 지정정보 (국가유산청 공공저작물(공공누리 제1유형, 출처표시)) https://digital.khs.go.kr/heri/heriDetail.do?ctptNo=1363904200000&ctptUid=13898859739727806267; 좌표(정상부) (OpenStreetMap ODbL 1.0) https://www.openstreetmap.org/node/330006952
+
+
+## 지역 명소 블록 (blocks3d/*)
+
+3AI Labs 제작 팀(피망 4총사)의 자체 저폴리 모형입니다. 실제 건축 도면이 아닌 연출 모형이며 좌표는 각 블록 명세를 따릅니다.

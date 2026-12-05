@@ -66,6 +66,7 @@ window.loadGroundPolygons=async function(){
     if(!L[d[0]]||!L[d[0]].length)return;var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(L[d[0]]),3));
     var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:d[1],side:THREE.DoubleSide,depthWrite:false}));m.renderOrder=-19+i;scene.add(m);});
   if(window.addLandmarks)addLandmarks('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);});
+  if(window.addBlocks)addBlocks('../../',location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),toXZ,function(m){scene.add(m);});
   var T=plantTrees(G,18000,j.pois);if(T)scene.add(T);
   window.__ground=n;
 };
