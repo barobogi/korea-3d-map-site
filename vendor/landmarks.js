@@ -1,5 +1,25 @@
-/* 대표 랜드마크 저폴리 모형 10종 (피망 1205_PM_05 제작). 모형 자리의 상자 건물은 숨긴다. */
-window.LANDMARKS=[{"id":"geunjeongjeon","ht":24,"name":"경복궁 근정전","lng":126.976991,"lat":37.578547,"h":182.3,"r":34},{"id":"gwanghwamun","ht":20,"name":"광화문","lng":126.976816,"lat":37.575928,"h":181.5,"r":34},{"id":"namsan-tower","ht":237,"name":"남산서울타워 (N서울타워)","lng":126.9882,"lat":37.5512,"h":0.0,"r":30},{"id":"lotte-world-tower","ht":555,"name":"롯데월드타워","lng":127.102659,"lat":37.512542,"h":157.4,"r":62},{"id":"paldalmun","ht":16,"name":"수원 화성 팔달문","lng":127.016761,"lat":37.2776,"h":179.1,"r":34},{"id":"bulguksa","ht":13,"name":"불국사 (대웅전·청운교/백운교)","lng":129.332064,"lat":35.790153,"h":170.7,"r":36},{"id":"cheomseongdae","ht":9,"name":"경주 첨성대","lng":129.218985,"lat":35.834702,"h":0.0,"r":16},{"id":"gwangan-bridge","ht":116,"name":"광안대교","lng":129.128037,"lat":35.145616,"h":37.2,"r":70},{"id":"marine-city","ht":300,"name":"해운대 마린시티 (두산위브더제니스 3개동)","lng":129.145434,"lat":35.156714,"h":110.0,"r":95},{"id":"seongsan-ilchulbong","ht":179,"name":"성산일출봉","lng":126.940818,"lat":33.458889,"h":0.0,"r":360}];
+/* 대표 랜드마크 저폴리 모형 19종 (피망 1205_PM_05 10종 + 1205_PM_09 9종). 모형 자리의 상자 건물은 숨긴다. */
+window.LANDMARKS=[
+  {"id":"geunjeongjeon","ht":24,"name":"경복궁 근정전","lng":126.976991,"lat":37.578547,"h":182.3,"r":34},
+  {"id":"gwanghwamun","ht":20,"name":"광화문","lng":126.976816,"lat":37.575928,"h":181.5,"r":34},
+  {"id":"namsan-tower","ht":237,"name":"남산서울타워 (N서울타워)","lng":126.9882,"lat":37.5512,"h":0.0,"r":30},
+  {"id":"lotte-world-tower","ht":555,"name":"롯데월드타워","lng":127.102659,"lat":37.512542,"h":157.4,"r":62},
+  {"id":"paldalmun","ht":16,"name":"수원 화성 팔달문","lng":127.016761,"lat":37.2776,"h":179.1,"r":34},
+  {"id":"bulguksa","ht":13,"name":"불국사 (대웅전·청운교/백운교)","lng":129.332064,"lat":35.790153,"h":170.7,"r":36},
+  {"id":"cheomseongdae","ht":9,"name":"경주 첨성대","lng":129.218985,"lat":35.834702,"h":0.0,"r":16},
+  {"id":"gwangan-bridge","ht":116,"name":"광안대교","lng":129.128037,"lat":35.145616,"h":37.2,"r":70},
+  {"id":"marine-city","ht":300,"name":"해운대 마린시티 (두산위브더제니스 3개동)","lng":129.145434,"lat":35.156714,"h":110.0,"r":95},
+  {"id":"seongsan-ilchulbong","ht":179,"name":"성산일출봉","lng":126.940818,"lat":33.458889,"h":0.0,"r":360},
+  {"id":"posco-tower-songdo","ht":305,"name":"포스코타워-송도 (동북아무역타워)","lng":126.6442,"lat":37.389311,"h":129.3,"r":41},
+  {"id":"hanbit-tower","ht":93,"name":"대전 엑스포과학공원 한빛탑","lng":127.388049,"lat":36.37664,"h":0.0,"r":22},
+  {"id":"83-tower","ht":202,"name":"대구 83타워 (이월드)","lng":128.566419,"lat":35.853159,"h":147.3,"r":30},
+  {"id":"ulsan-bridge","ht":206,"name":"울산대교","lng":129.3883,"lat":35.5117,"h":86.6,"r":70},
+  {"id":"ieung-bridge","ht":9,"name":"세종 이응다리 (금강보행교)","lng":127.2858,"lat":36.4839,"h":0.0,"r":240},
+  {"id":"alpensia-ski-jump","ht":97,"name":"평창 알펜시아 스키점프대 (K125)","lng":128.680144,"lat":37.662223,"h":45.6,"r":120},
+  {"id":"gyeore-house","ht":47,"name":"독립기념관 겨레의집","lng":127.222985,"lat":36.783507,"h":129.0,"r":72},
+  {"id":"pungnammun","ht":15,"name":"전주 풍남문","lng":127.147575,"lat":35.813436,"h":160.5,"r":30},
+  {"id":"jinnamgwan","ht":15,"name":"여수 진남관","lng":127.736803,"lat":34.741574,"h":121.7,"r":36}
+];
 window.lmHit=function(ring){var x=0,y=0,i;for(i=0;i<ring.length;i++){x+=ring[i][0];y+=ring[i][1];}x/=ring.length;y/=ring.length;
   return LANDMARKS.some(function(l){var dx=(x-l.lng)*88800,dy=(y-l.lat)*111000;return dx*dx+dy*dy<l.r*l.r;});};
 function lmGeometry(buf){
