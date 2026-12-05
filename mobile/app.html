@@ -28,7 +28,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #retryBar{position:fixed;left:12px;right:70px;bottom:calc(144px + env(safe-area-inset-bottom,0px));z-index:35;display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(127,29,29,.95);color:#fff;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(15,23,42,.25)}
 #retryBar button{border:0;border-radius:10px;background:#fff;color:#991b1b;padding:0 14px;min-height:44px;font-size:13px;font-weight:800;white-space:nowrap;flex-shrink:0}
 #sheet{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--panel);backdrop-filter:blur(12px);border-radius:20px 20px 0 0;border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(15,23,42,.14);height:78px;transition:height .25s ease;overflow:hidden}
-#sheet[data-s=half]{height:46vh}#sheet[data-s=full]{height:calc(86vh - 56px)}
+#sheet[data-s=peek] #sh-body{visibility:hidden}#sheet[data-s=half]{height:46vh}#sheet[data-s=full]{height:calc(86vh - 56px)}
 #grip{width:44px;height:5px;border-radius:3px;background:#cbd5e1;margin:8px auto 4px}
 #sh-head{display:flex;align-items:center;justify-content:space-between;padding:2px 18px 8px;min-height:44px}
 #sh-title{font-size:15px;font-weight:800}#sh-sub{font-size:12px;color:var(--sub)}
