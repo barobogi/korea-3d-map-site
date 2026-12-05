@@ -1,6 +1,7 @@
 /* PC(H) 지역 페이지 공용 표현: 바닥(도로·물·녹지) + 건물 면 명암·층·창·그림자. 페이지의 같은 이름 함수를 덮어쓴다. */
 (function(){
 if(typeof THREE==='undefined'||typeof addPolygonToBuffer!=='function') return;
+var SELF=(document.currentScript&&document.currentScript.src)||'';
 var SUN_X=0.55,SUN_Z=-0.42;
 var BLD_VS='attribute vec3 color;attribute vec3 info;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;void main(){vC=color;vN=normal;vI=info;vY=position.y;vec4 m=modelViewMatrix*vec4(position,1.0);vD=-m.z;gl_Position=projectionMatrix*m;}';
 var BLD_FS=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;uniform vec3 fogC;',
@@ -43,9 +44,22 @@ function treeSpots(G,cap,pois){var out=[];pois=[[0,0]].concat(pois||[]);
   if(out.length>cap){out.sort(function(p,q){return p[3]-q[3];});var near=out.slice(0,Math.floor(cap*0.75)),rest=out.slice(near.length),step=rest.length/(cap-near.length);for(var i=0;i<rest.length&&near.length<cap;i+=step)near.push(rest[Math.floor(i)]);out=near;}
   return out;}
 function plantTrees(G,cap,pois){var S=treeSpots(G,cap,pois);if(!S.length)return null;
-  var m=new THREE.InstancedMesh(treeGeometry(),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}),S.length),o=new THREE.Object3D();
+  TREE_ALL=S;var low=!!(window.LowPower&&window.LowPower.isLow()),use=treeSubset(S,low?0.35:1),m=treeMesh(use);
+  TREE_MESH=m;window.__trees=use.length;window.__treesAll=S.length;return m;}
+var TREE_ALL=null,TREE_MESH=null;
+function treeMesh(S){var m=new THREE.InstancedMesh(treeGeometry(),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}),S.length),o=new THREE.Object3D();
   S.forEach(function(t,i){o.position.set(t[0],0,-t[1]);o.scale.set(t[2],t[2],t[2]);o.rotation.y=i%7;o.updateMatrix();m.setMatrixAt(i,o.matrix);});
-  m.frustumCulled=false;window.__trees=S.length;return m;}
+  m.frustumCulled=false;return m;}
+/* 1205_PM_13 저사양: 나무를 균등 간격으로 샘플링해 공간 분포는 유지하고 개수만 줄인다 */
+function treeSubset(S,frac){if(!(frac<1)||S.length<2)return S;var step=Math.max(2,Math.round(1/frac)),q=[];for(var i=0;i<S.length;i+=step)q.push(S[i]);return q;}
+function setTreeDensity(frac){if(!TREE_ALL||typeof scene==='undefined'||!scene)return;
+  var use=treeSubset(TREE_ALL,frac),m=treeMesh(use),old=TREE_MESH;
+  if(old){if(old.parent)old.parent.remove(old);old.geometry.dispose();old.material.dispose();}
+  TREE_MESH=m;scene.add(m);window.__trees=use.length;}
+function applyLowPower(low){
+  MATS.forEach(function(m){var f=low?BLD_FS_LOW:BLD_FS;if(m.fragmentShader!==f){m.fragmentShader=f;m.needsUpdate=true;}});
+  setTreeDensity(low?0.35:1);
+}
 window.createFallbackGround=function(){
   renderer.toneMapping=THREE.NoToneMapping;
   scene.background=new THREE.Color(0xdcebf6);scene.fog=new THREE.Fog(0xdfe9ee,3500,11000);
@@ -131,7 +145,18 @@ var mode='day',U={uTone:{value:new THREE.Vector3(1,1,1)},uNight:{value:0}},MATS=
 BLD_FS=BLD_FS.replace('uniform vec3 fogC;','uniform vec3 fogC;uniform vec3 uTone;uniform float uNight;')
  .replace(' c=mix(c,fogC,',' c*=uTone;if(vN.y<0.5&&uNight>0.0){float cell=fract(sin(dot(floor(vec2(vI.x/3.4,vY/3.2)),vec2(12.9898,78.233)))*43758.5453);float lw=band(fract(vY/3.2),0.30,0.80)*band(fract(vI.x/3.4),0.20,0.80)*step(1.0,vY)*step(vY,vI.y-1.2);float far=smoothstep(0.30,0.75,fwidth(vY/3.2));c=mix(c,vec3(1.0,0.82,0.45),uNight*mix(lw*step(0.55,cell),0.07,far));}\n c=mix(c,fogC,');
 var _mat=bldMaterial;
-bldMaterial=function(){var m=_mat();m.uniforms.uTone=U.uTone;m.uniforms.uNight=U.uNight;m.uniforms.fogC.value=rawColor(MODES[mode].fog);MATS.push(m);return m;};
+bldMaterial=function(){var m=_mat();m.uniforms.uTone=U.uTone;m.uniforms.uNight=U.uNight;m.uniforms.fogC.value=rawColor(MODES[mode].fog);if(window.LowPower&&window.LowPower.isLow()){m.fragmentShader=BLD_FS_LOW;m.needsUpdate=true;}MATS.push(m);return m;};
+/* 1205_PM_13 저사양 모드 창문 단순화 셰이더: 창 격자(band·fwidth·fract) 계산을 뺀다 */
+var BLD_FS_LOW=['precision highp float;varying vec3 vC;varying vec3 vN;varying vec3 vI;varying float vY;varying float vD;uniform vec3 fogC;uniform vec3 uTone;uniform float uNight;',
+ 'void main(){vec3 c=vC;',
+ ' if(vN.y>0.5){c*=1.04;}else{',
+ '  vec3 L=normalize(vec3(-0.55,0.0,0.72));float d=max(0.0,dot(normalize(vN),L));c*=0.70+0.30*d;c.b*=1.0+0.05*(1.0-d);',
+ '  float H=vI.y;',
+ '  c*=0.80+0.20*smoothstep(0.0,9.0,vY);',
+ '  c=mix(c,c*1.10,step(H-0.9,vY));',
+ ' }',
+ ' c*=uTone;if(vN.y<0.5&&uNight>0.0){c=mix(c,vec3(1.0,0.82,0.45),uNight*0.06);}',
+ ' c=mix(c,fogC,smoothstep(4000.0,11000.0,vD));gl_FragColor=vec4(min(c,vec3(1.0)),1.0);}'].join('\n');
 function tintScene(){if(typeof scene==='undefined'||!scene)return;var M=MODES[mode];scene.background.setHex(M.sky);scene.fog.color.setHex(M.fog);
   scene.traverse(function(o){var m=o.material;if(!m||o.isSprite||m.isShaderMaterial||!m.color||!(m.isMeshBasicMaterial||m.isLineBasicMaterial))return;if(!m.userData.base)m.userData.base=m.color.clone();
     m.color.copy(m.userData.base);m.color.r*=M.tone[0];m.color.g*=M.tone[1];m.color.b*=M.tone[2];});
@@ -174,4 +199,15 @@ window.addEventListener('DOMContentLoaded',function(){
         hit.slice(0,30).forEach(function(x){var a=document.createElement('a');a.href=(x[0]==='11110'?'../../mobile/app.html?r=11110&p=':'../'+x[0]+'/?p=')+encodeURIComponent(x[1]);a.style.cssText='display:block;margin:6px 10px;padding:10px 12px;border:1px solid rgba(15,23,42,.1);border-radius:10px;background:#f8fafc;text-decoration:none;color:#0f172a;font-size:12.5px;font-weight:700';
           a.textContent=x[2];var m=document.createElement('div');m.style.cssText='font-weight:400;color:#64748b;font-size:11px;margin-top:2px';m.textContent=(R[x[0]]||x[0])+(x[3]?' · '+x[3]:'');a.appendChild(m);box.appendChild(a);});});});}
 });
+/* 1205_PM_13 저사양 모드: 공용 모듈(vendor/lowpower.js) 로드 + 렌더 루프 프레임 측정 연결 */
+(function(){
+  var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
+  function boot(){if(window.LowPower)window.LowPower.init({variant:'pc',apply:applyLowPower});}
+  if(window.LowPower){boot();}
+  else{var s=document.createElement('script');s.src=base+'lowpower.js?v=1';s.onload=boot;s.onerror=function(){};document.head.appendChild(s);}
+  function hook(){if(typeof renderer==='undefined'||!renderer||renderer.__lpHook)return;
+    var r=renderer.render.bind(renderer);renderer.__lpHook=1;
+    renderer.render=function(a,b){r(a,b);if(window.LowPower)window.LowPower.frame(performance.now());};}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(hook,0);});else setTimeout(hook,0);
+})();
 })();
