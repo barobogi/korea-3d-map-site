@@ -29,7 +29,7 @@ function ribbon(pts,w,out){for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+
 window.createFallbackGround=function(){
   renderer.toneMapping=THREE.NoToneMapping;
   scene.background=new THREE.Color(0xdcebf6);scene.fog=new THREE.Fog(0xdfe9ee,3500,11000);
-  groundMesh=new THREE.Mesh(new THREE.PlaneGeometry(30000,30000),new THREE.MeshBasicMaterial({color:0xe8ebe3,depthWrite:false}));
+  groundMesh=new THREE.Mesh(new THREE.PlaneGeometry(400000,400000),new THREE.MeshBasicMaterial({color:0xe8ebe3,depthWrite:false}));
   groundMesh.rotation.x=-Math.PI/2;groundMesh.position.y=-1;groundMesh.renderOrder=-20;scene.add(groundMesh);
   window.loadGroundPolygons();
 };
@@ -81,6 +81,10 @@ window.appendBuffersToScene=function(pos,norm,col,edgePos){
   if(edgePos&&edgePos.length){var e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.BufferAttribute(new Float32Array(edgePos),3));
     buildingGroup.add(new THREE.LineSegments(e,new THREE.LineBasicMaterial({color:0x8d8479,transparent:true,opacity:0.40})));}
 };
+var _fly=window.flyToBlock;
+window.flyToBlock=function(b){_fly(b);
+  /* 먼 곳은 빈 화면을 지나며 날아가지 않고 가까이로 바로 옮긴 뒤 짧게 다가간다 */
+  if(targetCam&&targetLook){scene.rotation.y=0;if(currentLook.distanceTo(targetLook)>1500){camera.position.copy(targetCam).add(new THREE.Vector3(0,200,300));currentLook.copy(targetLook);camera.lookAt(currentLook);}}};
 var _mk=window.createLandmarkMarkers;
 window.createLandmarkMarkers=function(){_mk();markerObjects.forEach(function(m){m.group.children.slice(0,3).forEach(function(ch,i){ch.scale.set(0.45,0.45,0.45);if(i<2)ch.position.y*=0.45;});
   var sp=m.group.children[3];if(sp){sp.position.y=42;sp.scale.set(96,24,1);}});};

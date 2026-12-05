@@ -134,7 +134,7 @@ function initGL(){
   $('gl').appendChild(renderer.domElement);
   renderer.domElement.addEventListener('webglcontextlost',function(e){e.preventDefault();setState('화면을 복구하고 있어요. 잠시만 기다려 주세요.');},false);
   renderer.domElement.addEventListener('webglcontextrestored',function(){setState('');},false);
-    var g=new THREE.Mesh(new THREE.PlaneGeometry(30000,30000),new THREE.MeshBasicMaterial({color:0xe8ebe3,depthWrite:false}));g.renderOrder=-10;
+    var g=new THREE.Mesh(new THREE.PlaneGeometry(400000,400000),new THREE.MeshBasicMaterial({color:0xe8ebe3,depthWrite:false}));g.renderOrder=-10;
   g.rotation.x=-Math.PI/2;g.position.y=-0.5;scene.add(g);
   bindTouch(renderer.domElement);
   addEventListener('resize',function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
@@ -324,6 +324,7 @@ function buildMarkers(){clearMarkers();
     var ic=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(mkKind(l.cat)),depthTest:false,transparent:true,sizeAttenuation:false}));ic.userData.sharedIcon=true;ic.scale.set(pxScale(ICON_PX),pxScale(ICON_PX),1);ic.center.set(0.5,0);ic.position.y=2;ic.renderOrder=19;g.add(ic);
     var s=label(l.name);s.position.y=2;g.add(s);g.userData.label=s;scene.add(g);markers.push(g);});}
 function fly(l){var p=xz(l.c[0],l.c[1]);goal={t:new THREE.Vector3(p[0],20,p[1]),d:360};pitch=0.75;
+  if(tgt.distanceTo(goal.t)>1500){tgt.copy(goal.t);dist=700;}LBL_KEY='';
   setTab('map');$('sh-title').textContent=l.name;$('sh-sub').textContent=(l.cat?l.cat+' · ':'')+l.addr;sheet('peek');}
 function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s==='peek'?'▲ 올려서 보기':'▼ 내려서 닫기';}
 function renderList(f){var q=(f||'').trim().toLowerCase(),L=LM.filter(function(l){return !q||(l.name+l.cat+l.addr).toLowerCase().indexOf(q)>=0;});
