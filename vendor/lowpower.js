@@ -58,7 +58,7 @@
       state.switches++;
       state.autoTriggered = true;
       state.autoAt = Math.round(performance.now());
-      toast('화면이 느려 저사양 모드로 자동 전환했어요 · 오른쪽 설정에서 바꿀 수 있어요');
+      toast('화면이 느려 저사양 모드로 바꿨어요(나무·창문을 간단히 표시) · 오른쪽 저사양 버튼에서 되돌릴 수 있어요');
     }
     render();
   }

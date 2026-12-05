@@ -67,7 +67,7 @@ renderList=function(f){
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.item'),function(e){e.onclick=function(){var l=all.filter(function(x){return String(x.no)===e.getAttribute('data-n');})[0];if(l){stopTour();fly(l);}};});
   var bar=document.createElement('div');bar.className='rg-flt';bar.style.cssText='flex-wrap:wrap;display:flex;gap:6px;margin-bottom:8px';
   GROUPS.forEach(function(g){var n=g[2]?all.filter(function(l){return g[2].test(String(l.cat||'').split('/')[0]);}).length:all.length;if(!n)return;
-    var b=document.createElement('button');b.type='button';b.textContent=g[1]+' '+n;b.className=group===g[0]?'on':'';
+    var b=document.createElement('button');b.type='button';b.textContent=g[1]+((f||'').trim()?'':' '+n);b.className=group===g[0]?'on':'';
     b.onclick=function(){group=g[0];renderList($('q').value);markers.forEach(function(m,i){m.visible=!!LM[i]&&inGroup(LM[i]);});LBL_KEY='';};bar.appendChild(b);});
   $('sh-body').insertBefore(bar,$('sh-body').firstChild);
   var q=(f||'').trim().toLowerCase();
