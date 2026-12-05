@@ -64,6 +64,19 @@ function setTreeDensity(frac){if(!TREE_ALL||typeof scene==='undefined'||!scene)r
 function applyLowPower(low){
   MATS.forEach(function(m){var f=low?BLD_FS_LOW:BLD_FS;if(m.fragmentShader!==f){m.fragmentShader=f;m.needsUpdate=true;}});
   setTreeDensity(low?0.35:1);
+  if(window.RoadFX)window.RoadFX.setEnabled(!low);/* 1205_PM_26: 저사양이면 도로 표식·차량 끔 */
+}
+/* 1205_PM_26 도로 표식·차량 모듈: 공용 파일(vendor/roadfx.js)을 한 번만 받아 쓴다 */
+function roadDetail(G,P){
+  var job={layers:G,conv:P,bridges:window.__bridgeLines||[],variant:'pc',order:{paint:-7.6,cars:-5.2},
+    scene:(typeof scene!=='undefined'?scene:null)};
+  if(window.RoadFX){window.RoadFX.build(job);return;}
+  if(window.__roadfxLoading)return;window.__roadfxLoading=1;
+  var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
+  var s=document.createElement('script');s.src=base+'roadfx.js?v=1';
+  s.onload=function(){if(window.RoadFX)window.RoadFX.build(job);};
+  s.onerror=function(){window.__roadfxLoading=0;};
+  document.head.appendChild(s);
 }
 window.createFallbackGround=function(){
   renderer.toneMapping=THREE.NoToneMapping;
@@ -88,6 +101,7 @@ window.loadGroundPolygons=async function(){
   if(window.addLandmarks)addLandmarks('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);});
   if(window.addBlocks)addBlocks('../../',location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),toXZ,function(m){scene.add(m);});
   var T=plantTrees(G,18000,j.pois);if(T)scene.add(T);
+  roadDetail(G,P);/* 1205_PM_26: 차선·중앙선·횡단보도·정지선·차량 */
 /* ── 1205_PM_15: 전국 OSM 교량을 물 위 상판 + 교각으로 (목록 파일로 다리 없는 지역은 요청하지 않음) ── */
 var BREGS=null;
 async function bridgesInRegion(code,base){
@@ -95,6 +109,7 @@ async function bridgesInRegion(code,base){
   return !!(BREGS&&BREGS[code]);
 }
 function renderBridges(j,P){
+  window.__bridgeLines=j.bridges||[];/* 1205_PM_26: 차량이 교량 위 높이를 쓰도록 보관 */
   var top=[],side=[],pier=[],mask=[];
   (j.bridges||[]).forEach(function(b){
     var L=b.line||[];if(L.length<2)return;
