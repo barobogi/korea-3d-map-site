@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <script src="../vendor/gzdata.js?v=2"></script>
+<script src="../vendor/pm73_list.js?v=1"></script>
 <!-- 만복: 전 지역 공용 모바일 전용 앱 화면 (?r=지역코드). 실제 타일만 그리고, 없으면 '준비 중' 표기 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1024,7 +1025,7 @@ function label(t){var txt=t.length>14?t.slice(0,14)+'…':t,F=26,c=document.crea
 function normalize(b){
   var out=[];if(b&&b.blocks){b.blocks.forEach(function(x,i){if(x.coords)out.push({no:x.no||i+1,name:x.name,cat:x.category||'',addr:x.address||'',c:x.coords});});}
   else if(b&&b.landmarks){b.landmarks.forEach(function(x,i){if(x.coords)out.push({no:i+1,name:x.name,cat:'랜드마크',addr:(x.story||'').slice(0,60),c:x.coords});});}
-  return out;
+  return (window.PM73?PM73.order(out):out);
 }
 var MK={};
 function mkTex(n){if(!MK[n])MK[n]=new THREE.TextureLoader().load('icons/icon_marker_'+n+'.png');return MK[n];}
@@ -1045,7 +1046,7 @@ function fly(l){hideBld();var p=xz(l.c[0],l.c[1]);var zk=window.lmZoom?lmZoom(l.
 function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s==='peek'?'▲ 올려서 보기':'▼ 내려서 닫기';}
 function renderList(f){var q=(f||'').trim().toLowerCase(),L=LM.filter(function(l){return !q||(l.name+l.cat+l.addr).toLowerCase().indexOf(q)>=0;});
   $('sh-title').textContent=(REG?REG.name:'')+' 명소';$('sh-sub').textContent=L.length+'곳';
-  $('sh-body').innerHTML=L.length?L.map(function(l){return '<div class="item" role="button" tabindex="0" data-n="'+l.no+'"><span class="no">'+esc(l.no)+'</span><div><div class="nm">'+esc(l.name)+'</div><div class="mt">'+esc(l.cat)+(l.addr?' · '+esc(l.addr):'')+'</div></div></div>';}).join(''):'<div class="info">이 지역의 명소 목록을 준비하고 있어요.</div>';
+  $('sh-body').innerHTML=L.length?L.map(function(l,i){return '<div class="item" role="button" tabindex="0" data-n="'+l.no+'"><span class="no">'+esc(i+1)+'</span><div><div class="nm">'+esc(l.name)+'</div><div class="mt">'+esc(l.cat)+(l.addr?' · '+esc(l.addr):'')+'</div></div></div>';}).join(''):'<div class="info">이 지역의 명소 목록을 준비하고 있어요.</div>';
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.item'),function(e){e.onclick=function(){var l=LM.filter(function(x){return String(x.no)===e.getAttribute('data-n');})[0];if(l)fly(l);};});}
 function renderRegions(f){
   var q=(f||'').trim().toLowerCase(),openCnt=REGIONS.filter(function(r){return r.status==='open';}).length;
