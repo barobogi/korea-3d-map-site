@@ -22,7 +22,7 @@ import argparse, gzip, json, math, os, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.join(ROOT, 'build_cache', 'road_raw')
 ENDPOINT = 'https://overpass-api.de/api/interpreter'
-UA = 'korea-3d-map-site/1205_PM_25 (road+station label build; contact removed@example.invalid)'
+UA = 'korea-3d-map-site/1205_PM_25 (road+station label build)'
 SRC = '© OpenStreetMap contributors'
 LIC = 'ODbL 1.0'
 SRC_URL = 'https://www.openstreetmap.org/copyright'
