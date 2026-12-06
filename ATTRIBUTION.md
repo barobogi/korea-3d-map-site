@@ -129,6 +129,15 @@ SOFTWARE.
 
 © OpenStreetMap contributors (ODbL 1.0). bridge=yes 도로를 상판·교각으로 가공 (1205_PM_15).
 
+## 지면 폴리곤 레이어 (b/*/ground_m.json.gz)
+
+© OpenStreetMap contributors (ODbL 1.0). 토지이용(landuse)·녹지(green)·수면(water)·하천(stream)·모래(sand)·숲(forest) 면과 도로 링(major·road·minor·svc)로 가공한 지면 폴리곤 레이어입니다(256개 지역 전체, 경주시는 1206_PO_08 확장판). 파일 내 `source` 필드에 원천 표기가 들어갑니다.
+
+## 명소 상세 정보·신규 장소 등록 (block.json·data/poi_index.json)
+
+- **명소 이름·주소·설명·분류**: 한국관광공사 공식 관광정보 visitkorea(공공누리(KOGL), 출처 표시), 국가유산포털·시·군·구 공식 사이트 등 공공 기관 자료(공공저작물 또는 사실 인용), 위키백과(CC BY-SA, 보조 출처). 개별 명소의 근거 URL은 신규 장소 등록 자료(1206_PO_31)의 근거 표를 따릅니다.
+- **명소 좌표(POI)**: © OpenStreetMap contributors (ODbL 1.0) — 지도에 없던 장소 보강 등록분(1206_PO_29)은 OSM 개체(node/way) 좌표를 그대로 사용합니다.
+
 ---
 
 ## 7. HLS 재생기 라이브러리 (vendor/hls.light.min.js)
