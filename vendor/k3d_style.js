@@ -579,34 +579,6 @@ window.flyToBlock=function(b){_fly(b);
 var _mk=window.createLandmarkMarkers;
 window.createLandmarkMarkers=function(){_mk();window.__pcLabelSprites=[];markerObjects.forEach(function(m){m.group.children.slice(0,3).forEach(function(ch,i){ch.scale.set(0.45,0.45,0.45);if(i<2)ch.position.y*=0.45;});
   var sp=m.group.children[3];if(sp){sp.position.y=42;sp.scale.set(96,24,1);if(sp.isSprite)window.__pcLabelSprites.push(sp);}});};
-/* ── 1206_PM_59: 장소 정보창의 거리뷰·길찾기 외부 링크 ──
-   장소 좌표(lng,lat)와 이름만으로 공식 웹 URL을 만든다. 사용자 위치·API 호출·응답 저장 없음.
-   지역 HTML 258개를 건드리지 않고 이 공용 파일이 #block-detail 안에 링크 줄을 넣는다. */
-function extHref(kind,lng,lat,name){
-  var q=encodeURIComponent(name||'');
-  if(kind==='rv')return 'https://map.kakao.com/link/roadview/'+lat+','+lng;
-  if(kind==='kd')return 'https://map.kakao.com/link/to/'+q+','+lat+','+lng;
-  return 'https://map.naver.com/p/directions/-/'+lng+','+lat+','+q+'/-/transit';
-}
-var EXT_LINKS=null;
-function extLinks(){
-  if(EXT_LINKS&&EXT_LINKS.isConnected)return EXT_LINKS;
-  var box=document.createElement('div');box.id='place-links';
-  box.style.cssText='display:none;gap:6px;flex-wrap:wrap;margin-top:8px';
-  [['rv','카카오 거리뷰'],['kd','카카오 길찾기'],['nd','네이버 길찾기']].forEach(function(s){
-    var a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('data-k',s[0]);
-    a.textContent=s[1];a.setAttribute('aria-label',s[1]+' 새 창으로 열기');
-    a.style.cssText='display:inline-flex;align-items:center;gap:3px;min-height:32px;padding:0 12px;border:1px solid #7dd3fc;border-radius:16px;background:#f0f9ff;color:#0369a1;font-weight:700;font-size:12px;text-decoration:none;white-space:nowrap;font-family:inherit';
-    box.appendChild(a);});
-  EXT_LINKS=box;return box;
-}
-function setExtLinks(name,lng,lat){
-  if(!isFinite(lng)||!isFinite(lat))return null;
-  var box=extLinks(),kids=box.children,kinds=['rv','kd','nd'];
-  for(var i=0;i<kids.length;i++)kids[i].href=extHref(kinds[i],lng,lat,name);
-  box.style.display='flex';
-  return box;
-}
 /* 1205_PM_38 PC 이름표 회피 연결: 명소 이름표([명소] 스프라이트)의 화면 사각형을 매 프레임 window.__lblRects로 노출한다.
    모바일(mobile/app.html declutter)과 같은 형식 {x,y,w,h}(화면 px, 중심 기준)이라 transit.js 의 avoid 가 그대로 쓴다.
    255개 지역 HTML은 건드리지 않고, 페이지가 만든 이름표 스프라이트를 이 파일에서만 추적한다. */
@@ -695,10 +667,9 @@ window.addEventListener('DOMContentLoaded',function(){
     return 'vx='+lk.x.toFixed(1)+'&vy='+lk.y.toFixed(1)+'&vz='+lk.z.toFixed(1)+'&va='+a.toFixed(4)+'&ve='+e.toFixed(4)+'&vd='+Math.round(d)+'&vr='+(scene.rotation.y||0).toFixed(4);}
   var current=null,_f=window.flyToBlock;
   var hmViewLock=false;
-  window.flyToBlock=function(b){hmViewLock=false;current=b;_f(b);hmPushRec(b);hmSyncFav(b);if(detail&&b&&b.coords)setExtLinks(b.name,b.coords[0],b.coords[1]);try{var u=new URL(location.href);u.searchParams.set('p',b.no);history.replaceState(null,'',u);}catch(e){}};
+  window.flyToBlock=function(b){hmViewLock=false;current=b;_f(b);hmPushRec(b);hmSyncFav(b);try{var u=new URL(location.href);u.searchParams.set('p',b.no);history.replaceState(null,'',u);}catch(e){}};
   var favB=null,s=null;
   if(detail){
-    var placeRow=extLinks();detail.appendChild(placeRow);
     var hmRow=document.createElement('div');hmRow.id='hmBtnRow';hmRow.style.cssText='display:flex;gap:6px;margin-top:8px';
     favB=document.createElement('button');favB.type='button';favB.id='btnFav';
     favB.style.cssText='flex:0 0 auto;min-height:36px;min-width:40px;border:1px solid #fcd34d;border-radius:18px;background:#fffbeb;color:#b45309;font-size:17px;font-weight:800;cursor:pointer;padding:0 10px';

@@ -30,19 +30,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #retryBar button{border:0;border-radius:10px;background:#fff;color:#991b1b;padding:0 14px;min-height:44px;font-size:13px;font-weight:800;white-space:nowrap;flex-shrink:0}
 #sheet{position:fixed;left:0;right:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--panel);backdrop-filter:blur(12px);border-radius:20px 20px 0 0;border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(15,23,42,.14);height:78px;transition:height .25s ease;overflow:hidden}
 #sheet[data-s=peek] #sh-body{visibility:hidden}#sheet[data-s=half]{height:46vh}#sheet[data-s=full]{height:calc(86vh - 56px)}
-/* 1206_PM_59: 장소 정보창 — 거리뷰·길찾기 외부 링크(장소 좌표만 전달) */
-#sh-acts{display:none;gap:6px;padding:0 14px 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-#sh-acts::-webkit-scrollbar{display:none}
-body.spot #sh-acts{display:flex}
-body.spot #sheet[data-s=peek]{height:130px}body.spot #sh-body{height:calc(100% - 114px)}
-body.spot #sh-head>div:first-child{flex:1;min-width:0}
-body.spot #sh-title,body.spot #sh-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#sh-acts a{display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--accent2);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;flex:0 0 auto}
-#sh-acts a:active{background:#e0f2fe}#sh-acts a:after{content:"↗";font-size:10px;color:#94a3b8;font-weight:700}
-/* 정보 시트가 130px로 늘어날 때 위로 피하는 플로팅 조작들(자동비행 바·FAB) */
-body.spot-peek #fab{bottom:calc(202px + env(safe-area-inset-bottom,0px))}
-body.at-mobile.spot-peek #autotour-bar{bottom:calc(194px + env(safe-area-inset-bottom,0px))}
-body.at-mobile.spot-peek #autotour-card{bottom:calc(260px + env(safe-area-inset-bottom,0px))}
 #grip{width:44px;height:5px;border-radius:3px;background:#cbd5e1;margin:8px auto 4px}
 #sh-head{display:flex;align-items:center;justify-content:space-between;padding:2px 18px 8px;min-height:44px}
 #sh-title{font-size:15px;font-weight:800}#sh-sub{font-size:12px;color:var(--sub)}

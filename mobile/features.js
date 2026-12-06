@@ -33,7 +33,7 @@ function toast(t){setState(t);setTimeout(function(){if($('state').textContent===
 
 /* ── 장소 선택 + 공유 ── */
 var current=null,_fly=fly;
-fly=function(l){current=l;_fly(l);shareBtn.style.display='inline-block';syncFav(l);pushRecent(l);setAct(l);syncSpot();try{history.replaceState(null,'','?r='+CODE+'&p='+encodeURIComponent(l.no)+(LINKVIEW?'&'+LINKVIEW:''));}catch(e){}};
+fly=function(l){current=l;_fly(l);shareBtn.style.display='inline-block';syncFav(l);pushRecent(l);try{history.replaceState(null,'','?r='+CODE+'&p='+encodeURIComponent(l.no)+(LINKVIEW?'&'+LINKVIEW:''));}catch(e){}};
 var shareBtn=document.createElement('button');shareBtn.type='button';shareBtn.id='bShare';shareBtn.textContent='🔗 공유';
 shareBtn.style.cssText='display:none;min-height:44px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--accent2);font-weight:800;padding:0 12px;margin-left:auto;margin-right:8px;white-space:nowrap;flex-shrink:0';
 shareBtn.title='지금 보는 시점(각도·거리)까지 담아 공유';
@@ -44,27 +44,6 @@ shareBtn.onclick=function(e){e.stopPropagation();if(!current)return;var u=viewUr
   var copy=function(){if(navigator.clipboard)navigator.clipboard.writeText(u).catch(function(){prompt('아래 링크를 복사하세요',u);});else prompt('아래 링크를 복사하세요',u);};
   if(navigator.share)navigator.share({title:current.name+' · 3D 지도',text:'시점 '+txt,url:u}).catch(function(e){if(!e||e.name!=='AbortError')copy();});
   else copy();};
-
-/* ── 1206_PM_59: 장소 정보창의 거리뷰·길찾기 외부 링크 ──
-   장소 좌표(lng,lat)와 이름만으로 공식 웹 URL을 만든다. 사용자 위치·지역 API 호출·응답 저장은 없다. */
-function extHref(kind,lng,lat,name){
-  var q=encodeURIComponent(name||'');
-  if(kind==='rv')return 'https://map.kakao.com/link/roadview/'+lat+','+lng;
-  if(kind==='kd')return 'https://map.kakao.com/link/to/'+q+','+lat+','+lng;
-  return 'https://map.naver.com/p/directions/-/'+lng+','+lat+','+q+'/-/transit';
-}
-var EXT=[['rv','카카오 거리뷰','카카오맵 거리뷰 새 창으로 열기'],['kd','카카오 길찾기','카카오맵 길찾기 새 창으로 열기'],['nd','네이버 길찾기','네이버 지도 길찾기 새 창으로 열기']];
-var acts=document.createElement('div');acts.id='sh-acts';
-var actA=EXT.map(function(e){var a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';
-  a.setAttribute('aria-label',e[2]);a.textContent=e[1];a.setAttribute('data-k',e[0]);acts.appendChild(a);return a;});
-$('sheet').insertBefore(acts,$('sh-body'));
-function setAct(l){if(!l||!l.c||l.c.length<2)return;var lng=+l.c[0],lat=+l.c[1];if(!isFinite(lng)||!isFinite(lat))return;
-  actA[0].href=extHref('rv',lng,lat,l.name);actA[1].href=extHref('kd',lng,lat,l.name);actA[2].href=extHref('nd',lng,lat,l.name);}
-function syncSpot(){var on=!!(current&&current.c&&current.c.length>=2&&isFinite(current.c[0])&&isFinite(current.c[1])&&CUR_TAB==='map');
-  document.body.classList.toggle('spot',on);
-  /* 시트가 peek(130px)일 때만 플로팅 버튼·자동비행 바를 그만큼 올려 겹치지 않게 한다 */
-  var sh=$('sheet');document.body.classList.toggle('spot-peek',on&&!!sh&&sh.getAttribute('data-s')==='peek');}
-var _sheet=sheet;sheet=function(s){_sheet(s);syncSpot();};
 
 /* ── 드론 투어 ── */
 /* 1205_PM_36: PC 표준 페이지와 같은 진행바·이전·일시정지·다음 조작을 붙인다(15곳·5초는 그대로). */
@@ -169,9 +148,9 @@ function goPlace(code,no){
 }
 window.__goPlace=goPlace;
 $('q').placeholder='전국 명소 검색';
-var _tab=setTab;setTab=function(t){if(t!=='map')stopTour();_tab(t);if(t==='saved'){shareBtn.style.display='none';syncFav(null);renderSaved();}if(t!=='region')$('q').placeholder='전국 명소 검색';syncSpot();};
+var _tab=setTab;setTab=function(t){if(t!=='map')stopTour();_tab(t);if(t==='saved'){shareBtn.style.display='none';syncFav(null);renderSaved();}if(t!=='region')$('q').placeholder='전국 명소 검색';};
 Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setTab(b.getAttribute('data-t'));};});
-var _sw=switchRegion;switchRegion=function(c){stopTour();current=null;shareBtn.style.display='none';syncFav(null);group='all';syncSpot();return _sw(c);};
+var _sw=switchRegion;switchRegion=function(c){stopTour();current=null;shareBtn.style.display='none';syncFav(null);group='all';return _sw(c);};
 
 /* ── 1205_PM_40 보관함: 즐겨찾기 · 최근 본 곳 (이 기기에만 저장, 서버 전송 없음) ── */
 var FAV_KEY='hm_fav_v1',REC_KEY='hm_recent_v1',REC_MAX=20,LINKVIEW='';
