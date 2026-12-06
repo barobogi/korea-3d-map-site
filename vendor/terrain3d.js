@@ -33,7 +33,7 @@
   T.ready=function(){return _p||Promise.resolve(T);};
   T.isReady=function(){return !!T.ok;};
   /* 지역을 바꿀 때(모바일 ?r=) 이전 격자를 버리고 새로 읽는다 */
-  T.reset=function(){_p=null;T.ok=false;T.loaded=false;T.grid=null;T.n=0;};
+  T.reset=function(){_p=null;T.ok=false;T.loaded=false;T.grid=null;T.n=0;T.mseg=0;};
 
   /* 지역 중심 기준 상대 고도(m). 격자 밖은 0(평지)으로 부드럽게 잇는다. */
   T.h=function(x,z){
@@ -97,7 +97,7 @@
 
   /* 지형 메시: 고도 격자를 그대로 올린 격자(법선 계산 → 햇빛 방향 음영) */
   T.groundGeometry=function(size,seg){
-    seg=seg||96;
+    seg=seg||96;T.mseg=seg;T.msize=size||20000;T.mhalf=(size||20000)/2;
     var g=new THREE.BufferGeometry(),half=size/2,P=[],C=[],I=[],i,j;
     var sun=new THREE.Vector3(0.55,0.40,0.50).normalize();
     for(j=0;j<=seg;j++){
@@ -135,6 +135,21 @@
     g.computeVertexNormals();
     g.computeBoundingSphere();
     return g;
+  };
+  /* 1206_PM_70: 지면 레이어(녹지·숲·물)가 지형 메시와 '같은 면'을 쓰도록, 메시의 삼각분할 그대로 보간한다.
+     지형 메시는 20000m 정사각을 seg 칸으로 나누고 대각선을 (i+1,j)-(i,j+1)로 긋는다(groundGeometry의 인덱스 순서).
+     기존 지면은 T.h(217m 격자 이중선형)를 써서 메시와 최대 수 m 어긋났고, 그 차이만큼 지면이 지형에 묻혀
+     완만한 구릉의 녹지가 사라졌다(경주 47130 실측). */
+  T.meshH=function(x,z){
+    if(!T.ok)return 0;
+    if(!T.mseg)return T.h(x,z);
+    var cell=T.msize/T.mseg,half=T.mhalf;
+    var u=(x+half)/cell,v=(z+half)/cell;
+    var i=Math.floor(u),j=Math.floor(v),fx=u-i,fz=v-j;
+    function hg(a,b){return T.h(-half+a*cell,-half+b*cell);}
+    if(fx+fz<=1){var ha=hg(i,j),hb=hg(i+1,j),hc=hg(i,j+1);return ha+fx*(hb-ha)+fz*(hc-ha);}
+    var hd=hg(i+1,j+1),hb2=hg(i+1,j),hc2=hg(i,j+1);
+    return hd+(1-fx)*(hc2-hd)+(1-fz)*(hb2-hd);
   };
   /* 조명을 다시 받지 않고(과노출 방지) 구운 음영을 그대로 쓴다 — 저사양에도 부담이 적다 */
   T.material=function(){

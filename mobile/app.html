@@ -776,12 +776,27 @@ async function loadGround(seq){
   if(seq!==LOAD_SEQ)return;
   var L={},n=0,G=j.layers||{};
   function P(a){var q=[];for(var i=0;i<a.length;i+=2)q.push([a[i],-a[i+1]]);return q;}
+  /* 1206_PM_70: 지면(녹지·숲·물)이 지형에 묻혀 '빈 땅'으로 보이던 문제.
+     기존: 삼각형을 정점 최저 고도(lo+0.05)의 수평면으로 그렸다. 지형은 기복이 있어 조금만 올라와도
+     폴리곤이 가려졌고, 경주 47130 실측에서 지면 폴리곤이 놓인 자리의 절반 이상이 지형 뒤로 사라졌다.
+     그래서 공원·고분 같은 완만한 구릉의 녹지가 통째로 지워져 맨 흙(지형색)만 남았다.
+     수정: 지형 메시와 같은 면(Terrain3D.meshH)을 정점마다 읽어 눕히고(드레이프), 메시 한 칸(200m)보다
+     긴 면은 4분할해 굴곡을 따라가게 한다. → 지면이 지형 위 12cm에 정확히 얹힌다. */
+  var GLIFT=0.12;
+  function ch(x,z){return (window.Terrain3D&&Terrain3D.isReady()&&Terrain3D.meshH)?Terrain3D.meshH(x,z):TY(x,z);}
+  function gp(x,z){return new THREE.Vector3(x,ch(x,z)+GLIFT,z);}
+  function gmid(a,b){return gp((a.x+b.x)/2,(a.z+b.z)/2);}
+  function gput(out,p0,p1,p2){out.push(p0.x,p0.y,p0.z,p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);}
+  function gsplit(out,p0,p1,p2,d){if(!d){gput(out,p0,p1,p2);return;}
+    var m01=gmid(p0,p1),m12=gmid(p1,p2),m20=gmid(p2,p0);
+    gsplit(out,p0,m01,m20,d-1);gsplit(out,m01,p1,m12,d-1);gsplit(out,m20,m12,p2,d-1);gsplit(out,m01,m12,m20,d-1);}
   function fill(out,a){var q=P(a);q.pop();if(q.length<3)return;var v=q.map(function(t){return new THREE.Vector2(t[0],t[1]);}),F=[];try{F=THREE.ShapeUtils.triangulateShape(v,[]);}catch(e){}
-    F.forEach(function(t){var lo=1e9,hi=-1e9,len=1;
-      for(var q=0;q<t.length;q++){var hh=TY(v[t[q]].x,v[t[q]].y);if(hh<lo)lo=hh;if(hh>hi)hi=hh;}
-      len=Math.hypot(v[t[1]].x-v[t[0]].x,v[t[1]].y-v[t[0]].y);
-      if(hi-lo>Math.max(2.5,0.30*len))return; /* 경사면은 지형 음영에 맡긴다 */
-      t.forEach(function(i){out.push(v[i].x,lo+0.05,v[i].y);});});}
+    F.forEach(function(t){var lo=1e9,hi=-1e9;
+      for(var q=0;q<t.length;q++){var hh=ch(v[t[q]].x,v[t[q]].y);if(hh<lo)lo=hh;if(hh>hi)hi=hh;}
+      var e=Math.max(v[t[0]].distanceTo(v[t[1]]),v[t[1]].distanceTo(v[t[2]]),v[t[2]].distanceTo(v[t[0]]));
+      if(hi-lo>Math.max(6,0.55*e))return; /* 절벽·급경사면은 지형 음영에 맡긴다 */
+      var d=e>380?2:(e>190?1:0);
+      gsplit(out,gp(v[t[0]].x,v[t[0]].y),gp(v[t[1]].x,v[t[1]].y),gp(v[t[2]].x,v[t[2]].y),d);});}
   ['landuse','forest','green','sand','water'].forEach(function(k){L[k]=[];(G[k]||[]).forEach(function(a){fill(L[k],a);n++;});});
   var W={stream:9,svc:4,minor:7,road:13,major:21};
   ['stream','svc','minor','road','major'].forEach(function(k){L[k]=[];L[k+'_e']=[];(G[k]||[]).forEach(function(a){var q=P(a);ribbon(q,W[k],L[k]);if(k==='road'||k==='major')ribbon(q,W[k]+3,L[k+'_e']);n++;});});
@@ -1018,7 +1033,13 @@ function buildMarkers(){clearMarkers();
   LM.slice(0,40).forEach(function(l){var p=xz(l.c[0],l.c[1]),g=new THREE.Group();g.position.set(p[0],TY(p[0],p[1]),p[1]);
     var ic=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(mkKind(l.cat)),depthTest:false,transparent:true,sizeAttenuation:false}));ic.userData.sharedIcon=true;ic.scale.set(pxScale(ICON_PX),pxScale(ICON_PX),1);ic.center.set(0.5,0);ic.position.y=2;ic.renderOrder=19;g.add(ic);
     var s=label(l.name);s.position.y=2;g.add(s);g.userData.label=s;scene.add(g);markers.push(g);});}
-function fly(l){hideBld();var p=xz(l.c[0],l.c[1]);var zk=window.lmZoom?lmZoom(l.c[0],l.c[1]):1;goal={t:new THREE.Vector3(p[0],TY(p[0],p[1])+20*zk*zk,p[1]),d:360*zk};pitch=zk>1.5?0.42:0.75;
+function fly(l){hideBld();var p=xz(l.c[0],l.c[1]);var zk=window.lmZoom?lmZoom(l.c[0],l.c[1]):1;
+  /* 1206_PM_70: 명소 모형(LANDMARKS)이 블록 좌표에서 떨어져 있으면(불국사 83m) 모형 자리를 화면 한가운데로 잡는다 */
+  if(window.LANDMARKS&&LANDMARKS.length){var best=null,bd=150*150;LANDMARKS.forEach(function(o){var dx=(l.c[0]-o.lng)*88800,dz=-(l.c[1]-o.lat)*111000,d2=dx*dx+dz*dz;if(d2<bd){bd=d2;best=o;}});
+    if(best){var bp=xz(best.lng,best.lat);p=[bp[0],bp[1]];}}
+  /* 1206_PM_70: 43도(0.75) 내려보기는 목표점 앞뒤 380m까지만 담아 주변 시가지가 화면 밖으로 잘렸다.
+     32도(0.56)로 낮춰 목표점 너머 900m까지 담는다(외곽 명소에서 빈 땅만 보이던 원인). */
+  goal={t:new THREE.Vector3(p[0],TY(p[0],p[1])+20*zk*zk,p[1]),d:360*zk};pitch=zk>1.5?0.42:0.56;
   if(tgt.distanceTo(goal.t)>1500){tgt.copy(goal.t);dist=700;}LBL_KEY='';
   setTab('map');$('sh-title').textContent=l.name;$('sh-sub').textContent=(l.cat?l.cat+' · ':'')+l.addr;sheet('peek');}
 function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s==='peek'?'▲ 올려서 보기':'▼ 내려서 닫기';}
