@@ -188,6 +188,7 @@
   }
 </style>
 <script src="../../vendor/three.min.js"></script>
+<link rel="stylesheet" href="../../vendor/a11y.css?v=1">
 </head>
 <body>
 
@@ -196,32 +197,32 @@
     <span>🗺️ 고령군 3D 지도</span>
     <span class="brand-badge">경상북도 고령군</span>
   </div>
-  <div class="header-links">
+  <div class="header-links" role="navigation" aria-label="주요 메뉴">
     <a href="../../index.html" class="nav-btn" title="전체 구 목록">구 목록</a>
     <button class="nav-btn" onclick="toggleReportMsg()" style="background:rgba(255,255,255,0.92);border:1px solid rgba(15,23,42,0.16);color:#1e293b;padding:8px 12px;font-size:12px;font-family:inherit;cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center">오류 제보</button>
   </div>
 </header>
 
-<div id="fallback-banner">
+<div id="fallback-banner" role="status" aria-live="polite">
   <span>⚡ 3D 타일 스트리밍 준비 중 · 명소 탐색 모드로 작동 중입니다.</span>
   <button id="btnRetry" onclick="retryTileLoad()">다시 시도</button>
 </div>
 
-<div id="onboarding-guide">
+<div id="onboarding-guide" role="note">
   👆 화면을 드래그하여 고령군 3D 도시를 자유롭게 회전하세요
 </div>
 
-<button id="collapse-btn" onclick="toggleSidebar()" aria-label="목록 열고 닫기">목록</button>
+<button id="collapse-btn" onclick="toggleSidebar()" aria-label="명소 목록 열고 닫기" aria-controls="sidebar" aria-expanded="true">목록</button>
 
-<aside id="sidebar">
+<aside id="sidebar" role="main" aria-label="명소 목록과 상세 정보">
   <div class="sidebar-header">
-    <div class="sidebar-title"><span>📍 고령군 주요 명소</span></div>
-    <span class="sidebar-count" id="blockCount">24</span>
+    <h1 class="sidebar-title"><span>📍 고령군 주요 명소</span></h1>
+    <span class="sidebar-count" id="blockCount" aria-label="명소 수">24</span>
   </div>
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="명소 검색 (예: 도동서원, 지산동 고분군)..." oninput="filterBlocks()" />
+    <input type="text" id="searchInput" aria-label="명소 검색" autocomplete="off" placeholder="명소 검색 (예: 도동서원, 지산동 고분군)..." oninput="filterBlocks()" />
   </div>
-  <div class="block-list" id="blockList"></div>
+  <div class="block-list" id="blockList" role="group" aria-label="명소 목록"></div>
 </aside>
 
 <div id="controls">
@@ -229,10 +230,10 @@
   <button class="ctrl-btn" id="btnOrbit" onclick="toggleOrbit()" title="360도 자동 회전 토글" aria-label="360도 자동 회전 켜기 및 끄기">↺ 회전</button>
 </div>
 
-<div id="block-detail" role="region" aria-label="명소 상세 정보 패널">
+<div id="block-detail" role="region" aria-label="명소 상세 정보" aria-live="polite" aria-atomic="true" tabindex="-1">
   <div class="detail-title">
     <span id="dtName">명소 이름</span>
-    <span class="detail-close" onclick="closeDetail()" role="button" tabindex="0" aria-label="상세 정보 창 닫기">&times;</span>
+    <button type="button" class="detail-close" onclick="closeDetail()" aria-label="상세 정보 닫기">&times;</button>
   </div>
   <div class="detail-cat" id="dtCat">분류</div>
   <div class="detail-body">
@@ -243,7 +244,7 @@
 
 <footer id="attribution-bar">
   건물 정보: OpenStreetMap contributors (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음) · <a href="../../terms.html#sources">출처·라이선스 전문</a>
-<div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:var(--open);text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
+<div id="reportNotice" style="display:none;width:100%;font-size:.8rem;color:#92400e;text-align:center;padding:4px 0">오류 제보는 12/6 공식 오픈과 함께 열려요 (GitHub Issues 연동 예정)</div>
 </footer>
 
 <script>
@@ -1263,7 +1264,6 @@ window.addEventListener('DOMContentLoaded',function(){
   requestAnimationFrame(tick);
 })();
 </script>
-</body>
-</html>
+<script src="../../vendor/a11y.js?v=1" defer></script>
 </body>
 </html>

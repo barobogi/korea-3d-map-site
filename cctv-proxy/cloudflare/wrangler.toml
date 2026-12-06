@@ -1,0 +1,15 @@
+# 1205_PM_31 — ITS 교통 CCTV 중계 (Cloudflare Workers, 무료 티어)
+#
+# 배포하지 않는다(저장소에는 코드·설정만). 실제 배포는 운영자가 자기 계정에서:
+#   npx wrangler deploy
+#   npx wrangler secret put ITS_API_KEY
+name = "k3d-cctv-proxy"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# 무료 티어 사용. 유료 기능·라우트 없음.
+workers_dev = true
+
+# ITS_API_KEY 는 여기에 쓰지 않는다(비밀값). wrangler secret 으로만 넣는다.
+# [vars]
+# ITS_API_KEY = "여기에 키를 적지 마세요"

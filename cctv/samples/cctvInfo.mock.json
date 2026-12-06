@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "demo": true,
+  "source": "cctv/samples/cctvInfo.mock.json (테스트용 모의 응답 — 실제 ITS 응답 아님)",
+  "updatedAt": "2026-12-06T00:00:00+09:00",
+  "count": 6,
+  "cameras": [
+    { "id": "demo-11110-01", "name": "광화문 사거리 (모의)", "lon": 126.9769, "lat": 37.5759, "format": "HLS", "url": "cctv/samples/demo.m3u8" },
+    { "id": "demo-11110-02", "name": "세종대로 정부서울청사 앞 (모의)", "lon": 126.9775, "lat": 37.5718, "format": "HLS", "url": "cctv/samples/demo.m3u8" },
+    { "id": "demo-11110-03", "name": "종로2가 탑골공원 앞 (모의)", "lon": 126.9882, "lat": 37.5709, "format": "HLS", "url": "cctv/samples/demo.m3u8" },
+    { "id": "demo-11110-04", "name": "안국역 사거리 (모의)", "lon": 126.9856, "lat": 37.5765, "format": "HLS", "url": "cctv/samples/demo.m3u8" },
+    { "id": "demo-11110-05", "name": "동대문 성곽길 (모의)", "lon": 127.0093, "lat": 37.5714, "format": "HLS", "url": "cctv/samples/demo.m3u8" },
+    { "id": "demo-11110-06", "name": "청계천 광통교 (모의)", "lon": 126.9782, "lat": 37.5692, "format": "HLS", "url": "cctv/samples/demo.m3u8" }
+  ]
+}

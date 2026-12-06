@@ -482,7 +482,7 @@
     /* 진행 방향에 맞춰 차로를 고른다: dir=+1 이면 진행방향 오른쪽 차로 */
     var px = x + nx * o.off * o.dir, pz = z + nz * o.off * o.dir;
     var yaw = Math.atan2(dx * o.dir, dz * o.dir);
-    var y = S.deckY ? S.deckY(px, pz) : 0;
+    var y = (S.ymap ? S.ymap(px, pz) : 0) + (S.deckY ? S.deckY(px, pz) : 0);
     return [px, y + CFG.carY + 0.02, pz, yaw];
   }
 
@@ -549,6 +549,9 @@
     var bridges = opt.bridges || [];
     var junc = junctions(lines);
     var pt = buildPaint(paintLines, junc, bridges);
+    /* 1205_PM_45: 도로 표식도 지형 고도를 따라간다 */
+    var YM = opt.ymap || null;
+    if (YM) { for (var pi = 0; pi < pt.pos.length; pi += 3) pt.pos[pi + 1] += YM(pt.pos[pi], pt.pos[pi + 2]); }
     S.n.dashes = Math.round(pt.pos.length / 18);
 
     var g = new T.BufferGeometry();
@@ -570,7 +573,7 @@
     var routes = routesOf(paintLines);
     var cap = CFG.cars[S.variant] || CFG.cars.pc;
     var built = buildCars(routes, bridges, cap);
-    S.deckY = built.deckY;
+    S.deckY = built.deckY; S.ymap = opt.ymap || null;
     var carCount = built.list.length;
     S.n.cars = carCount;
     if (carCount) {

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b111e">
+<title>오프라인 · 대한민국 3D 지도</title>
+<style>
+:root{--bg:#0b111e;--panel:#111a2e;--line:#24324f;--fg:#f1f5f9;--sub:#94a3b8;--open:#38bdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;display:flex;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px 24px;max-width:480px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.ic{font-size:2.6rem;line-height:1;margin:0 0 12px}
+h1{font-size:1.25rem;margin:0 0 12px;font-weight:800}
+p{color:var(--sub);margin:0 0 22px;font-size:.95rem;line-height:1.65}
+p b{color:#e2e8f0;font-weight:700}
+.btn-group{display:flex;flex-direction:column;gap:10px}
+@media(min-width:400px){.btn-group{flex-direction:row;justify-content:center}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent}
+.btn-primary{background:var(--open);color:#0b111e;border:none}
+.btn-secondary{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn:focus-visible{outline:3px solid #fff}
+footer{margin-top:26px;font-size:.8rem;color:var(--sub)}
+#net{font-weight:700;color:#fca5a5}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="ic" aria-hidden="true">📡</div>
+  <h1>지금은 오프라인입니다</h1>
+  <p>인터넷 연결이 끊겨 <b>요청한 화면을 불러오지 못했습니다.</b><br>
+     한 번 열어 본 화면은 캐시에서 다시 열 수 있습니다.<br>
+     연결을 확인한 뒤 다시 시도해 주세요.</p>
+  <div class="btn-group">
+    <button type="button" class="btn btn-primary" id="retry">다시 시도</button>
+    <a class="btn btn-secondary" id="home" href="../">첫 화면으로</a>
+  </div>
+</div>
+<footer>대한민국 3D 지도 · <span id="net">오프라인</span></footer>
+<script>
+/* 이 페이지는 어떤 주소의 대체 화면으로도 쓰이므로, 링크는 서비스워커 범위(사이트 루트)에서 계산한다. */
+(function () {
+  var root = '';
+  document.getElementById('retry').addEventListener('click', function () { location.reload(); });
+  if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+    navigator.serviceWorker.getRegistrations().then(function (regs) {
+      var best = '';
+      (regs || []).forEach(function (r) { if (r.scope && r.scope.length > best.length) best = r.scope; });
+      if (best) {
+        root = best;
+        document.getElementById('home').href = best;
+        return;
+      }
+      fallback();
+    }).catch(fallback);
+  } else { fallback(); }
+  function fallback() {
+    /* 범위를 못 얻으면 현재 주소에서 지역 경로(/b/<코드>/)를 잘라낸다 */
+    var m = location.pathname.match(/^(.*?\/)(?:b\/\d+\/|mobile\/)/);
+    document.getElementById('home').href = (m ? m[1] : '/');
+  }
+  function net() {
+    var n = document.getElementById('net');
+    n.textContent = navigator.onLine ? '연결됨 · 새로고침해 보세요' : '오프라인';
+    n.style.color = navigator.onLine ? '#86efac' : '#fca5a5';
+  }
+  window.addEventListener('online', net);
+  window.addEventListener('offline', net);
+  net();
+})();
+</script>
+</body>
+</html>

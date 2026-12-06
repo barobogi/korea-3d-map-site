@@ -126,3 +126,16 @@ window.SKY={
   version:'1205pm16'
 };
 })();
+/* 1205_PM_31: 교통 CCTV 레이어(vendor/cctv.js)를 한 번만 붙인다.
+   중계 주소(window.K3D_CCTV.proxy)가 없으면 cctv.js 는 화면에 아무것도 만들지 않으므로 기존 페이지는 그대로다. */
+(function(){
+  if(window.__cctvLoader)return;window.__cctvLoader=1;
+  var s=(document.currentScript&&document.currentScript.src)||'';
+  var base=s.replace(/sky\.js.*$/,'');
+  function add(){
+    if(document.getElementById('k3d-cctv-script'))return;
+    var e=document.createElement('script');e.id='k3d-cctv-script';e.src=base+'cctv.js?v=1';e.async=true;e.onerror=function(){};
+    (document.head||document.documentElement).appendChild(e);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+})();

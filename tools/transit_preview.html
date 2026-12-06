@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>1205_PM_38 표지 미리보기</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#eaf0f6}#hud{position:fixed;left:8px;top:8px;font:12px sans-serif;color:#334155;background:#fff;padding:4px 8px;border-radius:8px;z-index:5}</style>
+<script src="../vendor/three.min.js"></script></head>
+<body><div id="hud">preview</div>
+<script src="../vendor/transit.js"></script>
+<script>
+var scene=new THREE.Scene();scene.background=new THREE.Color(0xdfe8f1);
+var camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,2000);
+camera.position.set(11,9,13);camera.lookAt(0,1.5,0);
+var renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);document.body.appendChild(renderer.domElement);
+var g=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshBasicMaterial({color:0xd8dfe6}));g.rotation.x=-Math.PI/2;scene.add(g);
+var data={stations:[[127.0,37.5,'시청역']],entrances:[[127.00005,37.50001,'3','시청역'],[127.00012,37.50004,'12','시청역']],
+  buses:[[127.00032,37.49993,'광화문·대한민국역사박물관','100;7018']]};
+var r=window.__transitPreview(scene,camera,data);document.getElementById('hud').textContent=JSON.stringify(r);
+(function loop(){requestAnimationFrame(loop);renderer.render(scene,camera);})();
+window.__setCam=function(x,y,z,tx,ty,tz){camera.position.set(x,y,z);camera.lookAt(tx,ty,tz);};
+</script></body></html>

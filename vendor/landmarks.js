@@ -37,6 +37,6 @@ window.addLandmarks=function(base,clon,clat,xzf,add){
   LANDMARKS.forEach(function(l){var dx=(l.lng-clon)*88800,dy=(l.lat-clat)*111000;if(dx*dx+dy*dy>14000*14000)return;
     fetch(base+'models/'+l.id+'.glb').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){
       var rot=(180-l.h)*Math.PI/180,m=new THREE.Mesh(lmGeometry.call({rot:rot},b),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})),p=xzf(l.lng,l.lat);
-      m.position.set(p[0],0,p[1]);m.rotation.y=rot;add(m);window.__landmarks=(window.__landmarks||0)+1;}).catch(function(){});});};
+      m.position.set(p[0],(window.Terrain3D&&Terrain3D.h(p[0],p[1]))||0,p[1]);m.rotation.y=rot;add(m);window.__landmarks=(window.__landmarks||0)+1;}).catch(function(){});});};
 /* 높은 모형 근처 명소로 갈 때 카메라를 얼마나 더 물릴지 (1 = 그대로) */
 window.lmZoom=function(lon,lat){var k=1;LANDMARKS.forEach(function(l){var dx=(lon-l.lng)*88800,dy=(lat-l.lat)*111000;if(dx*dx+dy*dy<200*200)k=Math.max(k,Math.min(4,l.ht/90));});return k;};

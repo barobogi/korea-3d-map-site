@@ -3,7 +3,7 @@
 <!-- 만복 M 뼈대 기반 + 안티 종로 3D 모바일 독립 뷰어 (H-UX-02 / M1-M2 완결판) -->
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>종로 3D 공간정보 지도 (모바일)</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
@@ -36,12 +36,13 @@
   .card-title{font-size:15px;font-weight:700;color:#38bdf8;margin-bottom:4px}
   .card-desc{font-size:12px;color:#cbd5e1;line-height:1.4}
 </style>
+<link rel="stylesheet" href="../vendor/a11y.css?v=1">
 </head>
-<body>
-  <div id="viewport"></div>
+<body class="a11y-mobile a11y-dark">
+  <div id="viewport" role="main" aria-label="3D 지도 화면"></div>
   
   <div id="search">
-    <input type="search" id="searchInput" placeholder="🔍 종로 랜드마크 검색 (근정전, 경회루, 청계천)">
+    <input aria-label="종로 랜드마크 검색" type="search" id="searchInput" placeholder="🔍 종로 랜드마크 검색 (근정전, 경회루, 청계천)">
   </div>
   
   <div id="fab">
@@ -290,5 +291,6 @@ function animate(){
 
 window.onload = init3D;
 </script>
+<script src="../vendor/a11y.js?v=1" defer></script>
 </body>
 </html>

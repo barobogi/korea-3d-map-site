@@ -740,6 +740,7 @@
 </style>
 <script src="../../vendor/three.min.js"></script>
 <script src="../../vendor/sky.js?v=1"></script>
+<script src="../../vendor/walk_mode.js?v=1"></script>
 <script>
 
 (function(){
@@ -760,9 +761,10 @@
     var e=Math.max(Math.abs(x),Math.abs(z));var t=Math.min(Math.max((e-T.fade0)/(T.R-T.fade0),0),1);var w=1-t*t*(3-2*t);return (v*w+T.base*(1-w))*T.ex;};
 })();
 </script>
+<link rel="stylesheet" href="../../vendor/a11y.css?v=1">
 </head>
-<body class="ui-collapsed">
-<div id="intro-overlay">
+<body class="ui-collapsed a11y-jongno a11y-dark">
+<div id="intro-overlay" role="dialog" aria-modal="true" aria-label="시작 안내">
   <div class="intro-card">
     <div class="intro-badge">KOREA 3D DIGITAL TWIN · BLOCK 11110</div>
     <div class="intro-title">서울특별시 종로구 <span>실제 건물</span></div>
@@ -783,15 +785,15 @@
   </div>
 </div>
 <div id="top-tab-bar">
-  <button class="main-tab-btn active" data-tab="basic" onclick="switchTab('basic',this)"><span>구청</span> 기본정보</button>
+  <button class="main-tab-btn active" role="tab" aria-selected="true" data-tab="basic" onclick="switchTab('basic',this)"><span>구청</span> 기본정보</button>
   <button class="main-tab-btn" data-tab="heritage" onclick="switchTab('heritage',this)"><span>성곽</span> 역사</button>
   <button class="main-tab-btn" data-tab="market" onclick="switchTab('market',this)"><span>시장</span> 전통시장·골목</button>
   <button class="main-tab-btn" data-tab="healing" onclick="switchTab('healing',this)"><span>숲</span> 힐링</button>
   <button class="main-tab-btn" data-tab="roadmap" onclick="switchTab('roadmap',this)"><span>코스</span> 로드맵</button>
   <button class="main-tab-btn" data-tab="drone" onclick="switchTab('drone',this)"><span>360</span> 드론</button>
 </div>
-<button id="collapse-btn" class="collapse-btn" onclick="togglePanel()" title="패널 접기/펼치기">▶ 펼치기</button>
-<div id="sidebar" class="collapsed">
+<button id="collapse-btn" class="collapse-btn" onclick="togglePanel()" aria-controls="sidebar" aria-expanded="false" aria-label="명소 패널 펼치기">▶ 펼치기</button>
+<div id="sidebar" class="collapsed" role="main" aria-label="종로구 명소 목록과 상세 정보">
   <div class="sidebar-header">
     <div class="sidebar-title"><span id="sidebar-category-name">기본정보</span><span class="sidebar-count" id="sidebar-poi-count">…</span></div>
   </div>
@@ -806,7 +808,7 @@
   <button class="ctrl-btn" id="orbit-btn" onclick="toggleOrbit()">360 무인 회전</button>
 </div>
 <div id="poi-modal">
-  <button class="modal-close" onclick="closeModal()">×</button>
+  <button class="modal-close" onclick="closeModal()" aria-label="창 닫기">×</button>
   <div class="modal-category" id="modal-cat"></div>
   <div class="modal-title" id="modal-title"></div>
   <div class="modal-body" id="modal-body"></div>
@@ -1332,7 +1334,7 @@ const BLOCKS = [
 let POI_DATA = [], BLOCK = null, OFFICE = null, ROUTES = [], FACTS = [], HISTORY = [];
 const PERF = { start: performance.now(), blockMs: 0, tilesMs: 0, firstFrameMs: 0, expandMs: 0 };
 
-const VIEW = { initialKm: 0.7, fullKm: 16.0, expandIdleMs: 350, initialLod: 'lod2' };
+const VIEW = { initialKm: 0.7, fullKm: 16.0, expandIdleMs: 2500, initialLod: 'lod2' };
 let viewExpanded = false;
 const KIND_LABEL = { office:'행정', landmark:'역사', market:'전통시장', local:'골목', healing:'힐링' };
 const LON = 88000, LAT = 111000;
@@ -2582,12 +2584,14 @@ function updateIntroInfo(){
   try { const r=await fetch('tiles_1000m/ground_manifest.json'); GMAN=r.ok?await r.json():null; } catch(e){ GMAN=null; }
   buildMarkers();
   ensureBaseGround(); 
+  /* 1205_PM_48: 표준 틀·로딩 안내는 첫 페인트부터 보이고(pc_frame.js),
+     렌더 루프는 첫 타일이 준비된 뒤 시작한다 — 로딩 중 렌더가 CPU를 독점하지 않게 */
+  applyEnv(envByClock());
+  switchTab('basic');
   const tt=performance.now();
   await loadTiles(VIEW.initialKm, VIEW.initialLod, false);
   PERF.tilesMs=performance.now()-tt;
-  applyEnv(envByClock());
   animate();
-  switchTab('basic');
   requestAnimationFrame(function(){
     PERF.firstFrameMs=performance.now()-PERF.start;
     updateIntroInfo();
@@ -3234,17 +3238,17 @@ function updateIntroInfo(){
     <div class="app-brand">
       <a class="back-pill" id="app-back-link" href="../../index.html" title="목록으로">‹</a>
       <div class="brand-text-wrap">
-        <div class="brand-main" id="ui-brand-title">서울 종로구 3D 공간지도</div>
+        <div class="brand-main" id="ui-brand-title" role="heading" aria-level="1">서울 종로구 3D 공간지도</div>
         <div class="brand-sub" id="ui-brand-sub">실측 3,581동 · 공공누리1유형·ODbL</div>
       </div>
     </div>
     <div class="top-actions">
       <button class="util-pill" id="btn-season-env" onclick="cycleSpatialAtmosphere()">☀️ 주간</button>
-      <button class="util-pill" id="btn-lang-i18n" onclick="toggleSpatialLang()">EN</button>
+      <button class="util-pill" id="btn-lang-i18n" onclick="toggleSpatialLang()" aria-label="영문 표기로 전환">EN</button>
       <button class="util-pill" id="btn-bukchon-tour" onclick="toggleBukchonWalkTour()" title="북촌 산책 투어">🚶‍♂️ 북촌투어</button>
       <button class="util-pill" id="btn-user-auth" onclick="openUserAuthModal()" title="나만의 3D 지도 · 체험 모드">👤 내 지도</button>
       <button class="util-pill" id="btn-share-modal" onclick="openSpatialShareModal()" title="3D 공유 카드">📸 공유</button>
-      <button class="util-pill" id="btn-pwa-app" onclick="triggerSpatialPWA()" title="앱 설치">📲</button>
+      <button class="util-pill" id="btn-pwa-app" onclick="triggerSpatialPWA()" title="앱 설치" aria-label="앱 설치">📲</button>
     </div>
   </div>
   <div class="cat-scroll-row" id="spatial-cat-bar">
@@ -5318,9 +5322,16 @@ function updateIntroInfo(){
     e.preventDefault();
     _deferredPrompt = e;
   });
+  /* 1205_PM_47: 사이트 전체 워커(../../service-worker.js)를 공용 로더로 등록 — 갱신 안내 포함.
+     상대경로라 GitHub Pages 프로젝트 경로(/korea-3d-map-site/b/11110/)에서도 그대로 동작한다. */
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){
-      navigator.serviceWorker.register('../../service-worker.js').catch(function(){});
+      if(window.K3DSW){ window.K3DSW.register(); return; }
+      var s=document.createElement('script');
+      s.src='../../vendor/sw-update.js?v=1';
+      s.onload=function(){ try{ if(window.K3DSW) window.K3DSW.register(); }catch(e){} };
+      s.onerror=function(){};
+      document.head.appendChild(s);
     });
   }
   window.triggerSpatialPWA = function(){
@@ -5904,9 +5915,11 @@ function updateIntroInfo(){
     setOpen(window.innerWidth > 760);
     document.body.appendChild(bar);
     // [안티 긴급 개선] 페이지 시작 시 피망 3대 블록(근정전·경회루·청계천) 기본 자동 마운트
-    setTimeout(function(){
-      LEGO_BLOCKS.slice(0, 3).forEach(function(d){ legoLoad(d); }); // 첫 화면은 3개만(3초 로딩 목표), 나머지는 선택 시 로딩
-    }, 800);
+    /* 1205_PM_48: 시그니처 전용 모형 3개는 첫 지도 프레임이 뜬 뒤에 올린다(첫 프레임 비용 분리) */
+    (function mountWhenReady(){
+      if (window.loadedTileCount > 0) { LEGO_BLOCKS.slice(0, 3).forEach(function(d){ legoLoad(d); }); }
+      else setTimeout(mountWhenReady, 250);
+    })();
     var m = /lego=([a-z0-9]+)/.exec(location.hash || '');
     if(m) setTimeout(function(){ window.flyToLegoBlock(m[1]); }, 1500);
   })();
@@ -6559,5 +6572,9 @@ window.requireAuthForAction = function(actionLabel, callback){
 
 })();
 </script>
+<!-- 1205_PM_43 자동비행 투어: 이 페이지는 k3d_style.js를 쓰지 않아 공용 모듈만 직접 불러온다 -->
+<script src="../../vendor/autotour.js?v=1"></script>
+<script src="../../vendor/a11y.js?v=1" defer></script>
+<script src="pc_frame.js?v=1"></script>
 </body>
 </html>

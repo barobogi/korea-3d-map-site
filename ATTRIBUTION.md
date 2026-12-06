@@ -11,6 +11,9 @@
 - **고지 사항**:
   - 본 서비스의 지도 선형 및 지리 정보는 OpenStreetMap 데이터베이스를 기반으로 가공되었습니다.
   - ODbL 4.4 및 4.5 규정에 따라, 가공된 파생 데이터베이스의 공개 및 출처 표시 의무를 준수합니다.
+- **산책로·둔치·운동장·벤치 레이어 (1205_PM_39)**: 하천변 보행로·공원 내부 길·운동장(트랙·코트)·벤치의 위치와 형태는 OpenStreetMap contributors 의 ODbL 1.0 데이터를 가공한 것입니다(highway=footway/path/cycleway, leisure=pitch/track, amenity=bench).
+- **주요 도로명·지하철역 이름표 (1205_PM_25)**: Overpass API로 추출한 OSM `highway=motorway|trunk|primary|secondary` 도로명·대표 라벨 좌표·방향과 `railway=station` 지하철역 좌표·노선 표기. 원천 표기: “© OpenStreetMap contributors, ODbL 1.0”. 화면 좌하단 배지·정보 탭·지역 페이지 출처 바에 표기하며, 이름표 데이터는 `b/<지역코드>/road_labels.json.gz`(ODbL)로 배포합니다.
+
 
 ---
 
@@ -51,6 +54,48 @@
 
 ---
 
+
+## 5-1. gzip 대체 해제기 (vendor/gzinflate.js)
+- **파일**: `vendor/gzinflate.js` — gzip(RFC 1952)·deflate(RFC 1951) 순수 JavaScript 해제기
+- **저작권**: Copyright (c) 2026 barobogi / korea-3d-map-site contributors
+- **라이선스**: MIT License (외부 라이브러리 코드를 포함하지 않은 자체 구현이며, 저장소에 직접 동봉합니다. 외부 CDN 을 사용하지 않습니다.)
+- **용도**: `DecompressionStream` 이 없는 브라우저(iOS 16.4 미만 Safari, 구형 Android WebView 등)에서 `b/<코드>/tiles_1000m/*.json.gz` 등 지도 데이터를 열기 위한 대체 해제 (1205_PM_23)
+- **MIT License 전문**:
+
+```
+MIT License
+
+Copyright (c) 2026 barobogi / korea-3d-map-site contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+## 교통 표지 데이터 (b/*/transit.json.gz)
+
+- **데이터**: 지하철역 출입구(`railway=subway_entrance`, 출구 번호 `ref`), 지하철역(`railway=station`·`public_transport=station`), 버스정류장(`highway=bus_stop`·`public_transport=platform`) 좌표·이름
+- **제공처**: [OpenStreetMap](https://www.openstreetmap.org/) contributors
+- **라이선스**: [Open Database License (ODbL) v1.0](https://opendatacommons.org/licenses/odbl/1-0/)
+- **수집**: Overpass API에서 2026-12-05 추출, `tools/build_transit.py`로 재현 가능(원자료 캐시는 저장소에 올리지 않음). 좌표는 소수점 6자리, 이름은 OSM `name`·`ref`·`route_ref` 태그를 그대로 씁니다.
+- **고지 사항**: 화면(모바일 지도 하단·정보 탭, PC 지역 페이지 출처 바)과 각 데이터 파일의 `src`·`attribution` 필드에 OpenStreetMap contributors (ODbL 1.0)을 표기합니다. 파생 데이터베이스인 `transit.json.gz`는 동일 라이선스(ODbL 1.0)로 공개합니다.
+
+
 ## 6. 자체 3D 모델 및 코드
 - **종로구 및 광진구 랜드마크 모델**: 공개 자료를 바탕으로 근사 제작된 3D 블록 모델입니다.
 - **기준일자**: 2026년 11월 30일 (정식 오픈 대비 정본)
@@ -83,3 +128,25 @@
 ## 교량 데이터 (b/*/bridges_m.json.gz)
 
 © OpenStreetMap contributors (ODbL 1.0). bridge=yes 도로를 상판·교각으로 가공 (1205_PM_15).
+
+---
+
+## 7. HLS 재생기 라이브러리 (vendor/hls.light.min.js)
+- **라이브러리**: hls.js — HLS(HTTP Live Streaming) 재생기, light 빌드 (`hls.light.min.js`)
+- **버전**: 1.7.4 (npm `hls.js@1.7.4`, `dist/hls.light.min.js`)
+- **저작권**: Copyright (c) 2017 Dailymotion (http://www.dailymotion.com)
+- **라이선스**: Apache License, Version 2.0 (전문: `vendor/hls.LICENSE.txt`, https://www.apache.org/licenses/LICENSE-2.0)
+- **동봉 파일 SHA-256**: `482cccb3a224554f64d8c2cf0d335dba4a3819bdb726afbfddfe15de4c277d82` (388,933 bytes)
+- **원본 무결성(SRI)**: `sha512-3GlxGdPvT2YHvQYOt+yOzT/DEior/qJVNIylHA77kgeoBTdQQqi70GwefNEUmHQeNGyjC8U62+bruqW/Tpm+tg==` (npm tarball)
+- **변경 여부**: 없음(빌드 산출물을 그대로 동봉). 외부 CDN 에서 불러오지 않고 이 저장소의 `vendor/` 에서만 읽는다.
+- **쓰임**: `vendor/cctv_player.js` 가 ITS 교통 CCTV 의 HLS(.m3u8) 영상을 재생할 때 사용한다. Safari 처럼 HLS 를 기본 지원하는 브라우저는 라이브러리 없이 `<video>` 로 재생한다.
+
+## 8. ITS 교통 CCTV 영상·정보 (1205_PM_31)
+- **데이터·영상**: 국가교통정보센터(ITS) `cctvInfo` 오픈API — `cctvType=4`(HTTPS HLS)
+- **출처**: https://openapi.its.go.kr / https://www.its.go.kr
+- **고지**: CCTV 목록과 영상은 ITS 실시간 자료를 중계 서버(`cctv-proxy/`, 배포하지 않음)를 통해 표시합니다. 영상 저작권·이용 조건은 ITS 및 원 관할기관의 정책을 따릅니다.
+- **키**: 오픈API 인증키는 서버의 비밀 환경값(`ITS_API_KEY`)으로만 쓰며 저장소·브라우저에 두지 않습니다.
+
+## 9. 테스트용 CCTV 샘플 (cctv/samples/)
+- `demo.m3u8`·`seg000.ts`~`seg005.ts`: ffmpeg `testsrc2` 로 만든 자체 생성 시험 영상(H.264, 6초). 실제 도로 영상이 아니며 중계·재생 동작 확인용입니다.
+- `cctvInfo.mock.json`: 모의 응답(실제 ITS 자료 아님).

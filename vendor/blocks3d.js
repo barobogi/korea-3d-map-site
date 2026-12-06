@@ -22,24 +22,71 @@
       for(var k=0;k<9;k++)C[a+k]=lit;}
     var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('color',new THREE.BufferAttribute(C,3));return g;
   }
-  /* alive(): 지역이 바뀌면 false → 남은 불러오기를 버린다 */
+  /* alive(): 지역이 바뀌면 false → 남은 불러오기를 버린다
+     1205_PM_34(휴대폰 전용, `window.NEARLOAD` 가 있을 때만):
+       · 화면 중심(NEARLOAD.target())에서 가까운 모형부터 받는다.
+       · 멀어진 모형은 지오메트리·텍스처를 dispose 하고, 다시 가까워지면 그 모형만 재요청한다.
+     NEARLOAD 가 없으면 예전과 똑같이 index.json 순서대로 받는다(PC 지역 페이지). */
   window.addBlocks=function(root,code,xzf,add,alive){
     if((window.BLOCKREGIONS||[]).indexOf(code)<0)return;
     var dir=root+'blocks3d/'+code+'/',loader=new THREE.TextureLoader();window.__blocks=0;
+    var NL=window.NEARLOAD;
     fetch(dir+'index.json').then(function(r){return r.json();}).then(function(list){
-      var next=0;
-      function one(){
-        if(next>=list.length||(alive&&!alive()))return;
-        var it=list[next++],rot=(180-it[3])*Math.PI/180;
+      var recs=list.map(function(it,i){var p=xzf(it[1],it[2]);return {it:it,i:i,x:p[0],z:p[1],d:0,state:0,m:null};});
+      if(NL&&NL.on&&NL.target){
+        var T=NL.target();
+        recs.forEach(function(rec){rec.d=Math.hypot(rec.x-T.x,rec.z-T.z);});
+        recs.sort(function(a,b){return a.d-b.d;});
+      }
+      var queue=recs.slice(),next=0,inflight=0;
+      function loadRec(rec){
+        if(rec.state!==0)return;
+        rec.state=1;
+        var it=rec.it,rot=(180-it[3])*Math.PI/180;
         Promise.all([fetch(dir+it[0]+'.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}),
           new Promise(function(ok,no){loader.load(dir+it[0]+'.webp',ok,undefined,no);})]).then(function(a){
-          if(alive&&!alive())return;
+          if(alive&&!alive()){rec.state=0;return;}
           var tex=a[1];tex.flipY=false;tex.needsUpdate=true;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
-          var m=new THREE.Mesh(geometry(a[0],rot),new THREE.MeshBasicMaterial({map:tex,vertexColors:true,side:THREE.DoubleSide})),p=xzf(it[1],it[2]);
-          m.position.set(p[0],0.1,p[1]);m.rotation.y=rot;add(m);window.__blocks++;
-        }).catch(function(){}).then(one);
+          var m=new THREE.Mesh(geometry(a[0],rot),new THREE.MeshBasicMaterial({map:tex,vertexColors:true,side:THREE.DoubleSide})),p=[rec.x,rec.z];
+          m.position.set(p[0],0.1+((window.Terrain3D&&Terrain3D.h(p[0],p[1]))||0),p[1]);m.rotation.y=rot;
+          rec.m=m;rec.state=2;add(m);window.__blocks++;
+          window.__blocksResident=(window.__blocksResident||0)+1;
+        }).catch(function(){rec.state=0;}).then(function(){inflight--;pump();});
       }
-      for(var k=0;k<4;k++)one();
+      function pump(){
+        while(inflight<4&&next<queue.length&&(!alive||alive())){
+          var rec=queue[next++];
+          if(rec.state!==0)continue;
+          inflight++;loadRec(rec);
+        }
+      }
+      if(NL&&NL.on&&NL.target){
+        window.__blocksNear={
+          recs:recs,
+          /* 유지 반경 R 밖(1.15R)의 모형을 해제하고, 0.85R 안으로 들어온 모형은 다시 받는다 */
+          sweep:function(R){
+            var T=NL.target(),Rout=R*1.15,Rin=R*0.85,un=0,re=[];
+            recs.forEach(function(rec){
+              rec.d=Math.hypot(rec.x-T.x,rec.z-T.z);
+              if(rec.state===2&&rec.d>Rout){
+                var m=rec.m;
+                if(m){if(m.parent)m.parent.remove(m);if(m.geometry)m.geometry.dispose();
+                  if(m.material){if(m.material.map)m.material.map.dispose();m.material.dispose();}}
+                rec.m=null;rec.state=0;window.__blocks--;window.__blocksResident=Math.max(0,(window.__blocksResident||1)-1);
+                window.__blocksDisposed=(window.__blocksDisposed||0)+1;un++;
+              }else if(rec.state===0&&rec.d<Rin)re.push(rec);
+            });
+            if(re.length){
+              re.sort(function(a,b){return a.d-b.d;});
+              queue=queue.concat(re.slice(0,6));pump();
+            }
+            return un;
+          },
+          stats:function(){return {total:recs.length,resident:window.__blocksResident||0,disposed:window.__blocksDisposed||0};}
+        };
+        window.__blocksDisposed=0;
+      }
+      pump();
     }).catch(function(){});
   };
 })();

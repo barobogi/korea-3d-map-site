@@ -1,0 +1,10 @@
+{
+  "name": "k3d-cctv-proxy",
+  "version": "1205.31.0",
+  "private": true,
+  "type": "module",
+  "description": "ITS cctvInfo 중계 코드(Cloudflare Workers / Vercel Edge / Netlify Functions) — 배포하지 않고 코드만 둔다",
+  "scripts": {
+    "test": "node --test test/"
+  }
+}
