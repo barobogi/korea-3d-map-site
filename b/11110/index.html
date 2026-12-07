@@ -11,7 +11,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="종로 3D 지도">
-<link rel="icon" href="data:,">
 <title>종로구 3D 지도 · 대한민국 3D 지도</title>
 <style>
 
@@ -221,6 +220,13 @@
   #tile-stat { font-size:10.5px; color:#94a3b8; background:rgba(15,23,42,0.82); border:1px solid rgba(148,163,184,0.16); border-radius:8px; padding:5px 9px; }
   #modal-source-url { color:#38bdf8; text-decoration:none; font-size:11px; }
   #modal-extra { font-size:10px; color:#94a3b8; }
+  /* 1206_PM_62: 폰 앱 안내 배너 */
+  #pm62-phone-hint { position:fixed; top:96px; left:6px; right:6px; z-index:60; display:none; flex-wrap:wrap; align-items:center; gap:6px 8px; padding:10px 12px; border-radius:14px; background:rgba(15,23,42,0.93); color:#f1f5f9; box-shadow:0 10px 24px rgba(2,6,23,0.35); font-size:11.5px; line-height:1.35; }
+  #pm62-phone-hint .pm62-txt { flex:1 1 100%; display:flex; flex-direction:column; gap:2px; }
+  #pm62-phone-hint b { font-size:12.5px; color:#7dd3fc; }
+  #pm62-phone-hint span { color:#cbd5e1; }
+  #pm62-phone-hint .pm62-open { flex:1 1 auto; border:0; border-radius:10px; background:#38bdf8; color:#082f49; font-weight:800; font-size:12.5px; padding:9px 12px; min-height:40px; display:flex; align-items:center; justify-content:center; text-decoration:none; }
+  #pm62-phone-hint .pm62-later { flex:1 1 auto; border:1px solid rgba(148,163,184,0.45); border-radius:10px; background:transparent; color:#e2e8f0; font-size:12.5px; font-weight:700; padding:9px 12px; min-height:40px; }
   @media (max-width:860px) {
     #header-bar { height:44px; padding:0 10px; }
     .brand-title { font-size:11.5px; gap:5px; }
@@ -763,8 +769,24 @@
 })();
 </script>
 <link rel="stylesheet" href="../../vendor/a11y.css?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="../../mobile/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../../mobile/icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="../../mobile/icons/icon-192.png">
+<meta name="description" content="서울특별시 종로구의 명소 51곳을 3D 입체 지도로 둘러보세요. 대한민국 3D 지도.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="대한민국 3D 지도">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="서울특별시 종로구 3D 지도">
+<meta property="og:description" content="서울특별시 종로구의 명소 51곳을 3D 입체 지도로 둘러보세요. 대한민국 3D 지도.">
+<meta property="og:url" content="https://barobogi.github.io/korea-3d-map-site/b/11110/">
+<meta property="og:image" content="https://barobogi.github.io/korea-3d-map-site/home/11140.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="서울특별시 종로구 3D 지도">
+<meta name="twitter:description" content="서울특별시 종로구의 명소 51곳을 3D 입체 지도로 둘러보세요. 대한민국 3D 지도.">
+<meta name="twitter:image" content="https://barobogi.github.io/korea-3d-map-site/home/11140.jpg">
 </head>
 <body class="ui-collapsed a11y-jongno a11y-dark">
+<div id="pm62-phone-hint" role="note" aria-label="휴대폰 앱 안내"><div class="pm62-txt"><b>📱 휴대폰에서는 앱 화면이 더 부드러워요</b><span>3D 지도 앱 모드로 열면 끊김 없이 볼 수 있어요</span></div><a class="pm62-open" id="pm62-phone-open" href="../../mobile/app.html">앱으로 열기</a><button class="pm62-later" id="pm62-phone-x" type="button">여기서 계속</button></div>
 <div id="intro-overlay" role="dialog" aria-modal="true" aria-label="시작 안내">
   <div class="intro-card">
     <div class="intro-badge">KOREA 3D DIGITAL TWIN · BLOCK 11110</div>
@@ -1336,6 +1358,15 @@ let POI_DATA = [], BLOCK = null, OFFICE = null, ROUTES = [], FACTS = [], HISTORY
 const PERF = { start: performance.now(), blockMs: 0, tilesMs: 0, firstFrameMs: 0, expandMs: 0 };
 
 const VIEW = { initialKm: 0.7, fullKm: 16.0, expandIdleMs: 2500, initialLod: 'lod2' };
+/* 1206_PM_62: 폰(좁은 화면·터치)에서는 렌더 부하를 낮춘다 — 종로 PC 페이지 폰 1fps 대응 */
+const PHONE_LIGHT = (function(){
+  if (typeof window.__PM62_LIGHT === 'boolean') return window.__PM62_LIGHT;
+  try{
+    const coarse = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+    return (coarse || innerWidth <= 860) && Math.min(innerWidth, innerHeight) <= 500;
+  }catch(e){ return innerWidth <= 500; }
+})();
+if (PHONE_LIGHT) VIEW.fullKm = 8.0;   /* 16km 확장 → 8km: 원경 타일·삼각형 감축 */
 let viewExpanded = false;
 const KIND_LABEL = { office:'행정', landmark:'역사', market:'전통시장', local:'골목', healing:'힐링' };
 const LON = 88000, LAT = 111000;
@@ -1352,9 +1383,9 @@ scene.fog = new THREE.Fog(0x8ba4b2, 3000, 25000);
 const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 1, 150000);
 camera.position.set(0, 2600, 4200);
 camera.lookAt(0, 0, 0);
-const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+const renderer = new THREE.WebGLRenderer({antialias:!PHONE_LIGHT, preserveDrawingBuffer:true});
 renderer.setSize(innerWidth, innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, PHONE_LIGHT ? 1 : 2));   /* 폰: 버퍼 1.3MP→0.33MP */
 document.body.appendChild(renderer.domElement);
 scene.add(new THREE.AmbientLight(0xffffff, 0.78));
 scene.add(new THREE.HemisphereLight(0xf0f6ff, 0xc4beb4, 0.56));
@@ -1560,7 +1591,7 @@ async function loadGround(km, half){
     scene.add(G_FILL);
   }
   
-  if (TREE_RINGS.length){
+  if (TREE_RINGS.length && !PHONE_LIGHT){   /* 1206_PM_62: 폰은 나무 인스턴스 생략 */
     const T=[]; let seed=12345;
     function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
     function inPoly(x,z,r){ let ins=false; for(let i=0,j=r.length-1;i<r.length;j=i++){ const xi=r[i][0],zi=r[i][1],xj=r[j][0],zj=r[j][1]; if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi)) ins=!ins; } return ins; }
@@ -2334,6 +2365,19 @@ function animate(){
   }
   renderer.render(scene,camera);
 }
+/* 1206_PM_62: 폰이면 모바일 앱(mobile/app.html?r=코드)으로 안내 */
+(function(){
+  if (!PHONE_LIGHT) return;
+  try { if (sessionStorage.getItem('pm62_phone_hint') === 'off') return; } catch(e){}
+  var el = document.getElementById('pm62-phone-hint');
+  if (!el) return;
+  var m = location.pathname.match(/\/b\/(\d{5})\b/);
+  var link = document.getElementById('pm62-phone-open');
+  if (link && m) link.href = '../../mobile/app.html?r=' + m[1];
+  el.style.display = 'flex';
+  var x = document.getElementById('pm62-phone-x');
+  if (x) x.addEventListener('click', function(){ el.style.display = 'none'; try { sessionStorage.setItem('pm62_phone_hint', 'off'); } catch(e){} });
+})();
 function renderRoadmap(){
   let h='<div class="panel-note">추천 탐방 동선의 경로 순서를 안내합니다. 구간 거리는 좌표 간 <b>직선거리</b>(하버사인)이고, walk_km는 원본에 적힌 값입니다.</div>';
   ROUTES.forEach(function(r, i){
@@ -4883,8 +4927,13 @@ function updateIntroInfo(){
   }
 
   var _origRender = renderer.render.bind(renderer);
+  var _pm62SyncAt = 0;   /* 1206_PM_62: 폰에서는 라벨·콜아웃 DOM 갱신을 10Hz로 제한 */
   renderer.render = function(s, c){
-    try { updateARCalloutsAndAnimations(); } catch(e){}
+    var _pm62Now = performance.now();
+    if (!PHONE_LIGHT || _pm62Now - _pm62SyncAt >= 100){
+      _pm62SyncAt = _pm62Now;
+      try { updateARCalloutsAndAnimations(); } catch(e){}
+    }
     _origRender(s, c);
   };
 

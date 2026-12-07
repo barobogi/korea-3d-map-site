@@ -50,10 +50,45 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .rg-flt button.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
 #tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(56px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:1px solid var(--line);display:flex}
 #tabs button{flex:1;border:0;background:none;font-size:12px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px}
+/* 1207_PM_01: 명소·지역·정보 탭으로 시트를 올리면(half/full) 하단 "비행" 바가 목록 항목을 덮었다.
+   비행 바의 142px 오프셋은 "탭 56 + 접힌 시트 78 + 8"이라 접힘 상태에서만 시트 위에 있었고,
+   시트가 46vh로 커져도 그 자리에 남아 목록 2번 항목(백인굴)을 가리고 탭까지 막았다.
+   시트 높이에 맞춰 바를 시트 위로 올리고, 지도가 14vh만 남는 전체 상태에서는 숨긴다. */
+#autotour-bar{transition:bottom .2s ease}
+html body.sheet-half #autotour-bar{bottom:calc(46vh + 64px + env(safe-area-inset-bottom,0px))}
+html body.sheet-half #autotour-card{bottom:calc(46vh + 130px + env(safe-area-inset-bottom,0px))}
+html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:none}
 #tabs button .ic{width:26px;height:26px;object-fit:contain}#fab button img{width:28px;height:28px;object-fit:contain;pointer-events:none}#tabs button.on{color:var(--accent2);font-weight:800}
 .info{font-size:13px;line-height:1.6;color:#334155}.info a{color:var(--accent2);font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
-#ld{position:fixed;left:0;right:0;top:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:25;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(238,246,252,.92);text-align:center;padding:24px}
-#ld img{width:min(52vw,220px);height:auto}#ld p{margin:10px 0 0;font-size:14px;color:#334155;font-weight:700}
+#ld{position:fixed;left:0;right:0;top:0;bottom:calc(56px + env(safe-area-inset-bottom,0px));z-index:25;display:none;align-items:center;justify-content:center;background:rgba(238,246,252,.94);text-align:center;padding:18px}
+#ld .ldc{width:min(92vw,360px);box-sizing:border-box;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 40px rgba(15,23,42,.18);padding:22px 20px 16px}
+#ld .ldic{font-size:34px;line-height:1;margin-bottom:8px}
+#ld h3{margin:0 0 6px;font-size:17px;color:var(--ink)}
+#ld p{margin:0;font-size:13px;line-height:1.6;color:#475569;font-weight:500}
+#ld .ldbar{margin:14px 0 6px;height:10px;border-radius:6px;background:#e2e8f0;overflow:hidden}
+#ld .ldbar i{display:block;height:100%;width:4%;border-radius:6px;background:linear-gradient(90deg,#38bdf8,#0369a1);transition:width .4s ease}
+#ld.wait .ldbar i{background-image:linear-gradient(90deg,#38bdf8,#0369a1),linear-gradient(90deg,rgba(255,255,255,.42),rgba(255,255,255,.42));background-size:100% 100%,44px 100%;background-repeat:no-repeat,no-repeat;animation:ldstripe 1.1s linear infinite}
+@keyframes ldstripe{from{background-position:0 0,0 0}to{background-position:0 0,44px 0}}
+#ld .ldpct{font-size:22px;font-weight:800;color:var(--accent2);font-variant-numeric:tabular-nums}
+#ld .ldhint{margin-top:6px;font-size:11.5px;color:#b45309;min-height:15px}
+#ld.err .ldhint{color:#b91c1c}
+#ld .ldact{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#ld .ldact button{min-height:46px;border-radius:23px;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:inherit;padding:0 16px}
+#ld .pri{border:0;background:var(--accent2);color:#fff}
+#ld .sec{border:1px solid #cbd5e1;background:#fff;color:#334155}
+#ld .lnk{border:0;background:none;color:#64748b;font-size:12.5px;min-height:40px}
+/* 1206_PM_72: 첫 타일이 뜨면 중앙을 막는 카드 대신 조작을 막지 않는 작은 칩으로 바뀐다 */
+#ld.walk{background:transparent;pointer-events:none;align-items:flex-start;padding:calc(58px + env(safe-area-inset-top,0px)) 12px 0}
+#ld.walk .ldc{width:auto;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:18px;background:rgba(255,255,255,.96);border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.18);pointer-events:none}
+#ld.walk .ldic,#ld.walk p,#ld.walk .ldact{display:none}
+#ld.walk h3{margin:0;font-size:12.5px;color:#0369a1;white-space:nowrap}
+#ld.walk .ldbar{margin:0;width:46px;height:6px;flex:0 0 46px}
+#ld.walk .ldpct{font-size:12px;color:#334155;white-space:nowrap}
+#ld.walk .ldhint{display:none}
+.item-empty{padding:16px 14px;border:1px dashed #cbd5e1;border-radius:14px;background:#f8fafc;color:#475569;font-size:13px;line-height:1.55;text-align:center}
+.item-empty b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+.emptyAct{display:flex;gap:8px;margin-top:10px}
+.emptyAct button{flex:1;border:1px solid #7dd3fc;background:#f0f9ff;color:var(--accent2);border-radius:18px;min-height:44px;font-weight:800;font-size:13px;font-family:inherit}
 #ob{position:fixed;inset:0;z-index:90;background:#eef6fc;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px 24px;text-align:center}
 #ob img{width:min(62vw,260px);height:auto;border-radius:20px}#ob h2{margin:16px 0 4px;font-size:19px}#ob p{margin:0 0 14px;font-size:14px;color:#475569;line-height:1.5}
 #ob .dots{display:flex;gap:6px;margin:6px 0 16px}#ob .dots i{width:8px;height:8px;border-radius:4px;background:#cbd5e1}#ob .dots i.on{background:var(--accent2);width:22px}
@@ -64,6 +99,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <link rel="stylesheet" href="../vendor/a11y.css?v=1">
 <script src="../vendor/three.min.js"></script>
 <script src="../vendor/terrain3d.js?v=1"></script>
+<link rel="icon" type="image/png" sizes="192x192" href="../mobile/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../mobile/icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="../mobile/icons/icon-192.png">
+<meta name="description" content="휴대폰에 맞춘 대한민국 3D 지도 앱 화면. 지역을 골라 입체 지도와 명소를 둘러보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="대한민국 3D 지도">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="대한민국 3D 지도 · 모바일">
+<meta property="og:description" content="휴대폰에 맞춘 대한민국 3D 지도 앱 화면. 지역을 골라 입체 지도와 명소를 둘러보세요.">
+<meta property="og:url" content="https://barobogi.github.io/korea-3d-map-site/mobile/app.html">
+<meta property="og:image" content="https://barobogi.github.io/korea-3d-map-site/home/11140.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대한민국 3D 지도 · 모바일">
+<meta name="twitter:description" content="휴대폰에 맞춘 대한민국 3D 지도 앱 화면. 지역을 골라 입체 지도와 명소를 둘러보세요.">
+<meta name="twitter:image" content="https://barobogi.github.io/korea-3d-map-site/home/11140.jpg">
 </head>
 <body>
 <div id="gl" role="main" aria-label="3D 지도 화면. 방향키와 더하기·빼기 키로도 움직일 수 있습니다."></div>
@@ -74,7 +124,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 <div id="fab"><button id="bHome" aria-label="처음 시점"><img src="icons/icon_return.png" alt=""></button><button id="bTilt" aria-label="입체 보기 전환" aria-pressed="true" style="font-size:13px;font-weight:800">3D</button><button id="bSpin" aria-label="자동 회전"><img src="icons/icon_rotate.png" alt=""></button></div>
 <div id="sheet" data-s="peek" aria-label="명소 목록과 상세 정보"><div id="grip"></div><div id="sh-head" role="button" tabindex="0" aria-controls="sh-body" aria-expanded="false"><div><div id="sh-title">명소</div><div id="sh-sub"></div></div><span id="sh-hint" style="font-size:12px;color:var(--sub)">▲ 올려서 보기</span></div><div id="sh-body"></div></div>
 <div id="tabs" role="tablist" aria-label="화면 전환"><button data-t="map" class="on"><img class="ic" src="icons/icon_map.png" alt="">지도</button><button data-t="list"><img class="ic" src="icons/icon_list.png" alt="">명소</button><button data-t="region"><img class="ic" src="icons/icon_attractions.png" alt="">지역</button><button data-t="info"><img class="ic" src="icons/icon_my_info.png" alt="">정보</button></div>
-<div id="ld" role="status" aria-live="polite"><img id="ldi" src="ui/loading.png" alt=""><p id="ldt">건물을 불러오는 중이에요</p></div>
+<div id="ld" role="status" aria-live="polite"><div class="ldc"><div class="ldic" id="ldic">🧭</div><h3 id="ldh">3D 지도를 준비하고 있어요</h3><p id="ldp">지역 정보를 확인하는 중</p><div class="ldbar" id="ldbar"><i id="ldbi"></i></div><div class="ldpct" id="ldpct">0%</div><div class="ldhint" id="ldhint"></div><div class="ldact" id="ldact"></div></div></div>
 <div id="splash" aria-hidden="true"></div>
 <div id="ob" role="dialog" aria-modal="true" aria-labelledby="obh" aria-describedby="obp"><img id="obi" src="ui/ob_1.jpg" alt=""><h2 id="obh"></h2><p id="obp"></p><div class="dots"><i></i><i></i><i></i></div><button id="obn">다음</button><button class="skip" id="obs">건너뛰기</button></div>
 <script src="../vendor/lowpower.js?v=2"></script>
@@ -140,7 +190,27 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function setState(t){var e=$('state');if(t){e.textContent=t;e.style.display='block';}else e.style.display='none';}
 function showRetryBar(v){var e=$('retryBar');if(e)e.style.display=v?'flex':'none';}
 function updateOffline(){var e=$('offlineBar');if(!e)return;var off=(typeof navigator!=='undefined'&&navigator.onLine===false);e.style.display=off?'flex':'none';}
-async function jget(u){var r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json();}
+/* 1206_PM_55: 요청마다 시간 제한을 둔다 — 응답 없는 요청이 화면을 무한 로딩으로 붙잡지 않게 */
+async function jget(u,ms){
+  var ctl=null,tid=0;
+  try{
+    if(typeof AbortController!=='undefined'){ctl=new AbortController();tid=setTimeout(function(){try{ctl.abort();}catch(_){}},ms||9000);}
+    var r=await fetch(u,ctl?{signal:ctl.signal}:undefined);
+    if(!r.ok){var e=new Error(u+' '+r.status);e.status=r.status;throw e;}
+    return await r.json();
+  }catch(e){
+    if(e&&e.name==='AbortError'){var t=new Error('timeout');t.status=-1;t.timeout=true;e=t;}
+    if(e&&e.status===undefined)e.status=0;
+    throw e;
+  }finally{if(tid)clearTimeout(tid);}
+}
+function errKind(e){
+  if(!e)return 'network';
+  if(e.timeout)return 'timeout';
+  if(e.status>=500)return 'server';
+  if(e.status===404)return 'missing';
+  return 'network';
+}
 
 function initGL(){
   scene=new THREE.Scene();
@@ -208,7 +278,7 @@ function markerAt(x,y){
   for(var i=0;i<markers.length;i++){var g=markers[i];if(!g.visible)continue;var lb=g.userData.label;if(lb&&!lb.visible)continue;
     v.copy(g.position);v.y=2;v.project(camera);if(v.z>1)continue;
     var sx=(v.x*.5+.5)*innerWidth,sy=(-v.y*.5+.5)*innerHeight-14,d=Math.hypot(sx-x,sy-y);
-    if(d<bd){bd=d;best=LM[i]||null;}}
+    if(d<bd){bd=d;best=g.userData.lm||LM[i]||null;}}
   return best;
 }
 function hideBld(){if(window.K3DBLD)K3DBLD.hide();}
@@ -465,7 +535,7 @@ function poly(ring,h,col,pos,nor,cl){
     for(var k=0;k<6;k++){nor.push(nx,0,nz);cl.push(rr,rg,rb);}}
   addShadow(c,h);
 }
-async function getRetry(u){for(var t=0;t<3;t++){try{return await jget(u);}catch(e){await new Promise(function(r){setTimeout(r,400*(t+1));});}}return null;}
+async function getRetry(u,ms,tries,ctx){var t=tries||3;for(var i=0;i<t;i++){try{return await jget(u,ms);}catch(e){if(ctx)ctx.err=e;window.__lastErr=e;if(e&&e.status===404)break;await new Promise(function(r){setTimeout(r,400*(i+1));});}}return null;}
 /* ── 1205_PM_34: 카메라 기준 가까운 타일부터 불러오고, 먼 타일은 메모리에서 해제한다 ──
    기존: 모든 타일을 한 덩어리 지오메트리로 만들고 flush 때마다 전체를 다시 올렸다(타일 수만큼 재업로드).
    개선: 타일을 지도 칸(3×2타일) 단위 묶음으로 나눠 ① 화면 중심에서 가까운 묶음부터 받고
@@ -473,6 +543,7 @@ async function getRetry(u){for(var t=0;t<3;t++){try{return await jget(u);}catch(
    저사양 모드: 유지 반경·동시 보관 상한을 줄인다. 사용자 위치(GPS)는 읽지도 쓰지도 않는다. */
 var T_CX=3,T_CY=2,T_R_MIN=2500,T_R_K=1.5,T_R_OUT=1.25,T_R_IN=0.8,T_MAX=48,T_MAX_LOW=36,T_SWEEP_MS=900,T_MOVE=300;
 var TCH=[],TS_ALL=null,T_MAT=null,T_LOADING=false,T_STATS={};
+var TPROG={on:false,seq:0,total:0,done:0};/* 1206_PM_55 첫 화면 타일 진행률 */
 function tRadius(){var r=Math.max(T_R_MIN,dist*T_R_K);if(window.LowPower&&LowPower.isLow())r*=0.75;return r;}
 function tMax(){return (window.LowPower&&LowPower.isLow())?T_MAX_LOW:T_MAX;}
 function tMat(){if(!T_MAT)T_MAT=bldMaterial();return T_MAT;}
@@ -570,6 +641,7 @@ function tBuildChunk(ch,keep){
   try{var _rc=RPCUR;RPCUR=0;rpBuild(ch.pos,ch.nor);RPCUR=_rc;}catch(e){}/* 1205_PM_29 옥상 설비 */
   var m=new THREE.Mesh(g,tMat());scene.add(m);ch.mesh=m;curMesh=m;
   if(T_STATS.firstBldMs===undefined&&ch.nb>0)T_STATS.firstBldMs=Math.round(performance.now()-T_STATS.t0);
+  if(ch.nb>0)ldFirstTile();/* 1206_PM_72: 첫 건물 타일이 화면에 오른 순간 칩으로 전환 */
   /* 시간대별(낮·노을·밤) 그림자를 묶음 단위로 만든다 — 지금 시간대 것만 보이게 한다 */
   var off=sunShadowsOff();
   ch.shMeshes=[];ch.shGeos=[];
@@ -601,6 +673,12 @@ function tRefresh(){
   window.__bld=n;window.__tilesResident=tiles;window.__failedTiles=fail;BIG=n>BIG_N;
   T_STATS.residentTiles=tiles;T_STATS.bld=n;T_STATS.failed=fail;window.__tileStats=T_STATS;
 }
+/* 1206_PM_55: 처음 받기로 한 타일이 하나씩 끝날 때마다 진행률을 올린다 */
+function tProgTick(ch,seq){
+  if(!TPROG||!TPROG.on||TPROG.seq!==seq||!ch._prog)return;
+  TPROG.done++;
+  if(TPROG.total>0)ldSet(40+Math.round(55*Math.min(1,TPROG.done/TPROG.total)),'건물 데이터를 불러오는 중 · '+Math.min(TPROG.done,TPROG.total)+'/'+TPROG.total);
+}
 async function tLoadChunk(ch,seq){
   if(ch.state==='loading')return;
   if(ch.geo||ch.state==='loaded')tDisposeChunk(ch,true);
@@ -612,6 +690,7 @@ async function tLoadChunk(ch,seq){
     var ft=ch.tiles[next++],fd=await getRetry(base+ft.file);
     if(seq!==LOAD_SEQ)return;
     if(fd){try{tAddTile(fd,ch);tBuildChunk(ch,true);}catch(e){ch.bad++;}}else ch.bad++;
+    tProgTick(ch,seq);
   }
   async function worker(){
     while(next<ch.tiles.length){
@@ -619,6 +698,7 @@ async function tLoadChunk(ch,seq){
       var t=ch.tiles[next++],d=await getRetry(base+t.file);
       if(seq!==LOAD_SEQ)return;
       if(d){try{tAddTile(d,ch);if(ch.eager&&ch.nb)tBuildChunk(ch,true);}catch(e){ch.bad++;}}else{ch.bad++;}
+      tProgTick(ch,seq);
     }
   }
   var ws=[];for(var k=0;k<W;k++)ws.push(worker());await Promise.all(ws);
@@ -674,14 +754,16 @@ async function loadTiles(seq){
   T_STATS={t0:performance.now(),loadedChunks:0,unloaded:0};T_LOADING=false;
   tDisposeAll(true);
   var base='../b/'+CODE+'/tiles_1000m/',m;
-  try{m=await getRetry(base+'tiles_manifest.json');}catch(e){m=null;}
-  if(seq!==LOAD_SEQ)return {n:0,failed:0};
-  if(!m){return {n:0,failed:0};}
+  var ME={};
+  try{m=await getRetry(base+'tiles_manifest.json',8000,3,ME);}catch(e){m=null;}
+  if(seq!==LOAD_SEQ)return {n:0,failed:0,reason:'stale'};
+  if(!m){return {n:0,failed:0,reason:errKind(ME.err)};}
   var ts=(m.tiles||[]).map(function(t){
     if(!t.file)t.file='tile_'+t.ti+'_'+t.tj+'_lod1.json';
     var b=t.bbox||[CLON,CLAT,CLON,CLAT],c=xz((b[0]+b[2])/2,(b[1]+b[3])/2);
     t.cx=c[0];t.cz=c[1];return t;
   }).sort(function(a,b){return Math.hypot(a.cx-tgt.x,a.cz-tgt.z)-Math.hypot(b.cx-tgt.x,b.cz-tgt.z);});
+  if(!ts.length)return {n:0,failed:0,reason:'empty',total:0};
   TS_ALL=ts;window.__tiles=ts.length;
   TCH=tMakeChunks(ts);
   T_STATS.chunks=TCH.length;
@@ -691,12 +773,16 @@ async function loadTiles(seq){
   ordered.forEach(function(ch){if(tot+ch.tiles.length<=max){picked.push(ch);tot+=ch.tiles.length;}});
   if(picked.length<2&&ordered.length>=2)picked=ordered.slice(0,2);
   if(picked.length&&picked[0])picked[0].eager=true;/* 첫 묶음은 타일이 오는 대로 바로 표시 */
+  /* 1206_PM_55 진행률: 이번 첫 화면에 받기로 한 타일 수를 분모로 센다 */
+  TPROG={on:true,seq:seq,total:0,done:0};
+  picked.forEach(function(ch){ch._prog=true;TPROG.total+=ch.tiles.length;});
+  ldSet(40,'건물 데이터를 불러오는 중 · 0/'+TPROG.total);
   T_LOADING=true;var next=0;
   async function w(){while(next<picked.length){if(seq!==LOAD_SEQ)return;await tLoadChunk(picked[next++],seq);}}
   var ws=[];for(var k=0;k<Math.min(3,picked.length);k++)ws.push(w());
   await Promise.all(ws);
   T_LOADING=false;
-  if(seq!==LOAD_SEQ)return {n:0,failed:0};
+  if(seq!==LOAD_SEQ)return {n:0,failed:0,reason:'stale'};
   tRefresh();
   /* 처음 상태를 기준점으로 둔다: 사용자가 움직이기 전에는 해제 점검이 아무것도 버리지 않는다 */
   T_STATS.sweptAt=performance.now();T_STATS.sweptX=tgt.x;T_STATS.sweptZ=tgt.z;T_STATS.sweptD=dist;
@@ -704,7 +790,8 @@ async function loadTiles(seq){
   rpFlush();/* 1205_PM_29 옥상 설비 메쉬 */
   if(ROOF_LAYER)ROOF_LAYER.flush();/* 1205_PM_10: 타일이 다 온 뒤 궁·한옥 지붕을 한 번에 판정·생성 */
   showRetryBar((window.__failedTiles||0)>0);
-  return {n:window.__bld,failed:window.__failedTiles||0};
+  var _n=window.__bld,_f=window.__failedTiles||0;
+  return {n:_n,failed:_f,total:ts.length,reason:(_n===0&&_f===ts.length)?'tiles':null};
 }
 async function retryFailedTiles(){
   if(!TCH.length||!window.__failedTiles)return;
@@ -979,49 +1066,168 @@ function setRecrLow(low){
 
 function pxScale(px){return px*2*Math.tan(camera.fov*Math.PI/360)/innerHeight;}
 var LBL_KEY='';
-/* RU_20(1205_PM_20) 휴대폰 이름표 맞춤: 375px 폭에서 이름표가 화면 밖으로 잘리지 않게 안쪽으로 밀고,
-   이름표 폭을 화면 폭의 절반 이내로 줄이며, 실제 화면 사각형으로 겹침을 정리한다. 화면 밖 이름표는 핀만 남긴다. */
+/* 1206_PM_71/PM_77 첫 화면 대표 명소 이름표 · 과밀 방지
+   - 대표 명소 슬롯(지역별 최소 3, 경주 5)을 먼저 확보하고, 남는 슬롯을
+     우선순위(대표 관광지 > 공공·문화시설 > 역)로 채운다.
+   - 화면(뷰포트) 안 최대 동시 표시 수 상한, 최소 이격 거리, 역 이름표 상한을 지킨다.
+   - 대표 명소 이름표는 서로 겹치면 위·아래로 조금 밀어서라도 보이게 한다(핀은 제자리).
+   - 이름표 높이는 LABEL_PX(화면 px)로 고정해 폰에서 최소 크기 아래로 줄지 않게 한다. */
+function fvMaxLabels(){return innerWidth<=480?(FV_LIMITS.phone_max||8):(FV_LIMITS.wide_max||12);}
+/* 1207_PM_02: 이름표 배치 가용 영역(safe box)을 화면 가장자리·오른쪽 버튼 열·하단 바의
+   **실제 DOM 사각형**에서 계산한다. 폴드 펼침(884×1104)과 폰(390×844)에서 같은 규칙을 쓴다.
+   - 위: 검색바·상태 배너 아래 / 아래: 하단 비행 바·명소 목록 시트·탭 위
+   - 오른쪽 버튼 열(#fab: 3D·회전·낮밤·비행·걷기 …)은 사각형 충돌로 뺀다 */
+var UI_RECTS=null,UI_RECTS_T=0,UI_RECTS_SIG='',UI_SAFE_PAD=6;
+function uiSig(){
+  var sh=document.getElementById('sheet'),fab=document.getElementById('fab');
+  return (sh?sh.getAttribute('data-s'):'-')+'|'+document.body.className+'|'+
+    (fab?fab.children.length:0)+'|'+innerWidth+'x'+innerHeight;
+}
+function uiRects(){
+  var now=(window.performance&&performance.now)?performance.now():Date.now(),sig=uiSig();
+  if(UI_RECTS&&sig===UI_RECTS_SIG&&now-UI_RECTS_T<400)return UI_RECTS;
+  var out=[],box=['#top','#fab','#autotour-bar','#autotour-card','#sheet','#tabs','#state','#offlineBar','#retryBar','#tb-bar'];
+  for(var i=0;i<box.length;i++){
+    var e=document.querySelector(box[i]);if(!e)continue;
+    var st=null;try{st=getComputedStyle(e);}catch(err){}
+    if(!st||st.display==='none'||st.visibility==='hidden'||parseFloat(st.opacity)===0)continue;
+    var r=e.getBoundingClientRect();
+    if(r.width<1&&r.height<1)continue;
+    out.push({x:r.left,y:r.top,w:r.width,h:r.height,id:box[i]});
+  }
+  UI_RECTS=out;UI_RECTS_T=now;UI_RECTS_SIG=sig;
+  return out;
+}
+function fvSafe(){
+  var H=innerHeight,TOP=60,BOT=H-8,UI=uiRects();
+  for(var i=0;i<UI.length;i++){var r=UI[i];
+    if(r.id==='#top'){if(r.y+r.h+UI_SAFE_PAD>TOP)TOP=r.y+r.h+UI_SAFE_PAD;continue;}
+    if(r.id==='#fab')continue;                       /* 오른쪽 열은 uiHit() 사각형 검사로 뺀다 */
+    if(r.y>H*0.40&&r.y-UI_SAFE_PAD<BOT)BOT=r.y-UI_SAFE_PAD;   /* 하단 비행 바·시트·탭 */
+  }
+  return {TOP:TOP,BOT:BOT,UI:UI};
+}
+function uiHit(ui,x,y,w,h){
+  for(var i=0;i<ui.length;i++){var r=ui[i];
+    if(r.id==='#top'||r.id==='#tabs')continue;       /* 위·아래는 TOP/BOT 경계로 이미 뺐다 */
+    if(x+w/2>r.x-UI_SAFE_PAD&&x-w/2<r.x+r.w+UI_SAFE_PAD&&
+       y+h/2>r.y-UI_SAFE_PAD&&y-h/2<r.y+r.h+UI_SAFE_PAD)return true;
+  }
+  return false;
+}
 function declutter(){
-  var key=camera.position.x.toFixed(0)+','+camera.position.y.toFixed(0)+','+camera.position.z.toFixed(0)+','+markers.length+','+innerWidth+'x'+innerHeight;
+  var key=camera.position.x.toFixed(0)+','+camera.position.y.toFixed(0)+','+camera.position.z.toFixed(0)+','+markers.length+','+innerWidth+'x'+innerHeight+','+uiSig();
   if(key===LBL_KEY)return;LBL_KEY=key;
-  var W=innerWidth,H=innerHeight,M=2,maxW=W*0.5;
+  var W=innerWidth,H=innerHeight,SIDE=8,SIDE_R=(W<=480?104:8);
+  var safe=fvSafe(),TOP=safe.TOP,BOT=safe.BOT,UI=safe.UI;
+  if(BOT<TOP+80)BOT=Math.min(H-8,TOP+120);           /* 시트를 크게 연 경우에도 한 줄은 남긴다 */
+  var maxW=Math.min(W*0.78,W-SIDE-SIDE_R-4),maxN=fvMaxLabels(),gx=FV_LIMITS.gap_x||6,gy=FV_LIMITS.gap_y||8;
   var fpx=H/(2*Math.tan(camera.fov*Math.PI/360));
   var R=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),U=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);
-  var v=new THREE.Vector3(),c=new THREE.Vector3(),w0=new THREE.Vector3(),shown=[],items=[];
+  var v=new THREE.Vector3(),c=new THREE.Vector3(),w0=new THREE.Vector3();
   camera.updateMatrixWorld();
+  var items=[],repPts=[];
+  markers.forEach(function(g){if(g.userData.fv&&g.userData.fv.rep)repPts.push(g.position);});
+  function nearRep(p){for(var r=0;r<repPts.length;r++){var q=repPts[r];if(Math.hypot(p.x-q.x,p.z-q.z)<250)return true;}return false;}
   markers.forEach(function(g){
     var s=g.userData.label;if(!s)return;
+    var fv=g.userData.fv||{};
+    /* 대표 명소와 같은 자리(250m 이내)의 일반 이름표는 겹쳐 보이지 않게 뺀다 */
+    if(!fv.rep&&nearRep(g.position)){s.visible=false;return;}
     v.copy(g.position);v.y=2;c.copy(v).applyMatrix4(camera.matrixWorldInverse);
     var dep=-c.z;v.project(camera);
-    var base=s.userData.base||(s.userData.base=[s.scale.x,s.scale.y]);
-    var w=s.userData.w,h=LABEL_PX,k=1;
-    if(w>maxW){k=maxW/w;w=maxW;h=LABEL_PX*k;}
-    s.scale.set(base[0]*k,base[1]*k,1);
+    var w=s.userData.w||120,h=Math.min(LABEL_PX,Math.max(LABEL_MIN_PX,s.userData.h||labelScreenPx())),k=1;
+    if(w>maxW){k=maxW/w;w=maxW;}
+    var hh=h*k;
+    s.scale.set(w/fpx,hh/fpx,1);
     s.position.copy(s.userData.lp||(s.userData.lp=s.position.clone()));
-    var x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H-ICON_PX-h/2,dx=0,dy=0;
-    if(x-w/2<M)dx=M-(x-w/2);else if(x+w/2>W-M)dx=(W-M)-(x+w/2);
-    if(y-h/2<M)dy=M-(y-h/2);else if(y+h/2>H-M)dy=(H-M)-(y+h/2);
-    if(dep>0.1&&(dx||dy)){
-      s.updateWorldMatrix(true,false);
-      w0.setFromMatrixPosition(s.matrixWorld).addScaledVector(R,dx*dep/fpx).addScaledVector(U,-dy*dep/fpx);
-      s.position.copy(s.parent.worldToLocal(w0));
-    }
-    var on=dep>0.1&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1;
-    items.push({s:s,d:dep,x:x+dx,y:y+dy,w:w,h:h,on:on});
+    var x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H-ICON_PX-hh/2,dx=0,dy=0;
+    if(x-w/2<SIDE)dx=SIDE-(x-w/2);else if(x+w/2>W-SIDE_R)dx=(W-SIDE_R)-(x+w/2);
+    if(y-hh/2<TOP)dy=TOP-(y-hh/2);else if(y+hh/2>BOT)dy=BOT-(y+hh/2);
+    var on=dep>0.1&&v.z<1&&((Math.abs(v.x)<1.45&&Math.abs(v.y)<1.45)||(fv.rep&&Math.abs(v.x)<30&&Math.abs(v.y)<30));
+    items.push({s:s,d:dep,x:x+dx,y:y+dy,dx:dx,dy:dy,w:w,h:hh,on:on,
+      rep:!!fv.rep,tier:fv.tier||2,pri:(fv.rep?fv.rank:1000+(fv.tier||2))});
   });
-  items.sort(function(a,b){return a.d-b.d;});
-  items.forEach(function(it){var hit=!it.on||shown.some(function(o){return Math.abs(it.x-o.x)<(it.w+o.w)/2+4&&Math.abs(it.y-o.y)<(it.h+o.h)/2+6;});it.s.visible=!hit;if(!hit)shown.push(it);});
-  /* 1205_PM_25: 도로·역 이름표가 명소 이름표를 가리지 않도록 보이는 명소 이름표 사각형을 공유한다 */
-  window.__lblRects=shown.map(function(o){return {x:o.x,y:o.y,w:o.w,h:o.h};});
+  items.sort(function(a,b){return a.pri-b.pri||a.d-b.d;});
+  var placed=[],stations=0;
+  for(var i=0;i<items.length;i++){
+    var it=items[i];
+    if(!it.on){it.s.visible=false;continue;}
+    if(placed.length>=maxN){it.s.visible=false;continue;}
+    if(it.tier===3&&stations>=(FV_LIMITS.station_max||2)){it.s.visible=false;continue;}
+    /* 오른쪽 버튼 열·하단 바를 피해 좌우로도 더 밀어 본다(폭 1칸·1.5칸·2칸) */
+    var tries=[[0,0],[0,-(it.h+gy)],[0,(it.h+gy)],[-(it.w/2+gx),0],[(it.w/2+gx),0],
+               [-(it.w+gx),0],[(it.w+gx),0],
+               [0,-2*(it.h+gy)],[0,2*(it.h+gy)],[-(it.w/2+gx),-(it.h+gy)],[(it.w/2+gx),-(it.h+gy)],
+               [-(it.w/2+gx),(it.h+gy)],[(it.w/2+gx),(it.h+gy)],[0,-3*(it.h+gy)],[0,3*(it.h+gy)],
+               [-(it.w/2+gx),-2*(it.h+gy)],[(it.w/2+gx),-2*(it.h+gy)],
+               [-(it.w*1.5+gx),0],[(it.w*1.5+gx),0],[-(it.w*2+gx),0],[(it.w*2+gx),0]];
+    if(it.rep){ /* 대표 이름표는 최소 보장 수를 지키기 위해 더 넓게 자리를 찾는다 */
+      for(var row=1;row<=6;row++){tries.push([0,-row*(it.h+gy)]);tries.push([0,row*(it.h+gy)]);
+        tries.push([-(it.w*0.5+gx),-row*(it.h+gy)]);tries.push([(it.w*0.5+gx),-row*(it.h+gy)]);
+        tries.push([-(it.w*0.5+gx),row*(it.h+gy)]);tries.push([(it.w*0.5+gx),row*(it.h+gy)]);}
+    }
+    var pick=null;
+    for(var j=0;j<tries.length;j++){
+      var X=it.x+tries[j][0],Y=it.y+tries[j][1];
+      if(X-it.w/2<SIDE||X+it.w/2>W-SIDE_R||Y-it.h/2<TOP||Y+it.h/2>BOT)continue;
+      if(uiHit(UI,X,Y,it.w,it.h))continue;           /* 버튼 열·비행 바·시트 뒤로는 두지 않는다 */
+      var hit=false;
+      for(var q=0;q<placed.length;q++){var o=placed[q];
+        if(Math.abs(X-o.x)<(it.w+o.w)/2+gx&&Math.abs(Y-o.y)<(it.h+o.h)/2+gy){hit=true;break;}}
+      if(!hit){pick=tries[j];break;}
+    }
+    if(!pick&&it.rep){ /* 대표 이름표는 안전 영역 전체를 훑어 빈자리를 찾는다(버튼 열·하단 바는 끝까지 피한다) */
+      for(var sy=TOP+it.h/2;sy<=BOT-it.h/2&&!pick;sy+=it.h/2){
+        for(var sx=SIDE+it.w/2;sx<=W-SIDE_R-it.w/2;sx+=Math.max(40,it.w/3)){
+          if(uiHit(UI,sx,sy,it.w,it.h))continue;
+          var free=true;
+          for(var q2=0;q2<placed.length;q2++){var o2=placed[q2];
+            if(Math.abs(sx-o2.x)<(it.w+o2.w)/2+gx&&Math.abs(sy-o2.y)<(it.h+o2.h)/2+gy){free=false;break;}}
+          if(free){pick=[sx-it.x,sy-it.y];break;}
+        }
+      }
+    }
+    if(!pick){it.s.visible=false;continue;}
+    var tx=it.dx+pick[0],ty=it.dy+pick[1];
+    if(tx||ty){it.s.updateWorldMatrix(true,false);
+      w0.setFromMatrixPosition(it.s.matrixWorld).addScaledVector(R,tx*it.d/fpx).addScaledVector(U,-ty*it.d/fpx);
+      it.s.position.copy(it.s.parent.worldToLocal(w0));}
+    it.s.visible=true;
+    placed.push({x:it.x+pick[0],y:it.y+pick[1],w:it.w,h:it.h});
+    if(it.tier===3)stations++;
+  }
+  window.__lblRects=placed;
+  window.__fvShown=placed.length;
+  window.__fvRepShown=items.filter(function(o){return o.rep&&o.s.visible;}).length;
 }
-var ICON_PX=34,LABEL_PX=26;
-function label(t){var txt=t.length>14?t.slice(0,14)+'…':t,F=26,c=document.createElement('canvas'),x=c.getContext('2d');
-  x.font='bold '+F+'px sans-serif';var W=Math.ceil(x.measureText(txt).width)+28,H=52;c.width=W;c.height=H;
-  x.fillStyle='rgba(255,255,255,.96)';x.strokeStyle='rgba(15,23,42,.18)';x.lineWidth=2;x.beginPath();if(x.roundRect)x.roundRect(1,1,W-2,H-2,24);else x.rect(1,1,W-2,H-2);x.fill();x.stroke();
+var ICON_PX=34,LABEL_PX=30,LABEL_MIN_PX=26,LABEL_FONT=36;
+/* 1207_PM_02: 이름표 상자 높이는 **화면 폭과 무관하게** LABEL_PX(30px)로 고정한다.
+   폴드 펼침(884×1104)처럼 화면이 넓다고 폰트·패딩·배지를 키우지 않고, 폰(390×844)과 같은 값을 쓴다.
+   (최소 26px 아래로도 내리지 않는다 — 폭이 좁아 글자를 줄일 때도 높이는 이 값 기준이다.) */
+function labelScreenPx(){return Math.max(LABEL_MIN_PX,Math.min(LABEL_PX,30));}
+window.__labelPxBox={box:labelScreenPx(),min:LABEL_MIN_PX,font:LABEL_FONT,effFont:+(LABEL_FONT*labelScreenPx()/54).toFixed(1)};
+function label(t){
+  var F=LABEL_FONT,txt=(t||'').replace(/\s+/g,' ').trim(),c=document.createElement('canvas'),x=c.getContext('2d');
+  x.font='bold '+F+'px sans-serif';
+  /* 이름표 폭은 화면 폭의 78%를 넘지 않게 글자를 줄인다(높이는 줄이지 않는다) */
+  var maxCanvasW=Math.min(innerWidth*0.78,innerWidth-112)*54/LABEL_PX;
+  if(x.measureText(txt).width+30>maxCanvasW){
+    while(txt.length>2&&x.measureText(txt+'…').width+30>maxCanvasW)txt=txt.slice(0,-1);
+    txt+='…';
+  }
+  var W=Math.ceil(x.measureText(txt).width)+28,H=54;
+  c.width=W*2;c.height=H*2;x.scale(2,2);
+  x.fillStyle='rgba(255,255,255,.97)';x.strokeStyle='rgba(15,23,42,.22)';x.lineWidth=2;
+  x.beginPath();if(x.roundRect)x.roundRect(1,1,W-2,H-2,20);else x.rect(1,1,W-2,H-2);x.fill();x.stroke();
   x.font='bold '+F+'px sans-serif';x.fillStyle='#0f172a';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,W/2,H/2+1);
   var tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;
   var s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true,sizeAttenuation:false}));
-  var h=pxScale(LABEL_PX);s.scale.set(h*W/H,h,1);s.center.set(0.5,-ICON_PX/LABEL_PX);s.renderOrder=20;s.userData.w=LABEL_PX*W/H;return s;}
+  var LPX=labelScreenPx();
+  var h=pxScale(LPX),wpx=LPX*W/H,cap=Math.min(innerWidth*0.78,innerWidth-112);
+  if(wpx>cap){var k=cap/wpx;h=pxScale(LPX)*k;wpx=cap;}   /* 폭만 줄이고 높이는 LPX 기준 유지 */
+  s.scale.set(h*W/H,h,1);s.center.set(0.5,-ICON_PX/LPX);s.renderOrder=20;
+  s.userData.w=wpx;s.userData.h=LPX;s.userData.txt=txt;return s;}
 function normalize(b){
   var out=[];if(b&&b.blocks){b.blocks.forEach(function(x,i){if(x.coords)out.push({no:x.no||i+1,name:x.name,cat:x.category||'',addr:x.address||'',c:x.coords});});}
   else if(b&&b.landmarks){b.landmarks.forEach(function(x,i){if(x.coords)out.push({no:i+1,name:x.name,cat:'랜드마크',addr:(x.story||'').slice(0,60),c:x.coords});});}
@@ -1030,10 +1236,144 @@ function normalize(b){
 var MK={};
 function mkTex(n){if(!MK[n])MK[n]=new THREE.TextureLoader().load('icons/icon_marker_'+n+'.png');return MK[n];}
 function mkKind(c){c=c||'';for(var i=0;i<MK_RULES.length;i++){if(MK_RULES[i][1].test(c))return MK_RULES[i][0];}return 'attraction';}
+/* ── 1206_PM_71 첫 화면 대표 명소 이름표 사전 ──────────────────────────────
+   data/firstview_labels.json(지역별 대표 명소·소속 표기)을 먼저 쓰고, 없으면
+   block.json 이름/분류로 같은 규칙을 즉석에서 계산한다. 이름 데이터가 바뀌면
+   JSON만 갈아끼우면 되고, 이 코드는 손대지 않는다. */
+var FVD=null,FVD_TRY=0,FVPLAN=null;
+var FV_LIMITS={phone_max:6,wide_max:10,station_max:2,label_min_px:26,gap_x:6,gap_y:8};
+var FV_STATION=/지하철역|철도역|도시철도|환승역|기차역|교통\/역|교통\/지하철|광역환승/;
+var FV_PUBLIC=/공공|행정|청사|구청|시청|법원|검찰|도서관|학교|대학교|캠퍼스|경기장|체육|수영장|빙상|시장|상권|쇼핑|아울렛|백화점|마트|병원|보건|복지|우체국|터미널|주민센터|의료|법조|컨벤션|공단|물류|항만|산업|주차/;
+var FV_JUNK=/가로등|아스팔트|오버레이|단면|필로티|쇼윈도|캐노피|복개|허브|가맹점|티켓부스|조명맵|IoT|스마트|횡단보도|육교|지하보도|방음벽|가드레일|맨홀|배수|주차장|버스정류장|안내판|표지|흔적|공사|아파트|도로|유로|카페|놀이터|어린이공원|근린공원|체육공원|펜션|모텔|식당|맛집|노래방|PC방|편의점|삼거리|사거리|감시카메라|CCTV|보호구역|경로당|마을회관|기지국|송전탑|태양광|Cafe|Restaurant|Pension|Motel|Hotel/;
+function fvTier(cat,name){cat=cat||'';name=(name||'').trim();
+  if(FV_STATION.test(cat)||(/역$/.test(name)&&name.length<=6))return 3;
+  if(FV_PUBLIC.test(cat))return 2;return 1;}
+async function fvLoad(){if(FVD||FVD_TRY)return;FVD_TRY=1;
+  try{var d=await jget('../data/firstview_labels.json');if(d&&d.regions){FVD=d;if(d.limits)FV_LIMITS=d.limits;}}catch(e){}}
+function fvPlan(){var code=CODE,reg=FVD&&FVD.regions&&FVD.regions[code],byNo={};
+  LM.forEach(function(l,i){if(l.no!=null)byNo[String(l.no)]=i;});
+  var rep=[],seen={},min=(reg&&reg.label_min)||3;
+  if(reg&&reg.items){reg.items.forEach(function(it,ri){var i=byNo[String(it.no)];if(i==null)return;
+    var l=LM[i];rep.push({i:i,rep:true,rank:ri+1,tier:it.tier||1,name:it.display||l.name});seen[i]=1;});}
+  var rest=[];
+  LM.forEach(function(l,i){if(seen[i]||FV_JUNK.test(l.name)||!/[가-힣]/.test(l.name))return;
+    rest.push({i:i,rep:false,rank:999,tier:fvTier(l.cat,l.name),name:l.name});});
+  var fifo=rest.slice().sort(function(a,b){return a.tier-b.tier||a.name.length-b.name.length;});
+  /* 사전이 없거나 모자라면 우선순위 순으로 대표 슬롯을 채운다 */
+  while(rep.length<min&&fifo.length){var x=fifo.shift();x.rep=true;x.rank=rep.length+1;rep.push(x);
+    rest=rest.filter(function(y){return y.i!==x.i;});}
+  rest.sort(function(a,b){return a.tier-b.tier||a.name.length-b.name.length;});
+  return {rep:rep,rest:rest,label_min:min,region:reg};
+}
 function buildMarkers(){clearMarkers();
-  LM.slice(0,40).forEach(function(l){var p=xz(l.c[0],l.c[1]),g=new THREE.Group();g.position.set(p[0],TY(p[0],p[1]),p[1]);
+  var plan=fvPlan();FVPLAN=plan;
+  var list=plan.rep.concat(plan.rest).slice(0,40);
+  list.forEach(function(it,mi){var l=LM[it.i];if(!l)return;it.mi=mi;
+    var p=xz(l.c[0],l.c[1]),g=new THREE.Group();g.position.set(p[0],TY(p[0],p[1]),p[1]);
     var ic=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(mkKind(l.cat)),depthTest:false,transparent:true,sizeAttenuation:false}));ic.userData.sharedIcon=true;ic.scale.set(pxScale(ICON_PX),pxScale(ICON_PX),1);ic.center.set(0.5,0);ic.position.y=2;ic.renderOrder=19;g.add(ic);
-    var s=label(l.name);s.position.y=2;g.add(s);g.userData.label=s;scene.add(g);markers.push(g);});}
+    var s=label(it.name);s.position.y=2;g.add(s);
+    g.userData.label=s;g.userData.lm=l;g.userData.fv={rep:!!it.rep,rank:it.rank,tier:it.tier,name:it.name,mi:mi};
+    it.g=g;scene.add(g);markers.push(g);});}
+/* 첫 화면을 대표 명소 묶음에 맞춘다: 이름표가 화면 안 여백에 모두 들어오는
+   가장 가까운 거리를 고른다(멀어질수록 건물이 작아지므로 최소 거리부터 탐색). */
+function fvSetView(cx,cz,d,yw){
+  tgt.set(cx,20,cz);dist=d;yaw=(yw==null?0.6:yw);pitch=0.85;
+  camera.position.set(tgt.x+dist*Math.sin(yaw)*Math.cos(pitch),tgt.y+dist*Math.sin(pitch),tgt.z+dist*Math.cos(yaw)*Math.cos(pitch));
+  camera.lookAt(tgt);camera.updateMatrixWorld();camera.updateProjectionMatrix();
+  if(scene&&scene.fog){scene.fog.near=Math.max(3500,dist*1.15);scene.fog.far=Math.max(9000,scene.fog.near*2.8);}
+}
+function fvFits(p){var v=new THREE.Vector3(p[0],0,p[1]).project(camera);if(v.z>1)return false;
+  var x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight;
+  return x>innerWidth*0.10&&x<innerWidth*0.90&&y>128&&y<innerHeight-150;}
+/* 대표 명소 묶음이 화면 안에 들어오는 가장 가까운 시점을 찾는다.
+   지형이 길게 늘어진 지역은 보는 방향(yaw)도 함께 돌려 세로로 덜 퍼지게 하고,
+   그래도 다 들어오지 않으면 낮은 순위의 이름표를 덜어 내 최소 보장 수를 지킨다. */
+function fvBestView(pts){
+  /* 묶음의 긴 축을 화면 세로(깊이) 쪽으로 돌리고, 대표 이름표가 화면 안에
+     들어오는 가장 가까운 거리를 찾는다(가까울수록 건물이 잘 보인다). */
+  var cx=0,cz=0;pts.forEach(function(p){cx+=p[0];cz+=p[1];});cx/=pts.length;cz/=pts.length;
+  var sxx=0,sxz=0,szz=0,spread=0;
+  pts.forEach(function(p){var dx=p[0]-cx,dz=p[1]-cz;sxx+=dx*dx;sxz+=dx*dz;szz+=dz*dz;});
+  for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++)
+    spread=Math.max(spread,Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]));
+  var th=0.5*Math.atan2(2*sxz,sxx-szz),yaw=Math.atan2(Math.cos(th),Math.sin(th));
+  if(!isFinite(yaw))yaw=0.6;
+  var maxD=Math.min(12000,Math.max(3400,spread*2.2)),best=null,v=new THREE.Vector3(),cv=new THREE.Vector3();
+  for(var d=700;d<=maxD;d*=1.06){
+    fvSetView(cx,cz,d,yaw);
+    var n=0;
+    for(var k=0;k<pts.length;k++){
+      cv.set(pts[k][0],0,pts[k][1]).applyMatrix4(camera.matrixWorldInverse);
+      if(-cv.z<=0.1)continue;                       /* 카메라 뒤쪽은 화면에 없다 */
+      v.set(pts[k][0],0,pts[k][1]).project(camera);
+      if(v.z<1&&Math.abs(v.x)<1.15&&Math.abs(v.y)<1.3)n++;
+    }
+    if(!best||n>best.n)best={n:n,d:d,yaw:yaw,cx:cx,cz:cz};
+    if(n===pts.length)return best;
+  }
+  return best;
+}
+function fvApply(){var rep=(FVPLAN&&FVPLAN.rep)||[];if(!rep.length||typeof camera==='undefined')return;
+  function pt(it){var l=LM[it.i];return (l&&l.c)?xz(l.c[0],l.c[1]):null;}
+  var need=(FVPLAN&&FVPLAN.label_min)||3,rest=FVPLAN.rest||[],chosen=null,bestScore=-1e9;
+  var seeds=rep.slice(0,8).filter(function(it){return pt(it);});
+  /* 대표 명소가 서로 가까이 모인 묶음을 고른다(도시는 가까이, 농촌은 넓게) */
+  [1200,1800,2600,3600].forEach(function(R){
+    seeds.forEach(function(seed){
+      var sp=pt(seed),cl=[seed];
+      seeds.forEach(function(it){if(it!==seed&&pt(it)&&Math.hypot(pt(it)[0]-sp[0],pt(it)[1]-sp[1])<=R)cl.push(it);});
+      if(cl.length<need){
+        var extra=rest.map(function(it){var p=pt(it);if(!p)return null;
+            var nm=it.name||'';
+            if(cl.some(function(x){var q=pt(x);if(!q)return false;
+              return (x.name&&(x.name.indexOf(nm)>=0||nm.indexOf(x.name)>=0))||Math.hypot(p[0]-q[0],p[1]-q[1])<250;}))return null;
+            return {it:it,d:Math.hypot(p[0]-sp[0],p[1]-sp[1])};})
+          .filter(function(x){return x&&x.d<=R;})
+          .sort(function(u,v){var lu=/[A-Za-z]{4,}/.test(u.it.name||'')?1:0,lv=/[A-Za-z]{4,}/.test(v.it.name||'')?1:0;
+          return (u.it.tier-v.it.tier)||(lu-lv)||(u.d-v.d);});
+        for(var i=0;i<extra.length&&cl.length<need;i++)cl.push(extra[i].it);
+      }
+      if(cl.length>=need){
+        var sum=0;cl.slice(0,need).forEach(function(it){sum+=(20-(it.rank||9));});
+        var qs=cl.slice(0,need).map(pt),mx=0;
+        for(var a=0;a<qs.length;a++)for(var b2=a+1;b2<qs.length;b2++)
+          mx=Math.max(mx,Math.hypot(qs[a][0]-qs[b2][0],qs[a][1]-qs[b2][1]));
+        sum-=mx/1000*20;  /* 넓게 흩어진 묶음은 크게 감점 — 가까이 모인 대표 명소를 우선 */
+        if(cl.indexOf(rep[0])>=0)sum+=30;  /* 1순위 대표 명소가 들어간 묶음을 우선 */
+        if(sum>bestScore){bestScore=sum;chosen=cl.slice(0,need);}
+      }
+    });
+  });
+  if(!chosen){
+    /* 어느 묶음도 최소 수를 못 채우는 섬·산간 지역: 1순위 명소에서 가까운 순서로 고른다 */
+    var s0=seeds[0]||rep[0],p0=pt(s0);
+    var all=rep.concat(rest).filter(function(it){return it!==s0&&pt(it);})
+      .map(function(it){var p=pt(it);return {it:it,d:Math.hypot(p[0]-p0[0],p[1]-p0[1])};})
+      .sort(function(u,v){return u.d-v.d;});
+    chosen=[s0];for(var i=0;i<all.length&&chosen.length<need&&all[i].d<12000;i++)chosen.push(all[i].it);
+    for(var i2=0;i2<all.length&&chosen.length<need;i2++)if(chosen.indexOf(all[i2].it)<0)chosen.push(all[i2].it);
+  }
+  /* 첫 화면에서 너무 먼(12km 밖) 이름표는 가까운 다른 장소로 바꾼다 */
+  if(chosen.length){
+    var p0=pt(chosen[0]),used={};chosen.forEach(function(it){used[it.i]=1;});
+    chosen=chosen.map(function(it){var p=pt(it);if(!p||!p0)return it;
+      if(Math.hypot(p[0]-p0[0],p[1]-p0[1])<=12000)return it;
+      var alt=rest.filter(function(x){var q=pt(x);return q&&!used[x.i]&&Math.hypot(q[0]-p0[0],q[1]-p0[1])<=12000;})
+        .sort(function(a,b){var qa=pt(a),qb=pt(b);return Math.hypot(qa[0]-p0[0],qa[1]-p0[1])-Math.hypot(qb[0]-p0[0],qb[1]-p0[1]);})[0];
+      if(alt){used[alt.i]=1;return alt;}return it;});
+  }
+  var pts=chosen.map(pt).filter(function(p){return p;});
+  var best=fvBestView(pts)||{n:0,d:2600,yaw:0.6,cx:pt(chosen[0])[0],cz:pt(chosen[0])[1]};
+  fvSetView(best.cx,best.cz,best.d,best.yaw);
+  tgt.set(best.cx,20,best.cz);dist=best.d;yaw=best.yaw;pitch=0.85;goal=null;LBL_KEY='';
+  var on={};chosen.forEach(function(it,k){on[it.i]=k+1;});
+  (FVPLAN.rep||[]).forEach(function(it){var m=it.g||markers[it.mi];if(!m)return;
+    var k=on[it.i];m.userData.fv.rep=!!k;m.userData.fv.rank=k||999;});
+  chosen.forEach(function(it,k){var m=it.g||markers[it.mi];if(!m||m.userData.fv.rep)return;
+    m.userData.fv.rep=true;m.userData.fv.rank=k+1;m.userData.fv.tier=it.tier||2;});
+  window.__fvView={cx:Math.round(best.cx),cz:Math.round(best.cz),dist:Math.round(best.d),yaw:+best.yaw.toFixed(2),
+    need:need,chosen:chosen.length,fit:best.n,names:chosen.map(function(it){return it.name;})};
+}
 function fly(l){hideBld();var p=xz(l.c[0],l.c[1]);var zk=window.lmZoom?lmZoom(l.c[0],l.c[1]):1;
   /* 1206_PM_70: 명소 모형(LANDMARKS)이 블록 좌표에서 떨어져 있으면(불국사 83m) 모형 자리를 화면 한가운데로 잡는다 */
   if(window.LANDMARKS&&LANDMARKS.length){var best=null,bd=150*150;LANDMARKS.forEach(function(o){var dx=(l.c[0]-o.lng)*88800,dz=-(l.c[1]-o.lat)*111000,d2=dx*dx+dz*dz;if(d2<bd){bd=d2;best=o;}});
@@ -1043,11 +1383,22 @@ function fly(l){hideBld();var p=xz(l.c[0],l.c[1]);var zk=window.lmZoom?lmZoom(l.
   goal={t:new THREE.Vector3(p[0],TY(p[0],p[1])+20*zk*zk,p[1]),d:360*zk};pitch=zk>1.5?0.42:0.56;
   if(tgt.distanceTo(goal.t)>1500){tgt.copy(goal.t);dist=700;}LBL_KEY='';
   setTab('map');$('sh-title').textContent=l.name;$('sh-sub').textContent=(l.cat?l.cat+' · ':'')+l.addr;sheet('peek');}
-function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s==='peek'?'▲ 올려서 보기':'▼ 내려서 닫기';}
+function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s==='peek'?'▲ 올려서 보기':'▼ 내려서 닫기';
+  /* 1207_PM_01: 시트 높이에 하단 비행 바·투어 카드 위치를 맞춘다(전체 상태에서는 숨김) */
+  document.body.classList.toggle('sheet-half',s==='half');document.body.classList.toggle('sheet-full',s==='full');
+  /* 1207_PM_02: 시트를 열고 닫으면 그 높이만큼 이름표 배치 영역이 줄어든다(uiSig 변화).
+     시트 높이 전환(.25s)이 끝난 뒤 한 번 더 배치해 하단 바·시트 뒤로 이름표가 남지 않게 한다. */
+  LBL_KEY='';
+  if(typeof requestAnimationFrame==='function')requestAnimationFrame(function(){declutter();});
+  setTimeout(function(){LBL_KEY='';if(typeof declutter==='function')declutter();},320);}
 function renderList(f){var q=(f||'').trim().toLowerCase(),L=LM.filter(function(l){return !q||(l.name+l.cat+l.addr).toLowerCase().indexOf(q)>=0;});
   $('sh-title').textContent=(REG?REG.name:'')+' 명소';$('sh-sub').textContent=L.length+'곳';
-  $('sh-body').innerHTML=L.length?L.map(function(l,i){return '<div class="item" role="button" tabindex="0" data-n="'+l.no+'"><span class="no">'+esc(i+1)+'</span><div><div class="nm">'+esc(l.name)+'</div><div class="mt">'+esc(l.cat)+(l.addr?' · '+esc(l.addr):'')+'</div></div></div>';}).join(''):'<div class="info">이 지역의 명소 목록을 준비하고 있어요.</div>';
-  Array.prototype.forEach.call($('sh-body').querySelectorAll('.item'),function(e){e.onclick=function(){var l=LM.filter(function(x){return String(x.no)===e.getAttribute('data-n');})[0];if(l)fly(l);};});}
+  var qq=(f||'').trim(),total=window.__lmTotal||0;
+  var emsg=qq?('‘'+esc(qq)+'’에 맞는 명소가 없어요.'):(REG&&REG.status!=='open'?'이 지역의 명소 목록이 아직 없어요.':'이 지역의 명소 목록을 준비하고 있어요.');
+  var eact=qq?'<button type="button" data-a="clear">검색 지우기</button>':'<button type="button" data-a="region">다른 지역 선택</button>';
+  $('sh-body').innerHTML=L.length?L.map(function(l,i){return '<div class="item" role="button" tabindex="0" data-n="'+l.no+'"><span class="no">'+esc(i+1)+'</span><div><div class="nm">'+esc(l.name)+'</div><div class="mt">'+esc(l.cat)+(l.addr?' · '+esc(l.addr):'')+'</div></div></div>';}).join(''):'<div class="item-empty"><b>'+emsg+'</b>'+(qq?'다른 말로 찾거나 검색어를 지워 보세요.':'명소는 다른 지역에서도 둘러볼 수 있어요.')+'<div class="emptyAct">'+eact+'</div></div>';
+  Array.prototype.forEach.call($('sh-body').querySelectorAll('.item'),function(e){e.onclick=function(){var l=LM.filter(function(x){return String(x.no)===e.getAttribute('data-n');})[0];if(l)fly(l);};});
+  Array.prototype.forEach.call($('sh-body').querySelectorAll('.item-empty button'),function(b){b.onclick=function(){var a=b.getAttribute('data-a');if(a==='clear'){$('q').value='';renderList('');}else{setTab('region');}};});}
 function renderRegions(f){
   var q=(f||'').trim().toLowerCase(),openCnt=REGIONS.filter(function(r){return r.status==='open';}).length;
   var list=REGIONS.filter(function(r){
@@ -1065,11 +1416,14 @@ function renderRegions(f){
       +'<img class="rg-th" width="80" height="54" loading="lazy" decoding="async" data-src="'+esc(src)+'" src="'+LAZY_BLANK+'" alt="'+esc(r.name)+'">'
       +'<span class="rg-info"><b>'+esc(r.name)+'</b><div class="mt">'+sub+'</div></span>'
       +'<span class="tag '+(r.status==='open'?'open':'soon')+'">'+(r.status==='open'?'3D 지원':'준비 중')+'</span></a>';
-  }).join(''):'<div class="info">조건에 맞는 지역이 없어요.</div>';
+  }).join(''):'<div class="item-empty"><b>조건에 맞는 지역이 없어요.</b>전체 지역에서 다시 찾아보세요.<div class="emptyAct"><button type="button" data-a="reset">전체 지역 보기</button></div></div>';
   $('sh-body').innerHTML=flt+cards;
   $('sh-body').scrollTop=0;
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.rg-flt button'),function(b){
     b.onclick=function(){REG_FLT=b.getAttribute('data-f');renderRegions($('q').value);};
+  });
+  Array.prototype.forEach.call($('sh-body').querySelectorAll('.item-empty button[data-a="reset"]'),function(b){
+    b.onclick=function(){REG_FLT='all';$('q').value='';renderRegions('');};
   });
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.rg'),function(a){
     a.onclick=function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();switchRegion(a.getAttribute('data-code'));};
@@ -1097,10 +1451,69 @@ function setTab(t){var prev=CUR_TAB;CUR_TAB=t;Array.prototype.forEach.call(docum
   if(t==='list'&&prev==='region')$('q').value='';
   if(t!=='map')hideBld();
   if(t==='map'){if(prev!=='map'){$('q').value='';renderList('');var sb=$('bShare');if(sb)sb.style.display='none';}sheet('peek');}else{sheet('half');if(t==='list')renderList($('q').value);if(t==='region')renderRegions($('q').value);if(t==='info')renderInfo();}}
+/* ── 1206_PM_55 로딩 진행률 · 통신 실패 · 빈 지역 안내 ──
+   1206_PM_72: 첫 건물 타일이 화면에 오르면 중앙 카드를 즉시 '움직일 수 있음' 칩으로 바꿔
+   지도를 바로 조작할 수 있게 한다(pointer-events 차단 없음). */
+var LD={pct:0,mode:'idle',last:0,timer:0,slow:0,walk:false};
+function ldShow(){
+  var d=$('ld');LD.mode='load';LD.pct=0;LD.slow=0;LD.walk=false;LD.last=Date.now();window.__mapMovable=false;
+  d.style.display='flex';d.className='';d.onclick=null;
+  $('ldic').textContent='🧭';$('ldh').textContent='3D 지도를 준비하고 있어요';$('ldp').textContent='지역 정보를 확인하는 중';
+  $('ldbar').style.display='block';$('ldpct').style.display='block';$('ldhint').textContent='';$('ldact').innerHTML='';
+  clearInterval(LD.timer);LD.timer=setInterval(ldTick,1000);
+  ldSet(3,'지역 정보를 확인하는 중');
+}
+function ldSet(p,stage){
+  if(LD.mode!=='load')return;
+  var q=Math.max(LD.pct,Math.min(100,Math.round(p)));var up=q>LD.pct;LD.pct=q;
+  $('ldbi').style.width=q+'%';
+  if(LD.walk)$('ldpct').textContent='완료 '+q+'% · 남은 '+(100-q)+'%';
+  else{$('ldpct').textContent=q+'%';if(stage&&up)$('ldp').textContent=stage;}
+  LD.last=Date.now();
+}
+function ldFirstTile(){
+  if(LD.mode!=='load'||LD.walk)return;
+  LD.walk=true;window.__mapMovable=true;$('ld').className='walk';
+  $('ldh').textContent='움직일 수 있음';
+  $('ldpct').textContent='완료 '+LD.pct+'% · 남은 '+(100-LD.pct)+'%';
+  $('ldbar').style.display='block';$('ldpct').style.display='block';$('ldhint').textContent='';
+  LD.last=Date.now();
+}
+function ldTick(){if(LD.mode!=='load'||LD.walk)return;if((Date.now()-LD.last)/1000>8&&!LD.slow){LD.slow=1;$('ld').classList.add('wait');$('ldhint').textContent='네트워크가 느려 조금 더 걸리고 있어요…';}}
+function ldHide(){clearInterval(LD.timer);LD.mode='idle';LD.walk=false;var d=$('ld');d.style.display='none';d.className='';}
+function ldDone(msg){if(LD.mode!=='load')return;ldSet(100,msg||'3D 건물을 모두 불러왔어요');if(LD.walk)$('ldpct').textContent='완료 100% · 남은 0%';setTimeout(ldHide,500);}
+function ldAct(t,cls,fn){var b=document.createElement('button');b.type='button';b.className=cls;b.textContent=t;b.onclick=fn;$('ldact').appendChild(b);return b;}
+function ldCard(kind,icon,title,body,cause){
+  clearInterval(LD.timer);LD.mode=kind;LD.slow=0;LD.walk=false;
+  var d=$('ld');d.style.display='flex';d.className=kind;d.onclick=null;
+  $('ldic').textContent=icon;$('ldh').textContent=title;$('ldp').textContent=body;
+  $('ldbar').style.display='none';$('ldpct').style.display='none';$('ldhint').textContent=cause||'';
+  $('ldact').innerHTML='';
+}
+function ldError(reason,extra){
+  var nm=REG?REG.name:'이 지역',title,body,cause;
+  if(reason==='timeout'){title='응답이 너무 오래 걸려요';body='네트워크가 느리거나 서버가 응답하지 않고 있어요. 연결을 확인하고 다시 시도해 주세요.';cause='요청 시간 초과 · 시도 3회';}
+  else if(reason==='server'){title='서버가 잠시 응답하지 않았어요';body=nm+'의 건물 정보를 받지 못했어요. 잠시 뒤 다시 시도해 주세요.';cause='HTTP '+(extra||'5xx')+' · 시도 3회';}
+  else if(reason==='tiles'){title='건물 데이터를 불러오지 못했어요';body='건물 타일 '+extra+'개가 응답하지 않아 지도를 그리지 못했어요. 네트워크를 확인한 뒤 다시 시도해 주세요.';cause='타일 응답 없음';}
+  else {title='건물 정보를 불러오지 못했어요';body=(navigator.onLine===false?'오프라인 상태예요. ':'')+'인터넷 연결을 확인한 뒤 다시 시도해 주세요.';cause='네트워크 연결 실패';}
+  ldCard('err','⚠️',title,body,cause);
+  ldAct('다시 시도','pri',function(){loadRegion(CODE);});
+  ldAct('다른 지역 선택','sec',function(){ldHide();setTab('region');});
+  ldAct('지금 화면 둘러보기','lnk',ldHide);
+}
+function ldEmpty(kind){
+  var nm=REG?REG.name:'이 지역',body;
+  if(kind==='noBuildings')body=nm+' 건물 데이터에서 표시할 건물을 찾지 못했어요. 명소 목록은 그대로 둘러볼 수 있어요.';
+  else body=nm+'의 3D 건물 데이터가 아직 준비되지 않았어요.'+(window.__lmTotal?' 명소 '+window.__lmTotal+'곳은 둘러볼 수 있어요.':'');
+  ldCard('empty','🗺️','이 지역은 아직 3D 건물이 없어요',body,(kind==='noBuildings'?'건물 데이터 0동':'건물 데이터 준비 중'));
+  ldAct('다른 지역 둘러보기','pri',function(){ldHide();setTab('region');});
+  if(window.__lmTotal)ldAct('명소 목록 보기','sec',function(){ldHide();setTab('list');});
+  ldAct('지도만 보기','lnk',ldHide);
+}
 async function loadRegion(code){
   var seq=++LOAD_SEQ;
   CODE=String(code||'11215').replace(/[^0-9]/g,'');
-  window.__bld=0;window.__tiles=0;window.__failedTiles=0;
+  window.__bld=0;window.__tiles=0;window.__failedTiles=0;window.__lmTotal=0;
   hideBld();clearRegionGeometry();clearMarkers();LN=[];UV=[];resetShadows();showRetryBar(false);
   if(ROOF_LAYER){ROOF_LAYER.destroy();ROOF_LAYER=null;}
   REG=REGIONS.filter(function(x){return x.code===CODE;})[0]||{code:CODE,name:'지역',status:'soon',center:[127.08,37.54]};
@@ -1109,18 +1522,32 @@ async function loadRegion(code){
   try{if(window.Terrain3D){Terrain3D.reset();await Terrain3D.load({url:'../b/'+CODE+'/terrain_m.json',clon:CLON,clat:CLAT,kx:KX,kz:KZ});setTerrainMesh();}}catch(e){}
   $('regBtn').textContent=REG.name+' ▾';document.title=REG.name+' 3D 지도 · 모바일';
   tgt.set(0,20,0);dist=1200;goal=null;LBL_KEY='';
-  setState('');showLd('loading','건물을 불러오는 중이에요');
-  try{LM=normalize(await jget('../b/'+CODE+'/block.json'));}catch(e){LM=[];}
+  var recovered=(LD.mode==='err');
+  setState('');ldShow();
+  try{LM=normalize(await jget('../b/'+CODE+'/block.json',8000));}catch(e){LM=[];}
   if(seq!==LOAD_SEQ)return;
+  window.__lmTotal=LM.length;
+  ldSet(22,LM.length?'명소 '+LM.length+'곳을 찾았어요':'지역 정보를 확인했어요');
   if(window.HanokRoof)ROOF_LAYER=HanokRoof.createRoofLayer(THREE,scene,{proj:HanokRoof.makeProjection(CLON,CLAT),
     landmarks:LM.map(function(l){return {name:l.name,category:l.cat,coords:l.c};}),
     fogColor:0xdfe9ee,fogNear:3500,fogFar:9000,lmHit:window.lmHit});
-  buildMarkers();renderList('');loadGround(seq).catch(function(){});
+  await fvLoad();if(seq!==LOAD_SEQ)return;
+  buildMarkers();fvApply();renderList('');
+  loadGround(seq).then(function(){if(seq===LOAD_SEQ)ldSet(35,'지형·도로·명소를 그렸어요');}).catch(function(){});
   var res=await loadTiles(seq);
+  TPROG.on=false;
   if(seq!==LOAD_SEQ)return;
-  hideLd();if(window.__hideSplash)window.__hideSplash();
-  if(res.n>0){var msg='3D 건물 '+res.n.toLocaleString()+'동 표시 중';setState(msg);setTimeout(function(){if(seq===LOAD_SEQ&&$('state').textContent===msg)setState('');},3500);}
-  else if(res.failed===0){showLd('empty_wip',REG.name+'의 3D 건물은 아직 준비 중이에요',true);}
+  if(window.__hideSplash)window.__hideSplash();
+  if(res.n>0){
+    ldDone('3D 건물 '+res.n.toLocaleString()+'동을 표시했어요');
+    var msg=(recovered?'다시 연결됐어요 · ':'')+'3D 건물 '+res.n.toLocaleString()+'동 표시 중';setState(msg);setTimeout(function(){if(seq===LOAD_SEQ&&$('state').textContent===msg)setState('');},3500);
+  }
+  else if(res.reason==='missing'||res.reason==='empty'){ldEmpty('noTiles');}
+  else if(res.reason==='tiles'){ldError('tiles',res.failed);}
+  else if(res.reason==='server'){ldError('server',(window.__lastErr&&window.__lastErr.status)||'5xx');}
+  else if(res.reason==='timeout'){ldError('timeout');}
+  else if(res.total>0&&res.failed===0){ldEmpty('noBuildings');}
+  else if(res.reason!=='stale'){ldError('network');}
 }
 function switchRegion(code){
   var c=String(code||'11215').replace(/[^0-9]/g,'');
@@ -1174,8 +1601,8 @@ window.NEARLOAD={on:true,target:function(){return tgt;}};
 /* 타일 묶음 해제·보충 점검: 카메라 중심이 T_MOVE 이상 움직였을 때만 실제로 돈다 */
 setInterval(function(){tSweep(false);},T_SWEEP_MS);
 if(window.LowPower)LowPower.init({variant:'mobile',apply:applyLowPower});
-function showLd(k,t,tap){var d=$('ld');$('ldi').src='ui/'+(k==='loading'?'loading.png':'empty_wip.png');$('ldt').textContent=t;d.style.display='flex';d.onclick=tap?hideLd:null;}
-function hideLd(){$('ld').style.display='none';}
+function showLd(k,t){ldShow();if(t)ldSet(3,t);}
+function hideLd(){ldHide();}
 (function(){var K='hm_ob_v1',seen=false;try{seen=localStorage.getItem(K)==='1';}catch(e){}if(seen)return;
   var S=[['ob_1.jpg','건물이 3D로 서 있어요','내 동네를 입체 지도로 둘러보세요'],['ob_2.jpg','두 손가락으로 돌려 보세요','돌리고 확대하며 구석구석 살펴봐요'],['ob_3.jpg','명소를 눌러 이동해요','목록에서 명소를 고르면 바로 날아가요']],i=0,o=$('ob');
   function draw(){$('obi').src='ui/'+S[i][0];$('obh').textContent=S[i][1];$('obp').textContent=S[i][2];Array.prototype.forEach.call(o.querySelectorAll('.dots i'),function(d,k){d.className=k===i?'on':'';});$('obn').textContent=i===2?'시작하기':'다음';}
@@ -1207,5 +1634,32 @@ try{var _atSw=switchRegion;switchRegion=function(c){if(window.AutoTour)AutoTour.
 </script>
 <script src="../vendor/a11y.js?v=1" defer></script>
 <script src="../vendor/bldpick.js?v=1"></script>
+<script>
+/* 1206_PM_62: 하단 출처 표시 두 줄(#transit-credit·#roadlabels-credit)이 같은 좌표에서 겹치고
+   반투명 #autotour-bar 뒤로 깔려 흐릿하게 보이던 문제.
+   → 두 줄을 높이 실측해 세로로 쌓고, 자동비행 바 높이만큼 위로 올려 바에 가리지 않게 한다. */
+(function(){
+  var BASE = 141;   /* 원래 두 모듈이 함께 쓰던 creditBottom(px) */
+  function stack(){
+    var t = document.getElementById('transit-credit');
+    var r = document.getElementById('roadlabels-credit');
+    if (!t || !r) return false;
+    var bar = document.getElementById('autotour-bar');
+    var lift = 0;
+    if (bar) { var bb = bar.getBoundingClientRect(); if (bb.height > 0) lift = Math.round(bb.height) + 6; }
+    t.style.bottom = 'calc(' + (BASE + lift) + 'px + env(safe-area-inset-bottom,0px))';
+    var th = t.offsetHeight || 18;
+    r.style.bottom = 'calc(' + (BASE + lift + th + 4) + 'px + env(safe-area-inset-bottom,0px))';
+    return true;
+  }
+  if (!stack()){
+    var n = 0, iv = setInterval(function(){ if (stack() || ++n > 40) clearInterval(iv); }, 250);
+  }
+  addEventListener('resize', function(){ stack(); });
+  addEventListener('orientationchange', function(){ setTimeout(stack, 300); });
+  addEventListener('load', function(){ stack(); });
+  setTimeout(stack, 1200); setTimeout(stack, 4000);
+})();
+</script>
 </body>
 </html>

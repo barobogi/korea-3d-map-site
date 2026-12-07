@@ -820,3 +820,265 @@ window.addEventListener('DOMContentLoaded',function(){
 })();
 })();
 })();
+/* ── 1206_PM_55 로딩 진행률 · 통신 실패 · 빈 지역 안내 (PC 지역 페이지 공용) ─────────────
+   받는 요청(tiles_manifest.json·tile_*.json·ground_m.json)을 지켜 실제 진행률을 계산하고,
+   통신 실패는 원인을 요약한 카드로, 데이터가 없는 지역은 별도 안내로 보여 준다.
+   기존 #fallback-banner(‘준비 중’ 문구)는 이 모듈이 대신하므로 숨긴다. */
+(function(){
+'use strict';
+var W=window,D=document;
+if(W.__LS55)return;W.__LS55=1;
+var S={mode:'boot',pct:3,stage:'지역 정보를 확인하고 있어요',manifest:'init',total:0,done:0,fail:0,active:0,ground:0,
+       started:Date.now(),lastMove:Date.now(),finished:false,slow:false,card:null,touched:false,pending:null,firstTile:false};
+var seen={},seenFail={},ready=false,E={},toastT=0,watchOn=false;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function regionName(){var t=(D.title||'').replace(/\s*3D 지도.*$/,'').trim();return t||'이 지역';}
+var CSS=[
+'#fallback-banner{display:none!important}',
+'#ls55prog{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:78;width:min(92vw,380px);box-sizing:border-box;background:rgba(255,255,255,.97);border:1px solid rgba(15,23,42,.12);border-radius:14px;box-shadow:0 10px 26px rgba(15,23,42,.18);padding:12px 16px 13px;color:#0f172a;transition:opacity .35s ease,transform .35s ease;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}',
+'#ls55prog.off{opacity:0;transform:translate(-50%,-10px);pointer-events:none}',
+'#ls55prog.walk{pointer-events:none}',
+'#ls55prog.walk .pv{font-size:11.5px;white-space:nowrap}',
+'#ls55prog .hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px}',
+'#ls55prog .tt{font-size:12.5px;font-weight:800;letter-spacing:.2px}',
+'#ls55prog .pv{font-size:15px;font-weight:800;color:#0369a1;font-variant-numeric:tabular-nums}',
+'#ls55prog .sg{margin-top:3px;font-size:11.5px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'#ls55prog .br{margin-top:9px;height:8px;border-radius:5px;background:#e2e8f0;overflow:hidden}',
+'#ls55prog .br i{display:block;height:100%;width:3%;border-radius:5px;background:linear-gradient(90deg,#38bdf8,#0369a1);transition:width .4s ease}',
+'#ls55prog.wait .br i{background-image:linear-gradient(90deg,#38bdf8,#0369a1),linear-gradient(90deg,rgba(255,255,255,.42),rgba(255,255,255,.42));background-size:100% 100%,44px 100%;background-repeat:no-repeat,no-repeat;animation:ls55stripe 1.1s linear infinite}',
+'@keyframes ls55stripe{from{background-position:0 0,0 0}to{background-position:0 0,44px 0}}',
+'#ls55prog .ht{margin-top:7px;font-size:11px;color:#92400e;display:none}',
+'#ls55prog.wait .ht{display:block}',
+'#ls55ov{position:fixed;inset:0;z-index:88;background:rgba(15,23,42,.30);display:none;align-items:center;justify-content:center;padding:20px}',
+'#ls55ov.on{display:flex}',
+'#ls55cd{width:min(94vw,410px);box-sizing:border-box;background:#fff;border-radius:18px;padding:22px 22px 16px;box-shadow:0 20px 50px rgba(15,23,42,.28);text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;color:#0f172a}',
+'#ls55cd .ic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:#e0f2fe}',
+'#ls55cd.err .ic{background:#fee2e2}',
+'#ls55cd.warn .ic{background:#fef3c7}',
+'#ls55cd h2{margin:0 0 6px;font-size:17px;line-height:1.35}',
+'#ls55cd p{margin:0;font-size:13px;line-height:1.6;color:#475569;word-break:keep-all}',
+'#ls55cd .cs{margin-top:8px;font-size:11.5px;color:#94a3b8}',
+'#ls55cd .ac{display:flex;flex-direction:column;gap:8px;margin-top:16px}',
+'#ls55cd .b{min-height:46px;border-radius:23px;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;font-family:inherit;padding:0 16px}',
+'#ls55cd .pri{border:0;background:#0369a1;color:#fff}',
+'#ls55cd .sec{border:1px solid #cbd5e1;background:#fff;color:#334155}',
+'#ls55cd .lnk{border:0;background:none;color:#64748b;font-size:12.5px;font-weight:600;min-height:40px}',
+'#ls55tst{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:89;max-width:92vw;background:rgba(15,23,42,.92);color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:20px;box-shadow:0 8px 22px rgba(15,23,42,.3);opacity:0;transition:opacity .3s ease;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'#ls55tst.on{opacity:1}',
+'#blockList .ls55-empty{display:flex;flex-direction:column;gap:6px;padding:14px 12px;border:1px dashed #cbd5e1;border-radius:12px;background:#f8fafc;color:#475569;font-size:12px;line-height:1.5;text-align:center}',
+'#blockList .ls55-empty b{color:#0f172a;font-size:12.5px}',
+'#blockList .ls55-empty button,#blockList .ls55-empty a{min-height:40px;border-radius:20px;border:1px solid #7dd3fc;background:#f0f9ff;color:#0369a1;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;font-family:inherit}',
+'@media(max-width:768px){#ls55prog{top:58px;width:calc(100vw - 24px)}#ls55cd{width:calc(100vw - 24px);padding:20px 18px 14px}}'
+].join('\n');
+
+function render(){
+  if(!ready)return;
+  /* 1206_PM_72: 첫 타일이 오면 "움직일 수 있음" + 완료·남은 비율로 바꾸고 칩은 조작을 막지 않는다 */
+  var rem=Math.max(0,100-S.pct);
+  E.pv.textContent=S.firstTile?('완료 '+S.pct+'% · 남은 '+rem+'%'):(S.pct+'%');
+  E.bi.style.width=S.pct+'%';E.sg.textContent=S.stage;
+  if(E.tt)E.tt.textContent=S.firstTile?'움직일 수 있음':'3D 지도 준비 중';
+  E.prog.classList.toggle('walk',!!S.firstTile);
+  E.prog.classList.toggle('wait',!!S.slow&&S.mode==='loading');
+}
+function move(p,stage){
+  var q=Math.max(S.pct,Math.min(100,Math.round(p)));
+  if(stage)S.stage=stage;
+  if(q!==S.pct){S.pct=q;S.lastMove=Date.now();}
+  render();
+}
+function toast(t){if(!ready||!t)return;E.ts.textContent=t;E.ts.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){E.ts.classList.remove('on');},2600);}
+function build(){
+  if(ready||!D.body)return;
+  var st=D.createElement('style');st.id='ls55st';st.textContent=CSS;(D.head||D.documentElement).appendChild(st);
+  var p=D.createElement('div');p.id='ls55prog';p.setAttribute('role','status');p.setAttribute('aria-live','polite');if(!S.touched)p.className='off';
+  p.innerHTML='<div class="hd"><span class="tt" id="ls55tt">3D 지도 준비 중</span><span class="pv" id="ls55pv">3%</span></div><div class="sg" id="ls55sg">지역 정보를 확인하고 있어요</div><div class="br"><i id="ls55bi"></i></div><div class="ht" id="ls55ht">네트워크가 느려 조금 더 걸리고 있어요…</div>';
+  D.body.appendChild(p);
+  var ov=D.createElement('div');ov.id='ls55ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','지도 안내');
+  ov.innerHTML='<div id="ls55cd"><div class="ic" id="ls55ic">!</div><h2 id="ls55h"></h2><p id="ls55p"></p><div class="cs" id="ls55c"></div><div class="ac" id="ls55ac"></div></div>';
+  ov.addEventListener('click',function(e){if(e.target===ov)hideCard();});
+  D.body.appendChild(ov);
+  var ts=D.createElement('div');ts.id='ls55tst';ts.setAttribute('role','status');D.body.appendChild(ts);
+  E={prog:p,tt:D.getElementById('ls55tt'),pv:D.getElementById('ls55pv'),sg:D.getElementById('ls55sg'),bi:D.getElementById('ls55bi'),ht:D.getElementById('ls55ht'),ov:ov,cd:D.getElementById('ls55cd'),ic:D.getElementById('ls55ic'),h:D.getElementById('ls55h'),p:D.getElementById('ls55p'),c:D.getElementById('ls55c'),ac:D.getElementById('ls55ac'),ts:ts};
+  ready=true;render();
+  if(S.pending){var x=S.pending;S.pending=null;card(x.kind,x.ic,x.title,x.body,x.cause,x.acts,x.fix);}
+}
+function hideCard(){if(!ready)return;E.ov.classList.remove('on');S.card=null;}
+function card(kind,ic,title,body,cause,acts,fix){
+  if(!ready){S.pending={kind:kind,ic:ic,title:title,body:body,cause:cause,acts:acts,fix:fix};return;}
+  S.card=kind;S.mode=(kind==='error'?'error':(kind==='empty'?'empty':S.mode));
+  E.cd.className=(kind==='error'?'err':(kind==='warn'?'warn':''));
+  E.ic.textContent=ic;E.h.textContent=title;E.p.textContent=body;E.c.textContent=cause||'';E.c.style.display=cause?'block':'none';
+  E.ac.innerHTML='';
+  (acts||[]).forEach(function(a){
+    var el=D.createElement(a.href?'a':'button');el.className='b '+a.c;el.textContent=a.t;
+    if(a.href)el.href=a.href;else{el.type='button';el.onclick=function(){if(a.fix)a.fix(a.t);a.f();};}
+    E.ac.appendChild(el);
+  });
+  E.ov.classList.add('on');
+}
+function showProg(){if(ready)E.prog.classList.remove('off');}
+function hideProg(){if(ready)E.prog.classList.add('off');}
+
+function tileKey(u){return u.split('?')[0];}
+function onTile(u,ok){
+  var k=tileKey(u);
+  if(ok&&!S.firstTile){S.firstTile=true;W.__mapMovable=true;S.lastMove=Date.now();render();}
+  if(ok){if(seenFail[k]){delete seenFail[k];if(S.fail>0)S.fail--;}if(!seen[k]){seen[k]=1;S.done++;}}
+  else if(!seen[k]&&!seenFail[k]){seenFail[k]=1;S.fail++;}
+  if(S.mode==='loading'&&S.total){move(28+62*Math.min(1,S.done/S.total),'건물 데이터를 불러오는 중 · '+Math.min(S.done,S.total)+'/'+S.total);}
+}
+function showError(title,body,cause,extraActs){
+  hideProg();
+  var acts=[{t:'다시 시도',c:'pri',f:retry,fix:function(t){if(ready){E.ac.querySelectorAll('.pri').forEach(function(b){b.disabled=true;});}}}];
+  if(extraActs)acts=acts.concat(extraActs);
+  acts.push({t:'다른 지역 선택',c:'sec',f:function(){location.href='../../index.html';}});
+  acts.push({t:'이 화면 그대로 둘러보기',c:'lnk',f:hideCard});
+  card('error','⚠️',title,body,cause,acts);
+}
+function showEmpty(kind){
+  hideProg();
+  var nm=regionName();
+  var body=kind==='noBuildings'?(nm+'의 건물 데이터에서 표시할 건물을 찾지 못했어요. 명소 목록과 지도는 그대로 둘러볼 수 있어요.'):(nm+'의 3D 건물 데이터가 아직 준비되지 않았어요. 명소 목록과 지도는 그대로 둘러볼 수 있어요.');
+  card('empty','🗺️','이 지역은 아직 3D 건물이 없어요',body,kind==='noBuildings'?'건물 데이터 0동':'건물 데이터 준비 중',[
+    {t:'다른 지역 선택',c:'pri',f:function(){location.href='../../index.html';}},
+    {t:'명소 목록 보기',c:'sec',f:function(){hideCard();try{if(W.toggleSidebar)W.toggleSidebar();else{var b=D.getElementById('collapse-btn');if(b)b.click();}}catch(e){}}},
+    {t:'지도만 둘러보기',c:'lnk',f:hideCard}
+  ]);
+}
+function showPartial(){
+  card('warn','⚠️','일부 건물을 불러오지 못했어요','건물 타일 '+S.fail+'개가 응답하지 않아 일부만 표시하고 있어요. 나머지 건물은 정상으로 표시됩니다.','실패 '+S.fail+'개 · 성공 '+S.done+'개',[
+    {t:'다시 시도',c:'pri',f:retry},
+    {t:'닫기',c:'lnk',f:hideCard}
+  ]);
+}
+function finish(){
+  if(S.finished)return;S.finished=true;S.mode='done';
+  var b=(typeof W.loadedBuildingCount==='number')?W.loadedBuildingCount:null;
+  move(100,b>0?('3D 건물 '+b.toLocaleString()+'동을 표시했어요'):'건물 데이터를 확인했어요');
+  setTimeout(hideProg,650);
+  if(S.retried&&b>0){toast('다시 연결됐어요 · 3D 건물 '+b.toLocaleString()+'동을 표시했어요');S.retried=false;}
+  if(b>0){if(S.fail>0)setTimeout(showPartial,900);}
+  else if(S.fail>0){
+    showError('건물 데이터를 불러오지 못했어요','건물 타일이 모두 응답하지 않아 지도를 그리지 못했어요. 네트워크 상태를 확인한 뒤 다시 시도해 주세요.','실패 '+S.fail+'개 타일',[]);
+  }else showEmpty('noBuildings');
+}
+function watch(){
+  if(watchOn||S.finished)return;watchOn=true;
+  var tail=0;
+  (function step(){
+    if(S.finished){watchOn=false;return;}
+    if(W.allTilesLoaded===true){finish();return;}
+    if(S.manifest==='ok'&&S.total>0&&S.done>=S.total&&S.active<=0){
+      /* 마지막 타일 응답과 페이지의 버퍼 반영 사이에 짧은 틈이 있다 — 반영을 기다린 뒤 마무리 */
+      if(!tail)tail=Date.now();
+      if(Date.now()-tail>1200||W.allTilesLoaded===true){finish();return;}
+    }else{tail=0;}
+    setTimeout(step,250);
+  })();
+}
+function causeK(k){return k==='timeout'?'요청 시간 초과':(k==='server'?'서버 응답 오류':(k==='missing'?'데이터 없음':'네트워크 응답 없음'));}
+function errKind(e){
+  if(!e)return 'network';
+  if(e.timeout||e.name==='AbortError')return 'timeout';
+  if(e.status>=500)return 'server';
+  if(e.status===404)return 'missing';
+  return 'network';
+}
+function onManifestRes(r){
+  if(!r.ok){
+    if(r.status===404){S.manifest='missing';showEmpty('missing');}
+    else{S.manifest='http';showError('서버가 잠시 응답하지 않았어요','서버에서 지역 데이터를 보내지 못했어요. 잠시 뒤 다시 시도해 주세요.','HTTP '+r.status+' · '+regionName());}
+    return;
+  }
+  S.manifest='ok';move(26,'건물 목록을 확인했어요');
+  try{
+    if(r.clone)r.clone().json().then(function(j){
+      var n=((j&&j.tiles)||[]).length;S.total=n;
+      if(!n){showEmpty('noTiles');return;}
+      move(28,'건물 데이터를 불러오는 중');
+      watch();
+    }).catch(function(){});
+  }catch(e){}
+}
+var _fetch=W.fetch;
+W.fetch=function(input,init){
+  var url=(typeof input==='string')?input:((input&&input.url)||'');
+  var kind=null;
+  if(/(^|\/)tiles_1000m\/tiles_manifest\.json(\?|$)/.test(url))kind='manifest';
+  else if(/(^|\/)tiles_1000m\/tile_[^\/?#]+\.json(\?|$)/.test(url))kind='tile';
+  else if(/(^|\/)ground_m\.json(\?|$)/.test(url)||/(^|\/)ground_manifest\.json(\?|$)/.test(url))kind='ground';
+  if(!kind)return _fetch.apply(W,arguments);
+  if(!S.touched){S.touched=true;S.mode='loading';S.started=Date.now();S.lastMove=Date.now();showProg();}
+  if(kind==='tile'&&S.total){if(!seen[tileKey(url)]&&!seenFail[tileKey(url)])S.active++;}
+  var pr;
+  try{pr=_fetch.apply(W,arguments);}catch(e){if(kind==='manifest')showError('네트워크에 연결하지 못했어요','인터넷 연결이 끊겼거나 서버에 닿지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.','네트워크 연결 실패');throw e;}
+  return pr.then(function(r){
+    if(kind==='manifest')onManifestRes(r);
+    else if(kind==='tile'){if(S.active>0)S.active--;onTile(url,!!r.ok);}
+    else if(kind==='ground'&&r.ok){S.ground++;if(S.manifest==='init')move(12,'지형·도로를 그리고 있어요');else if(S.pct<24)move(24,'지형·도로를 그렸어요');}
+    return r;
+  },function(e){
+    if(kind==='tile'){if(S.active>0)S.active--;onTile(url,false);}
+    else if(kind==='manifest'){S.manifest='net';showError('네트워크에 연결하지 못했어요','인터넷 연결이 끊겼거나 서버에 닿지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.',causeK(errKind(e)));}
+    throw e;
+  });
+};
+function clearBuildings(){
+  try{
+    var g=W.buildingGroup;if(!g||!g.children)return;
+    while(g.children.length){var c=g.children.pop();
+      if(c.geometry&&c.geometry.dispose)c.geometry.dispose();
+      if(c.material){if(c.material.map&&c.material.map.dispose)c.material.map.dispose();if(c.material.dispose)c.material.dispose();}
+    }
+  }catch(e){}
+}
+function retry(){
+  hideCard();
+  S.retried=true;
+  S.finished=false;S.mode='loading';S.manifest='init';S.total=0;S.done=0;S.fail=0;S.active=0;S.ground=0;S.pct=3;S.firstTile=false;W.__mapMovable=false;S.stage='지역 정보를 확인하고 있어요';S.started=Date.now();S.lastMove=Date.now();S.slow=false;S.touched=true;S.timeoutShown=false;seen={};seenFail={};
+  clearBuildings();
+  try{W.loadedBuildingCount=0;W.allTilesLoaded=false;W.tilesLoaded=false;W.totalBuildingVertices=0;}catch(e){}
+  showProg();render();
+  try{var r=W.loadTiles&&W.loadTiles();if(r&&r.catch)r.catch(function(){});}catch(e){}
+  watch();
+}
+W.__ls55Retry=retry;
+
+/* 사이드바 명소 목록: 검색·분류 결과가 0건일 때 빈 화면 대신 안내 + 초기화 */
+var _rbl=W.renderBlockList;
+if(typeof _rbl==='function'){
+  W.renderBlockList=function(list){
+    var out=_rbl.apply(this,arguments);
+    try{
+      var el=D.getElementById('blockList');if(!el)return out;
+      if(list&&list.length)return out;
+      var q='';var inp=D.getElementById('searchInput');if(inp)q=(inp.value||'').trim();
+      var box=D.createElement('div');box.className='ls55-empty';
+      if(q){box.innerHTML='<b>‘'+esc(q)+'’ 검색 결과가 없어요</b><span>다른 말로 찾거나 검색어를 지워 보세요.</span><button type="button">검색 지우기</button>';}
+      else{box.innerHTML='<b>이 지역의 명소 목록이 아직 없어요</b><span>3D 지도는 그대로 둘러볼 수 있어요.</span><a href="../../index.html">다른 지역 선택</a>';}
+      el.appendChild(box);
+      var btn=box.querySelector('button');
+      if(btn)btn.onclick=function(){if(inp)inp.value='';if(W.filterBlocks)W.filterBlocks();};
+    }catch(e){}
+    return out;
+  };
+}
+
+W.addEventListener('webglcontextlost',function(){toast('3D 화면을 복구하고 있어요…');});
+D.addEventListener('keydown',function(e){if(e.key==='Escape')hideCard();});
+D.addEventListener('DOMContentLoaded',function(){build();});
+if(D.readyState!=='loading')build();
+/* 진행 감시: 8초 진행이 없으면 느림 표시, 45초면 원인 카드(계속 기다리기 가능) */
+setInterval(function(){
+  if(!ready||!S.touched||S.finished||S.mode!=='loading')return;
+  var idle=(Date.now()-S.lastMove)/1000;
+  if(idle>8&&!S.slow){S.slow=true;render();}
+  if(idle>45&&!S.timeoutShown){
+    S.timeoutShown=true;
+    showError('응답이 너무 오래 걸려요','네트워크가 매우 느리거나 서버가 응답하지 않고 있어요. 계속 기다리거나 다시 시도해 주세요.','45초 동안 진행 없음',[{t:'계속 기다리기',c:'lnk',f:hideCard}]);
+  }
+},1000);
+/* 요청이 한 번도 없으면(타일 없는 정적 페이지) 진행 카드를 조용히 감춘다 */
+setTimeout(function(){if(!S.touched){hideProg();S.mode='idle';}},5000);
+})();

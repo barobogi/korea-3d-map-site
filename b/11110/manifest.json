@@ -1,6 +1,6 @@
 {
-  "name": "종로구 3D 지도 (Seoul Gwangjin 3D Map)",
-  "short_name": "광진 3D",
+  "name": "종로구 3D 지도",
+  "short_name": "종로 3D",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0b111e",

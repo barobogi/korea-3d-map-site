@@ -92,6 +92,8 @@
     'background:rgba(15,23,42,.9);color:#fff;box-shadow:0 8px 24px rgba(15,23,42,.3);pointer-events:none;',
     'font:600 13px/1.2 -apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif}',
     '#gzd-chip.on{display:flex}',
+    '#gzd-chip.gzd-walk{background:rgba(15,23,42,.86)}',
+    '#gzd-chip.gzd-walk .gzd-sp{display:none}',
     '#gzd-chip .gzd-sp{width:14px;height:14px;flex:0 0 auto;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;',
     'border-radius:50%;animation:gzdspin .9s linear infinite}',
     '@keyframes gzdspin{to{transform:rotate(360deg)}}',
@@ -187,27 +189,34 @@
   function paint(){
     if (!dom) build();
     if (!dom) { uiTimer = setTimeout(paint, 250); return; }
+    /* 1206_PM_72: 응답을 기다리는 동안에도 화면이 바뀌면(첫 타일 표시) 문구를 다시 그린다 */
+    if (S.active > 0 && !uiTimer){ uiTimer = setTimeout(function(){ uiTimer = null; paint(); }, 500); }
     var done = S.ok + S.failed;
     var pct = S.started ? Math.min(100, Math.round(done * 100 / S.started)) : 0;
 
-    /* 모바일 앱은 자기 로딩 화면(#ld)의 문구에 진행 수를 붙이고, 그 화면이 떠 있는 동안은
-       별도 칩을 겹쳐 띄우지 않는다. */
+    /* 1206_PM_55/72: 앱이 자기 로딩 카드나 '움직일 수 있음' 칩(#ld)을 띄우는 동안에는
+       별도 '지도 데이터를 불러오는 중' 칩을 겹쳐 띄우지 않는다. */
     var ld = document.getElementById('ld');
-    var ldt = document.getElementById('ldt');
-    var ldOn = !!(ld && ldt && ld.style.display !== 'none');
-    if (ldOn){
-      if (!ldt.__gzdBase) ldt.__gzdBase = ldt.textContent;
-      ldt.textContent = ldt.__gzdBase + ' · ' + done + '/' + S.started;
-    }
+    var ldOn = !!(ld && ld.style.display !== 'none');
+    if (ldOn){ hideChip(); return; }
+    /* PC도 k3d_style.js 의 진행 카드가 떠 있는 동안은 이 칩을 겹치지 않는다. */
+    var pc = document.getElementById('ls55prog');
+    if (pc && getComputedStyle(pc).opacity !== '0'){ hideChip(); return; }
 
     if (done >= S.started && S.active === 0){
       hideChip();
       return;
     }
+    dom.bar.style.width = pct + '%';
+    if (window.__mapMovable){
+      /* 첫 타일이 화면에 오른 뒤: 더 이상 '불러오는 중'이 아니라 조작 가능 안내 + 남은 비율 */
+      dom.t.textContent = '움직일 수 있음';
+      dom.n.textContent = '완료 ' + pct + '% · 남은 ' + (100 - pct) + '%';
+      if (!chipShown || dom.chip.className !== 'on gzd-walk'){ dom.chip.className = 'on gzd-walk'; chipShown = true; }
+      return;
+    }
     dom.t.textContent = '지도 데이터를 불러오는 중이에요';
     dom.n.textContent = done + '/' + S.started;
-    dom.bar.style.width = pct + '%';
-    if (ldOn){ hideChip(); return; }
     if (!chipShown){ dom.chip.className = 'on'; chipShown = true; }
   }
 
