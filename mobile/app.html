@@ -1525,6 +1525,7 @@ async function loadRegion(code){
   var seq=++LOAD_SEQ;
   CODE=String(code||'11215').replace(/[^0-9]/g,'');
   window.__bld=0;window.__tiles=0;window.__failedTiles=0;window.__lmTotal=0;
+  window.__ready=null;LM=[];/* 1207: 이전 지역의 명소 목록으로 장소 이동이 잘못 실행되던 경합 방지 */
   hideBld();clearRegionGeometry();clearMarkers();LN=[];UV=[];resetShadows();showRetryBar(false);
   if(ROOF_LAYER){ROOF_LAYER.destroy();ROOF_LAYER=null;}
   REG=REGIONS.filter(function(x){return x.code===CODE;})[0]||{code:CODE,name:'지역',status:'soon',center:[127.08,37.54]};
@@ -1544,6 +1545,7 @@ async function loadRegion(code){
     fogColor:0xdfe9ee,fogNear:3500,fogFar:9000,lmHit:window.lmHit});
   await fvLoad();if(seq!==LOAD_SEQ)return;
   buildMarkers();fvApply();renderList('');
+  window.__ready=CODE;
   loadGround(seq).then(function(){if(seq===LOAD_SEQ)ldSet(35,'지형·도로·명소를 그렸어요');}).catch(function(){});
   var res=await loadTiles(seq);
   TPROG.on=false;

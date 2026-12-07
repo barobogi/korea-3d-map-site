@@ -144,7 +144,7 @@ renderList=function(f){
 function goPlace(code,no){
   var go=function(){var l=LM.filter(function(x){return String(x.no)===String(no);})[0];if(l)fly(l);};
   if(code===CODE&&LM.length){go();return;}
-  var p=switchRegion(code),t=setInterval(function(){if(CODE===code&&LM.length){clearInterval(t);setTimeout(go,300);}},200);setTimeout(function(){clearInterval(t);},30000);
+  var p=switchRegion(code),t=setInterval(function(){if(CODE===code&&window.__ready===code&&LM.length){clearInterval(t);setTimeout(go,300);}},200);setTimeout(function(){clearInterval(t);},30000);
 }
 window.__goPlace=goPlace;
 $('q').placeholder='전국 명소 검색';
