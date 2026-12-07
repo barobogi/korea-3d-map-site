@@ -1078,15 +1078,22 @@ function fvMaxLabels(){return innerWidth<=480?(FV_LIMITS.phone_max||8):(FV_LIMIT
    - 위: 검색바·상태 배너 아래 / 아래: 하단 비행 바·명소 목록 시트·탭 위
    - 오른쪽 버튼 열(#fab: 3D·회전·낮밤·비행·걷기 …)은 사각형 충돌로 뺀다 */
 var UI_RECTS=null,UI_RECTS_T=0,UI_RECTS_SIG='',UI_SAFE_PAD=6;
+/* 1207_PM_03: 하단 출처 표기(#transit-credit·#roadlabels-credit)는 투명도 .82 의 흰 상자로
+   이름표 위에 그려져 글자를 가린다. 이 두 줄도 배치 장애물로 넣는다. */
+var CREDIT_SEL=['#transit-credit','#roadlabels-credit'];
+function isCredit(id){return id==='#transit-credit'||id==='#roadlabels-credit';}
 function uiSig(){
   var sh=document.getElementById('sheet'),fab=document.getElementById('fab');
+  var cs='';
+  for(var i=0;i<CREDIT_SEL.length;i++){var e=document.getElementById(CREDIT_SEL[i].slice(1));
+    cs+='|'+(e?Math.round(e.getBoundingClientRect().top)+'x'+Math.round(e.getBoundingClientRect().height):'-');}
   return (sh?sh.getAttribute('data-s'):'-')+'|'+document.body.className+'|'+
-    (fab?fab.children.length:0)+'|'+innerWidth+'x'+innerHeight;
+    (fab?fab.children.length:0)+'|'+innerWidth+'x'+innerHeight+cs;
 }
 function uiRects(){
   var now=(window.performance&&performance.now)?performance.now():Date.now(),sig=uiSig();
   if(UI_RECTS&&sig===UI_RECTS_SIG&&now-UI_RECTS_T<400)return UI_RECTS;
-  var out=[],box=['#top','#fab','#autotour-bar','#autotour-card','#sheet','#tabs','#state','#offlineBar','#retryBar','#tb-bar'];
+  var out=[],box=['#top','#fab','#autotour-bar','#autotour-card','#sheet','#tabs','#state','#offlineBar','#retryBar','#tb-bar'].concat(CREDIT_SEL);
   for(var i=0;i<box.length;i++){
     var e=document.querySelector(box[i]);if(!e)continue;
     var st=null;try{st=getComputedStyle(e);}catch(err){}
@@ -1103,6 +1110,7 @@ function fvSafe(){
   for(var i=0;i<UI.length;i++){var r=UI[i];
     if(r.id==='#top'){if(r.y+r.h+UI_SAFE_PAD>TOP)TOP=r.y+r.h+UI_SAFE_PAD;continue;}
     if(r.id==='#fab')continue;                       /* 오른쪽 열은 uiHit() 사각형 검사로 뺀다 */
+    if(isCredit(r.id))continue;                      /* 좌하단 출처 두 줄은 사각형 검사로만 뺀다(BOT 을 올리지 않는다) */
     if(r.y>H*0.40&&r.y-UI_SAFE_PAD<BOT)BOT=r.y-UI_SAFE_PAD;   /* 하단 비행 바·시트·탭 */
   }
   return {TOP:TOP,BOT:BOT,UI:UI};
@@ -1241,7 +1249,10 @@ function mkKind(c){c=c||'';for(var i=0;i<MK_RULES.length;i++){if(MK_RULES[i][1].
    block.json 이름/분류로 같은 규칙을 즉석에서 계산한다. 이름 데이터가 바뀌면
    JSON만 갈아끼우면 되고, 이 코드는 손대지 않는다. */
 var FVD=null,FVD_TRY=0,FVPLAN=null;
-var FV_LIMITS={phone_max:6,wide_max:10,station_max:2,label_min_px:26,gap_x:6,gap_y:8};
+/* 1207_PM_03: 와이드(폴드 펼짐 884×1104) 동시 이름표 상한을 10 → 7 로 낮춘다.
+   종로 첫 화면이 10개로 과밀했고, 7개(대표 3 + 우선순위 4)면 이름표 사이 최소 간격이
+   38px 이상으로 벌어져 겹침·밀집 없이 읽힌다(6개는 중앙 빈 영역이 남아 7개를 선택). */
+var FV_LIMITS={phone_max:6,wide_max:7,station_max:2,label_min_px:26,gap_x:6,gap_y:8};
 var FV_STATION=/지하철역|철도역|도시철도|환승역|기차역|교통\/역|교통\/지하철|광역환승/;
 var FV_PUBLIC=/공공|행정|청사|구청|시청|법원|검찰|도서관|학교|대학교|캠퍼스|경기장|체육|수영장|빙상|시장|상권|쇼핑|아울렛|백화점|마트|병원|보건|복지|우체국|터미널|주민센터|의료|법조|컨벤션|공단|물류|항만|산업|주차/;
 var FV_JUNK=/가로등|아스팔트|오버레이|단면|필로티|쇼윈도|캐노피|복개|허브|가맹점|티켓부스|조명맵|IoT|스마트|횡단보도|육교|지하보도|방음벽|가드레일|맨홀|배수|주차장|버스정류장|안내판|표지|흔적|공사|아파트|도로|유로|카페|놀이터|어린이공원|근린공원|체육공원|펜션|모텔|식당|맛집|노래방|PC방|편의점|삼거리|사거리|감시카메라|CCTV|보호구역|경로당|마을회관|기지국|송전탑|태양광|Cafe|Restaurant|Pension|Motel|Hotel/;
