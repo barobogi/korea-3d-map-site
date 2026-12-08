@@ -585,7 +585,7 @@ function buildUI(){
   if(W.variant==='mobile') root.className='wm-mobile';
   root.innerHTML=
     '<div class="wm-hud">🚶 <b>걷기 모드</b> · 눈높이 1.7 m · 건물 벽 통과 불가</div>'+
-    '<button class="wm-exit" type="button" aria-label="조감도로 돌아가기">↥ 조감도</button>'+
+    '<button class="wm-exit" type="button" aria-label="조감도로 돌아가기">✕ 나가기</button>'+
     '<div class="wm-cross"></div>'+
     '<div class="wm-stick"><div class="wm-knob"></div></div>'+
     '<div class="wm-stats"></div>'+
