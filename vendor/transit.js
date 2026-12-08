@@ -195,40 +195,59 @@ function update(){
   /* PC 명소 이름표 사각형은 declutter 가 매 프레임 바꾼다(숨김/복귀). 카메라가 멈춰 있어도
      사각형이 바뀌면 다시 계산해야 출구 이름표가 이름표 위에 남지 않는다(1205_PM_38 PC 회귀 보완). */
   var avoid=(st.opts&&st.opts.avoid&&st.opts.avoid())||[];
+  /* 1207_PM_04: 앱 UI(오른쪽 버튼 열·하단 비행 바·시트·탭·출처 표기)도 겹침 대상으로 넣는다.
+     이전에는 화면 경계·명소 이름표만 피해서 역 칩이 하단 탭·출처 표기 밑으로 들어갔다. */
+  var ui=(st.opts&&st.opts.uiRects&&st.opts.uiRects())||[];
   var sig='';
   for(var ai=0;ai<avoid.length;ai++){var ar=avoid[ai];sig+=(ar.x|0)+':'+(ar.y|0)+':'+(ar.w|0)+':'+(ar.h|0)+',';}
+  for(var ui2=0;ui2<ui.length;ui2++){var ur=ui[ui2];sig+='u'+(ur.x|0)+':'+(ur.y|0)+':'+(ur.w|0)+':'+(ur.h|0)+',';}
   var key=cp.x.toFixed(0)+','+cp.y.toFixed(0)+','+cp.z.toFixed(0)+','+window.innerWidth+'x'+window.innerHeight+','+st.labels.length+'|'+sig;
   if(key===st.lastKey)return;st.lastKey=key;
   var W=window.innerWidth,H=window.innerHeight,low=!!(window.LowPower&&LowPower.isLow&&LowPower.isLow());
   var maxS=low?3:5,maxE=low?4:8,maxB=low?3:5,shown=[],byStation={};
   cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
   var proj=new THREE.Vector3();
-  var used=[];
+  var used=[],cand=[],allCand=[];
+  var FPX=H/(2*Math.tan((cam.fov||45)*Math.PI/360));
   st.labels.sort(function(a,b){return a.prio-b.prio;});
   st.labels.forEach(function(L){
     var sp=L.sp;if(!sp)return;
     var dx=cp.x-L.x,dz=cp.z-L.z,d=Math.hypot(dx,dz);
     var lim=L.k==='station'?3400:(L.k==='exit'?820:460);
     var cap=L.k==='station'?maxS:(L.k==='exit'?maxE:maxB);
-    if(d>lim||shown.length>=40){sp.visible=false;return;}
+    if(d>lim||shown.length>=40){sp.visible=false;L.why='d';return;}
     var cnt=shown.filter(function(o){return o.k===L.k;}).length;
-    if(cnt>=cap){sp.visible=false;return;}
-    if(L.k==='exit'&&L.st){byStation[L.st]=byStation[L.st]||0;if(byStation[L.st]>=2){sp.visible=false;return;}}
+    if(cnt>=cap){sp.visible=false;L.why='cap';return;}
+    if(L.k==='exit'&&L.st){byStation[L.st]=byStation[L.st]||0;if(byStation[L.st]>=2){sp.visible=false;L.why='exitcap';return;}}
     proj.set(L.x,L.y,L.z).project(cam);
-    if(proj.z>1||Math.abs(proj.x)>1.02||Math.abs(proj.y)>1.02){sp.visible=false;return;}
+    if(proj.z>1||Math.abs(proj.x)>1.02||Math.abs(proj.y)>1.02){sp.visible=false;L.why='proj';return;}
     var sx=(proj.x*.5+.5)*W,sy=(-proj.y*.5+.5)*H;
-    var wpx=Math.min(W*0.5,(sp.userData.t.length*11+26)),hpx=22,cy=sy-hpx/2;
+    /* 칩의 실제 그려지는 크기(높이 30px, 너비 30×텍스트비율)를 충돌 판정에도 쓴다.
+       예전에는 높이를 22px 로 잡아 실제 칩(30px)보다 8px 작게 검사했다. */
+    var sc=pxScale(30,cam),hpx=sc*FPX,wpx=Math.min(W*0.5,sc*sp.userData.w*FPX),cy=sy-hpx/2;
+    sp.scale.set(sc*sp.userData.w,sc,1);
+    /* 앱 UI 뒤로는 칩을 두지 않는다(uiRects 좌표는 좌상단 기준 → 중심으로 바꿔 비교) */
+    var uh=false;
+    for(var q=0;q<ui.length;q++){var u2=ui[q];
+      if(Math.abs(sx-(u2.x+u2.w/2))<(wpx+u2.w)/2+2&&Math.abs(cy-(u2.y+u2.h/2))<(hpx+u2.h)/2+2){uh=true;break;}}
+    if(uh){sp.visible=false;L.why='ui';return;}
+    allCand.push({x:sx,y:cy,w:wpx,h:hpx,k:L.k,t:L.t});
     var hit=used.some(function(r){return Math.abs(sx-r.x)<(wpx+r.w)/2+3&&Math.abs(cy-r.y)<(hpx+r.h)/2+3;})||
             avoid.some(function(r){return Math.abs(sx-r.x)<(wpx+r.w)/2+2&&Math.abs(cy-r.y)<(hpx+r.h)/2+2;});
-    if(hit){sp.visible=false;return;}
-    var sc=pxScale(30,cam);
-    sp.scale.set(sc*sp.userData.w,sc,1);
+    if(hit){sp.visible=false;L.why='hit';return;}
     sp.position.set(L.x,L.y,L.z);
-    sp.visible=true;
+    sp.visible=true;L.why='ok';
     used.push({x:sx,y:cy,w:wpx,h:hpx});
+    /* 1207_PM_04 보완: 앱(declutter)에 공개하는 사각형(window.__chipRects)에는 **실제로 화면에
+       그려진(visible) 칩만** 담는다. 이전에는 겹침·UI·개수 판정으로 곧 숨겨질 후보까지 담아,
+       명소 이름표가 화면에 없는 칩 자리까지 피하면서 첫 화면 이름표가 줄었다(390×844 종로 6→4).
+       후보 전체는 검수용 window.__chipCand 로 따로 남긴다. */
+    cand.push({x:sx,y:cy,w:wpx,h:hpx,k:L.k,t:L.t});
     shown.push(L);
     if(L.k==='exit'&&L.st)byStation[L.st]++;
   });
+  /* 화면에 실제로 그려진 역 칩 자리(visible 만) — 검수·측정용. 후보 전체는 __chipCand. */
+  window.__chipRects=cand;window.__chipCand=allCand;window.__chipVis=shown.length;
 }
 function tick(){try{update();}catch(e){window.__transit_update_err=String(e&&e.stack||e);}st.timer=setTimeout(tick,150);}
 
@@ -243,6 +262,7 @@ function disposeGroup(){
     });
   }
   st.group=null;st.labels=[];st.tex={};st.texN=0;
+  window.__chipRects=[];window.__chipCand=[];window.__chipVis=0;
 }
 
 function fetchGz(url){
@@ -317,6 +337,17 @@ window.addTransit=function(base,code,toXZ,add,alive,opts){
   }).catch(function(e){window.__transit_error=String(e&&e.message||e);return null;});
 };
 window.__transitClear=function(){disposeGroup();};
+/* 검수용: 역 칩(역·출구·정류장) 이름표의 상태와 후보 사각형을 돌려준다(1207_PM_04). */
+window.__transitDebug=function(n){
+  var out=[];
+  st.labels.forEach(function(L){
+    if(n&&L.t!==n)return;
+    var sp=L.sp;
+    out.push({k:L.k,t:L.t,vis:!!(sp&&sp.visible),why:L.why||'',
+      pos:[Math.round(L.x),Math.round(L.z)]});
+  });
+  return {labels:out,chips:(window.__chipRects||[]).length,shown:window.__chipVis||0};
+};
 window.__transitInfo=function(){return {code:st.code,labels:st.labels.length,src:SRC};};
 /* 개발용 미리보기(검수 도구): 한 출입구·정류장·역 표지를 원점에 세워 모양을 확인한다. */
 window.__transitPreview=function(scene,camera,data){

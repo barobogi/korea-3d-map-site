@@ -147,7 +147,18 @@ function rectOf(sp,cam,W,H,rot){
 function update(){
   var v=st.view&&st.view();if(!v||!v.camera)return;
   var cam=v.camera,cp=cam.position;
-  var key=cp.x.toFixed(0)+','+cp.y.toFixed(0)+','+cp.z.toFixed(0)+','+window.innerWidth+'x'+window.innerHeight+','+st.labels.length;
+  /* 1207_PM_04: 앱 UI 사각형(버튼 열·비행 바·시트·탭·출처 표기)이 바뀌면 카메라가 멈춰 있어도
+     다시 배치한다(출처 표기가 늦게 생기거나 시트가 열려 이름표가 그 뒤에 남던 문제). */
+  var uiNow=(st.opts&&st.opts.uiRects)?(st.opts.uiRects()||[]):null;
+  var usig='';
+  if(uiNow)for(var uz=0;uz<uiNow.length;uz++){var uv=uiNow[uz];usig+='u'+(uv.x|0)+':'+(uv.y|0)+':'+(uv.w|0)+':'+(uv.h|0)+',';}
+  /* 1207_PM_04: 명소 이름표 사각형(avoid)도 서명에 넣는다. 이름표는 역 칩·시트· UI 때문에도
+     다시 배치되는데, 예전 서명은 카메라·화면 크기만 봐서 명소 이름표가 움직여도 도로 이름표가
+     따라 오지 않아 그 아래에 남았다. */
+  var av0=(st.opts&&st.opts.avoid&&st.opts.avoid())||[];
+  var asig='';
+  for(var av=0;av<av0.length;av++){var ar0=av0[av];asig+='l'+(ar0.x|0)+':'+(ar0.y|0)+':'+(ar0.w|0)+':'+(ar0.h|0)+',';}
+  var key=cp.x.toFixed(0)+','+cp.y.toFixed(0)+','+cp.z.toFixed(0)+','+window.innerWidth+'x'+window.innerHeight+','+st.labels.length+','+document.body.className+'|'+usig+asig;
   if(key===st.lastKey)return;st.lastKey=key;
   var W=window.innerWidth,H=window.innerHeight,low=isLow();
   cam.updateMatrixWorld();cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
@@ -155,7 +166,13 @@ function update(){
   if(!avoid.length)avoid=landmarkRects(cam,W,H);
   /* 앱 UI 가 덮는 화면 영역에는 이름표를 두지 않는다 */
   var ui=st.opts&&st.opts.ui;
-  if(ui==='pc'||ui===true&&W>700){
+  if(ui&&uiNow){
+    /* 1207_PM_04: 앱이 재는 실제 UI 사각형(오른쪽 버튼 열·비행 바·시트·탭·출처 표기)을 쓴다.
+       좌상단 기준 좌표를 중심 기준으로 바꿔 아래 충돌 검사와 단위를 맞춘다. */
+    for(var uq=0;uq<uiNow.length;uq++){var q2=uiNow[uq];
+      if(q2.id==='#top')continue;                   /* 위쪽은 화면 밖으로 걸러진다 */
+      avoid.push({x:q2.x+q2.w/2,y:q2.y+q2.h/2,w:q2.w,h:q2.h});}
+  }else if(ui==='pc'||ui===true&&W>700){
     avoid.push({x:146,y:H/2,w:300,h:H});          /* 왼쪽 명소 패널 */
     avoid.push({x:W/2,y:24,w:W,h:48});            /* 상단 머리글 */
     avoid.push({x:W-52,y:H*0.62,w:104,h:H*0.4});  /* 오른쪽 버튼줄 */
@@ -173,6 +190,10 @@ function update(){
   items.sort(function(a,b){return (a.L.prio-b.L.prio)||(a.d-b.d);});
   items.forEach(function(it){
     var L=it.L,sp=L.sp,d=it.d;
+    /* 1207_PM_04: 교통 모듈(vendor/transit.js)이 같은 지역의 역 이름표를 그리면 역은 그쪽에 맡긴다.
+       1205_PM_38 은 build 시점에 한 번만 확인해서, 교통 데이터가 늦게 도착하면 같은 역 이름표가
+       두 벌(교통 칩 + 이 화면의 역 배지) 겹쳐 그려졌다(예: '경복궁역'/'경복궁', '삼성중앙역'/'삼성중앙').*/
+    if(L.k==='station'&&window.__transit_stations>0){sp.visible=false;L.why='transit';return;}
     if(L.k==='station'){
       var lim=low?2400:3600;
       if(d>lim||ns>=capS){sp.visible=false;L.why='d';return;}

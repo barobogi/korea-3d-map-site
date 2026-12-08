@@ -135,8 +135,8 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
 <script src="../vendor/hanok_roof.js?v=2"></script>
 <script src="../blocks3d/boxes.js?v=6"></script>
 <script src="../vendor/blocks3d.js?v=3"></script>
-<script src="../vendor/transit.js?v=1"></script>
-<script src="../vendor/roadlabels.js?v=1"></script>
+<script src="../vendor/transit.js?v=2"></script>
+<script src="../vendor/roadlabels.js?v=2"></script>
 <script>
 var CODE=(new URLSearchParams(location.search).get('r')||'11110').replace(/[^0-9]/g,'');
 var REG=null,REGIONS=[],LM=[],CLON=127.08,CLAT=37.54,KX=88000,KZ=111000;
@@ -907,10 +907,12 @@ async function loadGround(seq){
   if(window.addBlocks)addBlocks('../',CODE,xz,function(m){scene.add(m);GROUND.push(m);},function(){return seq===LOAD_SEQ;});
   /* 1205_PM_38: 지하철 출입구·역명 표지·버스정류장 (OSM ODbL). 지역 전환 시 alive()로 이전 요청을 버린다. */
   if(window.addTransit)addTransit('../',CODE,function(lon,lat){return xz(lon,lat);},function(m){scene.add(m);},function(){return seq===LOAD_SEQ;},
-    {view:function(){return {scene:scene,camera:camera};},avoid:function(){return window.__lblRects||[];},creditBottom:'calc(141px + env(safe-area-inset-bottom,0px))'});
+    {view:function(){return {scene:scene,camera:camera};},avoid:function(){return (window.__lblRects||[]).concat(window.__lblRects2||[]);},
+     uiRects:function(){return uiRects();},creditBottom:'calc(141px + env(safe-area-inset-bottom,0px))'});
   /* 1205_PM_25: 주요 도로명·지하철역 이름표 (OSM ODbL). 명소 이름표와 겹치지 않게 화면 사각형을 공유한다. */
   if(window.addRoadLabels)addRoadLabels('../',CODE,function(lon,lat){return xz(lon,lat);},function(m){scene.add(m);},function(){return seq===LOAD_SEQ;},
-    {view:function(){return {scene:scene,camera:camera};},avoid:function(){return window.__lblRects||[];},ui:true,creditBottom:'calc(141px + env(safe-area-inset-bottom,0px))'});
+    {view:function(){return {scene:scene,camera:camera};},avoid:function(){return window.__lblRects||[];},ui:true,
+     uiRects:function(){return uiRects();},creditBottom:'calc(141px + env(safe-area-inset-bottom,0px))'});
   var T=plantTrees(G,12000,j.pois);if(T){scene.add(T);GROUND.push(T);}
   roadDetail(G,P);/* 1205_PM_26: 차선·중앙선·횡단보도·정지선·차량 */
   try{var NL=[];['major','road','minor'].forEach(function(k){(G[k]||[]).forEach(function(a){var q=P(a);if(q&&q.length>1)NL.push([q,k]);});});window.__nlGround=NL;if(window.NightLights)NightLights.setGround(NL,scene);}catch(e){}
@@ -1092,8 +1094,13 @@ function uiSig(){
   var ab=document.getElementById('autotour-bar');
   var abs='-';
   if(ab){var br=ab.getBoundingClientRect();if(br.height>0)abs=Math.round(br.top)+'x'+Math.round(br.height);}
+  /* 1207_PM_04: 시트도 높이가 .25s 동안 움직인다. data-s 만으로는 전환 중 같은 서명이 되어
+     400ms 캐시가 옛 사각형(peek 위치)을 돌려주고, 시트를 연 뒤에도 이름표가 시트 뒤에 남는다.
+     시트의 실제 top×높이도 서명에 넣어 전환 중에도 캐시가 어긋나지 않게 한다(1208_PM_06 abs 와 같은 취지). */
+  var shs='-';
+  if(sh){var shr=sh.getBoundingClientRect();shs=Math.round(shr.top)+'x'+Math.round(shr.height);}
   return (sh?sh.getAttribute('data-s'):'-')+'|'+document.body.className+'|'+
-    (fab?fab.children.length:0)+'|'+innerWidth+'x'+innerHeight+cs+'|'+abs;
+    (fab?fab.children.length:0)+'|'+innerWidth+'x'+innerHeight+cs+'|'+abs+'|'+shs;
 }
 function uiRects(){
   var now=(window.performance&&performance.now)?performance.now():Date.now(),sig=uiSig();
@@ -1128,6 +1135,10 @@ function uiHit(ui,x,y,w,h){
   }
   return false;
 }
+/* 1207_PM_04 (보완): 명소 이름표 배치는 **UI 사각형·이미 놓인 이름표만** 피한다(역 칩을 피하지 않는다).
+   역 칩은 vendor/transit.js 가 이름표 사각형(__lblRects·__lblRects2)과 UI 를 피해 **남은 자리**에 들어간다.
+   이름표 배치 입력에 칩이 들어가지 않으므로 되먹임이 없고, 글꼴 폭·프레임 타이밍이 다른 실행 환경에서도
+   이름표 수·좌표가 같게 나온다(390×844 종로 이름표 6→4 축소 = 만복 지적 2026-12-07 의 원인 제거). */
 function declutter(){
   var key=camera.position.x.toFixed(0)+','+camera.position.y.toFixed(0)+','+camera.position.z.toFixed(0)+','+markers.length+','+innerWidth+'x'+innerHeight+','+uiSig();
   if(key===LBL_KEY)return;LBL_KEY=key;
@@ -1485,7 +1496,10 @@ function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s
      시트 높이 전환(.25s)이 끝난 뒤 한 번 더 배치해 하단 바·시트 뒤로 이름표가 남지 않게 한다. */
   LBL_KEY='';
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(function(){declutter();});
-  setTimeout(function(){LBL_KEY='';if(typeof declutter==='function')declutter();},320);}
+  setTimeout(function(){LBL_KEY='';if(typeof declutter==='function')declutter();},320);
+  /* 1207_PM_04: 시트 높이 전환(250ms)이 끝난 뒤 한 번 더 — 캐시·전환 타이밍이 겹쳐도
+     시트·비행 바 뒤로 이름표가 남지 않도록 480ms 에도 재배치한다. */
+  setTimeout(function(){LBL_KEY='';if(typeof declutter==='function')declutter();},480);}
 function renderList(f){var q=(f||'').trim().toLowerCase(),MQ=q&&window.POI_MATCH?POI_MATCH.prepare(f):null,L=LM.filter(function(l){return !q||(MQ?POI_MATCH.hit([l.name],MQ):l.name.toLowerCase().indexOf(q)>=0)||(l.cat+l.addr).toLowerCase().indexOf(q)>=0;});
   $('sh-title').textContent=(REG?REG.name:'')+' 명소';$('sh-sub').textContent=L.length+'곳';
   var qq=(f||'').trim(),total=window.__lmTotal||0;
