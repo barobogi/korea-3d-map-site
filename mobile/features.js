@@ -166,9 +166,9 @@ renderList=function(f){
       var hitO=foundO.slice(0,30).map(function(h){return h.item;});
       var R2={};REGIONS.forEach(function(r){R2[r.code]=r.name;});
       var boxO=document.createElement('div');boxO.id='nation-osm';var oldO=document.getElementById('nation-osm');if(oldO)oldO.parentNode.removeChild(oldO);
-      boxO.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">역·청사·터미널·대학·병원 '+foundO.length+'곳'+(foundO.length>30?' (30곳 표시)':'')+'</div>'+hitO.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-o="'+i+'"><div><div class="nm">'+esc(x[1])+'</div><div class="mt">'+esc(R2[x[0]]||x[0])+' · '+esc(x[2])+'</div></div></div>';}).join('');
+      boxO.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">장소·교통·기관 '+foundO.length+'곳'+(foundO.length>30?' (30곳 표시)':'')+'</div>'+hitO.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-o="'+i+'"><div><div class="nm">'+esc(x[1])+'</div><div class="mt">'+esc(R2[x[0]]||x[0])+' · '+esc(x[2])+'</div></div></div>';}).join('');
       $('sh-body').appendChild(boxO);
-      if(noLocal){dropEmpty();$('sh-title').textContent='검색 결과';if(!hit.length)$('sh-sub').textContent='역·청사·터미널·대학·병원 '+foundO.length+'곳';}
+      if(noLocal){dropEmpty();$('sh-title').textContent='검색 결과';if(!hit.length)$('sh-sub').textContent='장소·교통·기관 '+foundO.length+'곳';}
       Array.prototype.forEach.call(boxO.querySelectorAll('.item'),function(e){e.onclick=function(){var x=hitO[+e.getAttribute('data-o')];if(x)goOsm(x);};});
     });
   });
