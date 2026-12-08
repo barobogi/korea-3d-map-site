@@ -338,22 +338,35 @@ function stopSpin(){
 }
 function isFreeOfWalk(){ return document.body.classList.contains('wm-walking'); }
 /* 시작 방향: 8방향 중 25 m 이상 트인 곳에서 원래 방향에 가장 가까운 쪽(없으면 가장 먼 쪽). 벽을 보고 시작하지 않게 */
-function openYaw(x,y,z,yaw){
-  try{
-    var sc=(typeof scene!=='undefined')?scene:null; if(!sc) return yaw;
-    var rc=new THREE.Raycaster(); rc.camera=pgCamera(); rc.far=120;
-    var objs=sc.children.filter(function(c){ return !c.isCamera&&!c.isPoints&&!c.isSprite; });
-    var o=new THREE.Vector3(x,y,z), best=yaw, bestD=-1, off=[0,1,-1,2,-2,3,-3,4];
-    for(var i=0;i<off.length;i++){
-      var a=yaw+off[i]*Math.PI/4;
-      rc.set(o,new THREE.Vector3(-Math.sin(a),0,-Math.cos(a)));
-      var hit=rc.intersectObjects(objs,true).filter(function(h){ return h.object.isMesh&&h.object.visible; })[0];
-      var d=hit?hit.distance:120;
-      if(d>=25) return a;
-      if(d>bestD){ bestD=d; best=a; }
+/* 8방향의 트인 거리를 잰다. 건물은 바닥 외곽선(충돌 색인)으로, 담장 같은 명소 모형은 광선으로 본다.
+   모형은 셰이더에서 지형만큼 올려 그려지므로 광선은 올리기 전 높이(EYE)와 올린 높이 두 곳에서 쏜다. */
+function openYaw(x,z,yaw){
+  var rc=null, objs=[];
+  try{ var sc=pgScene(); rc=new THREE.Raycaster(); rc.camera=pgCamera(); rc.far=30;
+    objs=sc.children.filter(function(c){ return !c.isCamera&&!c.isPoints&&!c.isSprite; }); }catch(e){ rc=null; }
+  var best=yaw, bestD=-1, off=[0,1,-1,2,-2,3,-3,4], ys=[EYE,groundAt(x,z)+EYE];
+  for(var i=0;i<off.length;i++){
+    var a=yaw+off[i]*Math.PI/4, dx=-Math.sin(a), dz=-Math.cos(a), d=1;
+    while(d<30&&!blocked(x+dx*d,z+dz*d,0.6)) d+=1;
+    for(var k=0;rc&&k<ys.length;k++){
+      try{ rc.set(new THREE.Vector3(x,ys[k],z),new THREE.Vector3(dx,0,dz));
+        var hit=rc.intersectObjects(objs,true).filter(function(h){ return h.object.isMesh&&h.object.visible; })[0];
+        if(hit&&hit.distance<d) d=hit.distance; }catch(e){}
     }
-    return best;
-  }catch(e){ return yaw; }
+    if(d>=25) return a;
+    if(d>bestD){ bestD=d; best=a; }
+  }
+  return best;
+}
+/* 진입 시점에는 색인이 비어 있을 수 있어, 도착한 뒤 한 번 더 잡는다. 사용자가 이미 움직였으면 건드리지 않는다. */
+function settleStart(){
+  if(W.touched||(W.mode!=='entering'&&W.mode!=='active')) return;
+  var p=freeSpot({x:W.pos.x,z:W.pos.z}); W.pos.x=p.x; W.pos.z=p.z;
+  W.yaw=openYaw(W.pos.x,W.pos.z,W.yaw);
+  if(TRANS.on){
+    TRANS.toP=new THREE.Vector3(W.pos.x,groundAt(W.pos.x,W.pos.z)+EYE,W.pos.z);
+    TRANS.toQ=walkQuat();
+  }else applyCamera();
 }
 function enter(){
   if(W.mode!=='idle') return false;
@@ -364,7 +377,7 @@ function enter(){
   W.pos.x=p.x; W.pos.z=p.z;
   W.yaw=0; W.pitch=0;
   var dir=new THREE.Vector3(); cam.getWorldDirection(dir);
-  W.yaw=openYaw(p.x,groundAt(p.x,p.z)+EYE,p.z,Math.atan2(-dir.x,-dir.z));
+  W.yaw=Math.atan2(-dir.x,-dir.z); W.touched=false;
   W.pitch=clamp(Math.asin(clamp(dir.y,-1,1)),-12*D2R,12*D2R);   /* 조감도에서 내려오면 수평 근처로 */
   SAVED.pos=cam.position.clone(); SAVED.quat=cam.quaternion.clone();
   SAVED.fov=cam.fov; SAVED.near=cam.near;
@@ -378,7 +391,7 @@ function enter(){
   TRANS.toQ=walkQuat();
   TRANS.t0=nowMs(); TRANS.dur=900; TRANS.on=true;
   TRANS.onEnd=function(){ W.mode='active'; lastFrame=nowMs(); };
-  ensureIndexNear(W.pos.x,W.pos.z,1.6);
+  ensureIndexNear(W.pos.x,W.pos.z,1.6).then(settleStart);
   return true;
 }
 function exit(){
@@ -452,6 +465,7 @@ function frame(){
     var ml=Math.hypot(mx,mz)||1; mx/=ml; mz/=ml;
     moved=walkStep(W.pos,mx*run*dt,mz*run*dt);
   }
+  if(moved>0) W.touched=true;
   W.speed=dt>0?moved/dt:0;
   if(blocked(W.pos.x,W.pos.z)) pushOut(W.pos);   /* 안전장치: 절대 내부에 남지 않는다 */
 
@@ -483,6 +497,7 @@ function bindGlobalKeys(){
 }
 
 function lookBy(dx,dy){
+  W.touched=true;
   W.yaw-=dx*0.0032;
   W.pitch=clamp(W.pitch-dy*0.0028,-78*D2R,78*D2R);
   if(W.yaw>Math.PI)W.yaw-=Math.PI*2; if(W.yaw<-Math.PI)W.yaw+=Math.PI*2;
