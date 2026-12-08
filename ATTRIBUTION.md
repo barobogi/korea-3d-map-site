@@ -13,6 +13,9 @@
   - ODbL 4.4 및 4.5 규정에 따라, 가공된 파생 데이터베이스의 공개 및 출처 표시 의무를 준수합니다.
 - **산책로·둔치·운동장·벤치 레이어 (1205_PM_39)**: 하천변 보행로·공원 내부 길·운동장(트랙·코트)·벤치의 위치와 형태는 OpenStreetMap contributors 의 ODbL 1.0 데이터를 가공한 것입니다(highway=footway/path/cycleway, leisure=pitch/track, amenity=bench).
 - **주요 도로명·지하철역 이름표 (1205_PM_25)**: Overpass API로 추출한 OSM `highway=motorway|trunk|primary|secondary` 도로명·대표 라벨 좌표·방향과 `railway=station` 지하철역 좌표·노선 표기. 원천 표기: “© OpenStreetMap contributors, ODbL 1.0”. 화면 좌하단 배지·정보 탭·지역 페이지 출처 바에 표기하며, 이름표 데이터는 `b/<지역코드>/road_labels.json.gz`(ODbL)로 배포합니다.
+- **검색 색인 — 지하철역·청사·터미널·대학·대형병원 (1206_PM_51)**: `data/poi_osm.json`
+  - **데이터**: Overpass API로 2026-12-06 추출한 OSM 지하철역·철도역(`railway=station`, `station=subway|light_rail|monorail`), 시청·구청·군청·도청(`amenity=townhall`·`office=government`), 버스터미널(`amenity=bus_station`), 대학(`amenity=university|college`), 대형병원(`amenity=hospital` 중 응급실 운영 또는 대학병원·의료원 등 대형 종합병원)의 이름·좌표·영문명(`name:en`).
+  - **제공처·라이선스**: © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). 추출 원본과 가공 결과(위 파일)는 같은 라이선스로 제공하며, 시군구 배정에 OSM 행정구역 경계(`admin_level=6·7`)를 사용했습니다. ODbL 4.4·4.5에 따라 출처를 표시하고 파생 데이터베이스를 공개합니다. 검색 별칭 표(`vendor/searchmatch.js`)는 저장명을 다른 호칭으로 이어 주는 자체 목록입니다.
 
 
 ---

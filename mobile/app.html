@@ -1486,7 +1486,7 @@ function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s
   LBL_KEY='';
   if(typeof requestAnimationFrame==='function')requestAnimationFrame(function(){declutter();});
   setTimeout(function(){LBL_KEY='';if(typeof declutter==='function')declutter();},320);}
-function renderList(f){var q=(f||'').trim().toLowerCase(),L=LM.filter(function(l){return !q||(l.name+l.cat+l.addr).toLowerCase().indexOf(q)>=0;});
+function renderList(f){var q=(f||'').trim().toLowerCase(),MQ=q&&window.POI_MATCH?POI_MATCH.prepare(f):null,L=LM.filter(function(l){return !q||(MQ?POI_MATCH.hit([l.name],MQ):l.name.toLowerCase().indexOf(q)>=0)||(l.cat+l.addr).toLowerCase().indexOf(q)>=0;});
   $('sh-title').textContent=(REG?REG.name:'')+' 명소';$('sh-sub').textContent=L.length+'곳';
   var qq=(f||'').trim(),total=window.__lmTotal||0;
   var emsg=qq?('‘'+esc(qq)+'’에 맞는 명소가 없어요.'):(REG&&REG.status!=='open'?'이 지역의 명소 목록이 아직 없어요.':'이 지역의 명소 목록을 준비하고 있어요.');
@@ -1709,7 +1709,8 @@ function hideLd(){ldHide();}
 main();
 </script>
 <script src="../vendor/sky.js?v=2"></script>
-<script src="features.js?v=10"></script>
+<script src="../vendor/searchmatch.js?v=1"></script>
+<script src="features.js?v=11"></script>
 <script src="../vendor/photo_mode.js?v=1"></script>
 <script src="../vendor/autotour.js?v=1"></script>
 <script>

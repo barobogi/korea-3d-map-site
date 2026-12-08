@@ -117,6 +117,11 @@ var group='all';
 function inGroup(l){if(group==='all')return true;var g=GROUPS.filter(function(x){return x[0]===group;})[0];return g[2].test(String(l.cat||'').split('/')[0]);}
 var IDX=null,idxP=null;
 function loadIdx(){if(!idxP)idxP=jget('../data/poi_index.json').then(function(j){IDX=j.items;}).catch(function(){idxP=null;});return idxP;}
+/* 1206_PM_51: 지하철역·시청/구청·터미널·대학·대형병원 색인 (OSM ODbL, data/poi_osm.json) */
+var IDXO=null,idxOP=null;
+function loadOsmIdx(){if(!idxOP)idxOP=jget('../data/poi_osm.json').then(function(j){IDXO=j.items;}).catch(function(){idxOP=null;});return idxOP;}
+function osmNames(x){return [x[1],x[5],x[7],x[2]];}
+function goOsm(x){stopTour();group='all';$('q').value='';var go=function(){fly({no:'-',name:x[1],cat:x[2],addr:'',c:[x[3],x[4]]});};if(x[0]===CODE&&LM.length){go();return;}switchRegion(x[0]).then(function(){setTimeout(go,250);});}
 var _list=renderList;
 renderList=function(f){
   var all=LM;LM=all.filter(inGroup);try{_list(f);}finally{LM=all;}
@@ -129,25 +134,45 @@ renderList=function(f){
   var q=(f||'').trim().toLowerCase();
   if(q&&!$('sh-body').querySelector('.item')){Array.prototype.forEach.call($('sh-body').querySelectorAll('.info'),function(e){e.textContent='이 지역에는 일치하는 명소가 없어요.';});}
   if(q.length<2)return;
-  var box=document.createElement('div');box.id='nation';$('sh-body').appendChild(box);
+  var box=document.createElement('div');box.id='nation';var oldN=document.getElementById('nation');if(oldN)oldN.parentNode.removeChild(oldN);$('sh-body').appendChild(box);
   var noLocal=!$('sh-body').querySelector(':scope > .item');
   box.innerHTML='<div class="mt" style="margin:10px 2px 6px">전국에서 찾는 중…</div>';
   loadIdx().then(function(){
     if(!IDX||($('q').value||'').trim().toLowerCase()!==q)return;
     var R={};REGIONS.forEach(function(r){R[r.code]=r.name;});
-    var hit=IDX.filter(function(x){return x[0]!==CODE&&(x[2]+' '+(R[x[0]]||'')+' '+x[3]).toLowerCase().indexOf(q)>=0;});
-    box.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">다른 지역 '+hit.length+'곳'+(hit.length>40?' (40곳 표시)':'')+'</div>'+hit.slice(0,40).map(function(x,i){return '<div class="item" role="button" tabindex="0" data-i="'+i+'"><div><div class="nm">'+esc(x[2])+'</div><div class="mt">'+esc(R[x[0]]||x[0])+(x[3]?' · '+esc(x[3]):'')+'</div></div></div>';}).join('');
-    if(noLocal&&hit.length){$('sh-body').insertBefore(box,$('sh-body').firstChild);$('sh-title').textContent='검색 결과';$('sh-sub').textContent='다른 지역에서 '+hit.length+'곳';}
+    /* 1206_PM_51 보완: 공백 무시·검색어가 저장명 포함·대표 별칭(남산타워=N서울타워)·영문 별칭 매칭.
+       PC(index.html)와 같은 규칙(vendor/searchmatch.js)을 쓴다. */
+    var found=POI_MATCH.search(IDX.filter(function(x){return x[0]!==CODE;}),function(x){return [x[2],R[x[0]]||''];},POI_MATCH.prepare(q));
+    var hit=found.slice(0,40).map(function(h){return h.item;});
+    if(!found.length){if(box.parentNode)box.parentNode.removeChild(box);}
+    else{
+    box.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">다른 지역 '+found.length+'곳'+(found.length>40?' (40곳 표시)':'')+'</div>'+hit.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-i="'+i+'"><div><div class="nm">'+esc(x[2])+'</div><div class="mt">'+esc(R[x[0]]||x[0])+(x[3]?' · '+esc(x[3]):'')+'</div></div></div>';}).join('');
+    if(noLocal&&hit.length){dropEmpty();$('sh-title').textContent='검색 결과';$('sh-sub').textContent='다른 지역에서 '+found.length+'곳';}
     Array.prototype.forEach.call(box.querySelectorAll('.item'),function(e){e.onclick=function(){var x=hit[+e.getAttribute('data-i')];stopTour();group='all';$('q').value='';goPlace(x[0],x[1]);};});
+    }
+    loadOsmIdx().then(function(){
+      if(!IDXO||($('q').value||'').trim().toLowerCase()!==q)return;
+      var foundO=POI_MATCH.search(IDXO,osmNames,POI_MATCH.prepare(q));
+      if(!foundO.length)return;
+      var hitO=foundO.slice(0,30).map(function(h){return h.item;});
+      var R2={};REGIONS.forEach(function(r){R2[r.code]=r.name;});
+      var boxO=document.createElement('div');boxO.id='nation-osm';var oldO=document.getElementById('nation-osm');if(oldO)oldO.parentNode.removeChild(oldO);
+      boxO.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">역·청사·터미널·대학·병원 '+foundO.length+'곳'+(foundO.length>30?' (30곳 표시)':'')+'</div>'+hitO.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-o="'+i+'"><div><div class="nm">'+esc(x[1])+'</div><div class="mt">'+esc(R2[x[0]]||x[0])+' · '+esc(x[2])+'</div></div></div>';}).join('');
+      $('sh-body').appendChild(boxO);
+      if(noLocal){dropEmpty();$('sh-title').textContent='검색 결과';if(!hit.length)$('sh-sub').textContent='역·청사·터미널·대학·병원 '+foundO.length+'곳';}
+      Array.prototype.forEach.call(boxO.querySelectorAll('.item'),function(e){e.onclick=function(){var x=hitO[+e.getAttribute('data-o')];if(x)goOsm(x);};});
+    });
   });
 };
+/* 다른 지역·시설 결과가 있으면 '맞는 명소가 없어요' 안내를 지운다 */
+function dropEmpty(){var e=$('sh-body').querySelector(':scope > .item-empty');if(e)e.parentNode.removeChild(e);}
 function goPlace(code,no){
   var go=function(){var l=LM.filter(function(x){return String(x.no)===String(no);})[0];if(l)fly(l);};
   if(code===CODE&&LM.length){go();return;}
   var p=switchRegion(code),t=setInterval(function(){if(CODE===code&&window.__ready===code&&LM.length){clearInterval(t);setTimeout(go,300);}},200);setTimeout(function(){clearInterval(t);},30000);
 }
 window.__goPlace=goPlace;
-$('q').placeholder='전국 명소 검색';
+$('q').placeholder='전국 명소·역 검색';
 var _tab=setTab;setTab=function(t){if(t!=='map')stopTour();_tab(t);if(t==='saved'){shareBtn.style.display='none';syncFav(null);renderSaved();}if(t!=='region')$('q').placeholder='전국 명소 검색';};
 Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setTab(b.getAttribute('data-t'));};});
 var _sw=switchRegion;switchRegion=function(c){stopTour();current=null;shareBtn.style.display='none';syncFav(null);group='all';return _sw(c);};
