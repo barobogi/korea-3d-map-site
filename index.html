@@ -79,6 +79,7 @@ footer a{color:var(--accent);text-decoration:none;display:inline-flex;align-item
 <script src="vendor/searchmatch.js?v=1"></script>
 <script>
 function regionUrl(code){var m=window.matchMedia&&matchMedia('(max-width: 820px)').matches&&location.search.indexOf('desktop=1')<0;return m?('mobile/app.html?r='+code):('b/'+code+'/');}
+function spotUrl(code,lon,lat,name,cat){var u=code==='11110'?'mobile/app.html?r=11110':regionUrl(code);return u+(u.indexOf('?')<0?'?':'&')+'at='+lon+','+lat+'&an='+encodeURIComponent(name)+'&ac='+encodeURIComponent(cat);}
 function placeUrl(code,no){var u=code==='11110'?'mobile/app.html?r=11110':regionUrl(code);return u+(u.indexOf('?')<0?'?':'&')+'p='+encodeURIComponent(no);}
 var $=function(i){return document.getElementById(i);};
 var REG=[],BY={},POI=null,poiP=null,POIO=null,poiOP=null;
@@ -107,7 +108,7 @@ function search(){
     res.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2];});
     res.slice(0,50).forEach(function(r){var x=r[3],g=BY[x[0]]||{};
       if(r[1]===0)row(placeUrl(x[0],x[1]),x[2],(g.province||'')+' '+(g.name||'')+(x[3]?' · '+x[3]:''));
-      else row(regionUrl(x[0]),x[1],(g.province||'')+' '+(g.name||'')+' · '+x[2]);
+      else row(spotUrl(x[0],x[3],x[4],x[1],x[2]),x[1],(g.province||'')+' '+(g.name||'')+' · '+x[2]);
     });
     if(!box.children.length){var d=document.createElement('a');d.textContent='검색 결과가 없습니다';box.appendChild(d);}
   }

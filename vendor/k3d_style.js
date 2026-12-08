@@ -724,6 +724,8 @@ window.addEventListener('DOMContentLoaded',function(){
     return true;
   }
   if(p)setTimeout(function(){var b=BLOCKS.filter(function(x){return String(x.no)===p;})[0];if(b)window.flyToBlock(b);hmApplyView();},1500);
+  var at=(Q.get('at')||'').split(',').map(parseFloat);
+  if(at.length===2&&isFinite(at[0])&&isFinite(at[1]))setTimeout(function(){var b={no:'-',name:Q.get('an')||'',cat:Q.get('ac')||'',addr:HMSHOWN||'',coords:at};current=b;_f(b);hmSyncFav(null);},1500);
   /* 전국 검색 */
   if(input&&list){var box=document.createElement('div');box.id='nation';list.parentNode.appendChild(box);list.parentNode.style.overflowY='auto';
     var here=location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),data=null;
