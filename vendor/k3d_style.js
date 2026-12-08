@@ -682,7 +682,10 @@ window.addEventListener('DOMContentLoaded',function(){
     s.onclick=function(){if(!current)return;var u=location.origin+location.pathname+'?p='+encodeURIComponent(current.no)+'&'+hmViewQS();window.__shareUrl=u;
       s.textContent='✔ 시점 링크를 복사했어요 (각도·거리 포함)';setTimeout(function(){s.textContent='🔗 이 시점 링크 복사';},4000);
       if(navigator.clipboard)navigator.clipboard.writeText(u).catch(function(){prompt('아래 링크를 복사하세요',u);});else prompt('아래 링크를 복사하세요',u);};
-    hmRow.appendChild(s);detail.appendChild(hmRow);
+    var w=document.createElement('button');w.type='button';w.id='btnWalkHere';w.textContent='🚶 여기서 걷기';
+    w.style.cssText='flex:0 0 auto;min-height:36px;border:1px solid #86efac;border-radius:18px;background:#f0fdf4;color:#166534;font-weight:700;cursor:pointer;padding:0 10px;white-space:nowrap;font-size:12.5px';
+    w.onclick=function(){if(window.WalkMode)window.WalkMode.enter();};
+    hmRow.appendChild(w);hmRow.appendChild(s);detail.appendChild(hmRow);
   }
   function hmSyncFav(b){if(!favB)return;var on=!!b&&hmIsFav(b);favB.style.display=b?'inline-block':'none';favB.textContent=on?'★':'☆';favB.title=on?'즐겨찾기에서 빼기':'즐겨찾기에 저장';favB.setAttribute('aria-pressed',on?'true':'false');favB.setAttribute('aria-label',on?'즐겨찾기에서 빼기':'즐겨찾기에 저장');}
   function hmOpen(x){if(String(x.r)===HERE){var b=BLOCKS.filter(function(z){return String(z.no)===String(x.no);})[0];if(b)window.flyToBlock(b);return;}
@@ -1083,4 +1086,12 @@ setInterval(function(){
 },1000);
 /* 요청이 한 번도 없으면(타일 없는 정적 페이지) 진행 카드를 조용히 감춘다 */
 setTimeout(function(){if(!S.touched){hideProg();S.mode='idle';}},5000);
+})();
+/* 걷기 모드에서는 명소 핀의 구슬·기둥이 눈앞을 가리므로 숨기고 이름표만 남긴다 */
+(function(){var hid=[];
+  function sync(){var on=document.body.classList.contains('wm-walking');
+    if(on&&!hid.length&&typeof markerObjects!=='undefined')markerObjects.forEach(function(m){m.group.children.forEach(function(c){if(c.isMesh&&c.visible){c.visible=false;hid.push(c);}});});
+    else if(!on&&hid.length){hid.forEach(function(c){c.visible=true;});hid=[];}}
+  function arm(){new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});}
+  if(document.body)arm();else document.addEventListener('DOMContentLoaded',arm);
 })();

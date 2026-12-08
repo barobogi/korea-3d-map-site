@@ -33,10 +33,15 @@ function toast(t){setState(t);setTimeout(function(){if($('state').textContent===
 
 /* ── 장소 선택 + 공유 ── */
 var current=null,_fly=fly;
-fly=function(l){current=l;_fly(l);shareBtn.style.display='inline-block';syncFav(l);pushRecent(l);try{history.replaceState(null,'','?r='+CODE+'&p='+encodeURIComponent(l.no)+(LINKVIEW?'&'+LINKVIEW:''));}catch(e){}};
-var shareBtn=document.createElement('button');shareBtn.type='button';shareBtn.id='bShare';shareBtn.textContent='🔗 공유';
-shareBtn.style.cssText='display:none;min-height:44px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--accent2);font-weight:800;padding:0 12px;margin-left:auto;margin-right:8px;white-space:nowrap;flex-shrink:0';
+fly=function(l){current=l;_fly(l);shareBtn.style.display='inline-block';walkBtn.style.display='inline-block';syncFav(l);pushRecent(l);try{history.replaceState(null,'','?r='+CODE+'&p='+encodeURIComponent(l.no)+(LINKVIEW?'&'+LINKVIEW:''));}catch(e){}};
+var shareBtn=document.createElement('button');shareBtn.type='button';shareBtn.id='bShare';shareBtn.textContent='🔗';shareBtn.setAttribute('aria-label','공유');
+shareBtn.style.cssText='display:none;min-height:44px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--accent2);font-weight:800;padding:0 12px;margin-right:8px;white-space:nowrap;flex-shrink:0';
 shareBtn.title='지금 보는 시점(각도·거리)까지 담아 공유';
+/* 장소를 고른 뒤 그 자리의 눈높이 시점(걷기)으로 바로 들어간다 */
+var walkBtn=document.createElement('button');walkBtn.type='button';walkBtn.id='bWalkHere';walkBtn.textContent='🚶 걷기';walkBtn.setAttribute('aria-label','이 장소에서 걷기');
+walkBtn.style.cssText=shareBtn.style.cssText+';margin-left:auto;margin-right:6px';
+walkBtn.onclick=function(e){e.stopPropagation();if(window.WalkMode){sheet('peek');WalkMode.enter();}};
+$('sh-head').insertBefore(walkBtn,$('sh-hint'));
 $('sh-head').insertBefore(shareBtn,$('sh-hint'));
 shareBtn.onclick=function(e){e.stopPropagation();if(!current)return;var u=viewUrl();window.__shareUrl=u;
   var txt='방위 '+viewAz()+'° · 거리 '+Math.round(dist)+'m';
@@ -177,9 +182,9 @@ function goPlace(code,no){
 }
 window.__goPlace=goPlace;
 $('q').placeholder='전국 명소·역 검색';
-var _tab=setTab;setTab=function(t){if(t!=='map')stopTour();_tab(t);if(t==='saved'){shareBtn.style.display='none';syncFav(null);renderSaved();}if(t!=='region')$('q').placeholder='전국 명소 검색';};
+var _tab=setTab;setTab=function(t){if(t!=='map')stopTour();_tab(t);if(t==='saved'){shareBtn.style.display='none';walkBtn.style.display='none';syncFav(null);renderSaved();}if(t!=='region')$('q').placeholder='전국 명소 검색';};
 Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setTab(b.getAttribute('data-t'));};});
-var _sw=switchRegion;switchRegion=function(c){stopTour();current=null;shareBtn.style.display='none';syncFav(null);group='all';return _sw(c);};
+var _sw=switchRegion;switchRegion=function(c){stopTour();current=null;shareBtn.style.display='none';walkBtn.style.display='none';syncFav(null);group='all';return _sw(c);};
 
 /* ── 1205_PM_40 보관함: 즐겨찾기 · 최근 본 곳 (이 기기에만 저장, 서버 전송 없음) ── */
 var FAV_KEY='hm_fav_v1',REC_KEY='hm_recent_v1',REC_MAX=20,LINKVIEW='';
