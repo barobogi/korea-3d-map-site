@@ -1087,8 +1087,13 @@ function uiSig(){
   var cs='';
   for(var i=0;i<CREDIT_SEL.length;i++){var e=document.getElementById(CREDIT_SEL[i].slice(1));
     cs+='|'+(e?Math.round(e.getBoundingClientRect().top)+'x'+Math.round(e.getBoundingClientRect().height):'-');}
+  /* 1208_PM_06: 하단 '비행' 바는 나중에 만들어지고(autotour.js) 시트 상태에 따라 위치가 바뀐다.
+     서명에 없으면 이름표가 바 뒤로 남을 수 있어, 바의 위치·높이도 서명에 넣어 다시 배치한다. */
+  var ab=document.getElementById('autotour-bar');
+  var abs='-';
+  if(ab){var br=ab.getBoundingClientRect();if(br.height>0)abs=Math.round(br.top)+'x'+Math.round(br.height);}
   return (sh?sh.getAttribute('data-s'):'-')+'|'+document.body.className+'|'+
-    (fab?fab.children.length:0)+'|'+innerWidth+'x'+innerHeight+cs;
+    (fab?fab.children.length:0)+'|'+innerWidth+'x'+innerHeight+cs+'|'+abs;
 }
 function uiRects(){
   var now=(window.performance&&performance.now)?performance.now():Date.now(),sig=uiSig();
@@ -1142,7 +1147,12 @@ function declutter(){
     var fv=g.userData.fv||{};
     /* 대표 명소와 같은 자리(250m 이내)의 일반 이름표는 겹쳐 보이지 않게 뺀다 */
     if(!fv.rep&&nearRep(g.position)){s.visible=false;return;}
-    v.copy(g.position);v.y=2;c.copy(v).applyMatrix4(camera.matrixWorldInverse);
+    /* 1208_PM_06: 이름표 스프라이트의 **실제 높이**로 투영한다(마커 지형고도 + 스프라이트 로컬 y).
+       이전에는 절대 y=2 로 투영해, 지형이 높은 곳에서 화면 y 를 (지형고도×fpx/깊이) 만큼
+       실제보다 아래로 잘못 잡았다. 그래서 상단 여백(TOP)에 맞춰 놓은 이름표가 실제로는
+       그만큼 위에 그려져 검색창 뒤로 들어갔다(26350 동백공원·31200 삼밭골 공원·52111 선충사). */
+    var ly=(s.userData.lp?s.userData.lp.y:(s.position?s.position.y:2));
+    v.set(g.position.x,g.position.y+ly,g.position.z);c.copy(v).applyMatrix4(camera.matrixWorldInverse);
     var dep=-c.z;v.project(camera);
     var w=s.userData.w||120,h=Math.min(LABEL_PX,Math.max(LABEL_MIN_PX,s.userData.h||labelScreenPx())),k=1;
     if(w>maxW){k=maxW/w;w=maxW;}
@@ -1152,15 +1162,22 @@ function declutter(){
     var x=(v.x*.5+.5)*W,y=(-v.y*.5+.5)*H-ICON_PX-hh/2,dx=0,dy=0;
     if(x-w/2<SIDE)dx=SIDE-(x-w/2);else if(x+w/2>W-SIDE_R)dx=(W-SIDE_R)-(x+w/2);
     if(y-hh/2<TOP)dy=TOP-(y-hh/2);else if(y+hh/2>BOT)dy=BOT-(y+hh/2);
-    var on=dep>0.1&&v.z<1&&((Math.abs(v.x)<1.45&&Math.abs(v.y)<1.45)||(fv.rep&&Math.abs(v.x)<30&&Math.abs(v.y)<30));
+    /* 1208_PM_06: 지형고도를 반영해 투영하면 화면 밖 여유가 예전과 같지 않아, 가장자리에서
+       1.45 를 살짝 넘은 이름표(예: 884 울산 냉천유지공원)가 통째로 빠졌다. 여유를 1.55 로 넓혀
+       이름표 수가 줄지 않게 한다(배치 자체는 여전히 안전 영역 안에서만 고른다). */
+    var on=dep>0.1&&v.z<1&&((Math.abs(v.x)<1.55&&Math.abs(v.y)<1.55)||(fv.rep&&Math.abs(v.x)<30&&Math.abs(v.y)<30));
     items.push({s:s,d:dep,x:x+dx,y:y+dy,dx:dx,dy:dy,w:w,h:hh,on:on,
-      rep:!!fv.rep,tier:fv.tier||2,pri:(fv.rep?fv.rank:1000+(fv.tier||2))});
+      rep:!!fv.rep,tier:fv.tier||2,defer:fv.defer||'',
+      pri:(fv.rep?fv.rank:((fv.defer?2000:1000)+(fv.tier||2)))});
   });
   items.sort(function(a,b){return a.pri-b.pri||a.d-b.d;});
-  var placed=[],stations=0;
+  var placed=[],stations=0,fvMin=(FVPLAN&&FVPLAN.label_min)||3;
   for(var i=0;i<items.length;i++){
     var it=items[i];
     if(!it.on){it.s.visible=false;continue;}
+    /* 1208_PM_07: 후순위(행정복지센터·조형물·터미널·지명 조각)는 최소 이름표 수를
+       이미 채웠으면 첫 화면에 그리지 않는다(비후순위 이름표가 있을 때만 쓰는 예비 후보) */
+    if(it.defer&&placed.length>=fvMin){it.s.visible=false;continue;}
     if(placed.length>=maxN){it.s.visible=false;continue;}
     if(it.tier===3&&stations>=(FV_LIMITS.station_max||2)){it.s.visible=false;continue;}
     /* 오른쪽 버튼 열·하단 바를 피해 좌우로도 더 밀어 본다(폭 1칸·1.5칸·2칸) */
@@ -1178,7 +1195,9 @@ function declutter(){
     var pick=null;
     for(var j=0;j<tries.length;j++){
       var X=it.x+tries[j][0],Y=it.y+tries[j][1];
-      if(X-it.w/2<SIDE||X+it.w/2>W-SIDE_R||Y-it.h/2<TOP||Y+it.h/2>BOT)continue;
+      /* 1208_PM_06: 위·아래·좌·우 경계에 딱 맞춘 자리(dx/dy 로 민 결과)가 부동소수 오차로
+         탈락해 이름표가 통째로 사라지는 것을 막기 위해 0.01px 여유를 둔다(884 울산 냉천유지공원). */
+      if(X-it.w/2<SIDE-0.01||X+it.w/2>W-SIDE_R+0.01||Y-it.h/2<TOP-0.01||Y+it.h/2>BOT+0.01)continue;
       if(uiHit(UI,X,Y,it.w,it.h))continue;           /* 버튼 열·비행 바·시트 뒤로는 두지 않는다 */
       var hit=false;
       for(var q=0;q<placed.length;q++){var o=placed[q];
@@ -1259,22 +1278,77 @@ var FV_JUNK=/가로등|아스팔트|오버레이|단면|필로티|쇼윈도|캐�
 function fvTier(cat,name){cat=cat||'';name=(name||'').trim();
   if(FV_STATION.test(cat)||(/역$/.test(name)&&name.length<=6))return 3;
   if(FV_PUBLIC.test(cat))return 2;return 1;}
+/* ── 1208_PM_07 첫 화면 대표 명소 우선 ─────────────────────────────────────
+   행정복지센터·조형물·터미널·지명 조각은 **대표 명소가 있는 지역에서** 첫 화면
+   이름표 순서를 맨 뒤로 미룬다(삭제·데이터 변경 없음). 명소 목록·검색(LM)과
+   b/{code}/block.json 은 그대로 두고 첫 화면 이름표 후보의 순서만 바꾼다.
+   - D1 admin    : 행정복지센터·주민센터·동사무소 (동네 행정 창구)
+   - D2 sculpture: 이름이 '조형물/조형상/상징물/흉상/입상'인 조형물
+                   (석조여래입상 같은 문화재 불상은 제외 — 명소이므로 그대로 둔다.
+                    '세종대왕 동상'처럼 주인공이 있는 동상도 명소로 보고 건드리지 않는다)
+   - D3 terminal : 버스·여객 터미널 (이름이 '터미널'로 끝나거나 분류가 터미널)
+   - D4 fragment : 역 계열 분류인데 이름이 '역'으로 끝나지 않는 역명 조각
+                   ('성환'·'해운대'·'센텀' 처럼 역 이름만 남은 표기),
+                   또는 마을·상권 분류의 동/읍/면/리 단순 행정지명 조각('감전동'·'덕적면')
+   후순위 항목도 후보 풀에는 남겨 두고, 비후순위 후보가 모자랄 때만 채운다
+   (첫 화면 이름표 수가 줄지 않는다). */
+var FV_D1=/행정복지센터|주민센터|주민자치센터|동사무소|행정복지타운/;
+var FV_D2=/조형물|조형상|상징물|흉상$|입상$/;
+var FV_D2_EXC=/석조|석불|마애|여래|보살|삼존|반가사유/;
+var FV_D3=/(터미널|터미날)$|터미널\s*\(/;
+var FV_D4ST=/^교통\/(역|지하철역|철도역|도시철도|환승역|광역환승)$/;
+var FV_D4NAME=/^[가-힣0-9]{2,5}(동|읍|면|리)$/;
+var FV_D4CAT=/^(마을\/|상권\/거리)/;
+function fvDefer(name,cat){name=(name||'').replace(/\s+/g,' ').trim();cat=cat||'';
+  if(FV_D1.test(name))return 'admin';
+  if(FV_D3.test(name)||/터미널/.test(cat))return 'terminal';
+  if(FV_D2.test(name)&&!FV_D2_EXC.test(name))return 'sculpture';
+  if(FV_D4ST.test(cat)&&!/역$/.test(name))return 'fragment';
+  if(FV_D4CAT.test(cat)&&FV_D4NAME.test(name))return 'fragment';
+  return '';}
 async function fvLoad(){if(FVD||FVD_TRY)return;FVD_TRY=1;
   try{var d=await jget('../data/firstview_labels.json');if(d&&d.regions){FVD=d;if(d.limits)FV_LIMITS=d.limits;}}catch(e){}}
 function fvPlan(){var code=CODE,reg=FVD&&FVD.regions&&FVD.regions[code],byNo={};
   LM.forEach(function(l,i){if(l.no!=null)byNo[String(l.no)]=i;});
   var rep=[],seen={},min=(reg&&reg.label_min)||3;
   if(reg&&reg.items){reg.items.forEach(function(it,ri){var i=byNo[String(it.no)];if(i==null)return;
-    var l=LM[i];rep.push({i:i,rep:true,rank:ri+1,tier:it.tier||1,name:it.display||l.name});seen[i]=1;});}
+    var l=LM[i];rep.push({i:i,rep:true,rank:ri+1,tier:it.tier||1,name:it.display||l.name,
+      defer:fvDefer(it.display||l.name,l.cat)});seen[i]=1;});}
   var rest=[];
   LM.forEach(function(l,i){if(seen[i]||FV_JUNK.test(l.name)||!/[가-힣]/.test(l.name))return;
-    rest.push({i:i,rep:false,rank:999,tier:fvTier(l.cat,l.name),name:l.name});});
-  var fifo=rest.slice().sort(function(a,b){return a.tier-b.tier||a.name.length-b.name.length;});
+    rest.push({i:i,rep:false,rank:999,tier:fvTier(l.cat,l.name),name:l.name,
+      defer:fvDefer(l.name,l.cat)});});
+  /* 1208_PM_07: 비후순위 후보가 최소 이름표 수 이상 있으면 후순위 항목을 뒤로 미룬다.
+     (모자란 지역은 예전 순서 그대로 — 이름표 수·순서를 줄이지 않는다) */
+  var nKeep=rep.filter(function(it){return !it.defer;}).length+
+            rest.filter(function(it){return !it.defer;}).length;
+  var deferred=[];
+  if(nKeep>=min){
+    var keep=[];
+    rest.forEach(function(it){if(it.defer)deferred.push(it.name);});
+    rep.forEach(function(it){if(it.defer){it.rep=false;it.rank=999;deferred.push(it.name);rest.push(it);}
+      else keep.push(it);});
+    rep=keep;
+  } else { rest.forEach(function(it){it.defer='';});
+    rep.forEach(function(it){it.defer='';}); }
+  function fvOrder(a,b){return (a.defer?1:0)-(b.defer?1:0)||a.tier-b.tier||a.name.length-b.name.length;}
+  var fifo=rest.slice().sort(fvOrder);
+  /* 1208_PM_07: 사전 대표 명소에서 후순위를 걷어낸 경우, 빈 대표 슬롯은 남은
+     대표 명소 근처에서 채운다(다른 동네로 첫 화면이 건너뛰지 않도록). */
+  if(deferred.length&&rep.length&&rep.length<min){
+    var ccx=0,ccz=0,nc=0;
+    rep.forEach(function(it){var l=LM[it.i];if(l&&l.c){ccx+=l.c[0];ccz+=l.c[1];nc++;}});
+    if(nc){ccx/=nc;ccz/=nc;
+      function kmC(it){var l=LM[it.i];if(!l||!l.c)return 1e9;
+        return Math.hypot((l.c[0]-ccx)*88.3,(l.c[1]-ccz)*111.0);}
+      fifo=rest.slice().sort(function(a,b){return (a.defer?1:0)-(b.defer?1:0)||(a.tier-b.tier)||(kmC(a)-kmC(b));});
+    }
+  }
   /* 사전이 없거나 모자라면 우선순위 순으로 대표 슬롯을 채운다 */
   while(rep.length<min&&fifo.length){var x=fifo.shift();x.rep=true;x.rank=rep.length+1;rep.push(x);
     rest=rest.filter(function(y){return y.i!==x.i;});}
-  rest.sort(function(a,b){return a.tier-b.tier||a.name.length-b.name.length;});
-  return {rep:rep,rest:rest,label_min:min,region:reg};
+  rest.sort(fvOrder);
+  return {rep:rep,rest:rest,label_min:min,region:reg,deferred:deferred};
 }
 function buildMarkers(){clearMarkers();
   var plan=fvPlan();FVPLAN=plan;
@@ -1283,7 +1357,7 @@ function buildMarkers(){clearMarkers();
     var p=xz(l.c[0],l.c[1]),g=new THREE.Group();g.position.set(p[0],TY(p[0],p[1]),p[1]);
     var ic=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(mkKind(l.cat)),depthTest:false,transparent:true,sizeAttenuation:false}));ic.userData.sharedIcon=true;ic.scale.set(pxScale(ICON_PX),pxScale(ICON_PX),1);ic.center.set(0.5,0);ic.position.y=2;ic.renderOrder=19;g.add(ic);
     var s=label(it.name);s.position.y=2;g.add(s);
-    g.userData.label=s;g.userData.lm=l;g.userData.fv={rep:!!it.rep,rank:it.rank,tier:it.tier,name:it.name,mi:mi};
+    g.userData.label=s;g.userData.lm=l;g.userData.fv={rep:!!it.rep,rank:it.rank,tier:it.tier,name:it.name,mi:mi,defer:it.defer||''};
     it.g=g;scene.add(g);markers.push(g);});}
 /* 첫 화면을 대표 명소 묶음에 맞춘다: 이름표가 화면 안 여백에 모두 들어오는
    가장 가까운 거리를 고른다(멀어질수록 건물이 작아지므로 최소 거리부터 탐색). */
@@ -1341,7 +1415,11 @@ function fvApply(){var rep=(FVPLAN&&FVPLAN.rep)||[];if(!rep.length||typeof camer
             return {it:it,d:Math.hypot(p[0]-sp[0],p[1]-sp[1])};})
           .filter(function(x){return x&&x.d<=R;})
           .sort(function(u,v){var lu=/[A-Za-z]{4,}/.test(u.it.name||'')?1:0,lv=/[A-Za-z]{4,}/.test(v.it.name||'')?1:0;
-          return (u.it.tier-v.it.tier)||(lu-lv)||(u.d-v.d);});
+          return (u.it.defer?1:0)-(v.it.defer?1:0)||(u.it.tier-v.it.tier)||(lu-lv)||(u.d-v.d);});
+        /* 1208_PM_07: 비후순위 후보로 최소 수를 채울 수 있으면 후순위(행정복지센터·조형물·
+           터미널·지명 조각)로는 채우지 않는다 */
+        var nd=extra.filter(function(x){return !x.it.defer;});
+        if(nd.length>=need-cl.length)extra=nd;
         for(var i=0;i<extra.length&&cl.length<need;i++)cl.push(extra[i].it);
       }
       if(cl.length>=need){
@@ -1369,8 +1447,10 @@ function fvApply(){var rep=(FVPLAN&&FVPLAN.rep)||[];if(!rep.length||typeof camer
     var p0=pt(chosen[0]),used={};chosen.forEach(function(it){used[it.i]=1;});
     chosen=chosen.map(function(it){var p=pt(it);if(!p||!p0)return it;
       if(Math.hypot(p[0]-p0[0],p[1]-p0[1])<=12000)return it;
-      var alt=rest.filter(function(x){var q=pt(x);return q&&!used[x.i]&&Math.hypot(q[0]-p0[0],q[1]-p0[1])<=12000;})
-        .sort(function(a,b){var qa=pt(a),qb=pt(b);return Math.hypot(qa[0]-p0[0],qa[1]-p0[1])-Math.hypot(qb[0]-p0[0],qb[1]-p0[1]);})[0];
+      var alts=rest.filter(function(x){var q=pt(x);return q&&!used[x.i]&&Math.hypot(q[0]-p0[0],q[1]-p0[1])<=12000;});
+      var alts2=alts.filter(function(x){return !x.defer;});   /* 1208_PM_07: 후순위 항목은 교체용으로 뒤에 */
+      if(alts2.length)alts=alts2;
+      var alt=alts.sort(function(a,b){var qa=pt(a),qb=pt(b);return Math.hypot(qa[0]-p0[0],qa[1]-p0[1])-Math.hypot(qb[0]-p0[0],qb[1]-p0[1]);})[0];
       if(alt){used[alt.i]=1;return alt;}return it;});
   }
   var pts=chosen.map(pt).filter(function(p){return p;});
@@ -1381,9 +1461,13 @@ function fvApply(){var rep=(FVPLAN&&FVPLAN.rep)||[];if(!rep.length||typeof camer
   (FVPLAN.rep||[]).forEach(function(it){var m=it.g||markers[it.mi];if(!m)return;
     var k=on[it.i];m.userData.fv.rep=!!k;m.userData.fv.rank=k||999;});
   chosen.forEach(function(it,k){var m=it.g||markers[it.mi];if(!m||m.userData.fv.rep)return;
-    m.userData.fv.rep=true;m.userData.fv.rank=k+1;m.userData.fv.tier=it.tier||2;});
+    m.userData.fv.rep=true;m.userData.fv.rank=k+1;m.userData.fv.tier=it.tier||2;
+    m.userData.fv.defer=it.defer||'';});
   window.__fvView={cx:Math.round(best.cx),cz:Math.round(best.cz),dist:Math.round(best.d),yaw:+best.yaw.toFixed(2),
-    need:need,chosen:chosen.length,fit:best.n,names:chosen.map(function(it){return it.name;})};
+    need:need,chosen:chosen.length,fit:best.n,names:chosen.map(function(it){return it.name;}),
+    deferred:(FVPLAN&&FVPLAN.deferred)||[],
+    deferredCount:((FVPLAN&&FVPLAN.deferred)||[]).length,
+    deferredShown:chosen.filter(function(it){return !!it.defer;}).map(function(it){return it.name;})};
 }
 function fly(l){hideBld();var p=xz(l.c[0],l.c[1]);var zk=window.lmZoom?lmZoom(l.c[0],l.c[1]):1;
   /* 1206_PM_70: 명소 모형(LANDMARKS)이 블록 좌표에서 떨어져 있으면(불국사 83m) 모형 자리를 화면 한가운데로 잡는다 */
