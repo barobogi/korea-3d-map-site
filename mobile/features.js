@@ -241,5 +241,5 @@ function applyView(){
   window.__hmView={x:vx,y:vy,z:vz,a:yaw,e:pitch,d:dist};
   toast('공유된 시점으로 열었어요');return true;
 }
-if(p){var t=setInterval(function(){if(LM.length){clearInterval(t);var l=LM.filter(function(x){return String(x.no)===p;})[0];if(l){var o=$('ob');if(o)o.style.display='none';fly(l);setTimeout(applyView,700);}}},200);setTimeout(function(){clearInterval(t);},30000);}
+if(p){var t=setInterval(function(){if(LM.length&&window.__ready===CODE){clearInterval(t);var l=LM.filter(function(x){return String(x.no)===p;})[0];if(l){var o=$('ob');if(o)o.style.display='none';fly(l);setTimeout(applyView,700);}}},200);setTimeout(function(){clearInterval(t);},60000);}
 })();
