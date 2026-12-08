@@ -41,7 +41,7 @@
   }
   .main-tab-btn:hover { background:#e2e8f0; color:#0f172a; }
   .main-tab-btn.active {
-    background:linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    background:linear-gradient(135deg, #0369a1 0%, #075985 100%);
     color:#ffffff; box-shadow:0 4px 12px rgba(2,132,199,0.3);
   }
 
@@ -2880,7 +2880,7 @@ function updateIntroInfo(){
     transition: all 0.18s ease;
   }
   .cat-pill.active {
-    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
     border-color: #7dd3fc;
     color: #ffffff;
     box-shadow: 0 4px 14px rgba(2, 132, 199, 0.55);
@@ -2890,6 +2890,10 @@ function updateIntroInfo(){
     background: rgba(255, 255, 255, 0.2);
     padding: 1px 5px;
     border-radius: 7px;
+  }
+  .cat-pill.active .cat-cnt {
+    background: #e0f2fe;
+    color: #075985;
   }
 
   
@@ -6625,6 +6629,6 @@ window.requireAuthForAction = function(actionLabel, callback){
 <!-- 1205_PM_43 자동비행 투어: 이 페이지는 k3d_style.js를 쓰지 않아 공용 모듈만 직접 불러온다 -->
 <script src="../../vendor/autotour.js?v=1"></script>
 <script src="../../vendor/a11y.js?v=1" defer></script>
-<script src="pc_frame.js?v=1"></script>
+<script src="pc_frame.js?v=2"></script>
 </body>
 </html>
