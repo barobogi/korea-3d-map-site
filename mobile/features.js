@@ -182,7 +182,7 @@ function goPlace(code,no){
 }
 window.__goPlace=goPlace;
 $('q').placeholder='전국 명소·역 검색';
-var _tab=setTab;setTab=function(t){if(t!=='map')stopTour();_tab(t);if(t==='saved'){shareBtn.style.display='none';walkBtn.style.display='none';syncFav(null);renderSaved();}if(t!=='region')$('q').placeholder='전국 명소 검색';};
+var _tab=setTab;setTab=function(t){if(t!=='map')stopTour();_tab(t);if(t==='saved')renderSaved();if(!current||$('sh-title').textContent!==current.name){shareBtn.style.display='none';walkBtn.style.display='none';syncFav(null);}if(t!=='region')$('q').placeholder='전국 명소 검색';};
 Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){setTab(b.getAttribute('data-t'));};});
 var _sw=switchRegion;switchRegion=function(c){stopTour();current=null;shareBtn.style.display='none';walkBtn.style.display='none';syncFav(null);group='all';return _sw(c);};
 
