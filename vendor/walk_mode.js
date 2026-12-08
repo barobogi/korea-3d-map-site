@@ -29,7 +29,7 @@ function pgScene(){ try{ return (typeof scene!=='undefined')?scene:null; }catch(
 function pgCamera(){ try{ return (typeof camera!=='undefined')?camera:null; }catch(e){ return null; } }
 function pgRenderer(){ try{ return (typeof renderer!=='undefined')?renderer:null; }catch(e){ return null; } }
 function pgTgt(){ try{ return (typeof tgt!=='undefined')?tgt:null; }catch(e){ return null; } }
-function pgTerrainH(){ try{ return (typeof terrainH==='function')?terrainH:null; }catch(e){ return null; } }
+function pgTerrainH(){ try{ return (typeof terrainH==='function')?terrainH:((typeof TY==='function')?function(x,z){ return Math.max(0,TY(x,z)); }:null); }catch(e){ return null; } }   /* TY: 모바일. 바닥 판(y=-0.5) 아래로는 내려가지 않는다 */
 /* 좌표 변환: PC 지역 페이지는 toXZ(), 모바일 앱은 xz() */
 function pgProj(){
   try{ if(typeof toXZ==='function') return toXZ; }catch(e){}
@@ -337,6 +337,24 @@ function stopSpin(){
   }
 }
 function isFreeOfWalk(){ return document.body.classList.contains('wm-walking'); }
+/* 시작 방향: 8방향 중 25 m 이상 트인 곳에서 원래 방향에 가장 가까운 쪽(없으면 가장 먼 쪽). 벽을 보고 시작하지 않게 */
+function openYaw(x,y,z,yaw){
+  try{
+    var sc=(typeof scene!=='undefined')?scene:null; if(!sc) return yaw;
+    var rc=new THREE.Raycaster(); rc.camera=pgCamera(); rc.far=120;
+    var objs=sc.children.filter(function(c){ return !c.isCamera&&!c.isPoints&&!c.isSprite; });
+    var o=new THREE.Vector3(x,y,z), best=yaw, bestD=-1, off=[0,1,-1,2,-2,3,-3,4];
+    for(var i=0;i<off.length;i++){
+      var a=yaw+off[i]*Math.PI/4;
+      rc.set(o,new THREE.Vector3(-Math.sin(a),0,-Math.cos(a)));
+      var hit=rc.intersectObjects(objs,true).filter(function(h){ return h.object.isMesh&&h.object.visible; })[0];
+      var d=hit?hit.distance:120;
+      if(d>=25) return a;
+      if(d>bestD){ bestD=d; best=a; }
+    }
+    return best;
+  }catch(e){ return yaw; }
+}
 function enter(){
   if(W.mode!=='idle') return false;
   var cam=pgCamera(); if(!cam) return false;
@@ -346,7 +364,7 @@ function enter(){
   W.pos.x=p.x; W.pos.z=p.z;
   W.yaw=0; W.pitch=0;
   var dir=new THREE.Vector3(); cam.getWorldDirection(dir);
-  W.yaw=Math.atan2(-dir.x,-dir.z);
+  W.yaw=openYaw(p.x,groundAt(p.x,p.z)+EYE,p.z,Math.atan2(-dir.x,-dir.z));
   W.pitch=clamp(Math.asin(clamp(dir.y,-1,1)),-12*D2R,12*D2R);   /* 조감도에서 내려오면 수평 근처로 */
   SAVED.pos=cam.position.clone(); SAVED.quat=cam.quaternion.clone();
   SAVED.fov=cam.fov; SAVED.near=cam.near;

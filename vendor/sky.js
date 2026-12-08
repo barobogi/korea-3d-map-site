@@ -134,7 +134,7 @@ window.SKY={
   var base=s.replace(/sky\.js.*$/,'');
   function add(){
     if(document.getElementById('k3d-cctv-script'))return;
-    var e=document.createElement('script');e.id='k3d-cctv-script';e.src=base+'cctv.js?v=1';e.async=true;e.onerror=function(){};
+    var e=document.createElement('script');e.id='k3d-cctv-script';e.src=base+'cctv.js?v=2';e.async=true;e.onerror=function(){};
     (document.head||document.documentElement).appendChild(e);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();

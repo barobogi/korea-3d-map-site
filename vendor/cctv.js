@@ -108,7 +108,7 @@ function hookRenderer(){
        camera.updateMatrixWorld() 를 부르므로 PerspectiveCamera 의 그 메서드만 감싸면
        이미 만들어진 카메라도 그대로 잡힌다(장면 전체를 훑지 않아 비용도 없다). */
     if(window.THREE&&THREE.PerspectiveCamera&&THREE.Object3D&&!THREE.PerspectiveCamera.__cctvHooked){
-      var base=THREE.Object3D.prototype.updateMatrixWorld;
+      var base=THREE.PerspectiveCamera.prototype.updateMatrixWorld;   /* Camera 판: 역행렬(matrixWorldInverse)까지 갱신 */
       THREE.PerspectiveCamera.prototype.updateMatrixWorld=function(force){
         try{window.__K3D_RT=window.__K3D_RT||{};window.__K3D_RT.camera=this;window.__K3D_RT.at=Date.now();}catch(e){}
         return base.call(this,force);
