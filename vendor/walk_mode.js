@@ -709,7 +709,7 @@ function syncButton(){
   UI.btn.style.background=on?'#0284c7':'';
   UI.btn.style.color=on?'#fff':'';
   var ex=UI.root&&UI.root.querySelector('.wm-exit');
-  if(ex) ex.textContent='↥ 조감도';
+  if(ex) ex.textContent='✕ 나가기';
 }
 
 /* ---------------------------------------------------------------------------
