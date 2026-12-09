@@ -261,7 +261,9 @@ window.loadGroundPolygons=async function(){
       t.forEach(function(i){out.push(v[i].x,lo+0.05,v[i].y);});});}
   ['landuse','forest','green','sand','water'].forEach(function(k){L[k]=[];(G[k]||[]).forEach(function(a){fill(L[k],a);n++;});});
   var W={stream:9,svc:4,minor:7,road:13,major:21};
-  ['stream','svc','minor','road','major'].forEach(function(k){L[k]=[];L[k+'_e']=[];(G[k]||[]).forEach(function(a){var q=P(a);ribbon(q,W[k],L[k]);if(k==='road'||k==='major')ribbon(q,W[k]+3,L[k+'_e']);n++;});});
+  /* 긴 하천(2km 이상: 청계천 등 도심 본류)은 폭을 넓혀 도로(13~21m)와 균형을 맞춘다 */
+  function streamW(q){var t=0;for(var i=1;i<q.length;i++)t+=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1]);return t>2000?18:9;}
+  ['stream','svc','minor','road','major'].forEach(function(k){L[k]=[];L[k+'_e']=[];(G[k]||[]).forEach(function(a){var q=P(a);ribbon(q,(k==='stream'?streamW(q):W[k]),L[k]);if(k==='road'||k==='major')ribbon(q,W[k]+3,L[k+'_e']);n++;});});
   /* 길 계열은 투명 패스에서 그림자(renderOrder -6.2) 뒤에 그려 도로 위에는 그림자가 남지 않게 한다 */
   var ROAD_ORDS={svc:5,minor:6,road_e:7,major_e:8,road:9,major:10};
   [['landuse',0xe3e2da],['forest',0xaccf9b],['green',0xbfdcaa],['sand',0xf4e0a8],['water',0x9cc9ec],['stream',0x9cc9ec],['svc',0xf7f7f4],['minor',0xffffff],['road_e',0xd6d4cc],['major_e',0xe3bd66],['road',0xffffff],['major',0xfcdc86]].forEach(function(d,i){
