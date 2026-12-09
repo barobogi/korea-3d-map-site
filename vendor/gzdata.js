@@ -209,10 +209,9 @@
     }
     dom.bar.style.width = pct + '%';
     if (window.__mapMovable){
-      /* 첫 타일이 화면에 오른 뒤: 더 이상 '불러오는 중'이 아니라 조작 가능 안내 + 남은 비율 */
-      dom.t.textContent = '움직일 수 있음';
-      dom.n.textContent = '완료 ' + pct + '% · 남은 ' + (100 - pct) + '%';
-      if (!chipShown || dom.chip.className !== 'on gzd-walk'){ dom.chip.className = 'on gzd-walk'; chipShown = true; }
+      /* 1209_PM_03: 첫 타일이 화면에 올라 지도를 조작할 수 있게 되면
+         이 칩(진행률·남은 비율)도 더 띄우지 않는다. */
+      hideChip();
       return;
     }
     dom.t.textContent = '지도 데이터를 불러오는 중이에요';

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script src="../vendor/gzdata.js?v=2"></script>
+<script src="../vendor/gzdata.js?v=3"></script>
 <script src="../vendor/pm73_list.js?v=1"></script>
 <!-- 만복: 전 지역 공용 모바일 전용 앱 화면 (?r=지역코드). 실제 타일만 그리고, 없으면 '준비 중' 표기 -->
 <meta charset="UTF-8">
@@ -1561,8 +1561,8 @@ function setTab(t){var prev=CUR_TAB;CUR_TAB=t;Array.prototype.forEach.call(docum
   if(t!=='map')hideBld();
   if(t==='map'){if(prev!=='map'){$('q').value='';renderList('');var sb=$('bShare');if(sb)sb.style.display='none';}sheet('peek');}else{sheet('half');if(t==='list')renderList($('q').value);if(t==='region')renderRegions($('q').value);if(t==='info')renderInfo();}}
 /* ── 1206_PM_55 로딩 진행률 · 통신 실패 · 빈 지역 안내 ──
-   1206_PM_72: 첫 건물 타일이 화면에 오르면 중앙 카드를 즉시 '움직일 수 있음' 칩으로 바꿔
-   지도를 바로 조작할 수 있게 한다(pointer-events 차단 없음). */
+   1209_PM_03: 첫 건물 타일이 화면에 올라 지도를 조작할 수 있게 되면 로딩 안내를 즉시 걷는다
+   (1206_PM_72 의 '움직일 수 있음' 칩은 조작 가능 뒤에도 진행률 문구가 남아 있어 없앨다). */
 var LD={pct:0,mode:'idle',last:0,timer:0,slow:0,walk:false};
 function ldShow(){
   var d=$('ld');LD.mode='load';LD.pct=0;LD.slow=0;LD.walk=false;LD.last=Date.now();window.__mapMovable=false;
@@ -1581,12 +1581,10 @@ function ldSet(p,stage){
   LD.last=Date.now();
 }
 function ldFirstTile(){
-  if(LD.mode!=='load'||LD.walk)return;
-  LD.walk=true;window.__mapMovable=true;$('ld').className='walk';
-  $('ldh').textContent='움직일 수 있음';
-  $('ldpct').textContent='완료 '+LD.pct+'% · 남은 '+(100-LD.pct)+'%';
-  $('ldbar').style.display='block';$('ldpct').style.display='block';$('ldhint').textContent='';
-  LD.last=Date.now();
+  if(LD.mode!=='load')return;
+  /* 1209_PM_03: 첫 건물 타일이 화면에 올라 지도를 조작할 수 있게 되면 로딩 안내를 즉시 걷는다.
+     남은 건물은 화면에 차례로 채워지며, 준비·진행률 문구는 조작 가능 뒤에 남기지 않는다. */
+  window.__mapMovable=true;ldHide();
 }
 function ldTick(){if(LD.mode!=='load'||LD.walk)return;if((Date.now()-LD.last)/1000>8&&!LD.slow){LD.slow=1;$('ld').classList.add('wait');$('ldhint').textContent='네트워크가 느려 조금 더 걸리고 있어요…';}}
 function ldHide(){clearInterval(LD.timer);LD.mode='idle';LD.walk=false;var d=$('ld');d.style.display='none';d.className='';}

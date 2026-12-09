@@ -878,6 +878,9 @@ var CSS=[
 
 function render(){
   if(!ready)return;
+  /* 1209_PM_03: 첫 건물 타일이 화면에 올라 지도를 조작할 수 있게 되면(첫 타일) 준비 카드를 걷는다.
+     조작 가능 뒤에 '남은 %' 진행 카드가 화면에 남지 않게 한다. */
+  if(S.firstTile){hideProg();return;}
   /* 1206_PM_72: 첫 타일이 오면 "움직일 수 있음" + 완료·남은 비율로 바꾸고 칩은 조작을 막지 않는다 */
   var rem=Math.max(0,100-S.pct);
   E.pv.textContent=S.firstTile?('완료 '+S.pct+'% · 남은 '+rem+'%'):(S.pct+'%');

@@ -184,7 +184,7 @@
     '  #sidebar .mini-badge{background:#e0f2fe!important;color:#0369a1!important;border:1px solid #7dd3fc!important;}',
     '  #sidebar .mini-badge.gold{background:#fef3c7!important;color:#b45309!important;border-color:#fcd34d!important;}',
     '  #sidebar .office-head{background:linear-gradient(135deg,#fef3c7,#e0f2fe)!important;border:1px solid #fcd34d!important;}',
-    '  #sidebar .office-name{color:#b45309!important;}',
+    '  #sidebar .office-name{color:#92400e!important;}',
     '  #sidebar .office-sub{color:#475569!important;}',
     '  #sidebar .fact-card{background:#f8fafc!important;border:1px solid rgba(15,23,42,.08)!important;}',
     '  #sidebar .fact-label{color:#64748b!important;}',
