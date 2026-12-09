@@ -358,11 +358,40 @@ function openYaw(x,z,yaw){
   }
   return best;
 }
+/* 첫 장면에 '볼 것'이 있게: 대상에서 20~45 m 물러난 빈 자리에서 대상을 바라본다.
+   후보마다 시야(±35°, 8~150 m) 안의 건물 수를 세어 가장 많이 보이고 앞이 트인 곳을 고른다. 마땅한 곳이 없으면 null. */
+function seen(x,z,a){
+  var fx=-Math.sin(a), fz=-Math.cos(a), n=0, ids=new Set(), c=IDX.cell;
+  for(var d=20;d<=140;d+=c){
+    var a1=IDX.grid.get(gkey(Math.floor((x+fx*d)/c),Math.floor((z+fz*d)/c))); if(!a1) continue;
+    for(var i=0;i<a1.length;i++){
+      var it=IDX.items[a1[i]]; if(it.dead||ids.has(a1[i])) continue; ids.add(a1[i]);
+      var vx=(it.x0+it.x1)/2-x, vz=(it.z0+it.z1)/2-z, l=Math.hypot(vx,vz);
+      if(l>8&&l<150&&(vx*fx+vz*fz)/l>0.82) n++;
+    }
+  }
+  return n;
+}
+function viewSpot(tx,tz,yaw0){
+  var best=null, bs=0, rs=[0,22,32,45,70];
+  for(var ri=0;ri<rs.length;ri++) for(var k=0;k<16;k++){
+    var a=yaw0+k*Math.PI/8, x=tx+Math.sin(a)*rs[ri], z=tz+Math.cos(a)*rs[ri];
+    if(blocked(x,z,1.2)) continue;
+    var d=1; while(d<24&&!blocked(x-Math.sin(a)*d,z-Math.cos(a)*d,1.5)) d+=1;
+    if(d<14) continue;
+    var turn=Math.min(k,16-k)/8;
+    var score=Math.min(seen(x,z,a),30)+d/4-turn*3-rs[ri]/20;
+    if(score>bs){ bs=score; best={x:x,z:z,yaw:a}; }
+  }
+  return best;
+}
 /* 진입 시점에는 색인이 비어 있을 수 있어, 도착한 뒤 한 번 더 잡는다. 사용자가 이미 움직였으면 건드리지 않는다. */
 function settleStart(){
   if(W.touched||(W.mode!=='entering'&&W.mode!=='active')) return;
   var p=freeSpot({x:W.pos.x,z:W.pos.z}); W.pos.x=p.x; W.pos.z=p.z;
-  W.yaw=openYaw(W.pos.x,W.pos.z,W.yaw);
+  var v=viewSpot(p.x,p.z,W.yaw);
+  if(v){ W.pos.x=v.x; W.pos.z=v.z; W.yaw=openYaw(v.x,v.z,v.yaw); }
+  else W.yaw=openYaw(W.pos.x,W.pos.z,W.yaw);
   if(TRANS.on){
     TRANS.toP=new THREE.Vector3(W.pos.x,groundAt(W.pos.x,W.pos.z)+EYE,W.pos.z);
     TRANS.toQ=walkQuat();
