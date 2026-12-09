@@ -325,8 +325,8 @@ window.__renderBridges=renderBridges;
 var ROOF_LAYER=null,ROOF_RINGS=[],ROOF_PENDING=false,HANOK_LOADING=false;
 function loadHanokScript(){
   if(HANOK_LOADING||window.HanokRoof)return;HANOK_LOADING=true;
-  var cur=document.currentScript,src='../../vendor/hanok_roof.js?v=2';
-  if(cur&&cur.src)src=cur.src.replace(/k3d_style\.js[^/]*$/,'hanok_roof.js?v=2');
+  var cur=document.currentScript,src='../../vendor/hanok_roof.js?v=3';
+  if(cur&&cur.src)src=cur.src.replace(/k3d_style\.js[^/]*$/,'hanok_roof.js?v=3');
   var s=document.createElement('script');s.src=src;s.async=false;
   s.onload=function(){HANOK_LOADING=false;var l=roofLayer();if(l&&ROOF_PENDING){l.flush();ROOF_PENDING=false;}};
   s.onerror=function(){HANOK_LOADING=false;};
@@ -337,7 +337,7 @@ function roofLayer(){
   if(!window.HanokRoof||typeof scene==='undefined'||!scene||typeof toXZ!=='function'){loadHanokScript();return null;}
   var lms=(typeof BLOCKS!=='undefined'&&BLOCKS?BLOCKS:[]).map(function(b){return {name:b.name,category:b.cat||b.category,coords:b.coords};});
   ROOF_LAYER=HanokRoof.createRoofLayer(THREE,scene,{proj:toXZ,landmarks:lms,fogColor:0xdfe9ee,fogNear:4000,fogFar:11000,lmHit:window.lmHit});
-  for(var i=0;i<ROOF_RINGS.length;i++)ROOF_LAYER.add(ROOF_RINGS[i][0],ROOF_RINGS[i][1]);
+  for(var i=0;i<ROOF_RINGS.length;i++)ROOF_LAYER.add(ROOF_RINGS[i][0],ROOF_RINGS[i][1],ROOF_RINGS[i][2]);
   ROOF_RINGS=[];
   return ROOF_LAYER;
 }
@@ -432,7 +432,6 @@ if(window.loadGroundPolygons_orig===undefined){window.loadGroundPolygons_orig=wi
 
 window.addPolygonToBuffer=function(ring,h,base,pos,norm,col,edgePos){
   if(window.lmHit&&lmHit(ring))return;
-  var _rl=roofLayer();if(_rl)_rl.add(ring,h);else ROOF_RINGS.push([ring,h]);
   var c=[],i;for(i=0;i<ring.length;i++){var p=toXZ(ring[i][0],ring[i][1]);c.push(new THREE.Vector2(p[0],p[1]));}
   if(c.length<3)return;var A=0;for(i=0;i<c.length;i++){var a=c[i],b=c[(i+1)%c.length];A+=a.x*b.y-b.x*a.y;}
   var f=[];try{f=THREE.ShapeUtils.triangulateShape(c,[]);}catch(e){return;}
@@ -440,6 +439,7 @@ window.addPolygonToBuffer=function(ring,h,base,pos,norm,col,edgePos){
   /* 1205_PM_45 건물 바닥 붙임: 발자국 최저 고도 −2m(기단)에서 최고 고도+층고까지 세운다 */
   var FT=(T3&&T3.ok)?T3.foot(c,h,2.0):{bottom:0,top:h,lo:0,hi:0};
   var BT=FT.bottom,TP=FT.top;
+  var _rl=roofLayer();if(_rl)_rl.add(ring,h,TP);else ROOF_RINGS.push([ring,h,TP]);/* 지붕은 지형 고도 포함 윗면 TP 위에 얹는다 */
   var base_=h>35?[0xd3,0xe1,0xf2]:(h<10?[0xf7,0xf1,0xe8]:[0xef,0xe3,0xd3]);
   var seed=Math.abs(Math.sin(c[0].x*12.9898+c[0].y*78.233)*43758.5453)%1,tint=0.93+seed*0.11,warm=(Math.floor(seed*97)%3-1)*0.025;
 /* 1205_PM_29 건물 유형 휴리스틱(모바일과 동일): 판상형 아파트·저층 상가 */

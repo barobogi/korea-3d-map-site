@@ -711,7 +711,7 @@
     st.group.name = 'hanok_roofs';
     parent.add(st.group);
 
-    st.add = function (ring, h) {
+    st.add = function (ring, h, top) {   /* top: 지형 고도를 더한 건물 윗면(없으면 h) */
       if (!st.proj || !ring || ring.length < 3) return;
       var hh = +h; if (!isFinite(hh) || hh <= 0) return;
       if (st.lmHit && st.lmHit(ring)) return;          // 랜드마크 모형이 대신 서는 자리
@@ -731,7 +731,8 @@
         }
         if (near > st.nearDist) return;                 // 명소 반경 밖 — 판정 대상 아님(빠른 탈락)
       }
-      st.rings.push({ ring: ring, height: hh, poly: poly ? poly.name : null });
+      var tp = +top;
+      st.rings.push({ ring: ring, height: hh, top: isFinite(tp) ? tp : hh, poly: poly ? poly.name : null });
     };
 
     st.flush = function () {
@@ -745,7 +746,8 @@
       plan.roofs.forEach(function (r) {
         if (st.built[r.index]) return;
         var local = ringToLocal(r.ring, { proj: st.proj });
-        var data = buildRoof(local, { type: r.type, baseY: r.height });
+        var src = st.rings[r.index];   /* 지붕은 지형 고도가 더해진 건물 윗면 위에 얹는다(경사지에서 뜨거나 묻히지 않게) */
+        var data = buildRoof(local, { type: r.type, baseY: (src && isFinite(src.top)) ? src.top : r.height });
         if (!data.ok) return;
         for (i = 0; i < data.positions.length; i++) P.push(data.positions[i]);
         for (i = 0; i < data.normals.length; i++) N.push(data.normals[i]);
