@@ -199,7 +199,7 @@ function roadDetail(G,P){
   if(window.RoadFX){window.RoadFX.build(job);return;}
   if(window.__roadfxLoading)return;window.__roadfxLoading=1;
   var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
-  var s=document.createElement('script');s.src=base+'roadfx.js?v=2';
+  var s=document.createElement('script');s.src=base+'roadfx.js?v=3';
   s.onload=function(){if(window.RoadFX)window.RoadFX.build(job);};
   s.onerror=function(){window.__roadfxLoading=0;};
   document.head.appendChild(s);

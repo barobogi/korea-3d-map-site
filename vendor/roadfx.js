@@ -481,7 +481,8 @@
     var ux = dx / L, uz = dz / L, nx = -uz, nz = ux;
     /* 진행 방향에 맞춰 차로를 고른다: dir=+1 이면 진행방향 오른쪽 차로 */
     var px = x + nx * o.off * o.dir, pz = z + nz * o.off * o.dir;
-    var yaw = Math.atan2(dx * o.dir, dz * o.dir);
+    /* 차체 길이가 모델 +X 축이므로 진행방향(x,z)에 +X 를 맞춘다: rotation.y=θ 는 +X 를 (cosθ,0,-sinθ)로 보낸다 */
+    var yaw = Math.atan2(-dz * o.dir, dx * o.dir);
     var y = (S.ymap ? S.ymap(px, pz) : 0) + (S.deckY ? S.deckY(px, pz) : 0);
     return [px, y + CFG.carY + 0.02, pz, yaw];
   }
