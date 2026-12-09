@@ -5,7 +5,7 @@
     129.1635,
     35.1631
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -271,18 +271,6 @@
         35.171738
       ],
       "osm_ref": "node/6194950386"
-    },
-    {
-      "no": 23,
-      "id": "26350_B23",
-      "name": "고운사진미술관",
-      "category": "역사/문화",
-      "address": "부산광역시 해운대구",
-      "coords": [
-        129.163895,
-        35.162074
-      ],
-      "osm_ref": "node/368726187"
     },
     {
       "no": 24,
