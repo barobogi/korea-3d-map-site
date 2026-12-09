@@ -135,8 +135,27 @@ function rawColor(h){var c=new THREE.Color();c.r=((h>>16)&255)/255;c.g=((h>>8)&2
 function hull(p){p=p.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});function cr(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);}
   var lo=[],up=[],i;for(i=0;i<p.length;i++){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p[i])<=0)lo.pop();lo.push(p[i]);}
   for(i=p.length-1;i>=0;i--){while(up.length>1&&cr(up[up.length-2],up[up.length-1],p[i])<=0)up.pop();up.push(p[i]);}lo.pop();up.pop();return lo.concat(up);}
-function ribbon(pts,w,out){for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);if(!L)continue;var nx=-dz/L*w/2,nz=dx/L*w/2,ex=dx/L*w*0.3,ez=dz/L*w*0.3,
-  ax=a[0]-ex,az=a[1]-ez,bx=b[0]+ex,bz=b[1]+ez;out.push(ax+nx,Y(ax+nx,az+nz),az+nz,bx+nx,Y(bx+nx,bz+nz),bz+nz,bx-nx,Y(bx-nx,bz-nz),bz-nz,ax+nx,Y(ax+nx,az+nz),az+nz,bx-nx,Y(bx-nx,bz-nz),bz-nz,ax-nx,Y(ax-nx,az-nz),az-nz);}}
+function ribbon(pts,w,out){
+  /* 도로·하천 띠: 꺾임 지점은 이음(미터) 처리하고 긴 선분은 30m 단위로 나눠 지형 높이를 따라가게 한다.
+     (종전: 선분마다 따로 사각형+양끝 0.3w 연장 → 꺾임에서 삐죽한 쐐기와 허공에 뜬 판이 생김) */
+  var h=w/2,q=[],i,k;if(!pts||pts.length<2)return;
+  q.push([pts[0][0],pts[0][1]]);
+  for(i=1;i<pts.length;i++){var a=q[q.length-1],b=pts[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<0.05)continue;var n=Math.max(1,Math.ceil(L/30));
+    for(k=1;k<=n;k++)q.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);}
+  var m=q.length;if(m<2)return;
+  var d0=[q[1][0]-q[0][0],q[1][1]-q[0][1]],l0=Math.hypot(d0[0],d0[1])||1,d1=[q[m-1][0]-q[m-2][0],q[m-1][1]-q[m-2][1]],l1=Math.hypot(d1[0],d1[1])||1;
+  q[0]=[q[0][0]-d0[0]/l0*w*0.3,q[0][1]-d0[1]/l0*w*0.3];q[m-1]=[q[m-1][0]+d1[0]/l1*w*0.3,q[m-1][1]+d1[1]/l1*w*0.3];
+  var Lp=[],Rp=[];
+  for(i=0;i<m;i++){var np=null,nn=null,dx,dz,l;
+    if(i>0){dx=q[i][0]-q[i-1][0];dz=q[i][1]-q[i-1][1];l=Math.hypot(dx,dz)||1;np=[-dz/l,dx/l];}
+    if(i<m-1){dx=q[i+1][0]-q[i][0];dz=q[i+1][1]-q[i][1];l=Math.hypot(dx,dz)||1;nn=[-dz/l,dx/l];}
+    var nx,nz,s=1;
+    if(np&&nn){nx=np[0]+nn[0];nz=np[1]+nn[1];var ln=Math.hypot(nx,nz);if(ln<0.2){nx=np[0];nz=np[1];}else{nx/=ln;nz/=ln;s=Math.min(2,1/Math.max(0.5,nx*np[0]+nz*np[1]));}}
+    else{var u=np||nn;nx=u[0];nz=u[1];}
+    Lp.push([q[i][0]+nx*h*s,q[i][1]+nz*h*s]);Rp.push([q[i][0]-nx*h*s,q[i][1]-nz*h*s]);}
+  function V(p){out.push(p[0],Y(p[0],p[1]),p[1]);}
+  for(i=0;i<m-1;i++){V(Lp[i]);V(Lp[i+1]);V(Rp[i+1]);V(Lp[i]);V(Rp[i+1]);V(Rp[i]);}
+}
 
 /* 녹지·숲 안에 나무 심기 (결정론적 격자, 인스턴스 1회 그리기) */
 function treeGeometry(neutral){var P=[],C=[],N=6,i;function tri(a,b,c,col){[a,b,c].forEach(function(v){P.push(v[0],v[1],v[2]);C.push(col[0],col[1],col[2]);});}
