@@ -147,7 +147,10 @@ renderList=function(f){
   if(!qp.q)return;
   var box=document.createElement('div');box.id='nation';var oldN=document.getElementById('nation');if(oldN)oldN.parentNode.removeChild(oldN);$('sh-body').appendChild(box);
   var noLocal=!$('sh-body').querySelector(':scope > .item');
-  box.innerHTML='<div class="mt" style="margin:10px 2px 6px">전국에서 찾는 중…</div>';
+  var WAIT='<div class="mt" role="status" style="margin:10px 2px 6px;padding:12px;text-align:center;border-radius:12px;background:#eff6ff;color:#1d4ed8;font-weight:800">🔎 전국에서 찾는 중… 몇 초 걸릴 수 있어요</div>';
+  box.innerHTML=WAIT;
+  /* 전국 색인이 도착하기 전에는 '맞는 명소가 없어요'를 감춘다(결과가 없는 것으로 보이지 않게) */
+  var emp=noLocal?$('sh-body').querySelector(':scope > .item-empty'):null;if(emp)emp.style.display='none';
   loadIdx().then(function(){
     if(!IDX||($('q').value||'').trim().toLowerCase()!==q)return;
     var R={};REGIONS.forEach(function(r){R[r.code]=r.name;});
@@ -156,7 +159,7 @@ renderList=function(f){
     var found=POI_MATCH.search(IDX.filter(function(x){return x[0]!==CODE;}),function(x){return [x[2],R[x[0]]||''];},qp);
     if(qp.q.length===1)found.sort(function(a,b){var na=String(a.item[2]||''),nb=String(b.item[2]||'');return (na.length>1&&na.slice(-1)===qp.q?0:1)-(nb.length>1&&nb.slice(-1)===qp.q?0:1)||a.s-b.s||na.length-nb.length;});
     var hit=found.slice(0,40).map(function(h){return h.item;});
-    if(!found.length){if(box.parentNode)box.parentNode.removeChild(box);}
+    if(!found.length){box.innerHTML=WAIT;}
     else{
     box.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">다른 지역 '+found.length+'곳'+(found.length>40?' (40곳 표시)':'')+'</div>'+hit.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-i="'+i+'"><div><div class="nm">'+esc(x[2])+'</div><div class="mt">'+esc(R[x[0]]||x[0])+(x[3]?' · '+esc(x[3]):'')+'</div></div></div>';}).join('');
     if(noLocal&&hit.length){dropEmpty();$('sh-title').textContent='검색 결과';$('sh-sub').textContent='다른 지역에서 '+found.length+'곳';}
@@ -164,9 +167,10 @@ renderList=function(f){
     }
     loadOsmIdx().then(function(){
       if(!IDXO||($('q').value||'').trim().toLowerCase()!==q)return;
+      if(!found.length&&box.parentNode)box.parentNode.removeChild(box);
       var foundO=POI_MATCH.search(IDXO,osmNames,qp);
       if(qp.q.length===1)foundO.sort(function(a,b){var na=String(a.item[1]||''),nb=String(b.item[1]||'');return (na.length>1&&na.slice(-1)===qp.q?0:1)-(nb.length>1&&nb.slice(-1)===qp.q?0:1)||a.s-b.s||na.length-nb.length;});
-      if(!foundO.length)return;
+      if(!foundO.length){if(!found.length&&emp)emp.style.display='';return;}
       var hitO=foundO.slice(0,30).map(function(h){return h.item;});
       var R2={};REGIONS.forEach(function(r){R2[r.code]=r.name;});
       var boxO=document.createElement('div');boxO.id='nation-osm';var oldO=document.getElementById('nation-osm');if(oldO)oldO.parentNode.removeChild(oldO);

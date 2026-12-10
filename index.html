@@ -122,6 +122,7 @@ function search(){
     if(!box.children.length){var d=document.createElement('a');d.textContent='검색 결과가 없습니다';box.appendChild(d);}
     if(one&&res.length>cap){var n=document.createElement('div');n.className='rnote';n.setAttribute('role','note');n.textContent='한 글자 검색 결과 '+res.length.toLocaleString()+'곳 중 '+cap+'곳만 보여요. 글자를 더 입력하면 좁혀져요.';box.appendChild(n);}
   }
+  if(!POI||!POIO){box.innerHTML='';box.style.display='block';var w=document.createElement('a');w.setAttribute('role','status');w.textContent='🔎 전국에서 찾는 중… 몇 초 걸릴 수 있어요';box.appendChild(w);}
   Promise.all([loadPoi(),loadOsm()]).then(render);
 }
 $('q').addEventListener('input',search);
