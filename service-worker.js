@@ -11,7 +11,7 @@
  */
 'use strict';
 
-var SW_VERSION = '2026.12.10.44';
+var SW_VERSION = '2026.12.10.45';
 var CACHE_NAME = 'k3d-' + SW_VERSION;
 var CACHE_PREFIX = 'k3d-';
 var LEGACY_PREFIXES = ['k3dmap-'];          /* 구형 mobile/service-worker.js 캐시 */
