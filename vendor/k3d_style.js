@@ -496,7 +496,13 @@ window.addPolygonToBuffer=function(ring,h,base,pos,norm,col,edgePos){
   var rr=Math.min(1,base_[0]/255*tint+warm),rg=Math.min(1,base_[1]/255*tint),rb=Math.min(1,base_[2]/255*tint-warm);
   if(_kind===1){var t1=0.78+0.08*seed;rr=rr*(1-t1)+0.98*t1;rg=rg*(1-t1)+0.93*t1;rb=rb*(1-t1)+0.82*t1;}
   var roofK=seed<0.22?[1.0,0.86,0.80]:(seed<0.36?[0.86,0.93,0.90]:[1,1,1]);if(h>30)roofK=[0.95,0.97,1];
-  f.forEach(function(t){t.forEach(function(k){pos.push(c[k].x,TP,c[k].y);norm.push(0,1,0);col.push(rr*roofK[0],rg*roofK[1],rb*roofK[2]);UV.push(0,TP,0);});});
+/* 1211_PM_04: OSM 한옥마을 경계 안(북촌·익선동·은평 등)에서 한옥 지붕을 얹지 못한 건물의 윗면을 기와 회색으로 칠한다.
+   hanok_roof.js 가 아직 안 실렸으면 예전 색을 그대로 쓴다(동작 변화 없음). */
+  var _haA=(window.HanokRoof&&HanokRoof.areaAt)?HanokRoof.areaAt(ring[0][0],ring[0][1]):null;
+  var _haHanok=!!(_haA&&(_haA.kind==='hanok'||_haA.kind==='hanok_strict'));
+  var topR=rr*roofK[0],topG=rg*roofK[1],topB=rb*roofK[2];
+  if(_haHanok){var _tg=0.96+0.08*seed;topR=0.698*_tg;topG=0.737*_tg;topB=0.776*_tg;}
+  f.forEach(function(t){t.forEach(function(k){pos.push(c[k].x,TP,c[k].y);norm.push(0,1,0);col.push(topR,topG,topB);UV.push(0,TP,0);});});
   if(edgePos)for(i=0;i<c.length;i++){var q=c[i],r=c[(i+1)%c.length];edgePos.push(q.x,TP+0.3,q.y,r.x,TP+0.3,r.y);}
   var sg=A>=0?1:-1,run=0;
   for(i=0;i<c.length;i++){var a2=c[i],b2=c[(i+1)%c.length],dx=b2.x-a2.x,dz=b2.y-a2.y,L=Math.hypot(dx,dz)||1,nx=sg*dz/L,nz=-sg*dx/L,u0=run,u1=run+L;run=u1;

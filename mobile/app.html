@@ -533,11 +533,17 @@ function poly(ring,h,col,pos,nor,cl){
 /* 판상형 아파트는 크림·베이지 벽색으로(유리 사무동과 구분), 외벽에 따뜻한 색기 */
   if(_kind===1){var t1=0.78+0.08*seed;rr=rr*(1-t1)+0.98*t1;rg=rg*(1-t1)+0.93*t1;rb=rb*(1-t1)+0.82*t1;}
   var roofK=seed<0.22?[1.0,0.86,0.80]:(seed<0.36?[0.86,0.93,0.90]:[1,1,1]);if(h>30)roofK=[0.95,0.97,1];
+/* 1211_PM_04: OSM 한옥마을 경계 안(북촌·익선동·은평 등)에서 한옥 지붕을 얹지 못한 건물은 윗면을 기와 회색으로 칠한다.
+   예전에는 벽색에 따뜻한 roofK 를 곱해 살구색·크림색 평지붕이 그대로 보여, 회색 기와 숲 사이에 빨강·노랑 지붕 조각처럼 남았다. */
+  var _haA=(window.HanokRoof&&HanokRoof.areaAt)?HanokRoof.areaAt(ring[0][0],ring[0][1]):null;
+  var _haHanok=!!(_haA&&(_haA.kind==='hanok'||_haA.kind==='hanok_strict'));
+  var topR=rr*roofK[0],topG=rg*roofK[1],topB=rb*roofK[2];
+  if(_haHanok){var _tg=0.96+0.08*seed;topR=0.698*_tg;topG=0.737*_tg;topB=0.776*_tg;}
   /* 1205_PM_45 건물 바닥 붙임: 발자국 최저 고도 −2m(기단)에서 최고 고도+층고까지 */
   var FT=(window.Terrain3D&&Terrain3D.isReady())?Terrain3D.foot(c,h,2.0):{bottom:0,top:h};
   var BT=FT.bottom,TP=FT.top;
   if(ROOF_LAYER)ROOF_LAYER.add(ring,h,TP);/* 궁·한옥 판별 후보. 지붕은 지형 고도 포함 윗면 TP 위에 얹는다 */
-  f.forEach(function(t){t.forEach(function(k){pos.push(c[k].x,TP,c[k].y);nor.push(0,1,0);cl.push(rr*roofK[0],rg*roofK[1],rb*roofK[2]);UV.push(0,TP,0);});});
+  f.forEach(function(t){t.forEach(function(k){pos.push(c[k].x,TP,c[k].y);nor.push(0,1,0);cl.push(topR,topG,topB);UV.push(0,TP,0);});});
   for(i=0;i<c.length;i++){var q=c[i],r=c[(i+1)%c.length];LN.push(q.x,TP+0.3,q.y,r.x,TP+0.3,r.y);}
   var sg=A>=0?1:-1,run=0;
   for(i=0;i<c.length;i++){var a2=c[i],b2=c[(i+1)%c.length],dx=b2.x-a2.x,dz=b2.y-a2.y,L=Math.hypot(dx,dz)||1,nx=sg*dz/L,nz=-sg*dx/L,u0=run,u1=run+L;run=u1;
