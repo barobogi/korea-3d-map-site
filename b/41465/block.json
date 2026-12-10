@@ -37,7 +37,7 @@
       "id": "41465_B03",
       "name": "죽전",
       "category": "교통/역",
-      "address": "포은대로 536",
+      "address": "경기도 용인시 수지구 포은대로 536",
       "coords": [
         127.107407,
         37.324567
@@ -73,7 +73,7 @@
       "id": "41465_B06",
       "name": "용인시평생학습관",
       "category": "역사/문화",
-      "address": "문정로7번길 (Munjeong-ro 7beon-gil) 15",
+      "address": "경기도 용인시 수지구 문정로7번길 (Munjeong-ro 7beon-gil) 15",
       "coords": [
         127.095327,
         37.320448
@@ -289,7 +289,7 @@
       "id": "41465_B24",
       "name": "수지도서관",
       "category": "문화/공공",
-      "address": "문정로7번길 (Munjeong-ro 7beon-gil) 23",
+      "address": "경기도 용인시 수지구 문정로7번길 (Munjeong-ro 7beon-gil) 23",
       "coords": [
         127.094446,
         37.320233
