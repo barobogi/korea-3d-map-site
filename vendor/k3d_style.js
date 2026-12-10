@@ -346,8 +346,8 @@ window.__renderBridges=renderBridges;
 var ROOF_LAYER=null,ROOF_RINGS=[],ROOF_PENDING=false,HANOK_LOADING=false;
 function loadHanokScript(){
   if(HANOK_LOADING||window.HanokRoof)return;HANOK_LOADING=true;
-  var cur=document.currentScript,src='../../vendor/hanok_roof.js?v=3';
-  if(cur&&cur.src)src=cur.src.replace(/k3d_style\.js[^/]*$/,'hanok_roof.js?v=3');
+  var cur=document.currentScript,src='../../vendor/hanok_roof.js?v=4';
+  if(cur&&cur.src)src=cur.src.replace(/k3d_style\.js[^/]*$/,'hanok_roof.js?v=4');
   var s=document.createElement('script');s.src=src;s.async=false;
   s.onload=function(){HANOK_LOADING=false;var l=roofLayer();if(l&&ROOF_PENDING){l.flush();ROOF_PENDING=false;}};
   s.onerror=function(){HANOK_LOADING=false;};

@@ -11,6 +11,7 @@
      5) 3D 캔버스 키보드 조작(방향키·+/-·0)과 조작 안내
      6) 모바일 앱 탭/시트/온보딩의 탭·대화상자 의미 부여
      7) 선택한 명소를 status 영역으로 안내(aria-live)
+     8) 하단 저작권 표시줄 높이 실측 → 목록·컨트롤이 가리지 않게(2.4.11)
    ========================================================================== */
 (function () {
   'use strict';
@@ -375,6 +376,37 @@
     if (tip && !tip.getAttribute('aria-live')) tip.setAttribute('aria-live', 'polite');
   }
 
+  /* ── 9) 하단 저작권 표시줄 높이 실측 ───────────────────────────────────── *
+     1210_PM_05 — 바의 높이는 늘 28px 이 아니다. 안전영역(홈 인디케이터),
+     글자 확대, 두 줄 바꿈이면 더 높아진다. 실측값을 --a11y-attrbar-h 에 넣어
+     목록·컨트롤의 bottom 이 바 위로 따라 올라오게 한다(a11y.css 9항). */
+  /* 관찰자를 변수에 담아 둔다. 지역 변수로만 두면 GC 대상이 되어 콜백이 끊긴다. */
+  var barRO = null;
+  function barClearance() {
+    var bar = $('attribution-bar');
+    if (!bar) return;
+    function apply() {
+      var h = Math.ceil(bar.getBoundingClientRect().height);
+      if (!h || h < 1) h = 28;
+      document.documentElement.style.setProperty('--a11y-attrbar-h', h + 'px');
+    }
+    apply();
+    window.addEventListener('resize', apply);
+    window.addEventListener('orientationchange', apply);
+    if (window.ResizeObserver) {
+      try { barRO = new ResizeObserver(apply); barRO.observe(bar); } catch (e) { /* 무시: resize 로도 동작한다 */ }
+    }
+    /* 글꼴·출처 링크가 늦게 자리를 잡는 경우 한 번 더 */
+    setTimeout(apply, 400);
+    setTimeout(apply, 1500);
+    window.addEventListener('load', apply);
+    /* 바 안의 글(출처 목록은 스크립트가 나중에 더한다)이 바뀌면 높이도 바뀔다 */
+    if (window.MutationObserver) {
+      try { new MutationObserver(apply).observe(bar, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+    }
+    if (document.fonts && document.fonts.ready) { try { document.fonts.ready.then(apply).catch(function () {}); } catch (e) {} }
+  }
+
   function init() {
     safe(addSkip);
     safe(keyActivation);
@@ -384,6 +416,7 @@
     safe(detailAnnounce);
     safe(mobileApp);
     safe(homeMap);
+    safe(barClearance);
     safe(function () {
       window.addEventListener('resize', function () { safe(sidebarState); });
       var sb = $('sidebar');

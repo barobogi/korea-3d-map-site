@@ -214,3 +214,40 @@ body.a11y-dark a:not([class*="btn"]):not(.nav):hover { color: #bae6fd; text-deco
   /* 좁은 화면에서는 제목이 한 줄에 들어가도록 14px (본문 하한 13px 이상 유지) */
   .sidebar-title { font-size: 14px !important; }
 }
+
+/* ── 9) 하단 저작권 표시줄과 명소 목록이 서로 가리지 않게 (2.4.11) ──────── *
+   1210_PM_05 — 지역 페이지에서 목록을 끝까지 내리면 목록 하단과 저작권
+   표시줄(#attribution-bar)의 경계가 어긋나 있었다(390×844 실측).
+   ① 바 안의 출처 링크는 터치 타겟 44px 때문에 28px 짜리 바를 넘쳐, 링크 상자
+      (44px)가 바 위로 41px 올라와 목록 마지막 줄 위를 덮고 있었다.
+      링크를 바 안에 들어가는 24px(WCAG 2.5.8 최소)로 줄여 바 밖으로 새지 않게 한다.
+   ② 목록·컨트롤의 바닥 기준을 바의 실제 높이(--a11y-attrbar-h)에 맞춘다. 안전영역
+      (홈 인디케이터)·글자 확대·두 줄 바꿈으로 바가 28px보다 높아져도 따라 올라간다.
+      max() 를 써서 바가 28px인 보통 화면에서는 기존 위치가 그대로 유지된다.
+   ③ 목록 스크롤 끝에서 마지막 항목이 바에 붙지 않도록 아래 여백을 조금 더 준다. */
+:root { --a11y-attrbar-h: calc(28px + env(safe-area-inset-bottom, 0px)); }
+#attribution-bar {
+  box-sizing: border-box;
+  height: auto !important;                          /* 두 줄·안전영역에서도 글자가 바 밖으로 새지 않게 */
+  min-height: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+#attribution-bar a { min-height: 24px !important; white-space: nowrap; }
+html:has(#blockList) #sidebar {
+  bottom: max(36px, calc(var(--a11y-attrbar-h) + 8px)) !important;
+}
+html:has(#blockList) #controls {
+  bottom: max(40px, calc(var(--a11y-attrbar-h) + 10px)) !important;
+}
+html:has(#blockList) #block-detail {
+  bottom: max(42px, calc(var(--a11y-attrbar-h) + 12px)) !important;
+}
+html:has(#blockList) .block-list { padding-bottom: 18px !important; }
+@media (max-width: 768px) {
+  html:has(#blockList) #controls { bottom: max(36px, calc(var(--a11y-attrbar-h) + 8px)) !important; }
+  html:has(#blockList) #block-detail { bottom: max(38px, calc(var(--a11y-attrbar-h) + 10px)) !important; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  html:has(#blockList) #sidebar { bottom: max(28px, calc(var(--a11y-attrbar-h) + 4px)) !important; }
+  html:has(#blockList) #controls { bottom: max(32px, calc(var(--a11y-attrbar-h) + 4px)) !important; }
+  html:has(#blockList) #block-detail { bottom: max(32px, calc(var(--a11y-attrbar-h) + 4px)) !important; }
+}

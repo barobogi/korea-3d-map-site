@@ -96,7 +96,7 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
 #ob .skip{background:#fff;border:1.5px solid #94a3b8;color:#334155;font-size:15px;min-height:46px;margin-top:10px}
 #splash{position:fixed;inset:0;z-index:95;background:#eef6fc url('ui/splash_1080x1920.webp') center/cover no-repeat;display:none;transition:opacity .25s ease}
 </style>
-<link rel="stylesheet" href="../vendor/a11y.css?v=1">
+<link rel="stylesheet" href="../vendor/a11y.css?v=2">
 <script src="../vendor/three.min.js"></script>
 <script src="../vendor/terrain3d.js?v=1"></script>
 <link rel="icon" type="image/png" sizes="192x192" href="../mobile/icons/icon-192.png">
@@ -130,9 +130,9 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
 <script src="../vendor/lowpower.js?v=2"></script>
 <script src="../vendor/nightlights.js?v=1"></script>
 <script src="../vendor/roadfx.js?v=3"></script>
-<script src="../vendor/walk_mode.js?v=6"></script>
+<script src="../vendor/walk_mode.js?v=7"></script>
 <script src="../vendor/landmarks.js?v=3"></script>
-<script src="../vendor/hanok_roof.js?v=3"></script>
+<script src="../vendor/hanok_roof.js?v=4"></script>
 <script src="../blocks3d/boxes.js?v=6"></script>
 <script src="../vendor/blocks3d.js?v=3"></script>
 <script src="../vendor/transit.js?v=2"></script>
@@ -156,6 +156,8 @@ function inferTerrain(r){
   return 'city';
 }
 var scene,camera,renderer,tgt=new THREE.Vector3(),yaw=0.6,pitch=0.85,dist=1800,goal=null,spin=false,markers=[];
+/* 1209_PM_01: 해안 첫 화면 계산에 쓸 지면(물 폴리곤)을 명소 목록과 함께 미리 받아 둔다(loadGround 가 재사용) */
+var GROUND_P=null,GROUND_CODE='';
 /* 1205_PM_45 지형: 격자가 준비되면 지역 중심 기준 상대고도(m)를 돌려준다 */
 function TY(x,z){return (window.Terrain3D&&Terrain3D.isReady())?Terrain3D.h(x,z):0;}
 var TERRAIN_MESH=null;
@@ -879,7 +881,9 @@ async function loadGround(seq){
   if(window.__transitClear)__transitClear();
   if(window.__roadLabelsClear)__roadLabelsClear();
   clearGround();TREE_ALL=null;TREE_MESH=null;window.__ground=0;
-  var j;try{j=await jget('../b/'+CODE+'/ground_m.json');}catch(e){return;}
+  /* 1209_PM_01: 첫 화면 시점 계산에 쓴 지면 응답을 재사용한다(없으면 지금 받는다) */
+  var j=null;try{j=(window.__groundJ&&window.__groundJ.code===CODE)?window.__groundJ.j:null;}catch(e){}
+  if(!j){try{j=await jget('../b/'+CODE+'/ground_m.json');}catch(e){return;}}
   if(seq!==LOAD_SEQ)return;
   var L={},n=0,G=j.layers||{};
   function P(a){var q=[];for(var i=0;i<a.length;i+=2)q.push([a[i],-a[i+1]]);return q;}
@@ -1393,8 +1397,8 @@ function buildMarkers(){clearMarkers();
     it.g=g;scene.add(g);markers.push(g);});}
 /* 첫 화면을 대표 명소 묶음에 맞춘다: 이름표가 화면 안 여백에 모두 들어오는
    가장 가까운 거리를 고른다(멀어질수록 건물이 작아지므로 최소 거리부터 탐색). */
-function fvSetView(cx,cz,d,yw){
-  tgt.set(cx,20,cz);dist=d;yaw=(yw==null?0.6:yw);pitch=0.85;
+function fvSetView(cx,cz,d,yw,pt){
+  tgt.set(cx,20,cz);dist=d;yaw=(yw==null?0.6:yw);pitch=(pt==null?0.85:pt);
   camera.position.set(tgt.x+dist*Math.sin(yaw)*Math.cos(pitch),tgt.y+dist*Math.sin(pitch),tgt.z+dist*Math.cos(yaw)*Math.cos(pitch));
   camera.lookAt(tgt);camera.updateMatrixWorld();camera.updateProjectionMatrix();
   if(scene&&scene.fog){scene.fog.near=Math.max(3500,dist*1.15);scene.fog.far=Math.max(9000,scene.fog.near*2.8);}
@@ -1405,6 +1409,103 @@ function fvFits(p){var v=new THREE.Vector3(p[0],0,p[1]).project(camera);if(v.z>1
 /* 대표 명소 묶음이 화면 안에 들어오는 가장 가까운 시점을 찾는다.
    지형이 길게 늘어진 지역은 보는 방향(yaw)도 함께 돌려 세로로 덜 퍼지게 하고,
    그래도 다 들어오지 않으면 낮은 순위의 이름표를 덜어 내 최소 보장 수를 지킨다. */
+/* ── 1209_PM_01 해안 시·군 첫 화면: 바다가 보이는 시작 시점 ──────────────────
+   데이터(건물·지면·물 폴리곤·이름표 후보)는 그대로 두고 **시작 시점(카메라 위치·방향·기울기)만** 바꾼다.
+   ① 해안 판정 — 지역 고도 격자(b/{code}/terrain_m.json, 이미 받아 둔 것)에서 해수면(절대 0m) 근처
+      칸의 넓이가 1.5km² 이상이면 해안 지역으로 본다. 내륙 지역은 이 칸이 0.1~0.2km² 뿐이라
+      아래 시점 조정이 아예 일어나지 않는다(종로·금천 실측 0.2·0.1km²).
+   ② 방향·가시 면적 — 실제로 그려지는 물 폴리곤(b/{code}/ground_m.json) 중 1km² 이상 조각을
+      변 중점으로 고르게 표본해, 후보 시점마다 화면 가운데에 담기는 바다 면적을 어림한다.
+   ③ 후보 탐색 — 대표 이름표 최소 수(need)를 지키는 후보 중 ㉠ 기존 시점의 이름표 수를 하나도 줄이지
+      않는 것 → ㉡ 한 개만 줄이는 것 → ㉢ 최소 수만 지키는 것 순으로, 바다가 가장 잘 담기는 시점을 쓴다.
+      기울기는 0.85→0.75 로 낮춰 먼 바다까지 담고, 목표점은 바다 쪽으로 최대 55% 옮긴다.
+   셋을 다 만족하는 시점이 없으면 기존 시점을 그대로 둔다(회귀 없음). */
+function fvSeaPick(pts,best,need){
+  /* 1) 해안 판정 — 지역 고도 격자에서 해수면(절대 0m) 근처 칸이 1.5km² 이상이면 해안 지역으로 본다. */
+  var T=window.Terrain3D,seaCells=0;
+  if(T&&T.isReady()&&T.grid&&T.n>1&&T.step){
+    var n=T.n,step=T.step,g=T.grid,base=T.base,cell=step*T.kx*step*T.kz,i,j;
+    for(j=0;j<n;j++)for(i=0;i<n;i++)if(base+g[j*n+i]<=0.6)seaCells++;
+    if(seaCells*cell<1.5e6)return null;
+  }else return null;
+  /* 2) 방향·가시 면적 — 실제로 그려지는 물 폴리곤(b/{code}/ground_m.json)을 쓴다.
+        1km² 이상 조각을 변 중점으로 고르게 표본해, 화면에 담기는 바다 면적을 어림한다. */
+  var G=window.__groundJ,J=(G&&G.code===CODE)?G.j:null,water=J&&J.layers&&J.layers.water;
+  if(!water||!water.length||!pts.length)return null;
+  var big=[],tot=0,ux=0,uz=0;
+  for(i=0;i<water.length;i++){
+    var a=water[i],m=a.length>>1;if(m<3)continue;
+    var ar=0,sx=0,sz=0,k;
+    for(k=0;k<m;k++){var x0=a[2*k],y0=-a[2*k+1],x1=a[2*((k+1)%m)],y1=-a[2*((k+1)%m)+1];ar+=x0*y1-x1*y0;sx+=x0;sz+=y0;}
+    ar=Math.abs(ar)/2;if(ar<1e6)continue;            /* 1km² 미만 조각(개천·연못)은 바다로 보지 않는다 */
+    sx/=m;sz/=m;
+    var dd=Math.hypot(sx-best.cx,sz-best.cz);if(dd>14000)continue;
+    big.push({a:a,ar:ar});tot+=ar;
+    var w=ar/(1+dd/2000);ux+=(sx-best.cx)/Math.max(1,dd)*w;uz+=(sz-best.cz)/Math.max(1,dd)*w;
+  }
+  if(!big.length||tot<4e6)return null;
+  var L=Math.hypot(ux,uz)||1;ux/=L;uz/=L;
+  var yaw0=Math.atan2(-ux,-uz);
+  var per=Math.max(6,Math.floor(700/big.length)),samp=[];
+  big.forEach(function(o){var a2=o.a,m2=a2.length>>1,st2=Math.max(1,Math.round(m2/per)),ps=[],k2;
+    for(k2=0;k2<m2;k2+=st2){var ax=a2[2*k2],ay=-a2[2*k2+1],bx=a2[2*((k2+1)%m2)],by=-a2[2*((k2+1)%m2)+1];
+      ps.push([(ax+bx)/2,(ay+by)/2]);}
+    var w2=o.ar/ps.length;ps.forEach(function(p){samp.push([p[0],p[1],w2]);});});
+  var V=new THREE.Vector3(),C=new THREE.Vector3();
+  function seaScore(tx,tz,d,yw){                     /* 화면 가운데에 담기는 바다 면적(가로로 퍼진 정도 가중) */
+    fvSetView(tx,tz,d,yw,0.75);
+    var W2=innerWidth,H2=innerHeight,top=H2*0.18,bot=H2*0.66,vis=0,col=[0,0,0,0,0,0],spread=0;
+    for(var q=0;q<samp.length;q++){
+      C.set(samp[q][0],0,samp[q][1]).applyMatrix4(camera.matrixWorldInverse);
+      if(-C.z<=0.1)continue;
+      V.set(samp[q][0],0,samp[q][1]).project(camera);
+      if(V.z>=1)continue;
+      var sx2=(V.x*.5+.5)*W2,sy2=(-V.y*.5+.5)*H2;
+      if(sx2<0||sx2>W2||sy2<top||sy2>bot)continue;
+      vis+=samp[q][2];col[Math.min(5,Math.floor(sx2/W2*6))]=1;
+    }
+    for(var ci=0;ci<6;ci++)spread+=col[ci];
+    return (vis/1e6)*(0.6+0.4*spread/6);             /* 한쪽 구석에만 걸린 바다는 덜 보이게 */
+  }
+  var cands=[],needN=Math.min(need||3,pts.length);
+  [0,-10,10,-20,20,-30,30].forEach(function(kd){
+    [0.55,0.45,0.35,0.25,0.15].forEach(function(sh){
+      [2800,3200,3600,4000].forEach(function(d){
+        var yw=yaw0+kd*Math.PI/180,tx=best.cx+ux*d*sh,tz=best.cz+uz*d*sh;
+        var sc=seaScore(tx,tz,d,yw)/(1+(d-2800)/6000); /* 같은 바다면 가까운 시점(건물이 큰)을 고른다 */
+        if(sc<1.0)return;                          /* 바다가 거의 안 담기는 후보는 버린다 */
+        cands.push({cx:tx,cz:tz,d:d,yaw:yw,score:sc,shift:sh});
+      });
+    });
+  });
+  /* 화면에 바다가 많이 담기는 순서로 후보를 보고, 이름표 배치(declutter) 결과로 최종 후보를 고른다.
+     기존 시점의 이름표 수를 먼저 재고, 그 수를 지키면서 바다가 가장 잘 담기는 후보를 쓴다. */
+  cands.sort(function(p,q){return (q.score-p.score)||(p.d-q.d);});
+  fvSetView(best.cx,best.cz,best.d,best.yaw,0.85);LBL_KEY='';
+  if(typeof declutter==='function')declutter();
+  var baseLab=(window.__lblRects||[]).length||needN,rows=[],ci2;
+  for(ci2=0;ci2<cands.length&&ci2<40;ci2++){
+    var c=cands[ci2];
+    fvSetView(c.cx,c.cz,c.d,c.yaw,0.75);LBL_KEY='';
+    if(typeof declutter==='function')declutter();
+    rows.push({c:c,lab:(window.__lblRects||[]).length,rep:window.__fvRepShown||0});
+  }
+  /* 같은 바다가 담기면(최고점의 75% 이상) 더 가까운 시점을 고른다 — 건물이 크고 도시가 함께 보인다 */
+  function bestIn(list){var r2=null;list.forEach(function(o){if(!r2||o.c.score>r2.c.score)r2=o;});
+    var near=null;list.forEach(function(o){if(o.c.score<r2.c.score*0.75)return;if(!near||o.c.d<near.c.d)near=o;});
+    return near||r2;}
+  var A=[],B=[],C=[];
+  rows.forEach(function(o){
+    if(o.rep<needN)return;
+    C.push(o);
+    if(o.lab>=baseLab&&o.c.score>=1.0)A.push(o);
+    else if(o.lab>=baseLab-1&&o.c.score>=2.5)B.push(o);
+  });
+  var w=A.length?bestIn(A):(B.length?bestIn(B):bestIn(C));
+  if(w&&w.rep>=needN)
+    return {cx:w.c.cx,cz:w.c.cz,d:w.c.d,yaw:w.c.yaw,pitch:0.75,n:w.rep,seaKm2:w.c.score,shift:w.c.shift,labels:w.lab};
+  return null;                                     /* 이름표가 최소 수를 못 지키면 기존 시점 유지 */
+}
 function fvBestView(pts){
   /* 묶음의 긴 축을 화면 세로(깊이) 쪽으로 돌리고, 대표 이름표가 화면 안에
      들어오는 가장 가까운 거리를 찾는다(가까울수록 건물이 잘 보인다). */
@@ -1485,17 +1586,24 @@ function fvApply(){var rep=(FVPLAN&&FVPLAN.rep)||[];if(!rep.length||typeof camer
       var alt=alts.sort(function(a,b){var qa=pt(a),qb=pt(b);return Math.hypot(qa[0]-p0[0],qa[1]-p0[1])-Math.hypot(qb[0]-p0[0],qb[1]-p0[1]);})[0];
       if(alt){used[alt.i]=1;return alt;}return it;});
   }
-  var pts=chosen.map(pt).filter(function(p){return p;});
-  var best=fvBestView(pts)||{n:0,d:2600,yaw:0.6,cx:pt(chosen[0])[0],cz:pt(chosen[0])[1]};
-  fvSetView(best.cx,best.cz,best.d,best.yaw);
-  tgt.set(best.cx,20,best.cz);dist=best.d;yaw=best.yaw;pitch=0.85;goal=null;LBL_KEY='';
+  /* 대표 이름표 표시를 먼저 확정한다(해안 시점에서 declutter 가 지킬 최소 수를 세는 기준) */
   var on={};chosen.forEach(function(it,k){on[it.i]=k+1;});
   (FVPLAN.rep||[]).forEach(function(it){var m=it.g||markers[it.mi];if(!m)return;
     var k=on[it.i];m.userData.fv.rep=!!k;m.userData.fv.rank=k||999;});
   chosen.forEach(function(it,k){var m=it.g||markers[it.mi];if(!m||m.userData.fv.rep)return;
     m.userData.fv.rep=true;m.userData.fv.rank=k+1;m.userData.fv.tier=it.tier||2;
     m.userData.fv.defer=it.defer||'';});
+  var pts=chosen.map(pt).filter(function(p){return p;});
+  var best=fvBestView(pts)||{n:0,d:2600,yaw:0.6,cx:pt(chosen[0])[0],cz:pt(chosen[0])[1]};
+  best.pitch=0.85;
+  /* 1209_PM_01: 해안 시·군이면 시작 시점만 바다 쪽으로 돌린다(데이터·이름표 후보는 그대로) */
+  var sv=pts.length?fvSeaPick(pts,best,need):null;
+  if(sv){best=sv;}
+  window.__fvSea=sv?{km2:+sv.seaKm2.toFixed(2),yaw:+sv.yaw.toFixed(3),shift:sv.shift,dist:Math.round(sv.d),pitch:sv.pitch}:null;
+  fvSetView(best.cx,best.cz,best.d,best.yaw,best.pitch);
+  tgt.set(best.cx,20,best.cz);dist=best.d;yaw=best.yaw;pitch=best.pitch;goal=null;LBL_KEY='';
   window.__fvView={cx:Math.round(best.cx),cz:Math.round(best.cz),dist:Math.round(best.d),yaw:+best.yaw.toFixed(2),
+    pitch:+best.pitch.toFixed(2),sea:window.__fvSea,
     need:need,chosen:chosen.length,fit:best.n,names:chosen.map(function(it){return it.name;}),
     deferred:(FVPLAN&&FVPLAN.deferred)||[],
     deferredCount:((FVPLAN&&FVPLAN.deferred)||[]).length,
@@ -1653,6 +1761,10 @@ async function loadRegion(code){
   tgt.set(0,20,0);dist=1200;goal=null;LBL_KEY='';
   var recovered=(LD.mode==='err');
   setState('');ldShow();
+  /* 1209_PM_01: 지면(물 폴리곤)은 첫 화면 시점 계산에 쓰이므로 명소 목록과 동시에 받기 시작한다.
+     loadGround 가 같은 응답을 재사용하므로 요청 수는 늘지 않는다. */
+  window.__groundJ=null;GROUND_CODE=CODE;
+  GROUND_P=jget('../b/'+CODE+'/ground_m.json',9000).then(function(j){return (j&&j.layers)?{code:CODE,j:j}:null;}).catch(function(){return null;});
   try{LM=normalize(await jget('../b/'+CODE+'/block.json',8000));}catch(e){LM=[];}
   if(seq!==LOAD_SEQ)return;
   window.__lmTotal=LM.length;
@@ -1661,6 +1773,11 @@ async function loadRegion(code){
     landmarks:LM.map(function(l){return {name:l.name,category:l.cat,coords:l.c};}),
     fogColor:0xdfe9ee,fogNear:3500,fogFar:9000,lmHit:window.lmHit});
   await fvLoad();if(seq!==LOAD_SEQ)return;
+  /* 1209_PM_01: 물 폴리곤이 늦게 오면 첫 화면을 붙잡지 않는다 — 최대 1초만 기다린다(로컬 실측 68ms) */
+  if(GROUND_P&&GROUND_CODE===CODE){
+    try{window.__groundJ=await Promise.race([GROUND_P,new Promise(function(r){setTimeout(function(){r(null);},1000);})]);}catch(e){}
+    if(seq!==LOAD_SEQ)return;
+  }
   buildMarkers();fvApply();renderList('');
   window.__ready=CODE;
   loadGround(seq).then(function(){if(seq===LOAD_SEQ)ldSet(35,'지형·도로·명소를 그렸어요');}).catch(function(){});
@@ -1763,7 +1880,7 @@ if(window.AutoTour)AutoTour.init({variant:'mobile',
   onStop:function(){LBL_KEY='';}});
 try{var _atSw=switchRegion;switchRegion=function(c){if(window.AutoTour)AutoTour.stop();return _atSw.apply(null,arguments);};}catch(e){}
 </script>
-<script src="../vendor/a11y.js?v=1" defer></script>
+<script src="../vendor/a11y.js?v=2" defer></script>
 <script src="../vendor/bldpick.js?v=1"></script>
 <script>
 /* 1206_PM_62: 하단 출처 표시 두 줄(#transit-credit·#roadlabels-credit)이 같은 좌표에서 겹치고

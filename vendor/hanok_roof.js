@@ -698,6 +698,60 @@
    * 무거운 외접사각형 계산 전에 명소 nearDist(기본 60m) 밖 건물을 먼저 버려서
    * 지역 전체(1만 동)를 넣어도 판정 비용이 명소 주변 수백 동으로 줄어든다.
    */
+  /* ── 1210_PM_06 지붕이 벽에서 떠 보이는 문제 ─────────────────────────────
+   * 외접 사각형(minAreaRect) 처마선은 발자국이 사각형에 가까울 때만 건물을 정확히 덮는다.
+   * 마당이 있는 ㄷ·ㄱ자 필지나 여러 동이 붙은 필지는 채움률(ringArea/rectArea)이 낮아
+   * 지붕면이 마당·이웃 필지 위로 넘어가고, 그 아래에는 벽이 없어 지붕만 공중에 뜬 것으로 보인다.
+   * 채움률이 낮은 발자국은 외곽선을 그대로 오프셋한 처마선(shape:'outline')으로 지어 벽 위에 앉힌다. */
+  var OUTLINE_FILL = 0.85;   /* 이보다 채움률이 낮으면 외곽선 지붕 */
+  function roofShapeFor(local) {
+    if (!local || local.length < 4) return 'rect';
+    try {
+      var cl = cleanRing(local);
+      if (!cl) return 'rect';
+      var rr = minAreaRect(convexHull(cl));
+      if (!rr || !(rr.L > 0) || !(rr.W > 0)) return 'rect';
+      var fill = Math.abs(signedArea(cl)) / (rr.L * rr.W);
+      return (fill > 0 && fill < OUTLINE_FILL) ? 'outline' : 'rect';
+    } catch (e) { return 'rect'; }
+  }
+  function pointInRing(ring, x, z) {
+    var inside = false, n = ring.length;
+    for (var i = 0, j = n - 1; i < n; j = i++) {
+      var xi = ring[i][0], zi = ring[i][1], xj = ring[j][0], zj = ring[j][1];
+      if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / ((zj - zi) || 1e-9) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function ringBox(ring) {
+    var b = { x0: Infinity, x1: -Infinity, z0: Infinity, z1: -Infinity };
+    for (var i = 0; i < ring.length; i++) {
+      var p = ring[i];
+      if (p[0] < b.x0) b.x0 = p[0]; if (p[0] > b.x1) b.x1 = p[0];
+      if (p[1] < b.z0) b.z0 = p[1]; if (p[1] > b.z1) b.z1 = p[1];
+    }
+    return b;
+  }
+  /* 더 높은 발자국에 통째로 들어간 지붕은 '묻힌 지붕'으로 표시한다(그리지 않는다).
+   * bbox 선별 후, 꼭짓점이 모두 안쪽이고 윗면이 1m 이상 더 높을 때만 묻힘으로 본다. */
+  function markBuriedRoofs(list) {
+    var i, j, n = list.length;
+    for (i = 0; i < n; i++) list[i].box = ringBox(list[i].local);
+    if (n > 4000) return;   /* 1210_PM_06: 동 수가 많은 지역은 flush 비용 보호를 위해 이 단계를 건너뛴다(지붕은 그대로) */
+    for (i = 0; i < n; i++) {
+      var a = list[i];
+      for (j = 0; j < n; j++) {
+        if (i === j) continue;
+        var b = list[j];
+        if (!(b.box.x0 <= a.box.x0 && b.box.x1 >= a.box.x1 && b.box.z0 <= a.box.z0 && b.box.z1 >= a.box.z1)) continue;
+        if (!(b.top > a.top + 1.0)) continue;
+        var all = true, k;
+        for (k = 0; k < a.local.length; k++) { if (!pointInRing(b.local, a.local[k][0], a.local[k][1])) { all = false; break; } }
+        if (all) { a.buried = 1; break; }
+      }
+    }
+  }
+
   function createRoofLayer(THREE, parent, opt) {
     opt = opt || {};
     if (!THREE || !parent) return null;
@@ -743,11 +797,25 @@
       /* 지붕 1동 = 메시 1개면 수백~수천 draw call 이 되어 모바일에서 느려진다.
        * 같은 재질이므로 한 번에 병합해 draw call 1개로 그린다(정점 수는 그대로). */
       var P = [], N = [], C = [], U = [], I = [], voff = 0, added = 0, i, j;
+      /* 1210_PM_06: 지붕은 건물 외곽선을 따라 얹는다.
+       *  ① 발자국이 크게 파인 모양(마당·ㄱ자·여러 동이 붙은 필지)은 외접 사각형 처마선을 쓰면
+       *     지붕면이 마당·이웃 필지 위로 넘어가 벽에서 떠 보인다 → 외곽선을 오프셋한 처마선(shape:'outline')으로 짓는다.
+       *  ② 더 높은 건물 발자국 안에 통째로 들어간 건물(건물:part 등 겹친 외곽선)은 그 지붕이
+       *     큰 건물 속에 묻히므로 짓지 않는다. */
+      var todo = [];
       plan.roofs.forEach(function (r) {
         if (st.built[r.index]) return;
         var local = ringToLocal(r.ring, { proj: st.proj });
         var src = st.rings[r.index];   /* 지붕은 지형 고도가 더해진 건물 윗면 위에 얹는다(경사지에서 뜨거나 묻히지 않게) */
-        var data = buildRoof(local, { type: r.type, baseY: (src && isFinite(src.top)) ? src.top : r.height });
+        var top = (src && isFinite(src.top)) ? src.top : r.height;
+        var shape = roofShapeFor(local);
+        todo.push({ r: r, local: local, top: top, shape: shape });
+      });
+      markBuriedRoofs(todo);
+      todo.forEach(function (t) {
+        if (t.buried) { st.built[t.r.index] = 1; return; }
+        var r = t.r, local = t.local;
+        var data = buildRoof(local, { type: r.type, baseY: t.top, shape: t.shape });
         if (!data.ok) return;
         for (i = 0; i < data.positions.length; i++) P.push(data.positions[i]);
         for (i = 0; i < data.normals.length; i++) N.push(data.normals[i]);

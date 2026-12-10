@@ -587,7 +587,12 @@ function injectCSS(){
   if(document.getElementById('walk-css')) return;
   var s=document.createElement('style'); s.id='walk-css'; s.textContent=CSS; document.head.appendChild(s);
 }
-/* 걷는 동안 페이지 UI(헤더·사이드바·시트 등)를 숨긴다. 캔버스를 담은 요소는 남긴다. */
+/* 걷는 동안 페이지 UI(헤더·사이드바·시트 등)를 숨긴다. 캔버스를 담은 요소는 남긴다.
+   1209_PM_05 — 종전에는 인라인 visibility:hidden(우선순위 없음)으로 숨겼기 때문에, 페이지 CSS가
+   visibility:visible!important 로 고정한 틀(종로 PC 표준 틀 pc_frame.js 의 #header-bar·#sidebar·
+   #controls 와 그 안의 조작부)은 그대로 남아 걷기 HUD·나가기 버튼과 겹쳤다. 숨길 때는 인라인
+   important 로 visibility·pointer-events·display 를 함께 내려 레이아웃 박스까지 없애고(겹침 면적 0),
+   해제할 때는 요소가 원래 갖고 있던 값과 우선순위로 되돌린다(페이지 인라인 값을 덮지 않는다). */
 function hidePageChrome(hide){
   try{
     if(!W._chrome){
@@ -596,12 +601,23 @@ function hidePageChrome(hide){
       Array.prototype.forEach.call(document.body.children,function(el){
         if(el.id==='walk-root') return;
         if(canvas&&(el===canvas||(el.contains&&el.contains(canvas)))) return;
-        W._chrome.push({el:el, vis:el.style.visibility, pe:el.style.pointerEvents});
+        W._chrome.push({el:el,
+          vis:el.style.getPropertyValue('visibility'), visPri:el.style.getPropertyPriority('visibility'),
+          pe:el.style.getPropertyValue('pointer-events'), pePri:el.style.getPropertyPriority('pointer-events'),
+          disp:el.style.getPropertyValue('display'), dispPri:el.style.getPropertyPriority('display')});
       });
     }
     W._chrome.forEach(function(o){
-      if(hide){ o.el.style.visibility='hidden'; o.el.style.pointerEvents='none'; }
-      else { o.el.style.visibility=o.vis||''; o.el.style.pointerEvents=o.pe||''; }
+      if(!o.el) return;
+      if(hide){
+        o.el.style.setProperty('visibility','hidden','important');
+        o.el.style.setProperty('pointer-events','none','important');
+        o.el.style.setProperty('display','none','important');
+      } else {
+        if(o.vis) o.el.style.setProperty('visibility',o.vis,o.visPri); else o.el.style.removeProperty('visibility');
+        if(o.pe) o.el.style.setProperty('pointer-events',o.pe,o.pePri); else o.el.style.removeProperty('pointer-events');
+        if(o.disp) o.el.style.setProperty('display',o.disp,o.dispPri); else o.el.style.removeProperty('display');
+      }
     });
   }catch(e){}
 }
