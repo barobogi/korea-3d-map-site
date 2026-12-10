@@ -341,6 +341,8 @@
       } }
   ];
 
+  /* 범어사는 기존 블록 모형(전각·담장)이 더 알아보기 쉬워 새 모형을 쓰지 않는다 */
+  SITES = SITES.filter(function (s) { return s.id !== 'beomeosa'; });
   window.HERITAGE = SITES;
 
   /* ── 숨김 판정용 외곽 사각형(모형 생성 전에도 쓸 수 있게 데이터에서 바로 계산) ── */
@@ -393,7 +395,7 @@
          다른 지역 문화재는 14km 안에 들어올 때만 함께 세운다. */
       var d0 = Math.hypot(p[0], p[1]);
       if (d0 > 30000) continue;
-      if (d0 > 14000 && String(s.code) !== String(window.CODE || '')) continue;
+      if (d0 > 14000 && String(s.code) !== String(window.CODE || (location.pathname.match(/\/b\/(\d{5})\//) || [])[1] || '')) continue;
       var B = new Buf(), roofs = [];
       var seats = [];
       s._seat = seats;

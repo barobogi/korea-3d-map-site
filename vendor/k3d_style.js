@@ -282,6 +282,8 @@ window.loadGroundPolygons=async function(){
   if(window.K3DCoast&&WTR_MESH){var _cc=(location.pathname.match(/\/b\/(\d{5})\//)||[])[1]||'';if(K3DCoast.has(_cc)){try{K3DCoast.add({scene:scene,G:G,P:P,h:Y,tint:function(hex,x,z){return (T3&&T3.ok)?T3.tint(hex,x,z):null;},seaH:(T3&&T3.ok)?-T3.base:null,code:_cc,waterOrder:-15,landOrder:-19,waterMesh:WTR_MESH,seaHex:0x86bfe2,yOff:0.05});}catch(e){console.warn('coast:',e);}}}
   try{var _bc=location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop();if(await bridgesInRegion(_bc,'../')){var rb=await fetch('bridges_m.json');if(rb.ok)renderBridges(await rb.json(),P);}else window.__bridge_skip=1;}catch(e){}
   if(window.addLandmarks)addLandmarks('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);});
+  /* 지방 문화재 모형(누각·서원·사찰): PC 지역 페이지에서도 세운다. 지붕 생성기가 준비될 때까지 기다린다 */
+  if(window.addHeritage){try{loadHanokScript();}catch(e){}(function(n){(function hook(){if(window.HanokRoof){try{addHeritage('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);},null);}catch(e){}}else if(n++<80)setTimeout(hook,100);})();})(0);}
   if(window.addPalaceHeritage)addPalaceHeritage('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);},null);/* 1209_PM_06 전각·지붕형 문화재 */
   if(window.addBlocks)addBlocks('../../',location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),toXZ,function(m){scene.add(m);});
   /* 1209_PM_06 성문·성곽 모형: 이 지역이 배정 8곳이면 틀(육축·홍예·성벽)과 한옥 지붕을 세운다.
