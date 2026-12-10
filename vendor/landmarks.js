@@ -52,7 +52,7 @@ window.addLandmarks=function(base,clon,clat,xzf,add){
     if((window.PALACE_REPLACE||[]).indexOf(l.id)>=0)return;
     fetch(base+'models/'+l.id+'.glb').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){
       var rot=(180-l.h)*Math.PI/180,m=new THREE.Mesh(lmGeometry.call({rot:rot},b),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})),p=xzf(l.lng,l.lat);
-      m.position.set(p[0],(window.Terrain3D&&Terrain3D.h(p[0],p[1]))||0,p[1]);m.rotation.y=rot;
+      m.position.set(p[0],(window.Terrain3D&&(Terrain3D.meshH||Terrain3D.h)(p[0],p[1]))||0,p[1]);m.rotation.y=rot;
       /* 1209_PM_06: 걷기 충돌 표시. 통과할 수 없는 탑·석굴 모형은 상자 모형 색인(1209_PM_02)이 읽도록 표시한다.
          동궁과 월지처럼 넓은 수면·호안이 한 덩어리인 구역은 l.wm=false 로 표시하지 않는다(산책로가 끊긴다). */
       if(l.wm!==false)m.userData.wmSolid=true;

@@ -87,7 +87,7 @@
 
   /* ── 지형 도우미 ─────────────────────────────────────────────────────── */
   function terr(x, z) {
-    try { if (window.Terrain3D && Terrain3D.h) return Terrain3D.h(x, z) || 0; } catch (e) { }
+    try { if (window.Terrain3D && Terrain3D.meshH) return Terrain3D.meshH(x, z) || 0; if (window.Terrain3D && Terrain3D.h) return Terrain3D.h(x, z) || 0; } catch (e) { }
     return 0;
   }
   function spanY(cx, cz, w, d, yaw) {
