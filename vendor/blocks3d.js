@@ -36,7 +36,9 @@
         /* 1209_PM_06: 문화재 모형이 서는 자리의 일반 블록 모형은 세우지 않는다 */
         .filter(function(rec){return !(window.heritagePointHit&&window.heritagePointHit(rec.it[1],rec.it[2]));})
         /* 1209_PM_06: 전각·지붕형 문화재 모형이 서는 자리의 일반 블록 모형도 세우지 않는다 */
-        .filter(function(rec){return !(window.palacePointHit&&window.palacePointHit(rec.it[1],rec.it[2]));});
+        .filter(function(rec){return !(window.palacePointHit&&window.palacePointHit(rec.it[1],rec.it[2]));})
+        /* 고분 모형(천마총·무령왕릉)을 통째로 덮는 같은 자리 블록은 세우지 않는다 */
+        .filter(function(rec){return !(window.LANDMARKS||[]).some(function(l){if(l.id!=='cheonmachong'&&l.id!=='muryeong')return false;var dx=(rec.it[1]-l.lng)*88800,dz=(rec.it[2]-l.lat)*111000;return dx*dx+dz*dz<15*15;});});
       if(NL&&NL.on&&NL.target){
         var T=NL.target();
         recs.forEach(function(rec){rec.d=Math.hypot(rec.x-T.x,rec.z-T.z);});
