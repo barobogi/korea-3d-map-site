@@ -63,7 +63,7 @@
           if(alive&&!alive()){rec.state=0;return;}
           var tex=a[1];tex.flipY=false;tex.needsUpdate=true;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
           var m=new THREE.Mesh(geometry(a[0],rot),new THREE.MeshBasicMaterial({map:tex,vertexColors:true,side:THREE.DoubleSide})),p=[rec.x,rec.z];
-          m.position.set(p[0],0.1+((window.Terrain3D&&Terrain3D.h(p[0],p[1]))||0),p[1]);m.rotation.y=rot;
+          m.position.set(p[0],0.1+((window.Terrain3D&&(Terrain3D.meshH||Terrain3D.h)(p[0],p[1]))||0),p[1]);m.rotation.y=rot;
           rec.m=m;rec.state=2;add(m);window.__blocks++;
           window.__blocksResident=(window.__blocksResident||0)+1;
         }).catch(function(){rec.state=0;}).then(function(){inflight--;pump();});
