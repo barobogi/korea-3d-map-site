@@ -21,14 +21,18 @@ function isLow(){return !!(window.LowPower&&window.LowPower.isLow&&window.LowPow
 function roundRect(x,n,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(1,1,w-2,h-2,r);else x.rect(1,1,w-2,h-2);}
 
 function stationTex(name,lines,colors){
-  var key='s|'+name+'|'+lines.join(',')+'+'+(colors||[]).join(',');
+  /* 1206_PM_66: 한영 병기 — 역 이름 아래에 영문역명을 작은 줄로 붙인다 */
+  var EN=!!(window.NameEN&&window.NameEN.on()),en=EN?window.NameEN.station(name):'';
+  var key='s|'+name+'|'+lines.join(',')+'+'+(colors||[]).join(',')+(en?'|en':'');
   if(st.tex[key])return st.tex[key];
-  var F=25,H=58,R=46,pad=14,cv=document.createElement('canvas'),x=cv.getContext('2d');
+  var F=25,H=en?82:58,R=46,pad=14,cv=document.createElement('canvas'),x=cv.getContext('2d');
   x.font='bold '+F+'px -apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif';
-  var tw=Math.ceil(x.measureText(name).width);
+  var tw=Math.ceil(x.measureText(name).width),ew=0,F2=15;
+  if(en){if(window.NameEN.trim)en=window.NameEN.trim(en,26);x.font='600 '+F2+'px sans-serif';ew=Math.ceil(x.measureText(en).width);}
+  tw=Math.max(tw,ew);
   var chips=Math.min((lines||[]).length,3),chipW=26,gap=3;
   var cw=chips?(chips*chipW+(chips-1)*gap+10):0;
-  cv.width=Math.min(340,R+pad+tw+10+cw);cv.height=H;
+  cv.width=Math.min(360,R+pad+tw+10+cw);cv.height=H;
   x=cv.getContext('2d');
   /* 역 표시: 흰 원 + 남색 테두리 + '역' */
   x.fillStyle='#fff';x.beginPath();x.arc(H/2,H/2,25,0,6.284);x.fill();
@@ -41,7 +45,9 @@ function stationTex(name,lines,colors){
   x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1.5;x.stroke();
   x.font='bold '+F+'px -apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif';
   x.fillStyle='#fff';x.textAlign='left';x.textBaseline='middle';
-  x.fillText(name,px+pad,H/2+1);
+  x.fillText(name,px+pad,en?H/2-11:H/2+1);
+  if(en){x.font='600 '+F2+'px -apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif';
+    x.fillStyle='rgba(255,255,255,.82)';x.fillText(en,px+pad,H/2+13);}
   /* 노선 배지: 숫자·이름 + 노선 색 */
   var cx=px+pad+tw+12;
   for(var i=0;i<chips;i++){
@@ -58,12 +64,16 @@ function stationTex(name,lines,colors){
 }
 
 function roadTex(name,cls){
-  var key='r|'+name+'|'+cls;
+  /* 1206_PM_66: 한영 병기 — 도로명 아래에 로마자 도로명(…-daero·…-ro·…-gil) */
+  var EN=!!(window.NameEN&&window.NameEN.on()),en=EN?window.NameEN.road(name):'';
+  var key='r|'+name+'|'+cls+(en?'|en':'');
   if(st.tex[key])return st.tex[key];
-  var F=24,H=50,cv=document.createElement('canvas'),x=cv.getContext('2d');
+  var F=24,H=en?72:50,cv=document.createElement('canvas'),x=cv.getContext('2d');
   x.font='bold '+F+'px -apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif';
-  var tw=Math.ceil(x.measureText(name).width);
-  cv.width=Math.min(300,tw+34);cv.height=H;
+  var tw=Math.ceil(x.measureText(name).width),ew=0,F2=14;
+  if(en){if(window.NameEN.trim)en=window.NameEN.trim(en,26);x.font='600 '+F2+'px sans-serif';ew=Math.ceil(x.measureText(en).width);}
+  tw=Math.max(tw,ew);
+  cv.width=Math.min(320,tw+34);cv.height=H;
   x=cv.getContext('2d');
   x.fillStyle='rgba(255,255,255,.94)';roundRect(x,0,cv.width-2,H-2,12);x.fill();
   x.strokeStyle='rgba(100,116,139,.55)';x.lineWidth=1.6;x.stroke();
@@ -71,7 +81,9 @@ function roadTex(name,cls){
   x.fillStyle=c;roundRect(x,3,7,6,H-16,3);x.fill();
   x.font='bold '+F+'px -apple-system,BlinkMacSystemFont,"Noto Sans KR","Malgun Gothic",sans-serif';
   x.fillStyle=(cls==='secondary'?'#475569':'#1e293b');x.textAlign='left';x.textBaseline='middle';
-  x.fillText(name,15,H/2+1);
+  x.fillText(name,15,en?H/2-11:H/2+1);
+  if(en){x.font='600 '+F2+'px -apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif';
+    x.fillStyle='#64748b';x.fillText(en,15,H/2+14);}
   var t=new THREE.CanvasTexture(cv);t.minFilter=THREE.LinearFilter;
   var e={tex:t,asp:cv.width/cv.height,k:'road'};st.tex[key]=e;st.texN++;return e;
 }
@@ -207,7 +219,8 @@ function update(){
     var dep=-pc.z;
     if(dep<=1){sp.visible=false;L.why='dep';return;}
     /* 화면 크기: 역 이름표 22px, 도로 이름표 17px 높이 */
-    var hpx=L.k==='station'?(W>700?24:22):(W>700?19:17);
+    var bi=!!(window.NameEN&&window.NameEN.on());
+    var hpx=L.k==='station'?((W>700?24:22)*(bi?1.42:1)):((W>700?19:17)*(bi?1.44:1));
     var sc=pxScale(hpx,cam),wpx=hpx*sp.userData.asp;
     if(wpx>W*0.52){var k=(W*0.52)/wpx;wpx*=k;sc*=k;}
     sp.userData.pw=wpx;sp.userData.ph=hpx;
@@ -313,6 +326,7 @@ window.addRoadLabels=function(base,code,toXZ,add,alive,opts){
       if(st.alive&&!st.alive())return null;
       disposeGroup();
       if(transitOn)data.stations=[];
+      st.data=data;st.toXZ=toXZ;
       var built=build(data,toXZ);
       st.group=built.group;st.labels=built.labels;st.lastKey='';
       if(st.add)st.add(st.group);else{var v=st.view&&st.view();if(v&&v.scene)v.scene.add(st.group);}
@@ -325,6 +339,19 @@ window.addRoadLabels=function(base,code,toXZ,add,alive,opts){
   }).catch(function(e){window.__rl_error=String(e&&e.message||e);return null;});
 };
 window.__roadLabelsClear=function(){disposeGroup();};
+/* 1206_PM_66: 한영 병기 전환 — 글꼴 캐시를 비우고 같은 데이터로 이름표를 다시 만든다 */
+window.__roadLabelsSetEN=function(){
+  st.tex={};st.texN=0;
+  if(!st.data||!st.toXZ||(st.alive&&!st.alive()))return null;
+  st.stats={r:0,s:0};
+  disposeGroup();
+  var built=build(st.data,st.toXZ);
+  st.group=built.group;st.labels=built.labels;st.lastKey='';
+  if(st.add)st.add(st.group);else{var v=st.view&&st.view();if(v&&v.scene)v.scene.add(st.group);}
+  window.__rl_road_labels=st.stats.r;window.__rl_station_labels=st.stats.s;
+  if(!st.timer)tick();
+  return {roads:st.stats.r,stations:st.stats.s};
+};
 window.__roadLabelsInfo=function(){return {code:st.code,roads:st.stats.r,stations:st.stats.s,vis:st.vis,src:SRC};};
 window.__roadLabelsDebug=function(n){var out=[];st.labels.forEach(function(L){if(!n||L.sp.userData.name===n)out.push({k:L.k,n:L.sp.userData.name,vis:L.sp.visible,why:L.why,x:Math.round(L.x),z:Math.round(L.z),r:L.r});});return out;};
 /* 검수용: 지금 보이는 이름표(명소·역·도로)의 화면 사각형과 겹침 쌍 수를 돌려준다. */

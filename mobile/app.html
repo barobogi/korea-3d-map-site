@@ -20,7 +20,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #gl canvas{display:block;width:100%;height:100%}
 #top{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:20;display:flex;gap:8px}
 #top input{flex:1;min-width:0;height:46px;border-radius:23px;border:1px solid var(--line);background:var(--panel);padding:0 18px;font-size:15px;color:var(--ink);outline:none;box-shadow:0 4px 14px rgba(15,23,42,.12)}
-#top .reg{height:46px;border-radius:23px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:14px;font-weight:700;color:var(--accent2);box-shadow:0 4px 14px rgba(15,23,42,.12);white-space:nowrap;min-width:44px}
+#top .reg{height:46px;border-radius:23px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:14px;font-weight:700;color:var(--accent2);box-shadow:0 4px 14px rgba(15,23,42,.12);white-space:nowrap;min-width:44px;max-width:56vw;overflow:hidden;text-overflow:ellipsis}
+/* 1206_PM_66 이름표 한영 병기: 영문은 작은 회색 한 줄로 붙여 한국어 가독성을 해치지 않는다 */
+.rg .en{display:block;font-size:11px;line-height:1.3;font-weight:600;color:#64748b;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .en{font-size:11.5px;line-height:1.3;font-weight:600;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item>div{min-width:0;flex:1}
+#sh-sub .sh-en{font-weight:700;color:#475569;font-size:11px}
 #fab{position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;gap:10px}
 #fab button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:17px;color:var(--accent2);box-shadow:0 4px 12px rgba(15,23,42,.15)}
 #fab button:active{transform:scale(.93)}
@@ -138,8 +143,9 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
 <script src="../vendor/heritage_palace.js?v=1"></script>
 <script src="../blocks3d/boxes.js?v=6"></script>
 <script src="../vendor/blocks3d.js?v=5"></script>
-<script src="../vendor/transit.js?v=2"></script>
-<script src="../vendor/roadlabels.js?v=2"></script>
+<script src="../vendor/transit.js?v=4"></script>
+<script src="../vendor/roadlabels.js?v=4"></script>
+<script src="../vendor/name_en.js?v=1"></script>
 <script>
 var CODE=(new URLSearchParams(location.search).get('r')||'11110').replace(/[^0-9]/g,'');
 var REG=null,REGIONS=[],LM=[],CLON=127.08,CLAT=37.54,KX=88000,KZ=111000;
@@ -1208,7 +1214,7 @@ function declutter(){
     var ly=(s.userData.lp?s.userData.lp.y:(s.position?s.position.y:2));
     v.set(g.position.x,g.position.y+ly,g.position.z);c.copy(v).applyMatrix4(camera.matrixWorldInverse);
     var dep=-c.z;v.project(camera);
-    var w=s.userData.w||120,h=Math.min(LABEL_PX,Math.max(LABEL_MIN_PX,s.userData.h||labelScreenPx())),k=1;
+    var w=s.userData.w||120,h=Math.min(LABEL_PX*1.7,Math.max(LABEL_MIN_PX,s.userData.h||labelScreenPx())),k=1;
     if(w>maxW){k=maxW/w;w=maxW;}
     var hh=h*k;
     s.scale.set(w/fpx,hh/fpx,1);
@@ -1288,7 +1294,11 @@ var ICON_PX=34,LABEL_PX=30,LABEL_MIN_PX=26,LABEL_FONT=36;
    (최소 26px 아래로도 내리지 않는다 — 폭이 좁아 글자를 줄일 때도 높이는 이 값 기준이다.) */
 function labelScreenPx(){return Math.max(LABEL_MIN_PX,Math.min(LABEL_PX,30));}
 window.__labelPxBox={box:labelScreenPx(),min:LABEL_MIN_PX,font:LABEL_FONT,effFont:+(LABEL_FONT*labelScreenPx()/54).toFixed(1)};
+/* 1206_PM_66: 이름표 한영 병기 — 한국어 한 줄 아래에 영문을 작은 줄로 붙인다.
+   영문은 공용 모듈(vendor/name_en.js)의 행정구역 공식 영문명·로마자 규칙으로 만들고,
+   꺼져 있으면 예전과 완전히 같은 1줄 이름표(캔버스 54, 상자 30px)를 그린다. */
 function label(t){
+  var EN=!!(window.NameEN&&NameEN.on());
   var F=LABEL_FONT,txt=(t||'').replace(/\s+/g,' ').trim(),c=document.createElement('canvas'),x=c.getContext('2d');
   x.font='bold '+F+'px sans-serif';
   /* 이름표 폭은 화면 폭의 78%를 넘지 않게 글자를 줄인다(높이는 줄이지 않는다) */
@@ -1297,18 +1307,44 @@ function label(t){
     while(txt.length>2&&x.measureText(txt+'…').width+30>maxCanvasW)txt=txt.slice(0,-1);
     txt+='…';
   }
-  var W=Math.ceil(x.measureText(txt).width)+28,H=54;
+  var w1=Math.ceil(x.measureText(txt).width),en='',w2=0,EF=Math.round(F*0.6);
+  if(EN&&txt){en=NameEN.trim(NameEN.label((t||'').replace(/\s+/g,' ').trim()),30);}
+  if(en){
+    x.font='600 '+EF+'px sans-serif';
+    /* 영문이 이름표 폭을 넘으면 낱말 단위로 줄인다(한국어 이름은 줄이지 않는다) */
+    var ws=en.split(' ');
+    while(ws.length>1&&x.measureText(en).width+30>maxCanvasW){ws.pop();en=ws.join(' ')+'…';}
+    w2=Math.ceil(x.measureText(en).width);
+  }
+  var W=Math.max(w1,w2)+28,H=en?88:54;
   c.width=W*2;c.height=H*2;x.scale(2,2);
   x.fillStyle='rgba(255,255,255,.97)';x.strokeStyle='rgba(15,23,42,.22)';x.lineWidth=2;
   x.beginPath();if(x.roundRect)x.roundRect(1,1,W-2,H-2,20);else x.rect(1,1,W-2,H-2);x.fill();x.stroke();
-  x.font='bold '+F+'px sans-serif';x.fillStyle='#0f172a';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,W/2,H/2+1);
+  x.textAlign='center';x.textBaseline='middle';
+  x.font='bold '+F+'px sans-serif';x.fillStyle='#0f172a';x.fillText(txt,W/2,en?30:H/2+1);
+  if(en){x.font='600 '+EF+'px sans-serif';x.fillStyle='#475569';x.fillText(en,W/2,69);}
   var tex=new THREE.CanvasTexture(c);tex.minFilter=THREE.LinearFilter;
   var s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true,sizeAttenuation:false}));
-  var LPX=labelScreenPx();
-  var h=pxScale(LPX),wpx=LPX*W/H,cap=Math.min(innerWidth*0.78,innerWidth-112);
-  if(wpx>cap){var k=cap/wpx;h=pxScale(LPX)*k;wpx=cap;}   /* 폭만 줄이고 높이는 LPX 기준 유지 */
-  s.scale.set(h*W/H,h,1);s.center.set(0.5,-ICON_PX/LPX);s.renderOrder=20;
-  s.userData.w=wpx;s.userData.h=LPX;s.userData.txt=txt;return s;}
+  var LPX=labelScreenPx(),bh=LPX*(H/54);
+  var h=pxScale(bh),wpx=bh*W/H,cap=Math.min(innerWidth*0.78,innerWidth-112);
+  if(wpx>cap){var k=cap/wpx;h=pxScale(bh)*k;wpx=cap;bh=bh*k;}   /* 폭만 줄이고 높이는 LPX 기준 유지 */
+  s.scale.set(h*W/H,h,1);s.center.set(0.5,-ICON_PX/bh);s.renderOrder=20;
+  s.userData.w=wpx;s.userData.h=bh;s.userData.txt=txt;return s;}
+/* 1206_PM_66: 한영 병기 전환 — 이름표 스프라이트를 같은 자리에서 다시 만든다 */
+function relabelMarkers(){
+  markers.forEach(function(g){var old=g.userData.label;if(!old)return;if(old.parent)g.remove(old);
+    if(old.material){if(old.material.map)old.material.map.dispose();old.material.dispose();}
+    var s=label(g.userData.lname||'');s.position.y=2;g.add(s);g.userData.label=s;});
+  LBL_KEY='';
+}
+window.__relabelMarkers=relabelMarkers;
+/* 지역 버튼 문구: 켜져 있으면 '종로구 · Jongno-gu ▾' */
+function regLabel(r){if(!r)return '';var en=(window.NameEN&&NameEN.on())?(NameEN.region(r.code)||''):'';return r.name+(en?' · '+en:'')+' ▾';}
+window.__regLabelRefresh=function(){if(REG)$('regBtn').textContent=regLabel(REG);
+  /* 상세 머리말도 같은 규칙으로 다시 쓴다(토글을 끄면 영문 줄이 바로 사라지게) */
+  var l=window.__curL;if(!l||$('sh-title').textContent!==l.name)return;
+  var en=(window.NameEN&&NameEN.on())?NameEN.label(l.name):'';
+  $('sh-sub').innerHTML=(en?'<span class="sh-en">'+esc(NameEN.trim(en,30))+'</span> · ':'')+esc((l.cat?l.cat+' · ':'')+l.addr);};
 function normalize(b){
   var out=[];if(b&&b.blocks){b.blocks.forEach(function(x,i){if(x.coords)out.push({no:x.no||i+1,name:x.name,cat:x.category||'',addr:x.address||'',c:x.coords});});}
   else if(b&&b.landmarks){b.landmarks.forEach(function(x,i){if(x.coords)out.push({no:i+1,name:x.name,cat:'랜드마크',addr:(x.story||'').slice(0,60),c:x.coords});});}
@@ -1411,7 +1447,7 @@ function buildMarkers(){clearMarkers();
     var p=xz(l.c[0],l.c[1]),g=new THREE.Group();g.position.set(p[0],TY(p[0],p[1]),p[1]);
     var ic=new THREE.Sprite(new THREE.SpriteMaterial({map:mkTex(mkKind(l.cat)),depthTest:false,transparent:true,sizeAttenuation:false}));ic.userData.sharedIcon=true;ic.scale.set(pxScale(ICON_PX),pxScale(ICON_PX),1);ic.center.set(0.5,0);ic.position.y=2;ic.renderOrder=19;g.add(ic);
     var s=label(it.name);s.position.y=2;g.add(s);
-    g.userData.label=s;g.userData.lm=l;g.userData.fv={rep:!!it.rep,rank:it.rank,tier:it.tier,name:it.name,mi:mi,defer:it.defer||''};
+    g.userData.label=s;g.userData.lname=it.name;g.userData.lm=l;g.userData.fv={rep:!!it.rep,rank:it.rank,tier:it.tier,name:it.name,mi:mi,defer:it.defer||''};
     it.g=g;scene.add(g);markers.push(g);});}
 /* 첫 화면을 대표 명소 묶음에 맞춘다: 이름표가 화면 안 여백에 모두 들어오는
    가장 가까운 거리를 고른다(멀어질수록 건물이 작아지므로 최소 거리부터 탐색). */
@@ -1635,7 +1671,11 @@ function fly(l){hideBld();var p=xz(l.c[0],l.c[1]);var zk=window.lmZoom?lmZoom(l.
      32도(0.56)로 낮춰 목표점 너머 900m까지 담는다(외곽 명소에서 빈 땅만 보이던 원인). */
   goal={t:new THREE.Vector3(p[0],TY(p[0],p[1])+20*zk*zk,p[1]),d:360*zk};pitch=zk>1.5?0.42:0.56;
   if(tgt.distanceTo(goal.t)>1500){tgt.copy(goal.t);dist=700;}LBL_KEY='';
-  setTab('map');$('sh-title').textContent=l.name;$('sh-sub').textContent=(l.cat?l.cat+' · ':'')+l.addr;sheet('peek');}
+  setTab('map');$('sh-title').textContent=l.name;
+  /* 1206_PM_66: 상세 머리말에 영문 이름을 같은 줄에 덧붙인다(시트가 한 줄을 유지하게) */
+  window.__curL=l;
+  var en=(window.NameEN&&NameEN.on())?NameEN.label(l.name):'';
+  $('sh-sub').innerHTML=(en?'<span class="sh-en">'+esc(NameEN.trim(en,30))+'</span> · ':'')+esc((l.cat?l.cat+' · ':'')+l.addr);sheet('peek');}
 function sheet(s){$('sheet').setAttribute('data-s',s);$('sh-hint').textContent=s==='peek'?'▲ 올려서 보기':'▼ 내려서 닫기';
   /* 1207_PM_01: 시트 높이에 하단 비행 바·투어 카드 위치를 맞춘다(전체 상태에서는 숨김) */
   document.body.classList.toggle('sheet-half',s==='half');document.body.classList.toggle('sheet-full',s==='full');
@@ -1652,14 +1692,15 @@ function renderList(f){var q=(f||'').trim().toLowerCase(),MQ=q&&window.POI_MATCH
   var qq=(f||'').trim(),total=window.__lmTotal||0;
   var emsg=qq?('‘'+esc(qq)+'’에 맞는 명소가 없어요.'):(REG&&REG.status!=='open'?'이 지역의 명소 목록이 아직 없어요.':'이 지역의 명소 목록을 준비하고 있어요.');
   var eact=qq?'<button type="button" data-a="clear">검색 지우기</button>':'<button type="button" data-a="region">다른 지역 선택</button>';
-  $('sh-body').innerHTML=L.length?L.map(function(l,i){return '<div class="item" role="button" tabindex="0" data-n="'+l.no+'"><span class="no">'+esc(i+1)+'</span><div><div class="nm">'+esc(l.name)+'</div><div class="mt">'+esc(l.cat)+(l.addr?' · '+esc(l.addr):'')+'</div></div></div>';}).join(''):'<div class="item-empty"><b>'+emsg+'</b>'+(qq?'다른 말로 찾거나 검색어를 지워 보세요.':'명소는 다른 지역에서도 둘러볼 수 있어요.')+'<div class="emptyAct">'+eact+'</div></div>';
+  $('sh-body').innerHTML=L.length?L.map(function(l,i){var en=(window.NameEN&&NameEN.on())?NameEN.label(l.name):'';return '<div class="item" role="button" tabindex="0" data-n="'+l.no+'"><span class="no">'+esc(i+1)+'</span><div><div class="nm">'+esc(l.name)+'</div>'+(en?'<div class="en">'+esc(en)+'</div>':'')+'<div class="mt">'+esc(l.cat)+(l.addr?' · '+esc(l.addr):'')+'</div></div></div>';}).join(''):'<div class="item-empty"><b>'+emsg+'</b>'+(qq?'다른 말로 찾거나 검색어를 지워 보세요.':'명소는 다른 지역에서도 둘러볼 수 있어요.')+'<div class="emptyAct">'+eact+'</div></div>';
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.item'),function(e){e.onclick=function(){var l=LM.filter(function(x){return String(x.no)===e.getAttribute('data-n');})[0];if(l)fly(l);};});
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.item-empty button'),function(b){b.onclick=function(){var a=b.getAttribute('data-a');if(a==='clear'){$('q').value='';renderList('');}else{setTab('region');}};});}
 function renderRegions(f){
   var q=(f||'').trim().toLowerCase(),openCnt=REGIONS.filter(function(r){return r.status==='open';}).length;
+  var EN=!!(window.NameEN&&NameEN.on());
   var list=REGIONS.filter(function(r){
     if(REG_FLT==='open'&&r.status!=='open')return false;
-    return !q||(r.name+r.province+r.code).toLowerCase().indexOf(q)>=0;
+    return !q||(r.name+r.province+r.code+(EN?(NameEN.region(r.code)||''):'')).toLowerCase().indexOf(q)>=0;
   });
   $('sh-title').textContent='지역 선택';
   $('sh-sub').textContent='전국 '+REGIONS.length+'곳 · 3D 지원 '+openCnt+'곳'+(q||REG_FLT!=='all'?' ('+list.length+'곳 표시)':'');
@@ -1668,9 +1709,10 @@ function renderRegions(f){
   var cards=list.length?list.map(function(r){
     var tr=inferTerrain(r),src='ui/region/region_'+tr+'.png';
     var sub=esc(r.province||'')+(r.buildings?' · 건물 '+Number(r.buildings).toLocaleString()+'동':'');
+    var ren=EN?(NameEN.region(r.code)||''):'';
     return '<a class="rg" href="?r='+esc(r.code)+'" data-code="'+esc(r.code)+'" data-terrain="'+esc(tr)+'">'
       +'<img class="rg-th" width="80" height="54" loading="lazy" decoding="async" data-src="'+esc(src)+'" src="'+LAZY_BLANK+'" alt="'+esc(r.name)+'">'
-      +'<span class="rg-info"><b>'+esc(r.name)+'</b><div class="mt">'+sub+'</div></span>'
+      +'<span class="rg-info"><b>'+esc(r.name)+(ren?'<span class="en">'+esc(ren)+'</span>':'')+'</b><div class="mt">'+sub+'</div></span>'
       +'<span class="tag '+(r.status==='open'?'open':'soon')+'">'+(r.status==='open'?'3D 지원':'준비 중')+'</span></a>';
   }).join(''):'<div class="item-empty"><b>조건에 맞는 지역이 없어요.</b>전체 지역에서 다시 찾아보세요.<div class="emptyAct"><button type="button" data-a="reset">전체 지역 보기</button></div></div>';
   $('sh-body').innerHTML=flt+cards;
@@ -1775,7 +1817,7 @@ async function loadRegion(code){
   CLON=REG.center[0];CLAT=REG.center[1];KX=111000*Math.cos(CLAT*Math.PI/180);
   /* 1205_PM_45: 이 지역 고도 격자를 먼저 읽어 지면·건물이 같은 기준을 쓰게 한다 */
   try{if(window.Terrain3D){Terrain3D.reset();await Terrain3D.load({url:'../b/'+CODE+'/terrain_m.json',clon:CLON,clat:CLAT,kx:KX,kz:KZ});setTerrainMesh();}}catch(e){}
-  $('regBtn').textContent=REG.name+' ▾';document.title=REG.name+' 3D 지도 · 모바일';
+  $('regBtn').textContent=regLabel(REG);document.title=REG.name+' 3D 지도 · 모바일';
   tgt.set(0,20,0);dist=1200;goal=null;LBL_KEY='';
   var recovered=(LD.mode==='err');
   setState('');ldShow();
@@ -1879,6 +1921,7 @@ main();
 <script src="../vendor/sky.js?v=3"></script>
 <script src="../vendor/searchmatch.js?v=1"></script>
 <script src="features.js?v=18"></script>
+<script src="label_en.js?v=1"></script>
 <script src="../vendor/photo_mode.js?v=1"></script>
 <script src="../vendor/autotour.js?v=1"></script>
 <script>

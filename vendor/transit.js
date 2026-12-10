@@ -160,7 +160,11 @@ function makeMesh(geo,mat){
 /* ── 이름표 스프라이트 ── */
 function pxScale(px,cam){var H=(window.innerHeight||800);return px*2*Math.tan((cam.fov||45)*Math.PI/360)/H;}
 function labelTex(t,k){
-  var key=k+'|'+t;
+  /* 1206_PM_66: 한영 병기 — 지하철역 이름표에 영문역명을 작은 줄로 붙인다(버스·출입구는 그대로) */
+  var EN=!!(window.NameEN&&window.NameEN.on());
+  var en=EN?(k==='station'?window.NameEN.station(t):(k==='exit'?window.NameEN.exit(t):'')):'';
+  if(en&&window.NameEN.trim)en=window.NameEN.trim(en,24);
+  var key=k+'|'+t+(en?'|en':''),F2=15;
   if(st.tex[key])return st.tex[key];
   if(st.texN>120){
     var keys=Object.keys(st.tex);
@@ -168,22 +172,28 @@ function labelTex(t,k){
   }
   var txt=t.length>18?t.slice(0,17)+'…':t,F=24,cv=document.createElement('canvas'),x=cv.getContext('2d');
   x.font='bold '+F+'px -apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif';
-  var tw=Math.ceil(x.measureText(txt).width);
-  cv.width=Math.min(340,tw+30);cv.height=58;
+  var tw=Math.ceil(x.measureText(txt).width),ew=0;
+  if(en){x.font='600 '+F2+'px sans-serif';ew=Math.ceil(x.measureText(en).width);}
+  tw=Math.max(tw,ew);
+  cv.width=Math.min(360,tw+30);cv.height=en?80:58;
   x.font='bold '+F+'px -apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif';
   var bg=k==='station'?'rgba(24,52,96,.95)':(k==='bus'?'rgba(15,110,122,.94)':'rgba(255,255,255,.96)');
   var fg=k==='exit'?'#16233a':'#fff';
   x.fillStyle=bg;x.beginPath();if(x.roundRect)x.roundRect(1,1,cv.width-2,cv.height-2,18);else x.rect(1,1,cv.width-2,cv.height-2);x.fill();
   if(k==='exit'){x.strokeStyle='rgba(29,78,137,.9)';x.lineWidth=2;x.stroke();}
-  x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,cv.width/2,cv.height/2+1);
+  x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';
+  x.fillText(txt,cv.width/2,en?cv.height/2-10:cv.height/2+1);
+  if(en){x.font='600 '+F2+'px -apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif';
+    x.fillStyle=k==='station'?'rgba(255,255,255,.82)':'#475569';x.fillText(en,cv.width/2,cv.height/2+13);}
   var tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearFilter;
-  var e={tex:tex,asp:cv.width/cv.height,k:k,t:txt};st.tex[key]=e;st.texN++;
+  /* 1206_PM_66: 두 줄(한국어+영문)이면 화면 높이를 42px 로 키운다(한 줄은 예전과 같은 30px) */
+  var e={tex:tex,asp:cv.width/cv.height,k:k,t:txt,pw:(en?26:22)*(cv.width/cv.height),ph:(en?26:22),hpx:en?42:30};st.tex[key]=e;st.texN++;
   return e;
 }
 function makeLabel(e){
   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:e.tex,depthTest:false,transparent:true,sizeAttenuation:false,opacity:0.97}));
   sp.center.set(0.5,0);
-  sp.userData={k:e.k,t:e.t,w:e.asp};
+  sp.userData={k:e.k,t:e.t,w:e.asp,pw:e.pw,ph:e.ph,hpx:e.hpx||30};
   sp.renderOrder=21;
   return sp;
 }
@@ -222,9 +232,9 @@ function update(){
     proj.set(L.x,L.y,L.z).project(cam);
     if(proj.z>1||Math.abs(proj.x)>1.02||Math.abs(proj.y)>1.02){sp.visible=false;L.why='proj';return;}
     var sx=(proj.x*.5+.5)*W,sy=(-proj.y*.5+.5)*H;
-    /* 칩의 실제 그려지는 크기(높이 30px, 너비 30×텍스트비율)를 충돌 판정에도 쓴다.
-       예전에는 높이를 22px 로 잡아 실제 칩(30px)보다 8px 작게 검사했다. */
-    var sc=pxScale(30,cam),hpx=sc*FPX,wpx=Math.min(W*0.5,sc*sp.userData.w*FPX),cy=sy-hpx/2;
+    /* 칩의 실제 그려지는 크기(EN 병기면 두 줄이라 높이가 커진다)를 충돌 판정에도 쓴다.
+       1206_PM_66: 두 줄 이름표는 높이 42px, 한 줄은 30px 로 잡는다. */
+    var hp=sp.userData.hpx||30,sc=pxScale(hp,cam),hpx=sc*FPX,wpx=Math.min(W*0.5,sc*sp.userData.w*FPX),cy=sy-hpx/2;
     sp.scale.set(sc*sp.userData.w,sc,1);
     /* 앱 UI 뒤로는 칩을 두지 않는다(uiRects 좌표는 좌상단 기준 → 중심으로 바꿔 비교) */
     var uh=false;
@@ -325,7 +335,7 @@ window.addTransit=function(base,code,toXZ,add,alive,opts){
       if(built.busSigns.p.length){var bg=makeMesh(built.busSigns,new THREE.MeshBasicMaterial({map:busTex(),transparent:false,side:THREE.DoubleSide}));bg.name='transit_bus_signs';g.add(bg);}
       /* 이름표 */
       built.labels.forEach(function(L){var sp=makeLabel(labelTex(L.t,L.k));sp.visible=false;L.sp=sp;g.add(sp);});
-      st.group=g;st.labels=built.labels;st.lastKey='';
+      st.group=g;st.labels=built.labels;st.lastKey='';st.data=data;st.toXZ=toXZ;
       if(st.add)st.add(g);else{var v=st.view&&st.view();if(v&&v.scene)v.scene.add(g);}
       credit();
       window.__transit_entrances=st.stats.e;window.__transit_stations=st.stats.s;window.__transit_buses=st.stats.b;
@@ -347,6 +357,27 @@ window.__transitDebug=function(n){
       pos:[Math.round(L.x),Math.round(L.z)]});
   });
   return {labels:out,chips:(window.__chipRects||[]).length,shown:window.__chipVis||0};
+};
+/* 1206_PM_66: 한영 병기 전환 — 같은 데이터로 이름표를 다시 만든다 */
+window.__transitSetEN=function(){
+  st.tex={};st.texN=0;
+  if(!st.data||!st.toXZ||(st.alive&&!st.alive()))return null;
+  disposeGroup();
+  st.stats={e:0,s:0,b:0};
+  var built=buildRegion(st.data,st.toXZ);
+  var g=new THREE.Group();g.name='transit';
+  var mat=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide});
+  var m1=makeMesh(built.geo,mat);m1.name='transit_stops';g.add(m1);
+  if(built.signs.p.length){var sg=makeMesh(built.signs,new THREE.MeshBasicMaterial({map:buildAtlas(),transparent:false,side:THREE.DoubleSide}));sg.name='transit_signs';g.add(sg);}
+  if(built.busSigns.p.length){var bg=makeMesh(built.busSigns,new THREE.MeshBasicMaterial({map:busTex(),transparent:false,side:THREE.DoubleSide}));bg.name='transit_bus_signs';g.add(bg);}
+  built.labels.forEach(function(L){var sp=makeLabel(labelTex(L.t,L.k));sp.visible=false;L.sp=sp;g.add(sp);});
+  st.group=g;st.labels=built.labels;st.lastKey='';
+  if(st.add)st.add(g);else{var v=st.view&&st.view();if(v&&v.scene)v.scene.add(g);}
+  credit();
+  if(!st.timer)tick();
+  window.__transit_entrances=st.stats.e;window.__transit_stations=st.stats.s;window.__transit_buses=st.stats.b;
+  window.__transit_tris=Math.round((built.geo.p.length+built.signs.p.length+built.busSigns.p.length)/9);
+  return {labels:st.labels.length};
 };
 window.__transitInfo=function(){return {code:st.code,labels:st.labels.length,src:SRC};};
 /* 개발용 미리보기(검수 도구): 한 출입구·정류장·역 표지를 원점에 세워 모양을 확인한다. */
