@@ -1653,6 +1653,9 @@ function fvApply(){var rep=(FVPLAN&&FVPLAN.rep)||[];if(!rep.length||typeof camer
   /* 1209_PM_01: 해안 시·군이면 시작 시점만 바다 쪽으로 돌린다(데이터·이름표 후보는 그대로) */
   var sv=pts.length?fvSeaPick(pts,best,need):null;
   if(sv){best=sv;}
+  /* 1209_RU_04: 자동 계산으로 첫 화면에 바다가 잘 안 잡히는 곳(수영구: 광안리)은 시작 지점(경도,위도)과 바다 방향(동+,남+)을 지정한다 */
+  var ov={'26500':[129.1186,35.1532,0.71,0.71]}[CODE];
+  if(ov){var op=xz(ov[0],ov[1]);best={cx:op[0]+ov[2]*250,cz:op[1]+ov[3]*250,d:2800,yaw:Math.atan2(-ov[2],-ov[3]),pitch:0.75,n:best.n};}
   window.__fvSea=sv?{km2:+sv.seaKm2.toFixed(2),yaw:+sv.yaw.toFixed(3),shift:sv.shift,dist:Math.round(sv.d),pitch:sv.pitch}:null;
   fvSetView(best.cx,best.cz,best.d,best.yaw,best.pitch);
   tgt.set(best.cx,20,best.cz);dist=best.d;yaw=best.yaw;pitch=best.pitch;goal=null;LBL_KEY='';
