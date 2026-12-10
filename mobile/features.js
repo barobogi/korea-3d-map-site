@@ -140,9 +140,11 @@ renderList=function(f){
     var b=document.createElement('button');b.type='button';b.textContent=g[1]+((f||'').trim()?'':' '+n);b.className=group===g[0]?'on':'';
     b.onclick=function(){group=g[0];renderList($('q').value);markers.forEach(function(m,i){m.visible=!!LM[i]&&inGroup(LM[i]);});LBL_KEY='';};bar.appendChild(b);});
   $('sh-body').insertBefore(bar,$('sh-body').firstChild);
-  var q=(f||'').trim().toLowerCase();
+  var q=(f||'').trim().toLowerCase(),qp=POI_MATCH.prepare(q);
   if(q&&!$('sh-body').querySelector('.item')){Array.prototype.forEach.call($('sh-body').querySelectorAll('.info'),function(e){e.textContent='이 지역에는 일치하는 명소가 없어요.';});}
-  if(q.length<2)return;
+  /* 1210_PM_04: 한 글자 검색어도 다른 지역·시설에서 찾는다(글자가 없는 특수문자만 제외).
+     한 글자는 걸리는 곳이 많으므로 그 글자로 끝나는 이름(…궁·…역)을 먼저, 그 다음 점수·짧은 이름 순으로 보여 준다. */
+  if(!qp.q)return;
   var box=document.createElement('div');box.id='nation';var oldN=document.getElementById('nation');if(oldN)oldN.parentNode.removeChild(oldN);$('sh-body').appendChild(box);
   var noLocal=!$('sh-body').querySelector(':scope > .item');
   box.innerHTML='<div class="mt" style="margin:10px 2px 6px">전국에서 찾는 중…</div>';
@@ -151,7 +153,8 @@ renderList=function(f){
     var R={};REGIONS.forEach(function(r){R[r.code]=r.name;});
     /* 1206_PM_51 보완: 공백 무시·검색어가 저장명 포함·대표 별칭(남산타워=N서울타워)·영문 별칭 매칭.
        PC(index.html)와 같은 규칙(vendor/searchmatch.js)을 쓴다. */
-    var found=POI_MATCH.search(IDX.filter(function(x){return x[0]!==CODE;}),function(x){return [x[2],R[x[0]]||''];},POI_MATCH.prepare(q));
+    var found=POI_MATCH.search(IDX.filter(function(x){return x[0]!==CODE;}),function(x){return [x[2],R[x[0]]||''];},qp);
+    if(qp.q.length===1)found.sort(function(a,b){var na=String(a.item[2]||''),nb=String(b.item[2]||'');return (na.length>1&&na.slice(-1)===qp.q?0:1)-(nb.length>1&&nb.slice(-1)===qp.q?0:1)||a.s-b.s||na.length-nb.length;});
     var hit=found.slice(0,40).map(function(h){return h.item;});
     if(!found.length){if(box.parentNode)box.parentNode.removeChild(box);}
     else{
@@ -161,7 +164,8 @@ renderList=function(f){
     }
     loadOsmIdx().then(function(){
       if(!IDXO||($('q').value||'').trim().toLowerCase()!==q)return;
-      var foundO=POI_MATCH.search(IDXO,osmNames,POI_MATCH.prepare(q));
+      var foundO=POI_MATCH.search(IDXO,osmNames,qp);
+      if(qp.q.length===1)foundO.sort(function(a,b){var na=String(a.item[1]||''),nb=String(b.item[1]||'');return (na.length>1&&na.slice(-1)===qp.q?0:1)-(nb.length>1&&nb.slice(-1)===qp.q?0:1)||a.s-b.s||na.length-nb.length;});
       if(!foundO.length)return;
       var hitO=foundO.slice(0,30).map(function(h){return h.item;});
       var R2={};REGIONS.forEach(function(r){R2[r.code]=r.name;});

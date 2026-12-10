@@ -25,6 +25,7 @@ h1{margin:0 0 6px;font-size:2.1rem;letter-spacing:-.5px;display:flex;gap:10px;al
 #results a{display:block;padding:10px 18px;text-decoration:none;color:var(--ink);border-bottom:1px solid #eef3f8;font-weight:700;font-size:.92rem}
 #results a:hover,#results a:focus{background:#f0f9ff}
 #results small{display:block;color:var(--sub);font-weight:400}
+#results .rnote{padding:9px 18px;color:var(--sub);font-size:.8rem;background:#f8fbfe;border-top:1px solid #eef3f8}
 .cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;text-decoration:none;font-weight:800;font-size:.9rem;border:1px solid var(--line);background:#fff;color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -79,8 +80,10 @@ footer a{color:var(--accent);text-decoration:none;display:inline-flex;align-item
 <script src="vendor/searchmatch.js?v=1"></script>
 <script>
 function regionUrl(code){var m=window.matchMedia&&matchMedia('(max-width: 820px)').matches&&location.search.indexOf('desktop=1')<0;return m?('mobile/app.html?r='+code):('b/'+code+'/');}
-function spotUrl(code,lon,lat,name,cat){var u=code==='11110'?'mobile/app.html?r=11110':regionUrl(code);return u+(u.indexOf('?')<0?'?':'&')+'at='+lon+','+lat+'&an='+encodeURIComponent(name)+'&ac='+encodeURIComponent(cat);}
-function placeUrl(code,no){var u=code==='11110'?'mobile/app.html?r=11110':regionUrl(code);return u+(u.indexOf('?')<0?'?':'&')+'p='+encodeURIComponent(no);}
+/* 1210_PM_03: 종로구(11110)만 mobile/app.html로 고정하던 예외를 없앤다.
+   PC는 다른 지역과 같이 b/<코드>/(3D 지도 페이지)로, 좁은 화면은 mobile/app.html로 보낸다(regionUrl). */
+function spotUrl(code,lon,lat,name,cat){var u=regionUrl(code);return u+(u.indexOf('?')<0?'?':'&')+'at='+lon+','+lat+'&an='+encodeURIComponent(name)+'&ac='+encodeURIComponent(cat);}
+function placeUrl(code,no){var u=regionUrl(code);return u+(u.indexOf('?')<0?'?':'&')+'p='+encodeURIComponent(no);}
 var $=function(i){return document.getElementById(i);};
 var REG=[],BY={},POI=null,poiP=null,POIO=null,poiOP=null;
 /* 첫 화면(regionselect.js)과 검색이 같은 목록을 한 번만 받도록 공유합니다. */
@@ -99,18 +102,25 @@ function search(){
   function render(){
     if($('q').value.trim().toLowerCase()!==q)return;
     box.innerHTML='';box.style.display='block';
-    REG.filter(function(r){return (r.province+' '+r.name).toLowerCase().indexOf(q)>=0;}).slice(0,8).forEach(function(r){row(regionUrl(r.code),r.name,r.province+' · 동네');});
+    /* 1210_PM_04: 한 글자 검색어를 버리지 않는다. 한 글자는 걸리는 곳이 많으므로 상한(30곳)을 두고
+       짧은 이름(핵심 명소·역)부터 보여 주며, 동네 이름은 시도명(…광역시) 대신 구·시 이름에서만 찾는다. */
+    var Q=POI_MATCH.prepare(q),res=[],one=Q.q.length===1,cap=one?30:50;
+    function nm(r){var x=r[3];return String(x&&(r[1]===0?x[2]:x[1])||'');}
+    /* 한 글자는 …궁·…역·…산처럼 그 글자로 끝나는 이름(시설 유형 접미)을 먼저, 그 다음 점수·짧은 이름 순으로 */
+    function head(r){var n=nm(r);return n.length>1&&n.slice(-1)===Q.q?0:1;}
+    REG.filter(function(r){return (one?r.name:r.province+' '+r.name).toLowerCase().indexOf(q)>=0;}).slice(0,8).forEach(function(r){row(regionUrl(r.code),r.name,r.province+' · 동네');});
     /* 1206_PM_51 보완: 공백 무시·검색어가 저장명 포함·대표 별칭(남산타워=N서울타워)·영문 별칭 매칭을
        PC·휴대폰이 같은 규칙(vendor/searchmatch.js)으로 쓴다. 명소와 시설 결과를 점수순으로 합쳐 보여 준다. */
-    var Q=POI_MATCH.prepare(q),res=[];
-    if(POI&&q.length>=2)POI_MATCH.search(POI,function(x){return [x[2]];},Q).forEach(function(h){res.push([h.s,0,h.i,h.item]);});
-    if(POIO&&q.length>=2)POI_MATCH.search(POIO,function(x){return [x[1],x[5],x[7],x[2]];},Q).forEach(function(h){res.push([h.s,1,h.i,h.item]);});
-    res.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2];});
-    res.slice(0,50).forEach(function(r){var x=r[3],g=BY[x[0]]||{};
+    if(POI&&Q.q)POI_MATCH.search(POI,function(x){return [x[2]];},Q).forEach(function(h){res.push([h.s,0,h.i,h.item]);});
+    if(POIO&&Q.q)POI_MATCH.search(POIO,function(x){return [x[1],x[5],x[7],x[2]];},Q).forEach(function(h){res.push([h.s,1,h.i,h.item]);});
+    if(one)res.sort(function(a,b){return head(a)-head(b)||a[0]-b[0]||nm(a).length-nm(b).length||a[1]-b[1]||a[2]-b[2];});
+    else res.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2];});
+    res.slice(0,cap).forEach(function(r){var x=r[3],g=BY[x[0]]||{};
       if(r[1]===0)row(placeUrl(x[0],x[1]),x[2],(g.province||'')+' '+(g.name||'')+(x[3]?' · '+x[3]:''));
       else row(spotUrl(x[0],x[3],x[4],x[1],x[2]),x[1],(g.province||'')+' '+(g.name||'')+' · '+x[2]);
     });
     if(!box.children.length){var d=document.createElement('a');d.textContent='검색 결과가 없습니다';box.appendChild(d);}
+    if(one&&res.length>cap){var n=document.createElement('div');n.className='rnote';n.setAttribute('role','note');n.textContent='한 글자 검색 결과 '+res.length.toLocaleString()+'곳 중 '+cap+'곳만 보여요. 글자를 더 입력하면 좁혀져요.';box.appendChild(n);}
   }
   Promise.all([loadPoi(),loadOsm()]).then(render);
 }

@@ -759,7 +759,7 @@ window.addEventListener('DOMContentLoaded',function(){
       load().then(function(d){if(input.value.trim().toLowerCase()!==q)return;var R={};d[1].regions.forEach(function(r){R[r.code]=r.name;});
         var hit=d[0].items.filter(function(x){return x[0]!==here&&(x[2]+' '+(R[x[0]]||'')+' '+x[3]).toLowerCase().indexOf(q)>=0;});
         box.innerHTML='';var h=document.createElement('div');h.style.cssText='padding:10px 12px 4px;font-weight:800;font-size:12px;color:#334155';var none=!list.querySelector('.block-item');if(none)list.parentNode.insertBefore(box,list);else list.parentNode.appendChild(box);h.textContent=none&&!hit.length?'검색 결과가 없어요':(none?'이 지역에는 없어요 · ':'')+'다른 지역 '+hit.length+'곳'+(hit.length>30?' (30곳 표시)':'');box.appendChild(h);
-        hit.slice(0,30).forEach(function(x){var a=document.createElement('a');a.href=(x[0]==='11110'?'../../mobile/app.html?r=11110&p=':'../'+x[0]+'/?p=')+encodeURIComponent(x[1]);a.style.cssText='display:block;margin:6px 10px;padding:10px 12px;border:1px solid rgba(15,23,42,.1);border-radius:10px;background:#f8fafc;text-decoration:none;color:#0f172a;font-size:12.5px;font-weight:700';
+        hit.slice(0,30).forEach(function(x){var a=document.createElement('a');a.href=('../'+x[0]+'/?p=')+encodeURIComponent(x[1]);a.style.cssText='display:block;margin:6px 10px;padding:10px 12px;border:1px solid rgba(15,23,42,.1);border-radius:10px;background:#f8fafc;text-decoration:none;color:#0f172a;font-size:12.5px;font-weight:700';
           a.textContent=x[2];var m=document.createElement('div');m.style.cssText='font-weight:400;color:#64748b;font-size:11px;margin-top:2px';m.textContent=(R[x[0]]||x[0])+(x[3]?' · '+x[3]:'');a.appendChild(m);box.appendChild(a);});});});}
 });
 /* 1205_PM_13 저사양 모드: 공용 모듈(vendor/lowpower.js) 로드 + 렌더 루프 프레임 측정 연결 */
@@ -1118,4 +1118,64 @@ setTimeout(function(){if(!S.touched){hideProg();S.mode='idle';}},5000);
     else if(!on&&hid.length){hid.forEach(function(c){c.visible=true;});hid=[];}}
   function arm(){new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});}
   if(document.body)arm();else document.addEventListener('DOMContentLoaded',arm);
+})();
+
+/* ── 1210_PM_02 모바일 상세 패널 버튼 5종(☆ 즐겨찾기·🚶 걷기·📤 공유·🔗 링크 복사·📋 주소 복사) 가림 수정 ──
+   390x844 실측 원인 2가지:
+   (U01) 목록 #sidebar(z-index 50)이 상세 패널 #block-detail(z-index 45) 위로 그려짐
+   (U02) 하단 자동비행 바 #autotour-bar(z-index 60)가 패널의 「🔗 링크 복사」·「📋 주소 복사」를 덮음(목록을 닫아도 계속)
+   모바일에서만 패널을 최상위 레이어(z 65)로 올리고,
+   목록과 상세 패널은 같은 자리를 쓰는 시트라서 서로 겹치지 않게 한다(패널이 열리면 목록을 접고, 목록을 열면 패널을 접는다).
+   비행 바는 패널 위쪽으로 올려 겹치지 않게 하고(자리가 모자라면 패널이 열린 동안만 숨긴다), 투어 카드는 패널 뒤에 완전히 가려지므로 숨긴다.
+   PC 배치(z-index 45, left 305px, bottom 42px)는 그대로 둔다. */
+(function(){
+  'use strict';
+  function init(){
+    var d=document.getElementById('block-detail');
+    if(!d||document.getElementById('k3d-pm02-detail')) return;
+    var st=document.createElement('style');
+    st.id='k3d-pm02-detail';
+    st.textContent=[
+      '@media (max-width:768px), (orientation:landscape) and (max-height:500px){',
+      /* 목록 50·비행 바 60·접기 손잡이 55 보다 위 */
+      '#block-detail{z-index:65!important;max-height:calc(100vh - 140px)!important;overflow-y:auto!important}',
+      /* 패널이 열린 동안 비행 바는 패널 위쪽으로(값은 스크립트가 계산) */
+      'body.k3d-detail-open #autotour-bar{bottom:var(--k3d-bar-bottom,44px)!important}',
+      'body.k3d-detail-open #autotour-card{display:none!important}',
+      'body.k3d-bar-tight #autotour-bar{display:none!important}',
+      '}'
+    ].join('\n');
+    document.head.appendChild(st);
+    function mobile(){return window.innerWidth<=768||(window.innerHeight<=500&&window.innerWidth>window.innerHeight);}
+    function isOpen(){try{return getComputedStyle(d).display!=='none';}catch(e){return false;}}
+    function sidebar(){return document.getElementById('sidebar');}
+    function isListOpen(){var sb=sidebar();return !!(sb&&sb.classList&&sb.classList.contains('show-mobile'));}
+    function closeList(){var sb=sidebar();if(sb&&sb.classList&&sb.classList.contains('show-mobile')) sb.classList.remove('show-mobile');}
+    function closePanel(){var f=window.closeDetail;if(typeof f==='function'){try{f();return;}catch(e){}}d.style.display='none';}
+    function placeBar(){
+      var b=document.getElementById('autotour-bar');
+      if(!isOpen()||!mobile()||!b){document.body.style.removeProperty('--k3d-bar-bottom');document.body.classList.remove('k3d-bar-tight');return;}
+      var r=d.getBoundingClientRect(),vh=window.innerHeight;
+      var bottom=Math.max(44,Math.round(vh-r.top)+8);
+      document.body.style.setProperty('--k3d-bar-bottom',bottom+'px');
+      var bh=60;  /* 비행 바 높이 예산(44px 버튼 + 안팬딩) — 숨긴 상태에서도 같게 재어 깨박임을 막는다 */
+      document.body.classList.toggle('k3d-bar-tight',(vh-bottom-bh)<60);
+    }
+    function syncPanel(){
+      var open=isOpen();
+      document.body.classList.toggle('k3d-detail-open',open);
+      if(open&&mobile()&&isListOpen()) closeList();
+      placeBar();
+    }
+    function syncList(){ if(isListOpen()&&mobile()&&isOpen()) closePanel(); }
+    new MutationObserver(syncPanel).observe(d,{attributes:true,attributeFilter:['style','class']});
+    var sb=sidebar();
+    if(sb) new MutationObserver(syncList).observe(sb,{attributes:true,attributeFilter:['class']});
+    window.addEventListener('resize',placeBar);
+    window.addEventListener('orientationchange',function(){setTimeout(placeBar,120);});
+    try{new ResizeObserver(placeBar).observe(d);}catch(e){}
+    syncPanel();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();

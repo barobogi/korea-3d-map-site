@@ -151,7 +151,7 @@ function paintMarkers(){
 
 /* ── 검색: 이 지역 목록 + 전국 명소 + 지역(시·군·구) ── */
 function placeLink(code,no,mobileLink){
-  if(mobileLink||code==='11110') return '../../mobile/app.html?r='+encodeURIComponent(code)+'&p='+encodeURIComponent(no);
+  if(mobileLink) return '../../mobile/app.html?r='+encodeURIComponent(code)+'&p='+encodeURIComponent(no);
   return '../'+code+'/?p='+encodeURIComponent(no);
 }
 function regionLink(code){return '../../b/'+code+'/';}
