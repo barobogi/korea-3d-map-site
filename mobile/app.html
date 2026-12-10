@@ -98,6 +98,7 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
 </style>
 <link rel="stylesheet" href="../vendor/a11y.css?v=2">
 <script src="../vendor/three.min.js"></script>
+<script src="../vendor/k3d_coast.js?v=1"></script>
 <script src="../vendor/terrain3d.js?v=1"></script>
 <link rel="icon" type="image/png" sizes="192x192" href="../mobile/icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="../mobile/icons/icon-512.png">
@@ -130,7 +131,7 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
 <script src="../vendor/lowpower.js?v=2"></script>
 <script src="../vendor/nightlights.js?v=1"></script>
 <script src="../vendor/roadfx.js?v=3"></script>
-<script src="../vendor/walk_mode.js?v=7"></script>
+<script src="../vendor/walk_mode.js?v=8"></script>
 <script src="../vendor/landmarks.js?v=3"></script>
 <script src="../vendor/hanok_roof.js?v=4"></script>
 <script src="../blocks3d/boxes.js?v=6"></script>
@@ -893,7 +894,7 @@ async function loadGround(seq){
      그래서 공원·고분 같은 완만한 구릉의 녹지가 통째로 지워져 맨 흙(지형색)만 남았다.
      수정: 지형 메시와 같은 면(Terrain3D.meshH)을 정점마다 읽어 눕히고(드레이프), 메시 한 칸(200m)보다
      긴 면은 4분할해 굴곡을 따라가게 한다. → 지면이 지형 위 12cm에 정확히 얹힌다. */
-  var GLIFT=0.12;
+  var GLIFT=0.12,WTR_MESH=null;
   function ch(x,z){return (window.Terrain3D&&Terrain3D.isReady()&&Terrain3D.meshH)?Terrain3D.meshH(x,z):TY(x,z);}
   function gp(x,z){return new THREE.Vector3(x,ch(x,z)+GLIFT,z);}
   function gmid(a,b){return gp((a.x+b.x)/2,(a.z+b.z)/2);}
@@ -925,7 +926,9 @@ async function loadGround(seq){
       g.setAttribute('color',new THREE.BufferAttribute(C,3));}
     var isRoad=ROAD_ORDS[d[0]]!==undefined;
     var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:vc?0xffffff:d[1],vertexColors:vc,side:THREE.DoubleSide,depthWrite:false,transparent:isRoad,opacity:1,forceSinglePass:true}));
-    m.renderOrder=isRoad?ROAD_ORDS[d[0]]:-9+i*0.5;scene.add(m);GROUND.push(m);});
+    m.renderOrder=isRoad?ROAD_ORDS[d[0]]:-9+i*0.5;scene.add(m);GROUND.push(m);if(d[0]==='water')WTR_MESH=m;});
+  /* 1208_PM_02: 해안 지역 5곳 바다·해안선 표현 개선(별도 모듈, 대상 지역에서만 동작) */
+  if(window.K3DCoast&&WTR_MESH&&K3DCoast.has(CODE)){try{K3DCoast.add({scene:scene,G:G,P:P,h:ch,tint:function(hex,x,z){return (window.Terrain3D&&Terrain3D.isReady())?Terrain3D.tint(hex,x,z):null;},seaH:(window.Terrain3D&&Terrain3D.base!=null&&Terrain3D.isReady())?-Terrain3D.base:null,code:CODE,waterOrder:-7,landOrder:-9,waterMesh:WTR_MESH,seaHex:0x86bfe2,yOff:GLIFT});}catch(e){try{console.warn('coast:',e);}catch(_){}}}
   await loadBridges(seq);
   await loadRecreation(seq);/* 1205_PM_39: 산책로·둔치·공원 길·벤치·운동장 */
   if(window.addLandmarks)addLandmarks('../',CLON,CLAT,xz,function(m){if(seq!==LOAD_SEQ)return;scene.add(m);GROUND.push(m);});

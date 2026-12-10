@@ -250,7 +250,7 @@ window.createFallbackGround=function(){
 window.loadGroundPolygons=async function(){
   await T3load();
   var j;try{var r=await fetch('ground_m.json');if(!r.ok)return;j=await r.json();}catch(e){return;}
-  var kx=111000*Math.cos(j.center[1]*Math.PI/180),G=j.layers||{},L={},n=0;
+  var kx=111000*Math.cos(j.center[1]*Math.PI/180),G=j.layers||{},L={},n=0,WTR_MESH=null;
   function P(a){var q=[];for(var i=0;i<a.length;i+=2)q.push(toXZ(j.center[0]+a[i]/kx,j.center[1]+a[i+1]/111000));return q;}
   function fill(out,a){var q=P(a);q.pop();if(q.length<3)return;var v=q.map(function(t){return new THREE.Vector2(t[0],t[1]);}),F=[];try{F=THREE.ShapeUtils.triangulateShape(v,[]);}catch(e){}
     F.forEach(function(t){var lo=1e9,hi=-1e9,len=1;
@@ -274,7 +274,9 @@ window.loadGroundPolygons=async function(){
       for(var q=0;q<arr.length;q+=3){var t=T3.tint(d[1],arr[q],arr[q+2]);C[q]=t[0];C[q+1]=t[1];C[q+2]=t[2];}
       g.setAttribute('color',new THREE.BufferAttribute(C,3));}
     var isRoad=ROAD_ORDS[d[0]]!==undefined;
-    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:vc?0xffffff:d[1],vertexColors:vc,side:THREE.DoubleSide,depthWrite:false,transparent:isRoad,opacity:1,forceSinglePass:true}));m.renderOrder=isRoad?ROAD_ORDS[d[0]]:-19+i;scene.add(m);});
+    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:vc?0xffffff:d[1],vertexColors:vc,side:THREE.DoubleSide,depthWrite:false,transparent:isRoad,opacity:1,forceSinglePass:true}));m.renderOrder=isRoad?ROAD_ORDS[d[0]]:-19+i;scene.add(m);if(d[0]==='water')WTR_MESH=m;});
+  /* 1208_PM_02: 해안 지역 5곳 바다·해안선 표현 개선(별도 모듈, 대상 지역에서만 동작) */
+  if(window.K3DCoast&&WTR_MESH){var _cc=(location.pathname.match(/\/b\/(\d{5})\//)||[])[1]||'';if(K3DCoast.has(_cc)){try{K3DCoast.add({scene:scene,G:G,P:P,h:Y,tint:function(hex,x,z){return (T3&&T3.ok)?T3.tint(hex,x,z):null;},seaH:(T3&&T3.ok)?-T3.base:null,code:_cc,waterOrder:-15,landOrder:-19,waterMesh:WTR_MESH,seaHex:0x86bfe2,yOff:0.05});}catch(e){console.warn('coast:',e);}}}
   try{var _bc=location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop();if(await bridgesInRegion(_bc,'../')){var rb=await fetch('bridges_m.json');if(rb.ok)renderBridges(await rb.json(),P);}else window.__bridge_skip=1;}catch(e){}
   if(window.addLandmarks)addLandmarks('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);});
   if(window.addBlocks)addBlocks('../../',location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),toXZ,function(m){scene.add(m);});

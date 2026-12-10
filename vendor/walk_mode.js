@@ -51,7 +51,7 @@ var WALK=3.6, RUN=7.2;  /* 이동 속도(m/s) */
 var FOV_WALK=70;
 
 var W={
-  version:'1.0.0',
+  version:'1.1.0',
   variant:/\/mobile\//.test(location.pathname)?'mobile':'pc',
   mode:'idle',              /* idle | entering | active | leaving */
   eye:EYE, radius:RADIUS,
@@ -101,13 +101,13 @@ function groundAt(x,z){
    ------------------------------------------------------------------------- */
 function gkey(cx,cz){ return cx+','+cz; }
 
-function superimpose(ring,h,key){
+function superimpose(ring,h,key,solidObj){
   if(!ring||ring.length<6) return 0;
   var x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,i;
   for(i=0;i<ring.length;i+=2){ var x=ring[i],z=ring[i+1];
     if(x<x0)x0=x; if(x>x1)x1=x; if(z<z0)z0=z; if(z>z1)z1=z; }
   if(!(x1>x0&&z1>z0)) return 0;
-  var it={x0:x0,x1:x1,z0:z0,z1:z1,h:(h||0),ring:ring,dead:false,tst:0};
+  var it={x0:x0,x1:x1,z0:z0,z1:z1,h:(h||0),ring:ring,dead:false,tst:0,solid:!!solidObj,obj:solidObj||null};
   var id=IDX.items.length; IDX.items.push(it); IDX.count++; IDX.points+=ring.length/2;
   if(key){ if(!IDX.tileItems[key]) IDX.tileItems[key]=[]; IDX.tileItems[key].push(id); }
   var c=IDX.cell;
@@ -202,6 +202,86 @@ function ensureIndexNear(x,z,maxKm){
 }
 
 /* ---------------------------------------------------------------------------
+   3b. 명소 상자 모형(담장·성문·전각 등) — 모형도 충돌 판정에 넣는다.
+   페이지가 obj.userData.wmSolid=true 로 표시한 모형을 훑어, 걷는 높이(모형 좌표
+   0~1.7 m)를 지나며 지면에 붙어 선 면(높이 2 m 이상)의 2D 외곽선(볼록껍질)을
+   건물 외곽선과 같은 색인에 넣는다. 모형은 셰이더가 지형 높이만큼 올려 그리므로
+   높이는 지면=0 인 모형 좌표로 본다(지붕·처마처럼 위에 뜬 면은 제외된다).
+   숨겨진 모형(다른 블록을 볼 때 가려진 것)은 판정에서 뺀다.
+   ------------------------------------------------------------------------- */
+var SOLID={count:0,objs:0};
+function hull2(pts){
+  if(pts.length<3) return null;
+  pts=pts.slice().sort(function(a,b){ return a[0]===b[0]?a[1]-b[1]:a[0]-b[0]; });
+  function cr(o,a,b){ return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); }
+  var lo=[],up=[],i;
+  for(i=0;i<pts.length;i++){ while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],pts[i])<=0) lo.pop(); lo.push(pts[i]); }
+  for(i=pts.length-1;i>=0;i--){ while(up.length>=2&&cr(up[up.length-2],up[up.length-1],pts[i])<=0) up.pop(); up.push(pts[i]); }
+  lo.pop(); up.pop();
+  var h=lo.concat(up); if(h.length<3) return null;
+  var ring=new Float32Array(h.length*2);
+  for(i=0;i<h.length;i++){ ring[i*2]=h[i][0]; ring[i*2+1]=h[i][1]; }
+  return ring;
+}
+/* 부모 사슬에 하나라도 visible=false 가 있으면 그리지 않는 모형이다. */
+function chainVisible(o){
+  while(o){ if(o.visible===false) return false; o=o.parent; }
+  return true;
+}
+/* 메시 하나 → 지면에 붙어 선 면의 2D 외곽선. 지붕·수평판(높이 2 m 미만)은 돌려주지 않는다. */
+var _v3=null;
+function solidRingOfMesh(m){
+  if(!m||!m.isMesh||!m.geometry) return null;
+  var g=m.geometry;
+  if(!g.boundingBox){ try{ g.computeBoundingBox(); }catch(e){ return null; } }
+  var bb=g.boundingBox; if(!bb) return null;
+  if(!_v3&&typeof THREE!=='undefined') _v3=new THREE.Vector3();
+  if(!_v3) return null;
+  try{ m.updateWorldMatrix(true,false); }catch(e){}
+  var pts=[],i,ymin=1e18,ymax=-1e18;
+  for(i=0;i<8;i++){
+    _v3.set((i&1)?bb.max.x:bb.min.x,(i&2)?bb.max.y:bb.min.y,(i&4)?bb.max.z:bb.min.z);
+    _v3.applyMatrix4(m.matrixWorld);
+    if(_v3.y<ymin) ymin=_v3.y; if(_v3.y>ymax) ymax=_v3.y;
+    pts.push([_v3.x,_v3.z]);
+  }
+  /* 모형 좌표계(지면=0)에서 걷는 높이를 지나며 지면에 붙어 선 면만: 높이 2 m 이상 */
+  if((ymax-ymin)<2.0||ymin>0.6||ymax<1.5) return null;
+  return hull2(pts);
+}
+/* 표시된 모형 하나를 색인에 넣는다(이미 넣은 모형은 건너뛴다). */
+function indexSolid(obj){
+  if(!obj||obj.__wmSolidIdx) return 0;
+  obj.__wmSolidIdx=1; SOLID.objs++;
+  var n=0;
+  (function walk(o){
+    if(o.isMesh){
+      var ring=solidRingOfMesh(o);
+      if(ring&&superimpose(ring,0,null,o)){
+        n++;
+        /* 상자 모형은 '건물' 수에 넣지 않는다(HUD·build() 숫자는 건물만 센다) */
+        IDX.count--; IDX.points-=ring.length/2;
+      }
+    }
+    for(var i=0;i<o.children.length;i++) walk(o.children[i]);
+  })(obj);
+  SOLID.count+=n;
+  return n;
+}
+/* 씬을 한 번 훑어 wmSolid 표시가 붙은 새 모형을 색인한다. */
+function scanSolids(){
+  var sc=pgScene(); if(!sc) return SOLID.count;
+  for(var i=0;i<sc.children.length;i++){
+    (function rec(o){
+      if(!o) return;
+      if(o.userData&&o.userData.wmSolid){ indexSolid(o); return; }
+      for(var j=0;j<o.children.length;j++) rec(o.children[j]);
+    })(sc.children[i]);
+  }
+  return SOLID.count;
+}
+
+/* ---------------------------------------------------------------------------
    4. 충돌 — 점-다각형 + 변 거리, 슬라이딩 이동
    ------------------------------------------------------------------------- */
 function pointInRing(ring,x,z){
@@ -244,6 +324,7 @@ function blocked(x,z,r){
     var it=IDX.items[list[i]];
     if(it.dead||it.tst===st) continue;
     it.tst=st;
+    if(it.solid&&it.obj&&!chainVisible(it.obj)) continue;   /* 숨은 모형은 통과 가능 */
     if(x<it.x0-r||x>it.x1+r||z<it.z0-r||z>it.z1+r) continue;
     if(pointInRing(it.ring,x,z)) return true;
     if(r>0&&ringDist2(it.ring,x,z)<r2) return true;
@@ -255,6 +336,7 @@ function pushOut(p){
   var st=++IDX.stamp, list=candidates(p.x,p.z,_cand), best=null, bd=1e18;
   for(var i=0;i<list.length;i++){
     var it=IDX.items[list[i]]; if(it.dead||it.tst===st) continue; it.tst=st;
+    if(it.solid&&it.obj&&!chainVisible(it.obj)) continue;
     if(!pointInRing(it.ring,p.x,p.z)) continue;
     for(var j=0,k=it.ring.length-2;k<it.ring.length;j=k,k=k+2){
       var ax=it.ring[j],az=it.ring[j+1],bx=it.ring[k],bz=it.ring[k+1];
@@ -402,6 +484,7 @@ function enter(){
   var cam=pgCamera(); if(!cam) return false;
   stopSpin();
   hookFetch();
+  scanSolids();                                   /* 명소 상자 모형(담장 등)도 충돌 색인에 넣는다 */
   var tp=targetPoint(), p=freeSpot({x:tp.x,z:tp.z});
   W.pos.x=p.x; W.pos.z=p.z;
   W.yaw=0; W.pitch=0;
@@ -817,6 +900,15 @@ window.WalkMode={
   pos:function(){ var p=walkPos(); return {x:W.pos.x, y:(p?p.y:EYE), z:W.pos.z}; },
   view:function(){ return {yaw:W.yaw, pitch:W.pitch, fov:(pgCamera()?pgCamera().fov:FOV_WALK)}; },
   build:function(){ return {count:IDX.count, points:IDX.points, tiles:Object.keys(IDX.tiles).length, cells:IDX.grid.size}; },
+  solids:function(){ return {count:SOLID.count, objs:SOLID.objs}; },
+  solidBoxes:function(){
+    var out=[];
+    for(var i=0;i<IDX.items.length;i++){ var it=IDX.items[i]; if(!it.solid||it.dead) continue;
+      out.push({x0:+it.x0.toFixed(1),x1:+it.x1.toFixed(1),z0:+it.z0.toFixed(1),z1:+it.z1.toFixed(1),
+                pts:it.ring.length/2, vis:chainVisible(it.obj)}); }
+    return out;
+  },
+  refreshSolids:scanSolids,
   isInside:function(x,z){ return blocked(x,z,0); },
   wallDistance:function(x,z){ return wallDistanceAt(x,z); },
   /* 건물 방향 연속 전진 자동 검증: 모든 하위 스텝에서 점-다각형 내부 침투를 센다. */
