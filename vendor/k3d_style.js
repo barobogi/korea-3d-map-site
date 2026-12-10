@@ -175,6 +175,9 @@ function treeSpots(G,cap,pois){var out=[];pois=[[0,0]].concat(pois||[]);
   if(out.length>cap){out.sort(function(p,q){return p[3]-q[3];});var near=out.slice(0,Math.floor(cap*0.75)),rest=out.slice(near.length),step=rest.length/(cap-near.length);for(var i=0;i<rest.length&&near.length<cap;i+=step)near.push(rest[Math.floor(i)]);out=near;}
   return out;}
 function plantTrees(G,cap,pois){var S=treeSpots(G,cap,pois);if(!S.length)return null;
+  /* 1209_PM_06: 성문 모형 자리에는 나무를 심지 않는다 */
+  var HS=window.HERITAGE_CLEAR_XY||[];
+  if(HS.length)S=S.filter(function(t){var z=-t[1];for(var i=0;i<HS.length;i++){var h=HS[i],dx=t[0]-h.x,dz=z-h.z;if(dx*dx+dz*dz<h.r*h.r)return false;}return true;});
   TREE_ALL=S;var low=!!(window.LowPower&&window.LowPower.isLow());TREE_AUT=!low;var use=treeSubset(S,low?0.35:1),m=treeMesh(use);
   TREE_MESH=m;window.__trees=use.length;window.__treesAll=S.length;return m;}
 var TREE_ALL=null,TREE_MESH=null;
@@ -279,7 +282,22 @@ window.loadGroundPolygons=async function(){
   if(window.K3DCoast&&WTR_MESH){var _cc=(location.pathname.match(/\/b\/(\d{5})\//)||[])[1]||'';if(K3DCoast.has(_cc)){try{K3DCoast.add({scene:scene,G:G,P:P,h:Y,tint:function(hex,x,z){return (T3&&T3.ok)?T3.tint(hex,x,z):null;},seaH:(T3&&T3.ok)?-T3.base:null,code:_cc,waterOrder:-15,landOrder:-19,waterMesh:WTR_MESH,seaHex:0x86bfe2,yOff:0.05});}catch(e){console.warn('coast:',e);}}}
   try{var _bc=location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop();if(await bridgesInRegion(_bc,'../')){var rb=await fetch('bridges_m.json');if(rb.ok)renderBridges(await rb.json(),P);}else window.__bridge_skip=1;}catch(e){}
   if(window.addLandmarks)addLandmarks('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);});
+  if(window.addPalaceHeritage)addPalaceHeritage('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);},null);/* 1209_PM_06 전각·지붕형 문화재 */
   if(window.addBlocks)addBlocks('../../',location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),toXZ,function(m){scene.add(m);});
+  /* 1209_PM_06 성문·성곽 모형: 이 지역이 배정 8곳이면 틀(육축·홍예·성벽)과 한옥 지붕을 세운다.
+     모듈은 배정 지역 페이지만 싣는다(다른 지역은 파일 자체를 받지 않음). */
+  (function(){
+    var hcode=location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),n=0;
+    try{loadHanokScript();}catch(e){}   /* 지붕 생성기를 먼저 받아 둔다 */
+    (function hook(){
+      if(window.HeritageModels){
+        try{window.HeritageModels.init({THREE:THREE,scene:scene,proj:toXZ,code:hcode,
+          ground:function(x,z){try{if(window.Terrain3D&&Terrain3D.meshH)return Terrain3D.meshH(x,z);if(window.Terrain3D&&Terrain3D.h)return Terrain3D.h(x,z);}catch(e){}return (typeof Y==='function')?Y(x,z):0;},
+          wallDataUrl:'../../data/heritage_walls.json',
+          fogColor:(scene.fog&&scene.fog.color)?scene.fog.color.getHex():0xdfe9ee});}catch(e){}
+      }else if(n++<60)setTimeout(hook,100);
+    })();
+  })();
   /* 1205_PM_38: 지하철 출입구·역명 표지·버스정류장 (OSM ODbL). 모듈이 늦게 로드되면 잠시 기다렸다 붙인다. */
   (function(){var code=location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),n=0;
     (function hook(){if(window.addTransit){window.addTransit('../../',code,toXZ,function(m){scene.add(m);},null,

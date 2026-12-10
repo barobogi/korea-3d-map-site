@@ -32,15 +32,28 @@
     var dir=root+'blocks3d/'+code+'/',loader=new THREE.TextureLoader();window.__blocks=0;
     var NL=window.NEARLOAD;
     fetch(dir+'index.json').then(function(r){return r.json();}).then(function(list){
-      var recs=list.map(function(it,i){var p=xzf(it[1],it[2]);return {it:it,i:i,x:p[0],z:p[1],d:0,state:0,m:null};});
+      var recs=list.map(function(it,i){var p=xzf(it[1],it[2]);return {it:it,i:i,x:p[0],z:p[1],d:0,state:0,m:null};})
+        /* 1209_PM_06: 문화재 모형이 서는 자리의 일반 블록 모형은 세우지 않는다 */
+        .filter(function(rec){return !(window.heritagePointHit&&window.heritagePointHit(rec.it[1],rec.it[2]));})
+        /* 1209_PM_06: 전각·지붕형 문화재 모형이 서는 자리의 일반 블록 모형도 세우지 않는다 */
+        .filter(function(rec){return !(window.palacePointHit&&window.palacePointHit(rec.it[1],rec.it[2]));});
       if(NL&&NL.on&&NL.target){
         var T=NL.target();
         recs.forEach(function(rec){rec.d=Math.hypot(rec.x-T.x,rec.z-T.z);});
         recs.sort(function(a,b){return a.d-b.d;});
       }
       var queue=recs.slice(),next=0,inflight=0;
+      var HS=window.HERITAGE_CLEAR||[];
+      function clearHit(it){
+        /* 1209_PM_06: 성문·성곽 모형이 들어서는 자리의 옛 블록 모형은 받지 않는다 */
+        for(var i=0;i<HS.length;i++){var s=HS[i],dx=(it[1]-s.lng)*88800,dz=(it[2]-s.lat)*111000;
+          /* 모형 상자가 반경 안에 걸치면 제외(모형 원점 거리 + 모형 지름 여유) */
+          if(dx*dx+dz*dz<s.r*s.r)return true;}
+        return false;
+      }
       function loadRec(rec){
         if(rec.state!==0)return;
+        if(clearHit(rec.it)){rec.state=3;return;}
         rec.state=1;
         var it=rec.it,rot=(180-it[3])*Math.PI/180;
         Promise.all([fetch(dir+it[0]+'.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}),

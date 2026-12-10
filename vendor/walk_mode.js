@@ -892,8 +892,43 @@ function wallDistanceAt(x,z){
   return Math.sqrt(best);
 }
 
+/* ---------------------------------------------------------------------------
+   3.5 외부 모형 충돌 등록 (1209_PM_06 성문·성곽)
+   페이지가 그린 건물 외에, 랜드마크·문화재 모형(육축·옹성·성벽)의 발자국을
+   같은 점-다각형 판정에 넣는다. ring 은 월드 좌표(x,z) 배열이다.
+   ------------------------------------------------------------------------- */
+function addObstacles(rings,opt){
+  if(!rings||!rings.length)return 0;
+  var added=0,c=IDX.cell;
+  for(var r=0;r<rings.length;r++){
+    var ring=rings[r]; if(!ring)continue;
+    /* [x,z] 쌍 배열과 [x,z,x,z,...] 평면 배열 둘 다 받는다 */
+    var pts=[],i;
+    if(ring.length&&typeof ring[0]==='number'){
+      for(i=0;i+1<ring.length;i+=2)pts.push([+ring[i],+ring[i+1]]);
+    }else{
+      for(i=0;i<ring.length;i++){if(!ring[i])continue;pts.push([+ring[i][0],+ring[i][1]]);}
+    }
+    if(pts.length<3)continue;
+    var x0=1e18,x1=-1e18,z0=1e18,z1=-1e18,arr=new Float32Array(pts.length*2),bad=false;
+    for(i=0;i<pts.length;i++){var x=pts[i][0],z=pts[i][1];
+      if(!isFinite(x)||!isFinite(z)){bad=true;break;}
+      arr[i*2]=x;arr[i*2+1]=z;
+      if(x<x0)x0=x; if(x>x1)x1=x; if(z<z0)z0=z; if(z>z1)z1=z;}
+    if(bad)continue;
+    var item={x0:x0,x1:x1,z0:z0,z1:z1,ring:arr,h:(opt&&opt.h)||0,dead:false,tag:(opt&&opt.tag)||'',tst:-1};
+    var idx=IDX.items.push(item)-1;
+    for(var ax=Math.floor(x0/c);ax<=Math.floor(x1/c);ax++)for(var az=Math.floor(z0/c);az<=Math.floor(z1/c);az++){
+      var k=gkey(ax,az),a=IDX.grid.get(k); if(!a){a=[];IDX.grid.set(k,a);} a.push(idx);
+    }
+    IDX.count++;IDX.points+=pts.length;added++;
+  }
+  return added;
+}
+
 window.WalkMode={
   version:W.version,
+  addObstacles:addObstacles,
   get mode(){ return W.mode; },
   get active(){ return W.mode==='active'||W.mode==='entering'; },
   enter:enter, exit:exit, toggle:toggle,

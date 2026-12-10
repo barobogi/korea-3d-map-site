@@ -1,4 +1,4 @@
-/* 대표 랜드마크 저폴리 모형 19종 (피망 1205_PM_05 10종 + 1205_PM_09 9종). 모형 자리의 상자 건물은 숨긴다. */
+/* 대표 랜드마크 저폴리 모형 27종 (1205_PM_05 10종 + 1205_PM_09 9종 + 1209_PM_06 탑·특수 8종). 모형 자리의 상자 건물은 숨긴다. */
 window.LANDMARKS=[
   {"id":"geunjeongjeon","ht":24,"name":"경복궁 근정전","lng":126.976991,"lat":37.578547,"h":182.3,"r":34},
   {"id":"gwanghwamun","ht":20,"name":"광화문","lng":126.976816,"lat":37.575928,"h":181.5,"r":34},
@@ -6,7 +6,7 @@ window.LANDMARKS=[
   {"id":"lotte-world-tower","ht":555,"name":"롯데월드타워","lng":127.102659,"lat":37.512542,"h":157.4,"r":62},
   {"id":"paldalmun","ht":16,"name":"수원 화성 팔달문","lng":127.016761,"lat":37.2776,"h":179.1,"r":34},
   {"id":"bulguksa","ht":13,"name":"불국사 (대웅전·청운교/백운교)","lng":129.332064,"lat":35.790153,"h":170.7,"r":36},
-  {"id":"cheomseongdae","ht":9,"name":"경주 첨성대","lng":129.218985,"lat":35.834702,"h":0.0,"r":16},
+  {"id":"cheomseongdae","ht":10,"name":"경주 첨성대","lng":129.218985,"lat":35.834702,"h":164.0,"r":7},
   {"id":"gwangan-bridge","ht":116,"name":"광안대교","lng":129.128037,"lat":35.145616,"h":37.2,"r":70},
   {"id":"marine-city","ht":300,"name":"해운대 마린시티 (두산위브더제니스 3개동)","lng":129.145434,"lat":35.156714,"h":110.0,"r":95},
   {"id":"seongsan-ilchulbong","ht":179,"name":"성산일출봉","lng":126.940818,"lat":33.458889,"h":0.0,"r":360},
@@ -18,10 +18,21 @@ window.LANDMARKS=[
   {"id":"alpensia-ski-jump","ht":97,"name":"평창 알펜시아 스키점프대 (K125)","lng":128.680144,"lat":37.662223,"h":45.6,"r":120},
   {"id":"gyeore-house","ht":47,"name":"독립기념관 겨레의집","lng":127.222985,"lat":36.783507,"h":129.0,"r":72},
   {"id":"pungnammun","ht":15,"name":"전주 풍남문","lng":127.147575,"lat":35.813436,"h":160.5,"r":30},
-  {"id":"jinnamgwan","ht":15,"name":"여수 진남관","lng":127.736803,"lat":34.741574,"h":121.7,"r":36}
+  {"id":"jinnamgwan","ht":15,"name":"여수 진남관","lng":127.736803,"lat":34.741574,"h":121.7,"r":36},
+  {"id":"dabotap","ht":10,"name":"경주 불국사 다보탑","lng":129.332221,"lat":35.789996,"h":170.7,"r":7},
+  {"id":"wongaksa","ht":12,"name":"서울 원각사지 십층석탑","lng":126.988215,"lat":37.571412,"h":174.2,"r":9},
+  {"id":"mireuksa","ht":15,"name":"익산 미륵사지 석탑","lng":127.030570,"lat":36.012400,"h":180.0,"r":10},
+  {"id":"cheonmachong","ht":13,"name":"경주 천마총","lng":129.210501,"lat":35.838578,"h":180.0,"r":27},
+  {"id":"muryeong","ht":8,"name":"공주 무령왕릉","lng":127.113940,"lat":36.462140,"h":180.0,"r":14},
+  {"id":"donggung","ht":15,"name":"경주 동궁과 월지","lng":129.226649,"lat":35.834585,"h":180.0,"r":105,"wm":false},
+  {"id":"seokguram","ht":8,"name":"경주 석굴암","lng":129.349248,"lat":35.794795,"h":105.0,"r":12}
 ];
 window.lmHit=function(ring){var x=0,y=0,i;for(i=0;i<ring.length;i++){x+=ring[i][0];y+=ring[i][1];}x/=ring.length;y/=ring.length;
-  return LANDMARKS.some(function(l){var dx=(x-l.lng)*88800,dy=(y-l.lat)*111000;return dx*dx+dy*dy<l.r*l.r;});};
+  if(LANDMARKS.some(function(l){var dx=(x-l.lng)*88800,dy=(y-l.lat)*111000;return dx*dx+dy*dy<l.r*l.r;}))return true;
+  /* 1209_PM_06 성문·성곽 모형 자리의 상자 건물도 숨긴다 */
+  var HS=window.HERITAGE_CLEAR||[];
+  for(i=0;i<HS.length;i++){var s=HS[i],hx=(x-s.lng)*88800,hy=(y-s.lat)*111000;if(hx*hx+hy*hy<s.r*s.r)return true;}
+  return false;};
 function lmGeometry(buf){
   var dv=new DataView(buf),jl=dv.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,jl))),bin=20+jl+8,pr=j.meshes[0].primitives[0];
   function view(i){var a=j.accessors[i],v=j.bufferViews[a.bufferView];return {at:bin+(v.byteOffset||0)+(a.byteOffset||0),n:a.count,t:a.componentType,stride:v.byteStride||0};}
@@ -35,8 +46,16 @@ function lmGeometry(buf){
   var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));return g;}
 window.addLandmarks=function(base,clon,clat,xzf,add){
   LANDMARKS.forEach(function(l){var dx=(l.lng-clon)*88800,dy=(l.lat-clat)*111000;if(dx*dx+dy*dy>14000*14000)return;
+    /* 1209_PM_06: 성문 모형으로 대체하는 랜드마크 glb 는 받지 않는다(같은 자리 중복 방지) */
+    if((window.HERITAGE_REPLACE||[]).indexOf(l.id)>=0)return;
+    /* 1209_PM_06: 전각 모형이 대신 세우는 랜드마크 glb 는 받지 않는다(같은 자리 중복 방지) */
+    if((window.PALACE_REPLACE||[]).indexOf(l.id)>=0)return;
     fetch(base+'models/'+l.id+'.glb').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){
       var rot=(180-l.h)*Math.PI/180,m=new THREE.Mesh(lmGeometry.call({rot:rot},b),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})),p=xzf(l.lng,l.lat);
-      m.position.set(p[0],(window.Terrain3D&&Terrain3D.h(p[0],p[1]))||0,p[1]);m.rotation.y=rot;add(m);window.__landmarks=(window.__landmarks||0)+1;}).catch(function(){});});};
+      m.position.set(p[0],(window.Terrain3D&&Terrain3D.h(p[0],p[1]))||0,p[1]);m.rotation.y=rot;
+      /* 1209_PM_06: 걷기 충돌 표시. 통과할 수 없는 탑·석굴 모형은 상자 모형 색인(1209_PM_02)이 읽도록 표시한다.
+         동궁과 월지처럼 넓은 수면·호안이 한 덩어리인 구역은 l.wm=false 로 표시하지 않는다(산책로가 끊긴다). */
+      if(l.wm!==false)m.userData.wmSolid=true;
+      add(m);window.__landmarks=(window.__landmarks||0)+1;}).catch(function(){});});};
 /* 높은 모형 근처 명소로 갈 때 카메라를 얼마나 더 물릴지 (1 = 그대로) */
 window.lmZoom=function(lon,lat){var k=1;LANDMARKS.forEach(function(l){var dx=(lon-l.lng)*88800,dy=(lat-l.lat)*111000;if(dx*dx+dy*dy<200*200)k=Math.max(k,Math.min(4,l.ht/90));});return k;};
