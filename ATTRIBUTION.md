@@ -38,7 +38,7 @@
 - **데이터**: 지역별 기상 코드 및 기온 스냅샷
 - **출처**: 기상청 단기예보 오픈데이터포털(data.go.kr) API 표본 스냅샷
 - **라이선스**: 공공누리(KOGL) 제1유형 (출처표시 · 상업적 이용 가능)
-- **고지 사항**: 본 데이터는 12/6 상용 오픈 라이선스 무결점을 준수하며, 기상청 공공데이터를 기반으로 한 정적 관측 스냅샷입니다.
+- **고지 사항**: 본 데이터는 기상청 공공데이터(공공누리 제1유형)를 기반으로 한 정적 관측 스냅샷입니다.
 
 ---
 
@@ -61,7 +61,7 @@
 ## 5-1. gzip 대체 해제기 (vendor/gzinflate.js)
 - **파일**: `vendor/gzinflate.js` — gzip(RFC 1952)·deflate(RFC 1951) 순수 JavaScript 해제기
 - **저작권**: Copyright (c) 2026 barobogi / korea-3d-map-site contributors
-- **라이선스**: MIT License (외부 라이브러리 코드를 포함하지 않은 자체 구현이며, 저장소에 직접 동봉합니다. 외부 CDN 을 사용하지 않습니다.)
+- **라이선스**: MIT License (외부 라이브러리 코드를 포함하지 않은 자체 구현이며, 저장소에 직접 동봉합니다. 외부 CDN을 사용하지 않습니다.)
 - **용도**: `DecompressionStream` 이 없는 브라우저(iOS 16.4 미만 Safari, 구형 Android WebView 등)에서 `b/<코드>/tiles_1000m/*.json.gz` 등 지도 데이터를 열기 위한 대체 해제 (1205_PM_23)
 - **MIT License 전문**:
 
@@ -100,7 +100,7 @@ SOFTWARE.
 
 
 ## 6. 자체 3D 모델 및 코드
-- **종로구 및 광진구 랜드마크 모델**: 공개 자료를 바탕으로 근사 제작된 3D 블록 모델입니다.
+- **랜드마크 모델·지역 명소 블록**: 공개 자료를 바탕으로 근사 제작한 3D 모델입니다(항목별 근거는 아래 해당 절 참조).
 - **기준일자**: 2026년 11월 30일 (정식 오픈 대비 정본)
 
 
@@ -150,7 +150,7 @@ SOFTWARE.
 - **라이선스**: Apache License, Version 2.0 (전문: `vendor/hls.LICENSE.txt`, https://www.apache.org/licenses/LICENSE-2.0)
 - **동봉 파일 SHA-256**: `482cccb3a224554f64d8c2cf0d335dba4a3819bdb726afbfddfe15de4c277d82` (388,933 bytes)
 - **원본 무결성(SRI)**: `sha512-3GlxGdPvT2YHvQYOt+yOzT/DEior/qJVNIylHA77kgeoBTdQQqi70GwefNEUmHQeNGyjC8U62+bruqW/Tpm+tg==` (npm tarball)
-- **변경 여부**: 없음(빌드 산출물을 그대로 동봉). 외부 CDN 에서 불러오지 않고 이 저장소의 `vendor/` 에서만 읽는다.
+- **변경 여부**: 없음(빌드 산출물을 그대로 동봉). 외부 CDN에서 불러오지 않고 이 저장소의 `vendor/`에서만 읽는다.
 - **쓰임**: `vendor/cctv_player.js` 가 ITS 교통 CCTV 의 HLS(.m3u8) 영상을 재생할 때 사용한다. Safari 처럼 HLS 를 기본 지원하는 브라우저는 라이브러리 없이 `<video>` 로 재생한다.
 
 ## 8. ITS 교통 CCTV 영상·정보 (1205_PM_31)
