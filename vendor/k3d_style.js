@@ -37,7 +37,7 @@ function t3seg(n){var low=false;try{low=!!(window.LowPower&&window.LowPower.isLo
   var s=document.createElement('script');s.src=base+'sky.js?v=1';s.onload=boot;s.onerror=function(){};document.head.appendChild(s);})();
 /* 1205_PM_36 PC·휴대폰 기능 통일 모듈(검색·분류·투어·정보): 표준 지역 페이지 255곳에 같은 UI 를 한 번만 붙인다 */
 (function(){if(window.__pcParityLoaded)return;var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
-  var s=document.createElement('script');s.src=base+'pc_parity.js?v=1';s.onerror=function(){};document.head.appendChild(s);})();
+  var s=document.createElement('script');s.src=base+'pc_parity.js?v=2';s.onerror=function(){};document.head.appendChild(s);})();
 /* 1205_PM_38 교통 표지 모듈(지하철 출입구·버스정류장): 지역 페이지 공용 로더 */
 (function(){var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
   if(window.addTransit)return;
@@ -721,18 +721,18 @@ window.addEventListener('DOMContentLoaded',function(){
   if(detail){
     var hmRow=document.createElement('div');hmRow.id='hmBtnRow';hmRow.style.cssText='display:flex;gap:6px;margin-top:8px';
     favB=document.createElement('button');favB.type='button';favB.id='btnFav';
-    favB.style.cssText='flex:0 0 auto;min-height:36px;min-width:40px;border:1px solid #fcd34d;border-radius:18px;background:#fffbeb;color:#b45309;font-size:17px;font-weight:800;cursor:pointer;padding:0 10px';
+    favB.style.cssText='flex:0 0 auto;min-height:44px;min-width:44px;border:1px solid #fcd34d;border-radius:18px;background:#fffbeb;color:#b45309;font-size:17px;font-weight:800;cursor:pointer;padding:0 10px';
     favB.title='즐겨찾기에 저장';favB.setAttribute('aria-label','즐겨찾기에 저장');
     favB.onclick=function(){if(!current)return;var on=!hmIsFav(current),a=hmGet(HM_FAV).filter(function(x){return !hmSame(x,current);});if(on)a.unshift(hmRec(current));hmSet(HM_FAV,a);hmSyncFav(current);hmRenderSaved();};
     hmRow.appendChild(favB);
     s=document.createElement('button');s.type='button';s.id='btnShare';s.textContent='🔗 이 시점 링크 복사';
-    s.style.cssText='flex:1;min-height:36px;border:1px solid #7dd3fc;border-radius:18px;background:#f0f9ff;color:#0369a1;font-weight:700;cursor:pointer;padding:0 10px;white-space:nowrap;font-size:12.5px';
+    s.style.cssText='flex:1;min-height:44px;border:1px solid #7dd3fc;border-radius:18px;background:#f0f9ff;color:#0369a1;font-weight:700;cursor:pointer;padding:0 10px;white-space:nowrap;font-size:12.5px';
     s.title='지금 보는 시점(각도·거리)까지 담아 복사';
     s.onclick=function(){if(!current)return;var u=location.origin+location.pathname+'?p='+encodeURIComponent(current.no)+'&'+hmViewQS();window.__shareUrl=u;
       s.textContent='✔ 시점 링크를 복사했어요 (각도·거리 포함)';setTimeout(function(){s.textContent='🔗 이 시점 링크 복사';},4000);
       if(navigator.clipboard)navigator.clipboard.writeText(u).catch(function(){prompt('아래 링크를 복사하세요',u);});else prompt('아래 링크를 복사하세요',u);};
     var w=document.createElement('button');w.type='button';w.id='btnWalkHere';w.textContent='🚶 여기서 걷기';
-    w.style.cssText='flex:0 0 auto;min-height:36px;border:1px solid #86efac;border-radius:18px;background:#f0fdf4;color:#166534;font-weight:700;cursor:pointer;padding:0 10px;white-space:nowrap;font-size:12.5px';
+    w.style.cssText='flex:0 0 auto;min-height:44px;border:1px solid #86efac;border-radius:18px;background:#f0fdf4;color:#166534;font-weight:700;cursor:pointer;padding:0 10px;white-space:nowrap;font-size:12.5px';
     w.onclick=function(){if(window.WalkMode)window.WalkMode.enter();};
     hmRow.appendChild(w);hmRow.appendChild(s);detail.appendChild(hmRow);
   }
@@ -745,7 +745,7 @@ window.addEventListener('DOMContentLoaded',function(){
     if(n)n.textContent=favs.length+' · '+recs.length;
     var h='<div class="hm-hd2">★ 즐겨찾기 '+favs.length+'</div>';
     h+=favs.length?favs.map(function(x,i){return '<div class="hm-it" role="button" tabindex="0" data-k="f" data-i="'+i+'"><b>'+hmEsc(x.name)+'</b><span>'+hmEsc(x.rn||x.r)+(x.cat?' · '+hmEsc(x.cat):'')+'</span><button type="button" data-x="'+i+'" aria-label="즐겨찾기에서 빼기">★</button></div>';}).join(''):'<div class="hm-empty">저장한 장소가 없어요. 장소를 열고 ☆를 눌러 보세요.</div>';
-    h+='<div class="hm-hd2">최근 본 곳 '+recs.length+(recs.length?'<button type="button" id="hmRecClear" style="margin-left:auto;border:1px solid rgba(15,23,42,.12);background:#fff;border-radius:8px;font-size:10.5px;color:#64748b;padding:4px 8px;cursor:pointer">전체 지우기</button>':'')+'</div>';
+    h+='<div class="hm-hd2">최근 본 곳 '+recs.length+(recs.length?'<button type="button" id="hmRecClear" style="margin-left:auto;border:1px solid rgba(15,23,42,.12);background:#fff;border-radius:8px;font-size:10.5px;color:#64748b;padding:4px 8px;min-height:44px;min-width:44px;cursor:pointer">전체 지우기</button>':'')+'</div>';
     h+=recs.length?recs.map(function(x,i){return '<div class="hm-it" role="button" tabindex="0" data-k="r" data-i="'+i+'"><b>'+hmEsc(x.name)+'</b><span>'+hmEsc(x.rn||x.r)+(x.cat?' · '+hmEsc(x.cat):'')+' · '+hmAgo(x.ts)+'</span></div>';}).join(''):'<div class="hm-empty">최근 본 장소가 여기에 쌓여요.</div>';
     body.innerHTML=h;
     Array.prototype.forEach.call(body.querySelectorAll('.hm-it'),function(el){var go=function(){var k=el.getAttribute('data-k'),i=+el.getAttribute('data-i'),x=(k==='f'?favs:recs)[i];if(x)hmOpen(x);};el.onclick=go;el.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}};});
@@ -757,7 +757,7 @@ window.addEventListener('DOMContentLoaded',function(){
     var hmBox=document.createElement('div');hmBox.id='hm-saved';
     hmBox.innerHTML='<div id="hmSavedHead" role="button" tabindex="0" aria-expanded="true"><b>★ 보관함</b><span id="hmSavedN"></span><i>기기 저장</i></div><div id="hmSavedBody"></div>';
     var hmBl=document.getElementById('blockList');if(hmBl)sbx.insertBefore(hmBox,hmBl);else sbx.appendChild(hmBox);
-    var hmSt=document.createElement('style');hmSt.textContent='#hm-saved{border-bottom:1px solid rgba(15,23,42,.1);padding:6px 10px 8px;max-height:36vh;overflow:auto;flex-shrink:0}#hmSavedHead{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0;font-size:12.5px;color:#334155;min-height:32px}#hmSavedHead b{font-size:12.5px}#hmSavedHead i{margin-left:auto;font-style:normal;font-size:10.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#hmSavedN{color:#64748b;font-weight:700;font-size:11px}.hm-hd2{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#475569;margin:8px 0 4px}.hm-it{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid rgba(15,23,42,.08);border-radius:9px;background:#fff;margin-bottom:5px;cursor:pointer;font-size:12px}.hm-it:hover{background:#f0f9ff}.hm-it b{font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}.hm-it span{color:#94a3b8;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm-it button{margin-left:auto;border:0;background:none;color:#f59e0b;font-size:14px;cursor:pointer;min-height:28px}.hm-empty{font-size:11px;color:#94a3b8;margin:2px 0 6px}';document.head.appendChild(hmSt);
+    var hmSt=document.createElement('style');hmSt.textContent='#hm-saved{border-bottom:1px solid rgba(15,23,42,.1);padding:6px 10px 8px;max-height:36vh;overflow:auto;flex-shrink:0}#hmSavedHead{display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0;font-size:12.5px;color:#334155;min-height:44px}#hmSavedHead b{font-size:12.5px}#hmSavedHead i{margin-left:auto;font-style:normal;font-size:10.5px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#hmSavedN{color:#64748b;font-weight:700;font-size:11px}.hm-hd2{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#475569;margin:8px 0 4px}.hm-it{display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid rgba(15,23,42,.08);border-radius:9px;background:#fff;margin-bottom:5px;cursor:pointer;font-size:12px}.hm-it:hover{background:#f0f9ff}.hm-it b{font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}.hm-it span{color:#94a3b8;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hm-it button{margin-left:auto;border:0;background:none;color:#f59e0b;font-size:14px;cursor:pointer;min-height:44px;min-width:44px}.hm-empty{font-size:11px;color:#475569;margin:2px 0 6px}';document.head.appendChild(hmSt);
     document.getElementById('hmSavedHead').onclick=function(){var b=document.getElementById('hmSavedBody'),o=this.getAttribute('aria-expanded')==='true';b.style.display=o?'none':'block';this.setAttribute('aria-expanded',o?'false':'true');};
     hmRenderSaved();
   }
@@ -869,7 +869,7 @@ window.addEventListener('DOMContentLoaded',function(){
 (function(){
   if(window.WalkMode) return;
   var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
-  var s=document.createElement('script');s.src=base+'walk_mode.js?v=1';s.onerror=function(){};
+  var s=document.createElement('script');s.src=base+'walk_mode.js?v=10';s.onerror=function(){};
   (document.head||document.documentElement).appendChild(s);
 })();
 })();

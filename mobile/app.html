@@ -26,9 +26,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .item .en{font-size:11.5px;line-height:1.3;font-weight:600;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item>div{min-width:0;flex:1}
 #sh-sub .sh-en{font-weight:700;color:#475569;font-size:11px}
-#fab{position:fixed;right:12px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;gap:10px}
+#fab{position:fixed;right:12px;bottom:calc(206px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 270px - env(safe-area-inset-bottom,0px));overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#fab::-webkit-scrollbar{width:0;height:0}
+#fab>*{flex:0 0 auto}
 #fab button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:17px;color:var(--accent2);box-shadow:0 4px 12px rgba(15,23,42,.15)}
 #fab button:active{transform:scale(.93)}
+/* 1211_PM_03: 오른쪽 버튼 열(#fab, 버튼 8개 = 454px)이 좁은 폭·낮은 화면에서 위로 넘쳐 상단 검색창·EN 버튼을 덮고,
+   아래로는 투어 바(top 198px)·목록 시트 안으로 48px 들어가 있었다(320×568에서 열 top −36px, EN 버튼 겹침 2,153px²).
+   바·시트 위로 올리고, 남는 높이에서만 스크롤되게 해 어떤 폭에서도 겹침 0px² 가 되게 한다. */
+/* 목록·지역·정보 시트가 올라온 상태에서는 시트가 열의 아래 2/3을 덮어 버튼이 눌리지 않으므로, 남은 몇 개만 남기고
+   스크롤시키지 않고 열을 감춘다(투어 중 숨김과 같은 규칙). 시트를 내리면 곧바로 돌아온다. */
+html body.sheet-half #fab,html body.sheet-full #fab{display:none}
+/* 1211_PM_03: 투어 도착 카드가 폭 320·낮은 화면에서 위로 자라 상단 검색창을 덮었다(320×568 985px²).
+   이름은 2줄·분류/주소는 1줄로 줄여 카드 높이를 묶고, 바·탭 56px 사이에 들어오게 상한을 둔다. */
+html body.at-mobile #autotour-card{max-height:calc(100vh - 272px - env(safe-area-inset-bottom,0px));overflow:hidden}
+html body.sheet-half #autotour-card{max-height:calc(54vh - 194px - env(safe-area-inset-bottom,0px))}
+html body.at-mobile #autotour-card .at-nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+html body.at-mobile #autotour-card .at-mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #state{position:fixed;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:19;display:none;padding:10px 14px;border-radius:12px;background:rgba(255,251,235,.96);border:1px solid #fcd34d;font-size:13px;color:#78350f}
 #offlineBar{position:fixed;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top,0px));z-index:21;display:none;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:rgba(30,41,59,.95);color:#fff;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(15,23,42,.2)}
 #offlineBar img{width:42px;height:28px;object-fit:cover;border-radius:6px;flex-shrink:0}
@@ -101,7 +115,7 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
 #ob .skip{background:#fff;border:1.5px solid #94a3b8;color:#334155;font-size:15px;min-height:46px;margin-top:10px}
 #splash{position:fixed;inset:0;z-index:95;background:#eef6fc url('ui/splash_1080x1920.webp') center/cover no-repeat;display:none;transition:opacity .25s ease}
 </style>
-<link rel="stylesheet" href="../vendor/a11y.css?v=2">
+<link rel="stylesheet" href="../vendor/a11y.css?v=3">
 <script src="../vendor/three.min.js"></script>
 <script src="../vendor/k3d_coast.js?v=1"></script>
 <script src="../vendor/terrain3d.js?v=1"></script>
@@ -136,7 +150,7 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
 <script src="../vendor/lowpower.js?v=2"></script>
 <script src="../vendor/nightlights.js?v=1"></script>
 <script src="../vendor/roadfx.js?v=3"></script>
-<script src="../vendor/walk_mode.js?v=9"></script>
+<script src="../vendor/walk_mode.js?v=10"></script>
 <script src="../vendor/landmarks.js?v=5"></script>
 <script src="../vendor/hanok_roof.js?v=4"></script>
 <script src="../vendor/heritage_models.js?v=3"></script>

@@ -61,7 +61,8 @@ var W={
   keys:Object.create(null),
   joy:{x:0,y:0,on:false},
   autoTarget:null,
-  onGroundTouch:null
+  onGroundTouch:null,
+  tp:null                   /* 걷기를 시작한 명소의 좌표(진입 시 targetPoint). 시작 자리 계산의 기준 */
 };
 
 var IDX={
@@ -209,7 +210,7 @@ function ensureIndexNear(x,z,maxKm){
    높이는 지면=0 인 모형 좌표로 본다(지붕·처마처럼 위에 뜬 면은 제외된다).
    숨겨진 모형(다른 블록을 볼 때 가려진 것)은 판정에서 뺀다.
    ------------------------------------------------------------------------- */
-var SOLID={count:0,objs:0};
+var SOLID={count:0,objs:0,boxes:[]};
 function hull2(pts){
   if(pts.length<3) return null;
   pts=pts.slice().sort(function(a,b){ return a[0]===b[0]?a[1]-b[1]:a[0]-b[0]; });
@@ -249,6 +250,27 @@ function solidRingOfMesh(m){
   if((ymax-ymin)<2.0||ymin>0.6||ymax<1.5) return null;
   return hull2(pts);
 }
+/* 모형 하나의 월드 상자(x/z 범위·높이). 명소 모형이 얼마나 큰지(외곽·높이) 시작 자리 계산에 쓴다.
+   1211_PM_05: 충돌 고리(solidRingOfMesh)는 지면에 붙은 면만 보므로 탑처럼 지면보다 위에서
+   시작하는 모형은 고리가 없다. 크기 계산에는 바닥면 여부와 상관없이 상자를 남긴다. */
+function solidBoxOfMesh(m){
+  if(!m||!m.isMesh||!m.geometry) return null;
+  var g=m.geometry;
+  if(!g.boundingBox){ try{ g.computeBoundingBox(); }catch(e){ return null; } }
+  var bb=g.boundingBox; if(!bb) return null;
+  if(!_v3&&typeof THREE!=='undefined') _v3=new THREE.Vector3();
+  if(!_v3) return null;
+  try{ m.updateWorldMatrix(true,false); }catch(e){}
+  var x0=1e18,x1=-1e18,z0=1e18,z1=-1e18,ymin=1e18,ymax=-1e18,i;
+  for(i=0;i<8;i++){
+    _v3.set((i&1)?bb.max.x:bb.min.x,(i&2)?bb.max.y:bb.min.y,(i&4)?bb.max.z:bb.min.z);
+    _v3.applyMatrix4(m.matrixWorld);
+    if(_v3.x<x0)x0=_v3.x; if(_v3.x>x1)x1=_v3.x;
+    if(_v3.z<z0)z0=_v3.z; if(_v3.z>z1)z1=_v3.z;
+    if(_v3.y<ymin)ymin=_v3.y; if(_v3.y>ymax)ymax=_v3.y;
+  }
+  return {x0:x0,x1:x1,z0:z0,z1:z1,h:Math.max(0,ymax-ymin)};
+}
 /* 표시된 모형 하나를 색인에 넣는다(이미 넣은 모형은 건너뛴다). */
 function indexSolid(obj){
   if(!obj||obj.__wmSolidIdx) return 0;
@@ -256,6 +278,7 @@ function indexSolid(obj){
   var n=0;
   (function walk(o){
     if(o.isMesh){
+      var bx=solidBoxOfMesh(o); if(bx) SOLID.boxes.push(bx);
       var ring=solidRingOfMesh(o);
       if(ring&&superimpose(ring,0,null,o)){
         n++;
@@ -395,6 +418,43 @@ function freeSpot(p){
   }
   return p;
 }
+/* 1211_PM_05: 이 점을 품은 건물(외곽선 내부)의 가장 먼 모서리까지 거리(m). 없으면 0.
+   명소 좌표가 건물 안(중심)에 있을 때 그 벽에 붙어 시작하지 않도록
+   시작 자리를 이 반경보다 밖으로 물린다(롯데월드타워·근정전처럼 큰 외곽선을 가진 명소). */
+function footprintRadius(x,z){
+  var st=++IDX.stamp, list=candidates(x,z,_cand), r=0, i;
+  for(i=0;i<list.length;i++){
+    var it=IDX.items[list[i]];
+    if(it.dead||it.tst===st) continue; it.tst=st;
+    if(it.solid&&it.obj&&!chainVisible(it.obj)) continue;
+    if(!pointInRing(it.ring,x,z)) continue;
+    var d=Math.hypot(Math.max(x-it.x0,it.x1-x),Math.max(z-it.z0,it.z1-z));
+    if(d>r) r=d;
+  }
+  return r;
+}
+/* 이 점을 품은 건물·모형의 높이(m). 시선을 얼마나 들어 올릴지 정한다. */
+function footprintHeight(x,z){
+  var st=++IDX.stamp, list=candidates(x,z,_cand), h=0, i;
+  for(i=0;i<list.length;i++){
+    var it=IDX.items[list[i]];
+    if(it.dead||it.tst===st) continue; it.tst=st;
+    if(it.solid||!pointInRing(it.ring,x,z)) continue;
+    if(it.h>h) h=it.h;
+  }
+  for(i=0;i<SOLID.boxes.length;i++){
+    var b=SOLID.boxes[i];
+    if(x<b.x0||x>b.x1||z<b.z0||z>b.z1) continue;
+    if((b.x1-b.x0)>400||(b.z1-b.z0)>400) continue;
+    if(b.h>h) h=b.h;
+  }
+  return h;
+}
+/* 대상 명소를 바라볼 때의 시선 높이: 명소 높이의 절반을 보게 올려 잡는다(빈 바닥이 아니라 대상이 보이게). */
+function lookPitch(x,z,tx,tz){
+  var d=Math.hypot(tx-x,tz-z)||1;
+  return clamp(Math.atan2(Math.min(footprintHeight(tx,tz),300)*0.5-EYE,d),-8*D2R,24*D2R);
+}
 
 /* ---------------------------------------------------------------------------
    6. 진입 / 복귀
@@ -454,25 +514,53 @@ function seen(x,z,a){
   }
   return n;
 }
-function viewSpot(tx,tz,yaw0){
-  var best=null, bs=0, rs=[0,22,32,45,70];
+/* 명소가 보이는 자리인지: 그리로 가는 발밑이 지형 메시에 묻히지 않는지.
+   1211_PM_05: 지형 격자 높이(h)와 화면에 그려지는 지형 메시 높이(meshH)는 구릉에서 몇 m씩
+   어긋난다(송파 11710 실측 6.3 m). 그런 자리에서는 카메라가 지형 속에 들어가 시작 화면이
+   빈 벽이 되므로, 메시 표면이 눈높이 위로 올라오는 자리는 후보에서 뺀다. */
+function buried(x,z){
+  try{
+    if(!window.Terrain3D||typeof Terrain3D.meshH!=='function') return false;
+    var m=Terrain3D.meshH(x,z);
+    return isFinite(m)&&m>groundAt(x,z)+EYE-0.3;
+  }catch(e){ return false; }
+}
+function viewSpot(tx,tz,yaw0,r0){
+  r0=r0||0;
+  /* 대상이 건물·모형 안이면 그 외곽선(r0) 밖으로 충분히 물러난 자리만 후보로 둔다
+     (1211_PM_05: 벽에 붙어 시작하지 않게). 높은 명소는 높이의 절반만큼 더 물러나되,
+     명소에서 너무 멀어지지 않게 최대 140 m 로 제한한다. */
+  var base=r0>0?Math.max(r0*1.6, Math.min(footprintHeight(tx,tz),400)*0.5):0;
+  if(base>140) base=140;
+  var rs=r0>0?[base,base+12,base+26,base+45,base+70]:[22,32,45,70,100];
+  var cands=[], clear=r0>0?2.4:1.2;
   for(var ri=0;ri<rs.length;ri++) for(var k=0;k<16;k++){
     var a=yaw0+k*Math.PI/8, x=tx+Math.sin(a)*rs[ri], z=tz+Math.cos(a)*rs[ri];
-    if(blocked(x,z,1.2)) continue;
+    if(blocked(x,z,clear)||buried(x,z)) continue;
     var d=1; while(d<24&&!blocked(x-Math.sin(a)*d,z-Math.cos(a)*d,1.5)) d+=1;
-    if(d<14) continue;
+    var need=r0>0?Math.min(10,Math.max(2,rs[ri]-r0-3)):14;
+    if(d<need) continue;
     var turn=Math.min(k,16-k)/8;
     var score=Math.min(seen(x,z,a),30)+d/4-turn*3-rs[ri]/20;
-    if(score>bs){ bs=score; best={x:x,z:z,yaw:a}; }
+    cands.push({x:x,z:z,yaw:a,s:score});
   }
-  return best;
+  cands.sort(function(p,q){ return q.s-p.s; });
+  return cands.length?cands[0]:null;
 }
 /* 진입 시점에는 색인이 비어 있을 수 있어, 도착한 뒤 한 번 더 잡는다. 사용자가 이미 움직였으면 건드리지 않는다. */
 function settleStart(){
   if(W.touched||(W.mode!=='entering'&&W.mode!=='active')) return;
+  scanSolids();                                   /* 늦게 실린 명소 모형도 시작 자리 계산에 넣는다 */
   var p=freeSpot({x:W.pos.x,z:W.pos.z}); W.pos.x=p.x; W.pos.z=p.z;
-  var v=viewSpot(p.x,p.z,W.yaw);
-  if(v){ W.pos.x=v.x; W.pos.z=v.z; W.yaw=openYaw(v.x,v.z,v.yaw); }
+  /* 1211_PM_05: 후보 자리·시선은 '벽에 밀려난 자리(p)'가 아니라 명소 좌표(W.tp) 기준으로 잡는다.
+     명소 외곽 반경(r0)만큼 물러난 자리에서 그 명소를 바라보고, 시선은 openYaw 로 덮어쓰지 않는다. */
+  var tp=W.tp||p;
+  var r0=footprintRadius(tp.x,tp.z);
+  var v=viewSpot(tp.x,tp.z,W.yaw,r0);
+  if(v){
+    W.pos.x=v.x; W.pos.z=v.z; W.yaw=v.yaw;
+    if(footprintHeight(tp.x,tp.z)>0) W.pitch=lookPitch(v.x,v.z,tp.x,tp.z);   /* 명소가 화면에 들어오게 시선 높이를 맞춘다 */
+  }
   else W.yaw=openYaw(W.pos.x,W.pos.z,W.yaw);
   if(TRANS.on){
     TRANS.toP=new THREE.Vector3(W.pos.x,groundAt(W.pos.x,W.pos.z)+EYE,W.pos.z);
@@ -486,6 +574,7 @@ function enter(){
   hookFetch();
   scanSolids();                                   /* 명소 상자 모형(담장 등)도 충돌 색인에 넣는다 */
   var tp=targetPoint(), p=freeSpot({x:tp.x,z:tp.z});
+  W.tp={x:tp.x,z:tp.z};                               /* 시작 자리 계산의 기준(명소 좌표) */
   W.pos.x=p.x; W.pos.z=p.z;
   W.yaw=0; W.pitch=0;
   var dir=new THREE.Vector3(); cam.getWorldDirection(dir);
