@@ -25,4 +25,4 @@
 ---
 
 ## 4. 문의 채널
-- 서비스 및 개인정보 관련 문의: [GitHub Issues 공식 문의 채널](https://github.com/barobogi/korea-3d-map-site/issues)
+- 서비스 및 개인정보 관련 문의: [GitHub Issues 공식 문의 채널](https://github.com/barobogi/korea-3d-map-site/issues/new?template=error_report.yml)

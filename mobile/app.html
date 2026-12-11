@@ -1769,7 +1769,7 @@ function renderRegions(f){
   }
 }
 function renderInfo(){$('sh-title').textContent='정보';$('sh-sub').textContent='';
-  $('sh-body').innerHTML='<div class="info">건물 정보: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL 1.0) · 건축물대장 표제부(공공데이터포털 15134735, 이용허락범위 제한 없음)<br>주요 도로명·지하철역 이름표: 지하철역 출입구·역명 표지·버스정류장: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL 1.0)<br><a href="../terms.html#sources">출처·라이선스 전문</a> · <a href="../privacy.html">개인정보 처리방침</a><br><br>한 손가락: 회전 · 두 손가락: 확대/이동 · 명소를 누르면 그 위치로 이동해요.</div>';}
+  $('sh-body').innerHTML='<div class="info">건물 정보: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL 1.0) · 건물 높이 일부는 국토교통부 건축물대장 표제부 지상층수 기반 추정(공공데이터포털 15134735)<br>지형 고도: Copernicus DEM(ESA)·AWS Terrain Tiles (표기 전문은 아래 링크)<br>도로명·지하철역·출입구·버스정류장 이름표: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL 1.0)<br><a href="../terms.html#sources">출처·라이선스 전문</a> · <a href="../privacy.html">개인정보 처리방침</a><br><br>한 손가락: 회전 · 두 손가락: 확대/이동 · 명소를 누르면 그 위치로 이동해요.</div>';}
 function setTab(t){var prev=CUR_TAB;CUR_TAB=t;Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
   $('q').placeholder=t==='region'?'지역·시도 검색':'명소 검색';$('q').setAttribute('aria-label',$('q').placeholder);
   if(t==='region'&&prev!=='region')$('q').value='';
