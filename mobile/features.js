@@ -176,6 +176,9 @@ renderList=function(f){
       var boxO=document.createElement('div');boxO.id='nation-osm';var oldO=document.getElementById('nation-osm');if(oldO)oldO.parentNode.removeChild(oldO);
       boxO.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">장소·교통·기관 '+foundO.length+'곳'+(foundO.length>30?' (30곳 표시)':'')+'</div>'+hitO.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-o="'+i+'"><div><div class="nm">'+esc(x[1])+'</div><div class="mt">'+esc(R2[x[0]]||x[0])+' · '+esc(x[2])+'</div></div></div>';}).join('');
       $('sh-body').appendChild(boxO);
+      /* 1211_RU_01: 이름이 검색어와 똑같은 곳이 아래 칸에만 있으면 그 칸을 위로 (경포대 → 금릉경포대보다 먼저) */
+      var same=function(n){return String(n||'').replace(/\s/g,'').toLowerCase()===q.replace(/\s/g,'');};
+      if(found.length&&box.parentNode&&foundO.some(function(h){return same(h.item[1]);})&&!found.some(function(h){return same(h.item[2]);}))$('sh-body').insertBefore(boxO,box);
       if(noLocal){dropEmpty();$('sh-title').textContent='검색 결과';if(!hit.length)$('sh-sub').textContent='장소·교통·기관 '+foundO.length+'곳';}
       Array.prototype.forEach.call(boxO.querySelectorAll('.item'),function(e){e.onclick=function(){var x=hitO[+e.getAttribute('data-o')];if(x)goOsm(x);};});
     });
