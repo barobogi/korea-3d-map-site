@@ -692,7 +692,7 @@
       ongseong: { r: 8.6, h: 3.9, open: [18, 74] }
     };
     else if (c.design === 'hwahong') o = {
-      kind: 'gate',
+      kind: 'gate', waterGate: true,
       base: { W: 24.6, D: 9.0, H: 3.3 },
       /* 홍예 7개 — 가운데 한 칸이 넓고(기록) 나머지는 너비 2.6m·높이 2.5m */
       arches: (function () {
@@ -1016,8 +1016,16 @@
     if (site.flank) buildFlank(M, F, b, site.flank);
     /* 협문·성벽 몸체는 이미 M 에 쌓였으므로 정점 수 갱신 */
     ctx.triangles += 0;
-    ctx.obstacles.push(rectRing(F, -b.W / 2, b.W / 2, -b.D / 2, b.D / 2));
-    if (site.ongseong) ctx.obstacles.push(ongseongRing(F, b, site.ongseong));
+    /* 1215: 걷기 충돌 — 육축 전체를 막지 않고 홍예 폭만큼 통로를 비운다(문을 통과해 걸을 수 있게) */
+    var cuts = [], uu0 = -b.W / 2;
+    (site.arches || []).slice().sort(function (x, y) { return x.u0 - y.u0; }).forEach(function (ar) {
+      if (ar.u0 > uu0) cuts.push([uu0, ar.u0]);
+      uu0 = Math.max(uu0, ar.u1);
+    });
+    if (uu0 < b.W / 2) cuts.push([uu0, b.W / 2]);
+    if (!site.arches || !site.arches.length || site.waterGate) cuts = [[-b.W / 2, b.W / 2]];
+    cuts.forEach(function (c0) { ctx.obstacles.push(rectRing(F, c0[0], c0[1], -b.D / 2, b.D / 2)); });
+    if (site.ongseong) ongseongBands(F, b, site.ongseong).forEach(function (r) { ctx.obstacles.push(r); });
     return mesh;
   }
 
@@ -1090,6 +1098,26 @@
     ring.push(F(-rx, 0));
     ring.push(F(rx, 0));
     return ring;
+  }
+
+  /* 옹성 충돌 — 담 모양대로 얇은 띠로 막고, 트인 구간·옹성 문은 비운다(buildOngseong 와 같은 기하) */
+  function ongseongBands(F, b, o) {
+    var N = 24, ry = o.r, v0 = b.D / 2, rx = o.rx || (b.W / 2 + 1.2), op = o.open, w = (o.thick || 1.1) + 0.5, out = [];
+    function pt(a) { return [rx * Math.cos(a), v0 + ry * Math.sin(a)]; }
+    function band(p0, p1) {
+      var L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1;
+      var nu = (p1[1] - p0[1]) / L * w / 2, nv = -(p1[0] - p0[0]) / L * w / 2;
+      out.push([F(p0[0] + nu, p0[1] + nv), F(p1[0] + nu, p1[1] + nv), F(p1[0] - nu, p1[1] - nv), F(p0[0] - nu, p0[1] - nv)]);
+    }
+    for (var i = 0; i < N; i++) {
+      var a0 = Math.PI * i / N, a1 = Math.PI * (i + 1) / N, am = ((a0 + a1) / 2) * 180 / Math.PI;
+      if (op && am > op[0] && am < op[1]) continue;
+      if (o.gate && am > 81 && am < 99) continue;
+      band(pt(a0), pt(a1));
+    }
+    band(pt(0), [rx, 0]);
+    band(pt(Math.PI), [-rx, 0]);
+    return out;
   }
 
   function buildFlank(M, F, b, fl) {
