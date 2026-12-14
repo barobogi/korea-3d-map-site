@@ -155,6 +155,7 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
 <script src="../vendor/hanok_roof.js?v=4"></script>
 <script src="../vendor/heritage_models.js?v=3"></script>
 <script src="../vendor/heritage_palace.js?v=1"></script>
+<script src="../vendor/heritage_sites.js?v=1"></script>
 <script src="../blocks3d/boxes.js?v=6"></script>
 <script src="../vendor/blocks3d.js?v=6"></script>
 <script src="../vendor/transit.js?v=4"></script>
@@ -966,6 +967,8 @@ async function loadGround(seq){
   if(window.addHeritage)addHeritage('../',CLON,CLAT,xz,function(m){if(seq!==LOAD_SEQ)return;scene.add(m);GROUND.push(m);},function(){return seq===LOAD_SEQ;});
   /* 1209_PM_06: 전각·지붕형 문화재 모형 7곳(궁궐 정전·사묘·행궁·주택) — 한옥 지붕 생성기로 세운다 */
   if(window.addPalaceHeritage)addPalaceHeritage('../',CLON,CLAT,xz,function(m){if(seq!==LOAD_SEQ)return;scene.add(m);GROUND.push(m);},function(){return seq===LOAD_SEQ;});
+  /* 1213_PM_05: 산업유산·석탑·고분 모형 3곳(수원역 급수탑·울진 구산리 삼층석탑·함안 마갑총) */
+  if(window.addHeritageSites)addHeritageSites('../',CLON,CLAT,xz,function(m){if(seq!==LOAD_SEQ)return;scene.add(m);GROUND.push(m);},function(){return seq===LOAD_SEQ;});
   if(window.addBlocks)addBlocks('../',CODE,xz,function(m){scene.add(m);GROUND.push(m);},function(){return seq===LOAD_SEQ;});
   /* 1209_PM_06 성문·성곽 모형: 배정 지역이면 틀(육축·홍예·성벽)과 한옥 지붕을 세운다 */
   if(window.HeritageModels){
