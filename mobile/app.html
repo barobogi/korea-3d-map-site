@@ -153,7 +153,7 @@ html body.sheet-full #autotour-bar,html body.sheet-full #autotour-card{display:n
 <script src="../vendor/walk_mode.js?v=10"></script>
 <script src="../vendor/landmarks.js?v=5"></script>
 <script src="../vendor/hanok_roof.js?v=4"></script>
-<script src="../vendor/heritage_models.js?v=3"></script>
+<script src="../vendor/heritage_models.js?v=4"></script>
 <script src="../vendor/heritage_palace.js?v=1"></script>
 <script src="../vendor/heritage_sites.js?v=1"></script>
 <script src="../blocks3d/boxes.js?v=6"></script>
@@ -877,6 +877,9 @@ function treeMesh(S){var useA=!!(TREE_AUT&&THREE.InstancedMesh&&THREE.InstancedM
 /* 저사양: 나무를 균등 간격으로 샘플링해 공간 분포는 유지하고 개수만 줄인다 */
 function treeSubset(S,frac){if(!(frac<1)||S.length<2)return S;var step=Math.max(2,Math.round(1/frac)),q=[];for(var i=0;i<S.length;i+=step)q.push(S[i]);return q;}
 function plantTrees(G,cap,pois){var S=treeSpots(G,cap,pois);if(!S.length)return null;
+  /* 1213_PM_03: 성문·성곽·누각 모형 자리에는 나무를 심지 않는다(PC 판과 같은 규칙) */
+  var HS=window.HERITAGE_CLEAR_XY||[];
+  if(HS.length)S=S.filter(function(t){var z=-t[1];for(var i=0;i<HS.length;i++){var h=HS[i],dx=t[0]-h.x,dz=z-h.z;if(dx*dx+dz*dz<h.r*h.r)return false;}return true;});
   TREE_ALL=S;var low=!!(window.LowPower&&LowPower.isLow());TREE_AUT=!low;var use=treeSubset(S,low?0.35:1);TREE_MESH=treeMesh(use);
   window.__trees=use.length;window.__treesAll=S.length;return TREE_MESH;}
 function setTreeDensity(frac){if(!TREE_ALL)return;
