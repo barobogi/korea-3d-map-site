@@ -1603,6 +1603,22 @@
       });
     });
     C2.triangles += rc.triangles;
+    /* 1215: 문 통로(홍예 폭 × 육축 깊이+앞뒤 10m) 안에 중심이 놓인 성벽 충돌은 걷기를 막으므로 뺀다 */
+    obstacles = obstacles.filter(function (ring) {
+      var mx = 0, mz = 0;
+      ring.forEach(function (q) { mx += q[0]; mz += q[1]; });
+      mx /= ring.length; mz /= ring.length;
+      for (var gi = 0; gi < gates.length; gi++) {
+        var gg = gates[gi], st2 = gg.site;
+        if (!gg.c || !st2.base || st2.waterGate || !st2.arches || !st2.arches.length) continue;
+        var t2 = (st2.bearing || 0) * D2R, dx = mx - gg.c[0], dz = mz - gg.c[1];
+        var uu = dx * Math.cos(t2) + dz * Math.sin(t2), vv = dx * Math.sin(t2) - dz * Math.cos(t2);
+        var half = 0;
+        st2.arches.forEach(function (ar) { half = Math.max(half, Math.abs(ar.u0), Math.abs(ar.u1)); });
+        if (Math.abs(uu) < half && Math.abs(vv) < st2.base.D / 2 + 10) return false;
+      }
+      return true;
+    });
     return { runs: runs, m: Math.round(meters), obstacles: obstacles };
   }
 
