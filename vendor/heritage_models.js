@@ -1592,6 +1592,9 @@
       near.forEach(function (e) {
         var d = Math.hypot(e[0] - g.c[0], e[1] - g.c[1]);
         if (d < 2 || d > 420) return;
+        /* 1215: 성벽 끝이 문의 폭 안(문 앞·뒤 축 위)에 있으면 연결 벽이 홍예를 가로지르므로 잇지 않는다 */
+        var tb = (g.site.bearing || 0) * D2R, ul = (e[0] - g.c[0]) * Math.cos(tb) + (e[1] - g.c[1]) * Math.sin(tb);
+        if (Math.abs(ul) < g.site.base.W / 2 + 0.5) return;
         var ux = (e[0] - g.c[0]) / d, uz = (e[1] - g.c[1]) / d;
         var f = [g.c[0] + ux * half, g.c[1] + uz * half];
         if (buildWallRun(rc, [e, f], st)) { runs++; meters += Math.max(0, d - half); }
