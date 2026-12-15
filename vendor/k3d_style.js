@@ -163,16 +163,56 @@ function treeGeometry(neutral){var P=[],C=[],N=6,i;function tri(a,b,c,col){[a,b,
     if(neutral){/* 가을 배색(instanceColor)이 색을 정하므로 수관은 밝기만 담은 회색조 */tri(a,m0,b,[0.50*s,0.50*s,0.50*s]);tri(b,m0,m1,[0.56*s,0.56*s,0.56*s]);tri(m0,top,m1,[0.66*s,0.66*s,0.66*s]);}
     else{tri(a,m0,b,[0.30*s,0.52*s,0.26*s]);tri(b,m0,m1,[0.34*s,0.58*s,0.29*s]);tri(m0,top,m1,[0.45*s,0.70*s,0.36*s]);}}
   var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(C),3));return g;}
+/* 1215_PM_04(P1): 나무 후보를 "전부 만들어 정렬"하지 않고 상한 기준으로 뽑는다.
+   (1) 명소(pois) 반경 500m 안은 종전과 같은 17m·26m 격자로 전부 검사한다 — 화면에서 눈에 띄는
+       "명소 근처는 촘촘하다"는 분포를 그대로 지키기 위해서다.
+   (2) 그 밖은 폴리곤 bbox 격자 규모를 먼저 세어(정점 판정 없음) 상한의 3배에 맞춘 보폭 k로
+       원래 격자점을 솎아 검사한다(좌표는 종전과 같은 격자 위의 점만 쓴다).
+   (3) 상한 규칙(명소 근처 75% + 균등 간격)은 종전 그대로 두고, 정렬 대상만 상한 근처로 줄인다.
+   (4) Math.random 없음 — 같은 지역·같은 입력이면 언제나 같은 결과(결정론). */
 function treeSpots(G,cap,pois){var out=[];pois=[[0,0]].concat(pois||[]);
   function near(x,y){var d=1e18;for(var q=0;q<pois.length;q++){var u=x-pois[q][0],v=y-pois[q][1];d=Math.min(d,u*u+v*v);}return d;}
   function rnd(a,b){var v=Math.sin(a*12.9898+b*78.233)*43758.5453;return v-Math.floor(v);}
+  function pip(a,n,x,y){var c=false;for(var i=0,j=n-2;i<n;j=i,i+=2){if((a[i+1]>y)!==(a[j+1]>y)&&x<(a[j]-a[i])*(y-a[i+1])/(a[j+1]-a[i+1])+a[i])c=!c;}return c;}
+  var POOL=cap*3,R=500,PLAN=[],total=0;
   [['green',17],['forest',26]].forEach(function(k){(G[k[0]]||[]).forEach(function(a){
-    var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,i,n=a.length;for(i=0;i<n;i+=2){x0=Math.min(x0,a[i]);x1=Math.max(x1,a[i]);y0=Math.min(y0,a[i+1]);y1=Math.max(y1,a[i+1]);}
-    var s=k[1];for(var gx=Math.ceil(x0/s);gx*s<x1;gx++)for(var gy=Math.ceil(y0/s);gy*s<y1;gy++){
-      var x=gx*s+(rnd(gx,gy)-0.5)*s*0.8,y=gy*s+(rnd(gy+7,gx)-0.5)*s*0.8,inside=false,j;
-      for(i=0,j=n-2;i<n;j=i,i+=2){if((a[i+1]>y)!==(a[j+1]>y)&&x<(a[j]-a[i])*(y-a[i+1])/(a[j+1]-a[i+1])+a[i])inside=!inside;}
-      if(inside)out.push([x,y,0.65+rnd(x,y)*0.75,near(x,y)]);}});});
-  if(out.length>cap){out.sort(function(p,q){return p[3]-q[3];});var near=out.slice(0,Math.floor(cap*0.75)),rest=out.slice(near.length),step=rest.length/(cap-near.length);for(var i=0;i<rest.length&&near.length<cap;i+=step)near.push(rest[Math.floor(i)]);out=near;}
+    var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,i,n=a.length;
+    for(i=0;i<n;i+=2){x0=Math.min(x0,a[i]);x1=Math.max(x1,a[i]);y0=Math.min(y0,a[i+1]);y1=Math.max(y1,a[i+1]);}
+    var s=k[1],g0=Math.ceil(x0/s),h0=Math.ceil(y0/s);
+    PLAN.push([a,s,x0,y0,x1,y1,g0,h0,n,0,0]);
+    total+=Math.max(0,Math.ceil((x1-x0)/s))*Math.max(0,Math.ceil((y1-y0)/s));});});
+  var k=total>POOL?Math.ceil(Math.sqrt(total/POOL)):1;
+  function collect(kk){var res=[],p,q,P,s,g0,h0,ex,ey,ph,pv,gx,gy,x,y;
+    /* (1) 명소 밖: 원래 격자점을 보폭 kk 로 솎아 훑는다 */
+    for(p=0;p<PLAN.length;p++){P=PLAN[p];s=P[1];g0=P[6];h0=P[7];
+      ex=Math.ceil((P[4]-g0*s)/s);ey=Math.ceil((P[5]-h0*s)/s);
+      ph=(kk>1&&ex>kk)?Math.floor(rnd(Math.round(P[2]+P[4]),Math.round(P[3]+P[5]))*kk):0;
+      pv=(kk>1&&ey>kk)?Math.floor(rnd(Math.round(P[3]+P[5])+7,Math.round(P[2]+P[4]))*kk):0;
+      P[9]=ph;P[10]=pv;
+      for(gx=g0+ph;gx*s<P[4];gx+=kk)for(gy=h0+pv;gy*s<P[5];gy+=kk){
+        x=gx*s+(rnd(gx,gy)-0.5)*s*0.8;y=gy*s+(rnd(gy+7,gx)-0.5)*s*0.8;
+        if(pip(P[0],P[8],x,y))res.push([x,y,0.65+rnd(x,y)*0.75,near(x,y)]);}}
+    /* (2) 명소 반경 R 안: 종전과 같은 간격으로 전부 검사한다(위 보폭 격자와 겹치는 칸·앞선 명소와
+       겹치는 칸은 건너뛴다). 작은 공원도 통째로 빠지지 않는다. */
+    if(kk>1)for(q=0;q<pois.length;q++){var px=pois[q][0],py=pois[q][1],r2=R*R;
+      for(p=0;p<PLAN.length;p++){P=PLAN[p];s=P[1];
+        var ax=Math.max(P[2],px-R),bx=Math.min(P[4],px+R),ay=Math.max(P[3],py-R),by=Math.min(P[5],py+R);
+        if(bx<=ax||by<=ay)continue;
+        var G0=Math.ceil(ax/s),H0=Math.ceil(ay/s);
+        for(gx=G0;gx*s<bx;gx++)for(gy=H0;gy*s<by;gy++){
+          if(((gx-P[6]-P[9])%kk===0)&&((gy-P[7]-P[10])%kk===0))continue;
+          x=gx*s+(rnd(gx,gy)-0.5)*s*0.8;y=gy*s+(rnd(gy+7,gx)-0.5)*s*0.8;
+          var dx=x-px,dy=y-py;if(dx*dx+dy*dy>r2)continue;
+          var dup=false;for(var u=0;u<q&&!dup;u++){var ux=x-pois[u][0],uy=y-pois[u][1];if(ux*ux+uy*uy<=r2)dup=true;}
+          if(dup)continue;
+          if(pip(P[0],P[8],x,y))res.push([x,y,0.65+rnd(x,y)*0.75,near(x,y)]);}}}
+    return res;}
+  out=collect(k);
+  /* 후보가 상한보다 적게 나온 폴리곤 모양이면 보폭을 실제 비율만큼만 줄여 다시 뽑는다(최대 3회). */
+  for(var it=0;it<3&&out.length<cap;it++){var k2=Math.max(1,Math.ceil(k*Math.sqrt(Math.max(out.length,1)/cap)));if(k2>=k)k2=k-1;if(k2<1)break;k=k2;out=collect(k);}
+  if(out.length>POOL*3){var thin=[],st=out.length/POOL;for(var t=0;t<out.length;t+=st)thin.push(out[Math.floor(t)]);out=thin;}
+  window.__treesCand=out.length;
+  if(out.length>cap){out.sort(function(p,q){return p[3]-q[3];});var nr=out.slice(0,Math.floor(cap*0.75)),rest=out.slice(nr.length),step=rest.length/(cap-nr.length);for(var t2=0;t2<rest.length&&nr.length<cap;t2+=step)nr.push(rest[Math.floor(t2)]);out=nr;}
   return out;}
 function plantTrees(G,cap,pois){var S=treeSpots(G,cap,pois);if(!S.length)return null;
   /* 1209_PM_06: 성문 모형 자리에는 나무를 심지 않는다 */
