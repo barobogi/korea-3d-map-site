@@ -9,7 +9,14 @@ window.LANDMARKS=[
   {"id":"cheomseongdae","ht":10,"name":"경주 첨성대","lng":129.218985,"lat":35.834702,"h":164.0,"r":7},
   {"id":"gwangan-bridge","ht":116,"name":"광안대교","lng":129.128037,"lat":35.145616,"h":37.2,"r":70},
   {"id":"marine-city","ht":300,"name":"해운대 마린시티 (두산위브더제니스 3개동)","lng":129.145434,"lat":35.156714,"h":110.0,"r":95},
-  {"id":"seongsan-ilchulbong","ht":179,"name":"성산일출봉","lng":126.940818,"lat":33.458889,"h":0.0,"r":360},
+  {"id":"seongsan-ilchulbong","ht":179,"view":{"d":1500,"p":0.28,"dy":0},"name":"성산일출봉","lng":126.940818,"lat":33.458889,"h":0.0,"r":360},
+  /* 1214_PM_01 자연 명소: 지역 중심에서 먼 곳(성산 69km·한라산 15km·울산바위·독도 90km)도
+     모형·카메라 물림 기준으로 쓴다. far=1 은 addLandmarks 의 14km 거리 컷을 100km 로 넓힌다.
+     nom=1 은 모형 glb 가 없는 항목(지형 패치가 형태를 맡는다 — 요청 자체를 하지 않는다). */
+  {"id":"suncheonman","ht":4,"nom":1,"far":1,"view":{"d":2300,"p":0.30,"dy":30},"name":"순천만습지","lng":127.510322,"lat":34.885202,"h":0.0,"r":260},
+  {"id":"hallasan","ht":1947,"nom":1,"far":1,"view":{"d":4200,"p":0.22,"dy":0},"name":"한라산 백록담","lng":126.5292,"lat":33.3616,"h":0.0,"r":700},
+  {"id":"ulsanbawi","ht":873,"far":1,"y0":-117,"view":{"d":1800,"p":0.24,"dy":0},"name":"울산바위","lng":128.46802,"lat":38.19772,"h":0.0,"r":210},
+  {"id":"dokdo","ht":168,"far":1,"view":{"d":1100,"p":0.18,"dy":0},"name":"독도","lng":131.8647,"lat":37.24208,"h":180,"r":420},
   {"id":"posco-tower-songdo","ht":305,"name":"포스코타워-송도 (동북아무역타워)","lng":126.6442,"lat":37.389311,"h":129.3,"r":41},
   {"id":"hanbit-tower","ht":93,"name":"대전 엑스포과학공원 한빛탑","lng":127.388049,"lat":36.37664,"h":0.0,"r":22},
   {"id":"83-tower","ht":202,"name":"대구 83타워 (이월드)","lng":128.566419,"lat":35.853159,"h":147.3,"r":30},
@@ -45,17 +52,25 @@ function lmGeometry(buf){
     for(var c=0;c<3;c++){var raw=C.t===5121?dv.getUint8(co+c)/255:C.t===5123?dv.getUint16(co+c*2,true)/65535:dv.getFloat32(co+c*4,true);col.push(Math.min(1,Math.pow(raw,1/2.2)*lit));}}
   var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(col),3));return g;}
 window.addLandmarks=function(base,clon,clat,xzf,add){
-  LANDMARKS.forEach(function(l){var dx=(l.lng-clon)*88800,dy=(l.lat-clat)*111000;if(dx*dx+dy*dy>14000*14000)return;
+  LANDMARKS.forEach(function(l){var dx=(l.lng-clon)*88800,dy=(l.lat-clat)*111000,d2=dx*dx+dy*dy;
+    /* 1214_PM_01: 자연 명소(far)는 지역 중심에서 멀어도 읽는다(성산 69km·독도 90km). 그 밖은 종전 14km. */
+    var lim=l.far?100000:14000;if(d2>lim*lim)return;
+    /* 1214_PM_01: 지형 패치가 형태를 맡는 항목(nom)은 glb 요청을 하지 않는다(404·중복 기하 방지) */
+    if(l.nom)return;
     /* 1209_PM_06: 성문 모형으로 대체하는 랜드마크 glb 는 받지 않는다(같은 자리 중복 방지) */
     if((window.HERITAGE_REPLACE||[]).indexOf(l.id)>=0)return;
     /* 1209_PM_06: 전각 모형이 대신 세우는 랜드마크 glb 는 받지 않는다(같은 자리 중복 방지) */
     if((window.PALACE_REPLACE||[]).indexOf(l.id)>=0)return;
     fetch(base+'models/'+l.id+'.glb').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();}).then(function(b){
       var rot=(180-l.h)*Math.PI/180,m=new THREE.Mesh(lmGeometry.call({rot:rot},b),new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide})),p=xzf(l.lng,l.lat);
-      m.position.set(p[0],(window.Terrain3D&&(Terrain3D.meshH||Terrain3D.h)(p[0],p[1]))||0,p[1]);m.rotation.y=rot;
+      m.position.set(p[0],((window.Terrain3D&&(Terrain3D.meshH||Terrain3D.h)(p[0],p[1]))||0)+(l.y0||0),p[1]);m.rotation.y=rot;
       /* 1209_PM_06: 걷기 충돌 표시. 통과할 수 없는 탑·석굴 모형은 상자 모형 색인(1209_PM_02)이 읽도록 표시한다.
          동궁과 월지처럼 넓은 수면·호안이 한 덩어리인 구역은 l.wm=false 로 표시하지 않는다(산책로가 끊긴다). */
       if(l.wm!==false)m.userData.wmSolid=true;
       add(m);window.__landmarks=(window.__landmarks||0)+1;}).catch(function(){});});};
+/* 1214_PM_01: 자연 명소(산·화산·섬)는 그 형태 전체가 한 화면에 들어오는 거리·각도로 본다.
+   view={d:카메라 거리(m), p:내려보기(라디안), dy:목표점 높이 보정(m)} */
+window.lmView=function(lon,lat){var v=null;LANDMARKS.forEach(function(l){var dx=(lon-l.lng)*88800,dz=(lat-l.lat)*111000;
+  if(dx*dx+dz*dz<200*200&&l.view)v=l.view;});return v;};
 /* 높은 모형 근처 명소로 갈 때 카메라를 얼마나 더 물릴지 (1 = 그대로) */
 window.lmZoom=function(lon,lat){var k=1;LANDMARKS.forEach(function(l){var dx=(lon-l.lng)*88800,dy=(lat-l.lat)*111000;if(dx*dx+dy*dy<200*200)k=Math.max(k,Math.min(4,l.ht/90));});return k;};

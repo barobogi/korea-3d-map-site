@@ -12,7 +12,7 @@
   'use strict';
   if (!window.fetch) return;
   var raw = window.fetch.bind(window);
-  var RE = /(tiles_1000m\/[^?#]+\.json|ground_m\.json|bridges_m\.json|recr_m\.json|terrain_m\.json)(\?[^#]*)?$/;
+  var RE = /(tiles_1000m\/[^?#]+\.json|ground_m\.json|bridges_m\.json|recr_m\.json|terrain_m\.json|terrain_lm_[a-z0-9_]+\.json)(\?[^#]*)?$/;
 
   var S = { started:0, active:0, ok:0, failed:0, plain:0, native:0, js:0,
             bytesIn:0, bytesOut:0, errors:[] };            /* 지금 화면을 그리는 한 묶음(session) */

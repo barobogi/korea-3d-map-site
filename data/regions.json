@@ -383,6 +383,9 @@
     {
       "code": "50110",
       "name": "제주시",
+      "lm_terrain": [
+        {"id":"hallasan","file":"terrain_lm_hallasan.json","blend":0.22}
+      ],
       "province": "제주특별자치도",
       "status": "open",
       "blocks": 30,
@@ -1755,6 +1758,9 @@
     {
       "code": "50130",
       "name": "서귀포시",
+      "lm_terrain": [
+        {"id":"seongsan","file":"terrain_lm_seongsan.json","sea":1,"bare":1,"blend":0.06}
+      ],
       "province": "제주특별자치도",
       "status": "open",
       "blocks": 30,
@@ -1839,6 +1845,9 @@
     {
       "code": "51210",
       "name": "속초시",
+      "lm_terrain": [
+        {"id":"ulsanbawi","file":"terrain_lm_ulsanbawi.json","blend":0.25}
+      ],
       "province": "강원특별자치도",
       "status": "open",
       "blocks": 30,
@@ -1993,6 +2002,9 @@
     {
       "code": "51820",
       "name": "고성군",
+      "lm_terrain": [
+        {"id":"ulsanbawi","file":"terrain_lm_ulsanbawi.json","blend":0.25}
+      ],
       "province": "강원특별자치도",
       "status": "open",
       "blocks": 27,
@@ -2959,6 +2971,9 @@
     {
       "code": "47940",
       "name": "울릉군",
+      "lm_terrain": [
+        {"id":"dokdo","file":"terrain_lm_dokdo.json","sea":1,"blend":0.08}
+      ],
       "province": "경상북도",
       "status": "open",
       "blocks": 29,
@@ -3309,6 +3324,9 @@
     {
       "code": "12150",
       "name": "순천시",
+      "lm_terrain": [
+        {"id":"suncheonman","file":"terrain_lm_suncheonman.json","wet":1,"blend":0.08}
+      ],
       "province": "전남광주통합특별시",
       "status": "open",
       "blocks": 29,

@@ -5,7 +5,7 @@
     128.5972,
     38.1947
   ],
-  "count": 30,
+  "count": 31,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -367,6 +367,19 @@
         38.202881
       ],
       "osm_ref": "node/4813565222"
+    }
+  ,
+    {
+      "no": 31,
+      "id": "51210_B31",
+      "name": "울산바위",
+      "category": "공원/자연",
+      "address": "강원특별자치도 속초시 설악동",
+      "coords": [
+        128.46802,
+        38.19772
+      ],
+      "note": "표고 873m · 1214_PM_01 명소 신규 등록(지형 패치 중심)"
     }
   ]
 }

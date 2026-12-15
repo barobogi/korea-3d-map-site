@@ -5,7 +5,7 @@
     128.4018,
     38.5393
   ],
-  "count": 27,
+  "count": 28,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -331,6 +331,19 @@
         38.380647
       ],
       "osm_ref": "node/10856537123"
+    }
+  ,
+    {
+      "no": 28,
+      "id": "51820_B28",
+      "name": "울산바위",
+      "category": "공원/자연",
+      "address": "강원특별자치도 고성군 토성면",
+      "coords": [
+        128.46802,
+        38.19772
+      ],
+      "note": "표고 873m · 1214_PM_01 명소 신규 등록(지형 패치 중심)"
     }
   ]
 }

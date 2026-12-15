@@ -184,7 +184,7 @@ var scene,camera,renderer,tgt=new THREE.Vector3(),yaw=0.6,pitch=0.85,dist=1800,g
 var GROUND_P=null,GROUND_CODE='';
 /* 1205_PM_45 지형: 격자가 준비되면 지역 중심 기준 상대고도(m)를 돌려준다 */
 function TY(x,z){return (window.Terrain3D&&Terrain3D.isReady())?Terrain3D.h(x,z):0;}
-var TERRAIN_MESH=null;
+var TERRAIN_MESH=null,PATCH_MESHES=[];/* 1214_PM_01 명소 패치 메시 */
 var curMesh=null,curLines=[],curLineGeo=null,curLineMat=null,CUR_TILES=null,LOAD_SEQ=0;
 var DRAGGING=false,BIG=false,BIG_N=15000,CUR_RATIO=Math.min(devicePixelRatio||1,1.5);
 var SH_BASE={'11380':0.65,'50110':0.60};/* 지역별 측면 음영 하한(기본 0.55): 은평·제주 CODE 한정 보정 */
@@ -263,10 +263,23 @@ function setTerrainMesh(){
   if(!window.Terrain3D||!Terrain3D.isReady()||typeof scene==='undefined')return false;
   try{
     if(TERRAIN_MESH){scene.remove(TERRAIN_MESH);TERRAIN_MESH.geometry.dispose();TERRAIN_MESH=null;}
+    /* 1214_PM_01: 명소 패치 메시는 지형을 다시 만들 때 함께 버리고 다시 세운다 */
+    if(PATCH_MESHES.length){PATCH_MESHES.forEach(function(m){scene.remove(m);m.geometry.dispose();if(m.material&&m.material.dispose)m.material.dispose();});PATCH_MESHES=[];}
     var low=Terrain3D.low();
     TERRAIN_MESH=new THREE.Mesh(Terrain3D.groundGeometry(20000,low?48:100),Terrain3D.material());
     TERRAIN_MESH.renderOrder=-9.6;TERRAIN_MESH.frustumCulled=false;scene.add(TERRAIN_MESH);
     window.__terrain={ok:true,seg:low?48:100,base:Terrain3D.base,code:Terrain3D.code};
+    /* 1214_PM_01 자연 명소 로컬 고해상 지형 패치(성산일출봉·한라산·울산바위·독도·순천만).
+       수면 판을 먼저(가장 뒤) 깔고, 그 위에 패치 지형을 얹는다. */
+    if(Terrain3D.hasPatches&&Terrain3D.hasPatches()){
+      var seaMat=new THREE.MeshBasicMaterial({color:0x86bfe2,side:THREE.DoubleSide,fog:true,depthWrite:false});
+      Terrain3D.patchSeaGeometries().forEach(function(g){
+        var m=new THREE.Mesh(g,seaMat);m.renderOrder=-9.3;m.frustumCulled=false;scene.add(m);PATCH_MESHES.push(m);});
+      var pmat=Terrain3D.material();
+      Terrain3D.patchGeometries().forEach(function(g){
+        var m=new THREE.Mesh(g,pmat);m.renderOrder=-9.4;m.frustumCulled=false;scene.add(m);PATCH_MESHES.push(m);});
+      window.__patches=Terrain3D.patches.length;
+    }else{window.__patches=0;}
     return true;
   }catch(e){return false;}
 }
@@ -876,7 +889,17 @@ function treeMesh(S){var useA=!!(TREE_AUT&&THREE.InstancedMesh&&THREE.InstancedM
   m.frustumCulled=false;return m;}
 /* 저사양: 나무를 균등 간격으로 샘플링해 공간 분포는 유지하고 개수만 줄인다 */
 function treeSubset(S,frac){if(!(frac<1)||S.length<2)return S;var step=Math.max(2,Math.round(1/frac)),q=[];for(var i=0;i<S.length;i+=step)q.push(S[i]);return q;}
-function plantTrees(G,cap,pois){var S=treeSpots(G,cap,pois);if(!S.length)return null;
+function plantTrees(G,cap,pois){var S=treeSpots(G,cap,pois);
+  /* 1214_PM_01: 갯벌·조수로(순천만)처럼 해발 5m 이하 습지 위에는 나무를 심지 않는다(R9).
+     wet 표시한 명소 패치가 있는 지역에서만 적용되어 다른 지역 나무 배치는 그대로다. */
+  if(window.Terrain3D&&Terrain3D.hasPatches&&Terrain3D.hasPatches()&&Terrain3D.wet){
+    var n0=S.length;S=S.filter(function(t){return !Terrain3D.wet(t[0],-t[1]);});
+    window.__treesWetRemoved=n0-S.length;}
+  /* 1214_PM_01: 화산 암봉(성산일출봉)처럼 나무가 없는 지형(bare)은 해발 15m 위 경사면에 나무를 심지 않는다 */
+  if(window.Terrain3D&&Terrain3D.hasPatches&&Terrain3D.hasPatches()&&Terrain3D.bare){
+    var n1=S.length;S=S.filter(function(t){return !(Terrain3D.bare(t[0],-t[1])&&Terrain3D.elev(t[0],-t[1])>15);});
+    window.__treesBareRemoved=n1-S.length;}
+  if(!S.length)return null;
   /* 1213_PM_03: 성문·성곽·누각 모형 자리에는 나무를 심지 않는다(PC 판과 같은 규칙) */
   var HS=window.HERITAGE_CLEAR_XY||[];
   if(HS.length)S=S.filter(function(t){var z=-t[1];for(var i=0;i<HS.length;i++){var h=HS[i],dx=t[0]-h.x,dz=z-h.z;if(dx*dx+dz*dz<h.r*h.r)return false;}return true;});
@@ -909,7 +932,8 @@ function ribbon(pts,w,out){
     Lp.push([q[i][0]+nx*h*s,q[i][1]+nz*h*s]);Rp.push([q[i][0]-nx*h*s,q[i][1]-nz*h*s]);}
   /* 1211_PM_06: 도로·하천 띠 높이도 지형 메시와 같은 면(Terrain3D.meshH)에서 읽는다.
      종전에는 T.h(고도 격자 이중선형)를 써서, 지형 메시가 T.h보다 높은 구간(청계천 수로변)에서 띠가 지형에 묻혔다. */
-  function V(p){out.push(p[0],(window.Terrain3D&&Terrain3D.isReady()&&Terrain3D.meshH)?Terrain3D.meshH(p[0],p[1]):TY(p[0],p[1]),p[1]);}
+  function V(p){var hh=(window.Terrain3D&&Terrain3D.isReady()&&Terrain3D.meshH)?Terrain3D.meshH(p[0],p[1]):TY(p[0],p[1]);
+    out.push(p[0],hh+(window.Terrain3D&&Terrain3D.lift?Terrain3D.lift(p[0],p[1]):0),p[1]);}
   for(i=0;i<m-1;i++){V(Lp[i]);V(Lp[i+1]);V(Rp[i+1]);V(Lp[i]);V(Rp[i+1]);V(Rp[i]);}
 }
 async function loadGround(seq){
@@ -930,7 +954,7 @@ async function loadGround(seq){
      긴 면은 4분할해 굴곡을 따라가게 한다. → 지면이 지형 위 12cm에 정확히 얹힌다. */
   var GLIFT=0.12,WTR_MESH=null;
   function ch(x,z){return (window.Terrain3D&&Terrain3D.isReady()&&Terrain3D.meshH)?Terrain3D.meshH(x,z):TY(x,z);}
-  function gp(x,z){return new THREE.Vector3(x,ch(x,z)+GLIFT,z);}
+  function gp(x,z){return new THREE.Vector3(x,ch(x,z)+GLIFT+(Terrain3D.lift?Terrain3D.lift(x,z):0),z);}
   function gmid(a,b){return gp((a.x+b.x)/2,(a.z+b.z)/2);}
   function gput(out,p0,p1,p2){out.push(p0.x,p0.y,p0.z,p1.x,p1.y,p1.z,p2.x,p2.y,p2.z);}
   function gsplit(out,p0,p1,p2,d){if(!d){gput(out,p0,p1,p2);return;}
@@ -940,8 +964,13 @@ async function loadGround(seq){
     F.forEach(function(t){var lo=1e9,hi=-1e9;
       for(var q=0;q<t.length;q++){var hh=ch(v[t[q]].x,v[t[q]].y);if(hh<lo)lo=hh;if(hh>hi)hi=hh;}
       var e=Math.max(v[t[0]].distanceTo(v[t[1]]),v[t[1]].distanceTo(v[t[2]]),v[t[2]].distanceTo(v[t[0]]));
-      if(hi-lo>Math.max(6,0.55*e))return; /* 절벽·급경사면은 지형 음영에 맡긴다 */
-      var d=e>380?2:(e>190?1:0);
+      /* 1214_PM_01: 이 삼각형이 명소 패치(30~60m 격자) 위인지 */
+      var pc=(Terrain3D.patchCell?Terrain3D.patchCell((v[t[0]].x+v[t[1]].x+v[t[2]].x)/3,(v[t[0]].y+v[t[1]].y+v[t[2]].y)/3):0);
+      /* 기본 메시(200m 칸)에서는 급경사 삼각형을 버려 지형 음영에 맡겼지만, 패치에서는 그 규칙이
+         산비탈의 숲·녹지를 조각조각 잘라 떠 있는 판으로 만든다 → 패치 위에서는 그대로 눕힌다. */
+      if(!pc&&hi-lo>Math.max(6,0.55*e))return; /* 절벽·급경사면은 지형 음영에 맡긴다 */
+      /* 패치 위 지면은 패치 격자에 맞춰 더 잘게 나눈다(종전 380m 세분으로는 기복을 따라가지 못한다) */
+      var d=pc?Math.min(5,Math.max(0,Math.ceil(Math.log(e/(pc*3))/Math.LN2))):(e>380?2:(e>190?1:0));
       gsplit(out,gp(v[t[0]].x,v[t[0]].y),gp(v[t[1]].x,v[t[1]].y),gp(v[t[2]].x,v[t[2]].y),d);});}
   ['landuse','forest','green','sand','water'].forEach(function(k){L[k]=[];(G[k]||[]).forEach(function(a){fill(L[k],a);n++;});});
   var W={stream:9,svc:4,minor:7,road:13,major:21};
@@ -955,11 +984,23 @@ async function loadGround(seq){
     if(!L[d[0]]||!L[d[0]].length)return;var arr=L[d[0]],g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(arr),3));
     /* 1205_PM_45: 지면 레이어에도 지형 음영을 입힌다 */
     var vc=false;
+    /* 1214_PM_01: 순천만 갯벌처럼 해발 3m 안팎 습지에 걸친 지면 폴리곤은 갯벌 흙색으로 부드럽게 섞는다
+       (딱 자르면 갯벌 높이가 임계값을 오르내려 칸마다 색이 뒤집혀 줄무늬가 된다) */
+    var WET=(window.Terrain3D&&Terrain3D.wetness)?1:0;
+    var MR=0x9a, MG=0x8b, MB=0x6e;
+    function hexAt(hx,x,z){
+      if(!WET||!(hx===0xaccf9b||hx===0xbfdcaa||hx===0xe3e2da||hx===0xf4e0a8))return hx;
+      var w=Terrain3D.wetness(x,z);
+      if(!(w>0))return hx;
+      var r0=(hx>>16)&255,g0=(hx>>8)&255,b0=hx&255;
+      return (Math.round(r0*(1-w)+MR*w)<<16)|(Math.round(g0*(1-w)+MG*w)<<8)|Math.round(b0*(1-w)+MB*w);}
     if(window.Terrain3D&&Terrain3D.isReady()){vc=true;var C=new Float32Array(arr.length);
-      for(var q=0;q<arr.length;q+=3){var t=Terrain3D.tint(d[1],arr[q],arr[q+2]);C[q]=t[0];C[q+1]=t[1];C[q+2]=t[2];}
+      for(var q=0;q<arr.length;q+=3){var t=Terrain3D.tint(hexAt(d[1],arr[q],arr[q+2]),arr[q],arr[q+2]);C[q]=t[0];C[q+1]=t[1];C[q+2]=t[2];}
       g.setAttribute('color',new THREE.BufferAttribute(C,3));}
     var isRoad=ROAD_ORDS[d[0]]!==undefined;
-    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:vc?0xffffff:d[1],vertexColors:vc,side:THREE.DoubleSide,depthWrite:false,transparent:isRoad,opacity:1,forceSinglePass:true}));
+    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:vc?0xffffff:d[1],vertexColors:vc,side:THREE.DoubleSide,depthWrite:false,transparent:isRoad,opacity:1,forceSinglePass:true,
+      /* 1214_PM_01: 명소 패치(20~50m) 위 지면은 원거리에서 지형과 깊이가 겹쳐 줄무늬가 된다 — 깊이 편향으로 지면을 앞세운다 */
+      polygonOffset:!!(Terrain3D.patchCell&&CODE&&REG&&REG.lm_terrain&&REG.lm_terrain.length),polygonOffsetFactor:-2,polygonOffsetUnits:-6}));
     m.renderOrder=isRoad?ROAD_ORDS[d[0]]:-9+i*0.5;scene.add(m);GROUND.push(m);if(d[0]==='water')WTR_MESH=m;});
   /* 1208_PM_02: 해안 지역 5곳 바다·해안선 표현 개선(별도 모듈, 대상 지역에서만 동작) */
   if(window.K3DCoast&&WTR_MESH&&K3DCoast.has(CODE)){try{K3DCoast.add({scene:scene,G:G,P:P,h:ch,tint:function(hex,x,z){return (window.Terrain3D&&Terrain3D.isReady())?Terrain3D.tint(hex,x,z):null;},seaH:(window.Terrain3D&&Terrain3D.base!=null&&Terrain3D.isReady())?-Terrain3D.base:null,code:CODE,waterOrder:-7,landOrder:-9,waterMesh:WTR_MESH,seaHex:0x86bfe2,yOff:GLIFT});}catch(e){try{console.warn('coast:',e);}catch(_){}}}
@@ -1702,7 +1743,10 @@ function fly(l){hideBld();var p=xz(l.c[0],l.c[1]);var zk=window.lmZoom?lmZoom(l.
     if(best){var bp=xz(best.lng,best.lat);p=[bp[0],bp[1]];}}
   /* 1206_PM_70: 43도(0.75) 내려보기는 목표점 앞뒤 380m까지만 담아 주변 시가지가 화면 밖으로 잘렸다.
      32도(0.56)로 낮춰 목표점 너머 900m까지 담는다(외곽 명소에서 빈 땅만 보이던 원인). */
-  goal={t:new THREE.Vector3(p[0],TY(p[0],p[1])+20*zk*zk,p[1]),d:360*zk};pitch=zk>1.5?0.42:0.56;
+  /* 1214_PM_01: 산·화산·섬(자연 명소)은 360m 근접 대신 산 전체가 들어오는 거리·각도로 잡는다 */
+  var vw=(window.lmView?lmView(l.c[0],l.c[1]):null);
+  goal={t:new THREE.Vector3(p[0],TY(p[0],p[1])+(vw?(vw.dy||0):20*zk*zk),p[1]),d:vw?vw.d:360*zk};
+  pitch=vw?vw.p:(zk>1.5?0.42:0.56);
   if(tgt.distanceTo(goal.t)>1500){tgt.copy(goal.t);dist=700;}LBL_KEY='';
   setTab('map');$('sh-title').textContent=l.name;
   /* 1206_PM_66: 상세 머리말에 영문 이름을 같은 줄에 덧붙인다(시트가 한 줄을 유지하게) */
@@ -1849,7 +1893,10 @@ async function loadRegion(code){
   REG=REGIONS.filter(function(x){return x.code===CODE;})[0]||{code:CODE,name:'지역',status:'soon',center:[127.08,37.54]};
   CLON=REG.center[0];CLAT=REG.center[1];KX=111000*Math.cos(CLAT*Math.PI/180);
   /* 1205_PM_45: 이 지역 고도 격자를 먼저 읽어 지면·건물이 같은 기준을 쓰게 한다 */
-  try{if(window.Terrain3D){Terrain3D.reset();await Terrain3D.load({url:'../b/'+CODE+'/terrain_m.json',clon:CLON,clat:CLAT,kx:KX,kz:KZ});setTerrainMesh();}}catch(e){}
+  try{if(window.Terrain3D){Terrain3D.reset();await Terrain3D.load({url:'../b/'+CODE+'/terrain_m.json',clon:CLON,clat:CLAT,kx:KX,kz:KZ});
+    /* 1214_PM_01: 지역 항목에 명소 패치 목록이 있으면 함께 읽는다(없으면 요청 0건) */
+    try{if(REG&&REG.lm_terrain&&REG.lm_terrain.length)await Terrain3D.loadPatches('../b/'+CODE+'/',REG.lm_terrain);}catch(_){}
+    setTerrainMesh();}}catch(e){}
   $('regBtn').textContent=regLabel(REG);document.title=REG.name+' 3D 지도 · 모바일';
   tgt.set(0,20,0);dist=1200;goal=null;LBL_KEY='';
   var recovered=(LD.mode==='err');
