@@ -46,17 +46,17 @@
       "name": "서울식물원",
       "category": "공원/식물원",
       "coords": [
-        126.832783,
-        37.571065
+        126.835716,
+        37.569358
       ],
-      "address": "서울특별시 강서구 마곡중앙12로 일원",
+      "address": "서울특별시 강서구 마곡동로 161",
       "source_url": "https://www.openstreetmap.org/way/465318366",
       "license": "ODbL 1.0",
-      "source_checked_at": "2026-12-02",
-      "coord_basis": "osm_way_bbox_center",
+      "source_checked_at": "2026-12-15",
+      "coord_basis": "osm_node_5980572563(식물문화센터 입구)",
       "osm_name": "서울식물원",
       "osm_version": 16,
-      "address_source": "nominatim_reverse(ODbL 1.0)"
+      "address_source": "seoul.go.kr 서울식물원 안내(마곡동로 161)"
     },
     {
       "id": "11500_B03",

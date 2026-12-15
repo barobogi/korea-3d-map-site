@@ -15,10 +15,13 @@
       "category": "역사/문화",
       "address": "전남광주통합특별시 북구",
       "coords": [
-        126.888643,
-        35.184168
+        126.8885,
+        35.183875
       ],
-      "osm_ref": "node/368733972"
+      "osm_ref": "node/368733972",
+      "coord_basis": "osm_way_471346038 남측 광장(건물 안 → 건물 앞)",
+      "source_checked_at": "2026-12-15",
+      "address_source": "seoul.go.kr 서울식물원 안내(마곡동로 161)"
     },
     {
       "no": 2,
