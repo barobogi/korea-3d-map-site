@@ -830,7 +830,7 @@
 <div id="controls">
   <button class="ctrl-btn" onclick="resetCamera()">중심 복귀 (종로구청)</button>
   <button class="ctrl-btn" id="radius-btn" onclick="toggleRadius()">반경 원 ON</button>
-  <button class="ctrl-btn" id="btn-daynight" onclick="toggleDayNight()">실시간</button>
+  <button class="ctrl-btn" id="btn-daynight" onclick="toggleDayNight()">자동</button>
   <button class="ctrl-btn" id="orbit-btn" onclick="toggleOrbit()">360 무인 회전</button>
 </div>
 <div id="poi-modal">
@@ -2233,7 +2233,7 @@ function applyEnv(key){
   (window.NIGHT_UNIS||[]).forEach(function(u){ u.value = (key==='night') ? 1.0 : (key==='golden' ? 0.35 : 0.0); });
   if(window.SKY)SKY.set(scene,key==='night'?'night':(key==='golden'||key==='dawn'?'dusk':'day'),camera);/* 하늘 그라데이션·태양 */
   const btn = document.getElementById('btn-daynight');
-  if(btn) btn.textContent = (ENV_MODE==='auto' ? '실시간 ' : '수동 ') + P.name;
+  if(btn) btn.textContent = (ENV_MODE==='auto' ? '자동 ' : '수동 ') + P.name;
 }
 function toggleDayNight(){
   const order = ['auto','day','night'];
@@ -3680,7 +3680,7 @@ function updateIntroInfo(){
       short: '경복궁역(3)', short_en: 'Gyeongbok Stn',
       name: '경복궁역 (3호선·환승거점)', name_en: 'Gyeongbokgung Stn (Line 3)',
       coords: [126.9735, 37.5758], alt: 85,
-      badge: '🚇3호선주행', badge_en: '🚇Line 3 Live',
+      badge: '🚇3호선', badge_en: '🚇Line 3',
       specs: ['🚇 3호선 구파발·오금 양방향', '♿ 엘리베이터 3기·리프트', '🚌 서촌·청와대 환승버스 18개'],
       story: '3호선 주황색 3D 열차가 실시간으로 주행하는 궁궐 서측 핵심 지하철 환승역입니다. 메트로 미술관과 무장애 엘리베이터가 운영됩니다.',
       story_en: 'Line 3 subway hub with live 3D train movement visualization and direct palace access.',
@@ -3691,7 +3691,7 @@ function updateIntroInfo(){
       short: '안국역(3)', short_en: 'Anguk Stn',
       name: '안국역 (3호선 스마트스테이션)', name_en: 'Anguk Stn (Line 3)',
       coords: [126.9854, 37.5765], alt: 85,
-      badge: '🚇열차진입', badge_en: '🚇Approaching',
+      badge: '🚇지하철', badge_en: '🚇Subway',
       specs: ['🚇 북촌·인사동·창덕궁 연결', '♿ 4번출구 무장애 엘리베이터', '📦 스마트 안심보관함 설치'],
       story: '북촌 한옥마을과 인사동, 창덕궁을 잇는 3호선 중심역으로 지능형 CCTV와 무장애 환승 동선이 구축되어 있습니다.',
       story_en: 'Smart subway station connecting Bukchon, Insadong, and Changdeokgung Palace.',
@@ -3702,7 +3702,7 @@ function updateIntroInfo(){
       short: '광화문역(5)', short_en: 'Gwanghwa Stn',
       name: '광화문역 (5호선·세종문화회관)', name_en: 'Gwanghwamun Stn (Line 5)',
       coords: [126.9765, 37.5716], alt: 82,
-      badge: '🚇5호선연동', badge_en: '🚇Line 5 Live',
+      badge: '🚇5호선', badge_en: '🚇Line 5',
       specs: ['🚇 5호선 보라색 3D 열차 주행', '♿ 해치마당 무장애 경사로', '🚌 광화문 중앙버스차로 직결'],
       story: '광화문광장 해치마당과 지하로 직결되는 5호선 핵심 역으로 세종대로 중앙버스전용차로와 입체 환승됩니다.',
       story_en: 'Line 5 underground hub directly connected to Gwanghwamun Square Haechi Madang.',
@@ -3735,7 +3735,7 @@ function updateIntroInfo(){
       short: '구청EV급속', short_en: 'Office EV Hub',
       name: '종로구청 공영주차장 EV 급속허브', name_en: 'Jongno Office EV Fast Charging Hub',
       coords: [126.9815, 37.5725], alt: 84,
-      badge: '⚡급속8기', badge_en: '⚡8 Chargers',
+      badge: '⚡EV충전', badge_en: '⚡EV Charging',
       specs: ['⚡ DC콤보·차데모 초급속 8기', '🟢 현재 충전가능 6면 여유', '🅿️ 친환경차 주차료 50% 감면'],
       story: '종로구청사 공영주차장 내 구축된 환경부 공인 무공해차 급속충전 거점으로 24시간 개방됩니다.',
       story_en: '24-hour public EV fast-charging hub equipped with 8 DC Combo & CHAdeMO chargers.',
@@ -3746,7 +3746,7 @@ function updateIntroInfo(){
       short: '세종로주차장', short_en: 'Sejong Parking',
       name: '세종로 공영주차장 & EV 스테이션', name_en: 'Sejong-ro Parking & EV Station',
       coords: [126.9760, 37.5708], alt: 80,
-      badge: '🅿️잔여48면', badge_en: '🅿️48 Open',
+      badge: '🅿️공영주차장', badge_en: '🅿️Parking',
       specs: ['🅿️ 총 1,260면 대규모 지하주차', '⚡ EV 급속·완속 충전소 완비', '♿ 장애인 전용주차 42면'],
       story: '광화문광장과 세종문화회관 방문객을 위한 도심 최대 규모 스마트 공영주차장 및 전기차 충전 거점입니다.',
       story_en: 'Large-scale underground smart parking facility and EV charging station next to Gwanghwamun.',
