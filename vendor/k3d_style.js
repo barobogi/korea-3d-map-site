@@ -326,6 +326,7 @@ window.loadGroundPolygons=async function(){
   if(window.addHeritage){try{loadHanokScript();}catch(e){}(function(n){(function hook(){if(window.HanokRoof){try{addHeritage('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);},null);}catch(e){}}else if(n++<80)setTimeout(hook,100);})();})(0);}
   if(window.addPalaceHeritage)addPalaceHeritage('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);},null);/* 1209_PM_06 전각·지붕형 문화재 */
   if(window.addHeritageSites)addHeritageSites('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);},null);/* 1213_PM_05 산업유산·석탑·고분 */
+  if(window.addHeritageMass)addHeritageMass('../../',CENTER_LON,CENTER_LAT,toXZ,function(m){scene.add(m);},null);/* 1213_PM_05 개략 매스(부산시민회관·목동 스타디움·민속촌) */
   if(window.addBlocks)addBlocks('../../',location.pathname.replace(/\/(index\.html)?$/,'').split('/').pop(),toXZ,function(m){scene.add(m);});
   /* 1209_PM_06 성문·성곽 모형: 이 지역이 배정 8곳이면 틀(육축·홍예·성벽)과 한옥 지붕을 세운다.
      모듈은 배정 지역 페이지만 싣는다(다른 지역은 파일 자체를 받지 않음). */
