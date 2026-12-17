@@ -430,14 +430,14 @@
         127.023899,
         37.660308
       ],
-      "address": "서울특별시 도봉구 방학로15길 일원",
+      "address": "서울특별시 도봉구 해등로32길 80(방학동)",
       "source_url": "https://www.openstreetmap.org/node/4642472929",
       "license": "ODbL 1.0",
       "source_checked_at": "2026-12-02",
       "coord_basis": "osm_node",
       "osm_name": "김수영문학관",
       "osm_version": 1,
-      "address_source": "nominatim_reverse(ODbL 1.0)"
+      "address_source": "official(도봉문화재단·도봉구 문화관광, 2026-12-18 확인)"
     }
   ]
 }
