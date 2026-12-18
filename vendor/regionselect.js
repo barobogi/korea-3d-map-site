@@ -167,12 +167,25 @@
       if (!r.rings || !r.rings.length) return;
       var meta = BY[r.code] || {};
       var province = meta.province || r.province || '';
-      var xs = [], ys = [], biggest = null;
+      var xs = [], ys = [], biggest = null, ringInfos = [];
       r.rings.forEach(function (ring) {
-        ring.forEach(function (q) { xs.push(X(q[0])); ys.push(Y(q[1])); });
+        var rx = [], ry = [], a = 0, n = ring.length;
+        ring.forEach(function (q) { var x = X(q[0]), y = Y(q[1]); rx.push(x); ry.push(y); xs.push(x); ys.push(y); });
+        for (var i = 0; i < n; i++) { var j = (i + 1) % n; a += rx[j] * ry[i] - rx[i] * ry[j]; }
+        ringInfos.push({ a: Math.abs(a) / 2,
+          b: [Math.min.apply(null, rx), Math.min.apply(null, ry), Math.max.apply(null, rx), Math.max.apply(null, ry)] });
         if (!biggest || ring.length > biggest.length) biggest = ring;
       });
       if (!biggest) return;
+      /* 화면 맞춤 대표 영역: 최대 면적 링의 1% 이상 크기 링만 bbox 에 포함(독도처럼 작고 먼 링 제외) */
+      var mainA = ringInfos.reduce(function (m, z) { return Math.max(m, z.a); }, 0);
+      var rep = ringInfos.filter(function (z) { return z.a >= mainA * 0.01; });
+      var vbox = [
+        Math.min.apply(null, rep.map(function (z) { return z.b[0]; })),
+        Math.min.apply(null, rep.map(function (z) { return z.b[1]; })),
+        Math.max.apply(null, rep.map(function (z) { return z.b[2]; })),
+        Math.max.apply(null, rep.map(function (z) { return z.b[3]; }))
+      ];
       var p = document.createElementNS(NS, 'path');
       p.setAttribute('d', r.rings.map(function (ring) {
         return 'M' + ring.map(function (q) { return X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1); }).join('L') + 'Z';
@@ -185,6 +198,7 @@
       var s = {
         code: r.code, name: name, province: province, path: p,
         box: [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)],
+        vbox: vbox,
         c: [biggest.reduce(function (a, q) { return a + X(q[0]); }, 0) / biggest.length,
             biggest.reduce(function (a, q) { return a + Y(q[1]); }, 0) / biggest.length]
       };
@@ -206,8 +220,9 @@
   function bboxOf(list) {
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     list.forEach(function (s) {
-      x0 = Math.min(x0, s.box[0]); y0 = Math.min(y0, s.box[1]);
-      x1 = Math.max(x1, s.box[2]); y1 = Math.max(y1, s.box[3]);
+      var b = s.vbox || s.box;
+      x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]);
+      x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]);
     });
     return [x0, y0, x1, y1];
   }
@@ -216,7 +231,8 @@
     var list, pad, minSpan = 0;
     if (state.code && BYCODE[state.code]) {
       list = [BYCODE[state.code]];
-      var w0 = list[0].box[2] - list[0].box[0], h0 = list[0].box[3] - list[0].box[1];
+      var bb = list[0].vbox || list[0].box;
+      var w0 = bb[2] - bb[0], h0 = bb[3] - bb[1];
       pad = Math.max(w0, h0) * 0.55;
       minSpan = 26;
     } else if (state.sido) {
