@@ -5,7 +5,7 @@
     128.5203,
     35.2526
   ],
-  "count": 30,
+  "count": 31,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -367,6 +367,18 @@
         35.241659
       ],
       "osm_ref": "way/966116728"
+    },
+    {
+      "no": 31,
+      "id": "48127_B31",
+      "name": "경상남도교육청 지혜의바다 도서관",
+      "category": "문화/공공",
+      "address": "경상남도 창원시 마산회원구 구암북12길 24-1",
+      "coords": [
+        128.598315,
+        35.256437
+      ],
+      "osm_ref": "way/618377533"
     }
   ]
 }

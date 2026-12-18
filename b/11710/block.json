@@ -6,7 +6,7 @@
     127.138,
     37.5054
   ],
-  "count": 25,
+  "count": 26,
   "base": "PM-M6",
   "updated": "2026-12-02",
   "source_policy": {
@@ -471,6 +471,18 @@
       "osm_name": "오금공원",
       "osm_version": 8,
       "address_source": "nominatim_reverse(ODbL 1.0)"
+    },
+    {
+      "no": 26,
+      "id": "11710_B26",
+      "name": "종합운동장",
+      "category": "교통/역",
+      "address": "서울특별시 송파구 올림픽로 지하23",
+      "coords": [
+        127.07372,
+        37.511058
+      ],
+      "osm_ref": "node/6033315007"
     }
   ]
 }

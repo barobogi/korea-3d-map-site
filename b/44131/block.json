@@ -5,7 +5,7 @@
     127.1398,
     36.7979
   ],
-  "count": 29,
+  "count": 30,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -355,6 +355,18 @@
         36.75603
       ],
       "osm_ref": "way/1144336892"
+    },
+    {
+      "no": 31,
+      "id": "44131_B31",
+      "name": "검계서원",
+      "category": "역사/문화",
+      "address": "충청남도 천안시 동남구 풍세면 금호1길 117-10",
+      "coords": [
+        127.089863,
+        36.747955
+      ],
+      "osm_ref": "way/870760909"
     }
   ]
 }

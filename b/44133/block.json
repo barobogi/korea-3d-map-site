@@ -5,7 +5,7 @@
     127.13,
     36.9175
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -43,18 +43,6 @@
         36.870737
       ],
       "osm_ref": "node/4744538639"
-    },
-    {
-      "no": 4,
-      "id": "44133_B04",
-      "name": "천안아산",
-      "category": "교통/역",
-      "address": "충청남도 아산시 희망로 90",
-      "coords": [
-        127.104499,
-        36.79438
-      ],
-      "osm_ref": "node/4725167962"
     },
     {
       "no": 5,

@@ -5,7 +5,7 @@
     126.8681,
     35.153
   ],
-  "count": 30,
+  "count": 31,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -367,6 +367,18 @@
         35.152604
       ],
       "osm_ref": "node/368727382"
+    },
+    {
+      "no": 31,
+      "id": "12240_B31",
+      "name": "광천동 행정복지센터",
+      "category": "문화/공공",
+      "address": "전남광주통합특별시 서구 광천2길 9",
+      "coords": [
+        126.880285,
+        35.164385
+      ],
+      "osm_ref": "way/628952569"
     }
   ]
 }

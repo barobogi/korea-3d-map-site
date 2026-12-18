@@ -5,7 +5,7 @@
     126.9531,
     37.3181
   ],
-  "count": 30,
+  "count": 31,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -367,6 +367,18 @@
         37.3078
       ],
       "osm_ref": "way/60819390"
+    },
+    {
+      "no": 31,
+      "id": "41430_B31",
+      "name": "포일공원",
+      "category": "공원/자연",
+      "address": "경기도 의왕시 안양판교로 78",
+      "coords": [
+        126.981399,
+        37.395732
+      ],
+      "osm_ref": "way/782887289"
     }
   ]
 }

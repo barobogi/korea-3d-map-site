@@ -5,7 +5,7 @@
     127.4725,
     36.628
   ],
-  "count": 30,
+  "count": 31,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -367,6 +367,18 @@
         36.638014
       ],
       "osm_ref": "way/469947404"
+    },
+    {
+      "no": 31,
+      "id": "43112_B31",
+      "name": "청주 예술의 전당",
+      "category": "역사/문화",
+      "address": "충청북도 청주시 서원구 흥덕로 69",
+      "coords": [
+        127.46961,
+        36.642098
+      ],
+      "osm_ref": "way/445887140"
     }
   ]
 }

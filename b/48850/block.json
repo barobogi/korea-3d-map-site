@@ -5,7 +5,7 @@
     127.7494,
     35.0678
   ],
-  "count": 30,
+  "count": 31,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -367,6 +367,18 @@
         34.993475
       ],
       "osm_ref": "node/568346871"
+    },
+    {
+      "no": 31,
+      "id": "48850_B31",
+      "name": "하동송림공원",
+      "category": "역사/문화",
+      "address": "경상남도 하동군 하동읍 섬진강대로 2107-8",
+      "coords": [
+        127.744451,
+        35.062232
+      ],
+      "osm_ref": "node/4826761522"
     }
   ]
 }

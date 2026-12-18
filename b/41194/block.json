@@ -5,7 +5,7 @@
     126.8073,
     37.4851
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -79,18 +79,6 @@
         37.480416
       ],
       "osm_ref": "node/368726906"
-    },
-    {
-      "no": 7,
-      "id": "41194_B07",
-      "name": "역곡2동주민센터",
-      "category": "문화/공공",
-      "address": "경기도 부천시 원미구 부일로699번길 35",
-      "coords": [
-        126.80669,
-        37.486087
-      ],
-      "osm_ref": "way/621419766"
     },
     {
       "no": 8,

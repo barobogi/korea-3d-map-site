@@ -5,7 +5,7 @@
     127.1723,
     37.3405
   ],
-  "count": 30,
+  "count": 31,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -367,6 +367,18 @@
         37.291893
       ],
       "osm_ref": "way/614543460"
+    },
+    {
+      "no": 31,
+      "id": "41461_B31",
+      "name": "한택식물원",
+      "category": "공원/자연",
+      "address": "경기도 용인시 처인구 백암면 한택로 2",
+      "coords": [
+        127.406381,
+        37.094512
+      ],
+      "osm_ref": "node/368869627"
     }
   ]
 }

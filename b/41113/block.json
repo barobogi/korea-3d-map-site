@@ -5,21 +5,9 @@
     127.0251,
     37.2569
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
-    {
-      "no": 1,
-      "id": "41113_B01",
-      "name": "수원",
-      "category": "교통/역",
-      "address": "경기도 수원시 팔달구 덕영대로 924",
-      "coords": [
-        126.99991,
-        37.26581
-      ],
-      "osm_ref": "node/4860959660"
-    },
     {
       "no": 2,
       "id": "41113_B02",

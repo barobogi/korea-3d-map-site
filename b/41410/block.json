@@ -5,7 +5,7 @@
     126.9373,
     37.3703
   ],
-  "count": 30,
+  "count": 29,
   "source": "OpenStreetMap contributors (ODbL 1.0) — south-korea-latest.osm.pbf",
   "blocks": [
     {
@@ -307,18 +307,6 @@
         37.330396
       ],
       "osm_ref": "node/4683649130"
-    },
-    {
-      "no": 26,
-      "id": "41410_B26",
-      "name": "조일소공원",
-      "category": "공원/자연",
-      "address": "경기도 안양시 동안구 엘에스로91번길 32-41",
-      "coords": [
-        126.947614,
-        37.370601
-      ],
-      "osm_ref": "way/586490342"
     },
     {
       "no": 27,
