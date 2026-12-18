@@ -186,6 +186,9 @@
         Math.max.apply(null, rep.map(function (z) { return z.b[2]; })),
         Math.max.apply(null, rep.map(function (z) { return z.b[3]; }))
       ];
+      /* 1219 보정: 먼 외딴 링(독도처럼 전체 범위가 대표 범위의 4배 이상)일 때만 제외. 섬이 가까운 군산·태안 등은 전체 범위를 쓴다 */
+      var fx0 = Math.min.apply(null, xs), fy0 = Math.min.apply(null, ys), fx1 = Math.max.apply(null, xs), fy1 = Math.max.apply(null, ys);
+      if ((fx1 - fx0) < 4 * Math.max(vbox[2] - vbox[0], 1e-6) && (fy1 - fy0) < 4 * Math.max(vbox[3] - vbox[1], 1e-6)) vbox = [fx0, fy0, fx1, fy1];
       var p = document.createElementNS(NS, 'path');
       p.setAttribute('d', r.rings.map(function (ring) {
         return 'M' + ring.map(function (q) { return X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1); }).join('L') + 'Z';
@@ -220,7 +223,7 @@
   function bboxOf(list) {
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     list.forEach(function (s) {
-      var b = s.vbox || s.box;
+      var b = (list.length === 1 && s.vbox) ? s.vbox : s.box; /* 단일 지역만 대표 범위, 전국·시도는 전체 범위(독도 포함) */
       x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]);
       x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]);
     });
