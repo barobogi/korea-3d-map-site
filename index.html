@@ -188,14 +188,20 @@ function searchByName(raw,q){
     REG.filter(function(r){return (one?r.name:r.province+' '+r.name).toLowerCase().indexOf(q)>=0;}).slice(0,8).forEach(function(r){row(regionUrl(r.code),r.name,r.province+' · 동네');});
     /* 1206_PM_51 보완: 공백 무시·검색어가 저장명 포함·대표 별칭(남산타워=N서울타워)·영문 별칭 매칭을
        PC·휴대폰이 같은 규칙(vendor/searchmatch.js)으로 쓴다. 명소와 시설 결과를 점수순으로 합쳐 보여 준다. */
-    if(POI&&Q.q)POI_MATCH.search(POI,function(x){return [x[2]];},Q).forEach(function(h){res.push([h.s,0,h.i,h.item]);});
-    if(POIO&&Q.q)POI_MATCH.search(POIO,function(x){return [x[1],x[5],x[7],x[2]];},Q).forEach(function(h){res.push([h.s,1,h.i,h.item]);});
+    function runQ(Q){if(POI&&Q.q)POI_MATCH.search(POI,function(x){return [x[2]];},Q).forEach(function(h){res.push([h.s,0,h.i,h.item]);});
+      if(POIO&&Q.q)POI_MATCH.search(POIO,function(x){return [x[1],x[5],x[7],x[2]];},Q).forEach(function(h){res.push([h.s,1,h.i,h.item]);});}
+    runQ(Q);
+    /* 1222: '경기 광주 남한산성면 수어장대'처럼 앞에 지역을 붙이면 문장 전체가 저장명에 없어 무결과가 났다.
+       무결과일 때만 앞 낱말을 하나씩 덜어 내며(뒤쪽이 시설명) 다시 찾고, 어떤 말로 찾았는지 밝힌다. */
+    var relaxed='';
+    if(!res.length){var tk=raw.trim().split(/\s+/);for(var ti=1;ti<tk.length&&!res.length;ti++){var sub=tk.slice(ti).join(' ');if(sub.replace(/\s/g,'').length<2)break;runQ(POI_MATCH.prepare(sub.toLowerCase()));if(res.length)relaxed=sub;}}
     if(one)res.sort(function(a,b){return head(a)-head(b)||a[0]-b[0]||nm(a).length-nm(b).length||a[1]-b[1]||a[2]-b[2];});
     else res.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||a[2]-b[2];});
     res.slice(0,cap).forEach(function(r){var x=r[3],g=BY[x[0]]||{};
       if(r[1]===0)row(placeUrl(x[0],x[1]),x[2],(g.province||'')+' '+(g.name||'')+(x[3]?' · '+x[3]:''));
       else row(spotUrl(x[0],x[3],x[4],x[1],x[2]),x[1],(g.province||'')+' '+(g.name||'')+' · '+x[2]);
     });
+    if(relaxed&&res.length){var rn=document.createElement('div');rn.className='rnote';rn.setAttribute('role','note');rn.textContent='문장 전체와 맞는 곳이 없어 ‘'+relaxed+'’로 찾았어요.';box.insertBefore(rn,box.firstChild);}
     if(!box.children.length){var d=document.createElement('a');d.textContent='검색 결과가 없습니다';box.appendChild(d);}
     if(one&&res.length>cap){var n=document.createElement('div');n.className='rnote';n.setAttribute('role','note');n.textContent='한 글자 검색 결과 '+res.length.toLocaleString()+'곳 중 '+cap+'곳만 보여요. 글자를 더 입력하면 좁혀져요.';box.appendChild(n);}
   }
