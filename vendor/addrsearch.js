@@ -8,7 +8,7 @@
 var SELF=(document.currentScript&&document.currentScript.src)||'';
 var BASE=SELF.replace(/vendor\/addrsearch\.js(?:\?.*)?$/,'');
 var INDEX_URL=BASE+'data/addr_index.json', REGION_URL=BASE+'data/regions.json';
-var IP=null, IDX=null, RNAME={}, RFULL={};
+var IP=null, IDX=null, RNAME={}, RFULL={}, RPROV={};
 var ROAD_OK=/(?:로|길)$/;
 var NORM=function(s){return String(s==null?'':s).toLowerCase().replace(/\s+/g,'');};
 function numInt(s){var n=parseInt(s,10);return isFinite(n)?n:0;}
@@ -18,7 +18,9 @@ function numInt(s){var n=parseInt(s,10);return isFinite(n)?n:0;}
 function parse(q){
   var raw=String(q==null?'':q).trim();
   if(!raw||raw.length>60)return null;
-  var s=raw.replace(/[(),]/g,' ').replace(/\s+/g,' ').trim();
+  /* 1222: 전각 숫자·괄호 안 보충말·끝 문장부호·'호' 같은 흔한 입력 변형을 먼저 걷어 낸다(반례 C10~C12) */
+  var s=(raw.normalize?raw.normalize('NFKC'):raw).replace(/\([^)]*\)/g,' ').replace(/[(),]/g,' ')
+    .replace(/[.?!~]+\s*$/,'').replace(/\s*-\s*$/,'').replace(/(\d)\s*호\s*$/,'$1').replace(/\s+/g,' ').trim();
   var m=s.match(/^(.*?)(\d+)(?:\s*-\s*(\d+))?\s*(?:번지)?$/);
   if(!m)return null;
   var head=m[1].replace(/\s*지하\s*$/,'').trim();
@@ -27,7 +29,7 @@ function parse(q){
   var road=toks.pop();
   if(road.length<2||!ROAD_OK.test(road))return null;
   var prefix=toks.join(' ').trim();
-  var num=String(numInt(m[2])), sub=m[3]?String(numInt(m[3])):'';
+  var num=String(numInt(m[2])), sub=(m[3]&&numInt(m[3]))?String(numInt(m[3])):'';
   return {raw:raw, prefix:prefix, road:road, roadNorm:NORM(road), num:num, sub:sub,
           numText:num+(sub?'-'+sub:'')};
 }
@@ -39,10 +41,22 @@ function load(){
       fetch(REGION_URL).then(function(r){if(!r.ok)throw new Error('regions '+r.status);return r.json();}).catch(function(){return {regions:[]};})
     ]).then(function(a){
       IDX=a[0];
-      (a[1].regions||[]).forEach(function(r){RNAME[r.code]=r.name;RFULL[r.code]=(r.province?r.province+' ':'')+r.name;});
+      (a[1].regions||[]).forEach(function(r){RNAME[r.code]=r.name;RPROV[r.code]=r.province||'';RFULL[r.code]=(r.province?r.province+' ':'')+r.name;});
     }).catch(function(e){IP=null;throw e;});
   }
   return IP;
+}
+/* 1222: 시·도 이름·약칭(서울·경기·충북·전남…)이 입력 낱말에 있으면 해당 시·도 목록을 돌려준다 */
+var PROV_ALIAS={'강원특별자치도':['강원'],'경기도':['경기'],'경상남도':['경남'],'경상북도':['경북'],'대구광역시':['대구'],'대전광역시':['대전'],
+  '부산광역시':['부산'],'서울특별시':['서울'],'세종특별자치시':['세종'],'울산광역시':['울산'],'인천광역시':['인천'],'전남광주통합특별시':['광주','전남','전남광주'],
+  '전북특별자치도':['전북'],'제주특별자치도':['제주'],'충청남도':['충남'],'충청북도':['충북']};
+function provHint(prefix){
+  var toks=String(prefix).split(' '),out=[];
+  Object.keys(PROV_ALIAS).forEach(function(p){
+    var al=[p].concat(PROV_ALIAS[p]);
+    if(toks.some(function(t){return al.indexOf(t)>=0;}))out.push(p);
+  });
+  return out;
 }
 function regionName(code){return RNAME[code]||'';}
 function regionFull(code){return RFULL[code]||RNAME[code]||code||'';}
@@ -54,24 +68,31 @@ function find(q,opts){
   var A=parse(q);
   if(!A)return Promise.resolve(null);
   return load().then(function(){
-    var bucket=(IDX&&IDX.roads&&IDX.roads[A.roadNorm])||[];
-    var all=bucket.map(function(r){return {region:r[0],num:r[1],sub:r[2],name:r[3]||'',kind:r[4]||'건물',
+    /* 1222: '계양 문화로'·'신탄진로 810번길'처럼 도로명 안 공백으로 쪼개진 입력은, 색인에 있는 붙인 이름을 먼저 쓴다(C06~C08) */
+    var roads=(IDX&&IDX.roads)||{}, toks0=A.prefix?A.prefix.split(' '):[];
+    for(var k=Math.min(3,toks0.length);k>=1;k--){
+      var jn=toks0.slice(-k).join('')+A.road;
+      if(roads[NORM(jn)]){A=Object.assign({},A,{road:jn,roadNorm:NORM(jn),prefix:toks0.slice(0,-k).join(' ')});break;}
+    }
+    var bucket=roads[A.roadNorm]||[];
+    var all=bucket.map(function(r){return {region:r[0],num:r[1],sub:(String(r[2])==='0'?'':r[2]),name:r[3]||'',kind:r[4]||'건물',
       lon:r[5],lat:r[6],no:r[7]||0,src:r[8]||'b',road:A.road};});
     /* 검색어에 시군구 이름이 들어 있으면 그 지역으로 좁힌다 (예: "인천 계양구 오조산공원로 14") */
     var entries=all, hinted=false;
     if(A.prefix){
-      var f=all.filter(function(e){var rn=RNAME[e.region]||'';return rn&&A.prefix.indexOf(rn)>=0;});
-      if(f.length){entries=f;hinted=true;}
-      else{
-        var p2=A.prefix.replace(/\s+/g,' ');
-        var f2=all.filter(function(e){var rf=RFULL[e.region]||'';return rf&&p2.indexOf(rf)>=0;});
-        if(f2.length){entries=f2;hinted=true;}
+      var ph=provHint(A.prefix), nm=[];
+      Object.keys(RNAME).forEach(function(c){var rn=RNAME[c];if(rn&&A.prefix.indexOf(rn)>=0&&(!ph.length||ph.indexOf(RPROV[c])>=0))nm.push(c);});
+      /* 시·도나 시군구가 입력에 있으면 그 범위 안에서만 찾는다. 범위 안에 없으면 전국으로 되돌아가지 않고 '일치 없음'(C03~C05) */
+      if(nm.length||ph.length){
+        hinted=true;
+        entries=all.filter(function(e){return nm.length?nm.indexOf(e.region)>=0:ph.indexOf(RPROV[e.region])>=0;});
       }
     }
     var exact=[],rest=[];
     entries.forEach(function(e){if(e.num===A.num&&e.sub===A.sub)exact.push(e);else rest.push(e);});
     var tn=numInt(A.num), cur=opts.region||'';
     rest.sort(function(a,b){
+      if(cur){var xa=(a.region===cur?0:1), xb=(b.region===cur?0:1);if(xa!==xb)return xa-xb;}
       var da=Math.abs(numInt(a.num)-tn), db=Math.abs(numInt(b.num)-tn);
       if(da!==db)return da-db;
       var sa=numInt(a.sub||'0'), sb=numInt(b.sub||'0');
