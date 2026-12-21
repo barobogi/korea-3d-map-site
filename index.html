@@ -188,7 +188,7 @@ function searchByName(raw,q){
     REG.filter(function(r){return (one?r.name:r.province+' '+r.name).toLowerCase().indexOf(q)>=0;}).slice(0,8).forEach(function(r){row(regionUrl(r.code),r.name,r.province+' · 동네');});
     /* 1206_PM_51 보완: 공백 무시·검색어가 저장명 포함·대표 별칭(남산타워=N서울타워)·영문 별칭 매칭을
        PC·휴대폰이 같은 규칙(vendor/searchmatch.js)으로 쓴다. 명소와 시설 결과를 점수순으로 합쳐 보여 준다. */
-    function runQ(Q){if(POI&&Q.q)POI_MATCH.search(POI,function(x){return [x[2]];},Q).forEach(function(h){res.push([h.s,0,h.i,h.item]);});
+    function runQ(Q){if(POI&&Q.q)POI_MATCH.search(POI,function(x){return [x[2],x[4]||''];},Q).forEach(function(h){res.push([h.s,0,h.i,h.item]);});
       if(POIO&&Q.q)POI_MATCH.search(POIO,function(x){return [x[1],x[5],x[7],x[2]];},Q).forEach(function(h){res.push([h.s,1,h.i,h.item]);});}
     runQ(Q);
     /* 1222: '경기 광주 남한산성면 수어장대'처럼 앞에 지역을 붙이면 문장 전체가 저장명에 없어 무결과가 났다.
