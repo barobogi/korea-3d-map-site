@@ -271,7 +271,13 @@ function libGet(k){var a;try{a=JSON.parse(localStorage.getItem(k)||'[]');}catch(
 function libSet(k,a){try{localStorage.setItem(k,JSON.stringify(a));return true;}catch(e){return false;}}
 function regName(c){var r=REGIONS.filter(function(x){return x.code===c;})[0];return r?r.name:c;}
 function placeOf(l){return {r:CODE,rn:(REG&&REG.name)||CODE,no:String(l.no),name:l.name,cat:l.cat||'',addr:l.addr||'',c:(l.c&&l.c.length===2)?[l.c[0],l.c[1]]:null,ts:Date.now()};}
-function samePlace(x,l){return x&&String(x.no)===String(l.no)&&String(x.r)===String(CODE);}
+function samePlace(x,l){
+  if(!x||!l||String(x.r)!==String(CODE))return false;
+  if(String(l.no)!=='-'&&String(x.no)!=='-')return String(x.no)===String(l.no);
+  if(String(x.no)!==String(l.no))return false;
+  if(x.name&&l.name)return x.name===l.name;
+  return !!(x.c&&l.c&&x.c[0]===l.c[0]&&x.c[1]===l.c[1]);
+}
 function isFav(l){return libGet(FAV_KEY).some(function(x){return samePlace(x,l);});}
 function pushRecent(l){if(!l)return;var a=libGet(REC_KEY).filter(function(x){return !samePlace(x,l);});a.unshift(placeOf(l));libSet(REC_KEY,a.slice(0,REC_MAX));}
 function ago(ts){var d=Math.max(0,Date.now()-(ts||0));if(d<6e4)return '방금 전';if(d<36e5)return Math.floor(d/6e4)+'분 전';if(d<864e5)return Math.floor(d/36e5)+'시간 전';return Math.floor(d/864e5)+'일 전';}
