@@ -1987,8 +1987,8 @@ function switchRegion(code){
 }
 window.__switchRegion=switchRegion;
 async function main(){
-  initGL();
-  if(window.NightLights)try{NightLights.init({variant:'mobile',scene:scene});}catch(e){}
+  try{initGL();}catch(e){window.__noWebGL=true;if(typeof setState==='function')setState('이 기기에선 3D를 볼 수 없어요. 목록과 검색은 이용할 수 있어요.');}
+  if(window.NightLights&&typeof scene!=='undefined'&&scene)try{NightLights.init({variant:'mobile',scene:scene});}catch(e){}
   updateOffline();
   try{var r=await jget('../data/regions.json');REGIONS=r.regions||[];}catch(e){}
   await loadRegion(CODE);
