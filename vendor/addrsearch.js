@@ -1,0 +1,116 @@
+/* 1221_PM_02 주소 검색 공용 모듈 (PC index.html · PC 지역 b/<code>/ · 모바일 mobile/app.html·features.js 공용)
+   - 검색어가 "도로명 + 건물번호" 모양이면 주소 검색으로 본다.  예: "신탄진로 811", "인천 계양구 오조산공원로 14"
+   - 핵심 규칙: 도로명과 건물번호(본번·부번)가 모두 같을 때만 '일치'. 번호가 다르면 절대 일치로 보지 않고 '인근 후보'.
+   - 색인: data/addr_index.json  roads: { "<도로명>": [[region, num, sub, name, kind, lon, lat, no, src], ...] }
+   - 의존성 없음. window.ADDR 로 노출한다. (vendor/searchmatch.js 는 이름 검색 전용으로 그대로 둔다) */
+(function(g){
+'use strict';
+var SELF=(document.currentScript&&document.currentScript.src)||'';
+var BASE=SELF.replace(/vendor\/addrsearch\.js(?:\?.*)?$/,'');
+var INDEX_URL=BASE+'data/addr_index.json', REGION_URL=BASE+'data/regions.json';
+var IP=null, IDX=null, RNAME={}, RFULL={};
+var ROAD_OK=/(?:로|길)$/;
+var NORM=function(s){return String(s==null?'':s).toLowerCase().replace(/\s+/g,'');};
+function numInt(s){var n=parseInt(s,10);return isFinite(n)?n:0;}
+
+/* "도로명 + 건물번호" 검색어를 해석한다. 주소 모양이 아니면 null.
+   → {raw, prefix(시도·시군구 힌트), road(도로명), roadNorm, num, sub, numText} */
+function parse(q){
+  var raw=String(q==null?'':q).trim();
+  if(!raw||raw.length>60)return null;
+  var s=raw.replace(/[(),]/g,' ').replace(/\s+/g,' ').trim();
+  var m=s.match(/^(.*?)(\d+)(?:\s*-\s*(\d+))?\s*(?:번지)?$/);
+  if(!m)return null;
+  var head=m[1].replace(/\s*지하\s*$/,'').trim();
+  if(!head)return null;
+  var toks=head.split(' ');
+  var road=toks.pop();
+  if(road.length<2||!ROAD_OK.test(road))return null;
+  var prefix=toks.join(' ').trim();
+  var num=String(numInt(m[2])), sub=m[3]?String(numInt(m[3])):'';
+  return {raw:raw, prefix:prefix, road:road, roadNorm:NORM(road), num:num, sub:sub,
+          numText:num+(sub?'-'+sub:'')};
+}
+
+function load(){
+  if(!IP){
+    IP=Promise.all([
+      fetch(INDEX_URL).then(function(r){if(!r.ok)throw new Error('addr_index '+r.status);return r.json();}),
+      fetch(REGION_URL).then(function(r){if(!r.ok)throw new Error('regions '+r.status);return r.json();}).catch(function(){return {regions:[]};})
+    ]).then(function(a){
+      IDX=a[0];
+      (a[1].regions||[]).forEach(function(r){RNAME[r.code]=r.name;RFULL[r.code]=(r.province?r.province+' ':'')+r.name;});
+    }).catch(function(e){IP=null;throw e;});
+  }
+  return IP;
+}
+function regionName(code){return RNAME[code]||'';}
+function regionFull(code){return RFULL[code]||RNAME[code]||code||'';}
+
+/* 색인에서 주소를 찾는다. resolve → null(주소 모양 아님) 또는
+   {q, exact:[], nearby:[], uncapped, total, regionHint, foundRoad} */
+function find(q,opts){
+  opts=opts||{};
+  var A=parse(q);
+  if(!A)return Promise.resolve(null);
+  return load().then(function(){
+    var bucket=(IDX&&IDX.roads&&IDX.roads[A.roadNorm])||[];
+    var all=bucket.map(function(r){return {region:r[0],num:r[1],sub:r[2],name:r[3]||'',kind:r[4]||'건물',
+      lon:r[5],lat:r[6],no:r[7]||0,src:r[8]||'b',road:A.road};});
+    /* 검색어에 시군구 이름이 들어 있으면 그 지역으로 좁힌다 (예: "인천 계양구 오조산공원로 14") */
+    var entries=all, hinted=false;
+    if(A.prefix){
+      var f=all.filter(function(e){var rn=RNAME[e.region]||'';return rn&&A.prefix.indexOf(rn)>=0;});
+      if(f.length){entries=f;hinted=true;}
+      else{
+        var p2=A.prefix.replace(/\s+/g,' ');
+        var f2=all.filter(function(e){var rf=RFULL[e.region]||'';return rf&&p2.indexOf(rf)>=0;});
+        if(f2.length){entries=f2;hinted=true;}
+      }
+    }
+    var exact=[],rest=[];
+    entries.forEach(function(e){if(e.num===A.num&&e.sub===A.sub)exact.push(e);else rest.push(e);});
+    var tn=numInt(A.num), cur=opts.region||'';
+    rest.sort(function(a,b){
+      var da=Math.abs(numInt(a.num)-tn), db=Math.abs(numInt(b.num)-tn);
+      if(da!==db)return da-db;
+      var sa=numInt(a.sub||'0'), sb=numInt(b.sub||'0');
+      if(sa!==sb)return sa-sb;
+      var ra=(a.region===cur?0:1), rb=(b.region===cur?0:1);
+      return ra-rb||String(a.num).localeCompare(String(b.num));
+    });
+    var near=rest.slice(0,opts.nearLimit||8);
+    return {q:A, exact:exact, nearby:near, uncapped:rest.length, total:entries.length,
+            regionHint:hinted, foundRoad:bucket.length>0};
+  });
+}
+
+/* 표시용 전체 주소: "대전광역시 대덕구 신탄진로 807" */
+function fullAddr(e){
+  var road=typeof e.road==='string'?e.road:'';
+  return [regionFull(e.region), (road?road+' ':'')+e.num+(e.sub?'-'+e.sub:'')].join(' ').replace(/\s+/g,' ').trim();
+}
+/* 인근 후보의 번호 차이 표시: "번호 4 작음" / "번호 19 큼" */
+function diffLabel(q,e){
+  var d=numInt(e.num)-numInt(q.num), t='';
+  if(d<0)t='번호 '+(-d)+' 작음';
+  else if(d>0)t='번호 '+d+' 큼';
+  else t='같은 번호 다른 부번';
+  if(q.sub||e.sub)t+=' · 부번 '+(e.sub||'없음')+' (검색 '+(q.sub||'없음')+')';
+  return t;
+}
+/* 결과 항목 → 지도·상세 카드가 아는 장소 객체. exact=false 면 '인근 후보' 표시를 붙인다. */
+function place(e,exact){
+  var road=typeof e.road==='string'?e.road:'';
+  var numText=e.num+(e.sub?'-'+e.sub:'');
+  var name=e.name||((road?road+' ':'')+numText);
+  var kind=e.kind||'건물';
+  return {no:e.no||'-', name:name,
+    cat:(exact?'주소 일치':'인근 후보')+(kind?' · '+kind:''),
+    addr:fullAddr(e), c:[e.lon,e.lat], _addr:true, _exact:!!exact, _region:e.region, _raw:e};
+}
+
+g.ADDR={parse:parse, load:load, find:find, fullAddr:fullAddr, diffLabel:diffLabel, place:place,
+  regionName:regionName, regionFull:regionFull, indexUrl:INDEX_URL,
+  _state:function(){return {loaded:!!IDX, roads:IDX&&IDX.roads?Object.keys(IDX.roads).length:0, err:IP===null};}};
+})(window);

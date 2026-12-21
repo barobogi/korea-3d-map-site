@@ -9,6 +9,8 @@
 if(window.__pcParityLoaded) return;
 window.__pcParityLoaded=1;
 var SELF=(document.currentScript&&document.currentScript.src)||'';
+/* 1221_PM_02: 주소 검색 공용 모듈(vendor/addrsearch.js)을 같은 vendor 폴더에서 불러온다 */
+if(!window.ADDR){var _as=document.createElement('script');_as.src=new URL('../vendor/addrsearch.js?v=1',SELF||location.href).href;_as.async=true;_as.onload=function(){var i=$('searchInput');if(i&&i.value.trim()&&window.filterBlocks){try{window.filterBlocks();}catch(e){}}};document.head.appendChild(_as);}
 function $(id){return document.getElementById(id);}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -66,6 +68,11 @@ var STYLE=[
 '#pc-results a.res:hover,#pc-results a.res:focus{background:#e0f2fe;border-color:#0284c7;outline:none}',
 '#pc-results a.res .m{font-weight:400;color:#64748b;font-size:11px;margin-top:2px}',
 '#pc-results .none{font-size:12px;color:#64748b;padding:8px 4px}',
+'#pc-results .arnote{padding:8px 6px 10px;color:#526077;font-size:11.5px;line-height:1.5}',
+'#pc-results a.res.near{background:#fffdf5;border-color:#fde68a}',
+'#pc-results a.res .arbadge{display:inline-block;font-size:10px;font-weight:800;padding:0 6px;border-radius:9px;border:1px solid #cbd5e1;vertical-align:1px}',
+'#pc-results a.res.exact .arbadge{background:#dcfce7;color:#166534;border-color:#86efac}',
+'#pc-results a.res.near .arbadge{background:#fef3c7;color:#92400e;border-color:#fcd34d}',
 '#pc-tourbar{position:fixed;left:50%;transform:translateX(-50%);bottom:44px;z-index:52;width:min(92vw,420px);background:rgba(255,255,255,.97);border:1px solid rgba(2,132,199,.35);border-radius:14px;box-shadow:0 12px 30px rgba(15,23,42,.2);padding:10px 12px 8px;display:none}',
 '#pc-tourbar.on{display:block}',
 '#pc-tourbar .tb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:#0f172a}',
@@ -160,6 +167,7 @@ function renderResults(localList,q){
   var box=$('pc-results');
   if(!box){box=el('div');box.id='pc-results';}
   if(box.parentNode!==list) list.appendChild(box);
+  box.className='';
   box.innerHTML='';
   if(q.length<1){box.style.display='none';return;}
   box.style.display='block';
@@ -201,9 +209,60 @@ function renderResults(localList,q){
   return box;
 }
 
+/* 1221_PM_02 주소 검색: 도로명·건물번호가 모두 같을 때만 '일치', 아니면 '일치하는 주소 없음' + '인근 후보' */
+function openAddr(e,exact){
+  var nm=e.name||(e.road+' '+e.num+(e.sub?'-'+e.sub:''));
+  var cat=(exact?'주소 일치':'인근 후보')+(e.kind?' · '+e.kind:'');
+  var b={no:e.no||'addr',name:nm,cat:cat,addr:ADDR.fullAddr(e),coords:[e.lon,e.lat]};
+  if(e.region!==here){location.href='../'+e.region+'/?at='+e.lon+','+e.lat+'&an='+encodeURIComponent(nm)+'&ac='+encodeURIComponent(cat)+'&ad='+encodeURIComponent(b.addr);return;}
+  if(e.no){var blk=blocks().filter(function(x){return String(x.no)===String(e.no);})[0];if(blk){/* 명소 블록도 '주소 일치'/'인근 후보' 표시를 붙여 상세 카드를 연다 */window.flyToBlock({no:blk.no,name:blk.name,cat:cat,addr:b.addr,coords:blk.coords});return;}}
+  window.flyToBlock(b);
+}
+function applyAddrFilter(A,q){
+  var list=$('blockList');if(!list) return [];
+  /* 주소 모드에서는 지역 명소 목록을 비운다(k3d_style의 '검색 결과가 없어요' 빈 상자가 끼지 않도록 renderBlockList를 거치지 않고 직접 비움) */
+  list.innerHTML='';var bc=$('blockCount');if(bc)bc.textContent='';
+  var box=$('pc-results');
+  if(!box){box=el('div');box.id='pc-results';}
+  box.className='addr';
+  if(box.parentNode!==list) list.appendChild(box);
+  box.style.display='block';
+  box.innerHTML='<div class="h"><span>주소 검색</span><small>'+esc(A.road+' '+A.numText)+'</small></div><div class="none">주소를 찾는 중…</div>';
+  var seq=(window.__pcAddrSeq=(window.__pcAddrSeq||0)+1);
+  var c=$('pc-clear');if(c)c.classList.toggle('on',q.length>0);
+  if(!window.ADDR||!ADDR.find) return [];
+  ADDR.find(q,{region:here,nearLimit:8}).then(function(r){
+    if(seq!==window.__pcAddrSeq||(($('searchInput')||{}).value||'').trim().toLowerCase()!==q)return;
+    box.innerHTML='';if(!r)return;
+    function row(e,exact){
+      var a=el('a','res '+(exact?'exact':'near'));a.href='#';a.setAttribute('data-exact',exact?'1':'0');a.setAttribute('data-kind','address');
+      a.innerHTML='<span class="arbadge">'+(exact?'일치':'인근 후보')+'</span> '+esc(e.name||(e.road+' '+e.num+(e.sub?'-'+e.sub:'')))
+        +'<div class="m">'+esc(ADDR.fullAddr(e)+(exact?'':' · '+ADDR.diffLabel(r.q,e))+(e.kind?' · '+e.kind:''))+'</div>';
+      a.onclick=function(ev){ev.preventDefault();openAddr(e,exact);};
+      box.appendChild(a);
+    }
+    var hd=el('div','h');hd.innerHTML='<span>주소 검색</span><small>'+esc(A.road+' '+A.numText)+'</small>';box.appendChild(hd);
+    if(r.exact.length){
+      var s0=el('div','sec','일치하는 주소 '+r.exact.length+'곳');s0.setAttribute('role','status');box.appendChild(s0);
+      r.exact.forEach(function(e){row(e,true);});
+    }else{
+      var n=el('div','sec none','일치하는 주소 없음');n.setAttribute('role','status');n.style.color='#b91c1c';n.style.fontSize='13px';box.appendChild(n);
+      box.appendChild(el('div','arnote','‘'+A.road+' '+A.numText+'’과 도로명·건물번호가 모두 맞는 주소가 색인에 없어요.'+(r.nearby.length?' 아래는 같은 도로의 인근 후보이며 정확 일치가 아닙니다.':'')));
+      if(r.nearby.length){
+        box.appendChild(el('div','sec','인근 후보 '+r.nearby.length+'곳'+(r.uncapped>r.nearby.length?' ('+r.uncapped+'곳 중 번호가 가까운 순)':'')));
+        r.nearby.forEach(function(e){row(e,false);});
+      }else box.appendChild(el('div','arnote','같은 도로의 인근 후보도 없어요.'));
+    }
+    try{box.scrollIntoView({block:'start'});}catch(e){}
+  }).catch(function(){if(seq===window.__pcAddrSeq)box.innerHTML='<div class="none">주소 색인을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>';});
+  return [];
+}
 function applyFilter(){
   var inp=$('searchInput');if(inp)state.q=inp.value||'';
   var q=(state.q||'').trim().toLowerCase();
+  /* 1221_PM_02: "도로명 + 건물번호" 모양이면 이름(포함) 검색을 하지 않고 주소 색인으로만 찾는다 */
+  var addrQ=(window.ADDR&&q&&ADDR.parse(q))||null;
+  if(addrQ) return applyAddrFilter(addrQ,q);
   var all=blocks();
   var list=all.filter(function(b){
     if(state.group!=='all'&&grpKey(b)!==state.group) return false;
@@ -222,8 +281,8 @@ function buildSearch(){
   var input=$('searchInput');
   if(!input||input.getAttribute('data-pc')==='1') return;
   input.setAttribute('data-pc','1');
-  input.placeholder='전국 명소·지역 검색 (이 지역 + 다른 255곳)';
-  input.setAttribute('aria-label','전국 명소·지역 검색');
+  input.placeholder='전국 명소·지역·주소 검색 (예: 신탄진로 811)';
+  input.setAttribute('aria-label','전국 명소·지역·주소 검색');
   var wrap=input.parentNode;
   var clr=el('button',null,'×');clr.id='pc-clear';clr.type='button';clr.setAttribute('aria-label','검색어 지우기');
   clr.onclick=function(){input.value='';state.q='';applyFilter();input.focus();};
@@ -238,7 +297,7 @@ function buildSearch(){
     var links=document.querySelectorAll('#pc-results a.res');
     if(e.key==='Escape'){input.value='';state.q='';applyFilter();return;}
     if(e.key==='ArrowDown'&&links.length){e.preventDefault();links[0].focus();}
-    if(e.key==='Enter'&&links.length){e.preventDefault();links[0].click();}
+    if(e.key==='Enter'&&links.length){e.preventDefault();var ax=document.querySelector('#pc-results.addr');if(ax){var ok=ax.querySelector('a.res[data-exact="1"]');if(ok)ok.click();return;}links[0].click();}
   });
 }
 

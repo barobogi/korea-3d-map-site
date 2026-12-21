@@ -26,6 +26,17 @@ h1{margin:0 0 6px;font-size:2.1rem;letter-spacing:-.5px;display:flex;gap:10px;al
 #results a:hover,#results a:focus{background:#f0f9ff}
 #results small{display:block;color:var(--sub);font-weight:400}
 #results .rnote{padding:9px 18px;color:var(--sub);font-size:.8rem;background:#f8fbfe;border-top:1px solid #eef3f8}
+/* 1221_PM_02 주소 검색: 일치 / 일치하는 주소 없음 / 인근 후보 구분 */
+#results .arhead{padding:9px 18px 4px;font-size:.78rem;font-weight:800;color:#0f172a;background:#f8fbfe;border-bottom:1px solid #eef3f8}
+#results .arhead.none{color:#b91c1c;background:#fef2f2;border-bottom-color:#fee2e2;font-size:.86rem}
+#results .arhead.near{color:#92400e;background:#fffbeb;border-bottom-color:#fde68a}
+#results .arnote{padding:8px 18px 10px;color:#526077;font-size:.8rem;background:#fff7f7;border-bottom:1px solid #eef3f8;line-height:1.5;font-weight:400}
+#results a.arow{font-weight:700}
+#results a.arow.near{background:#fffdf5}
+#results a.arow.near:hover,#results a.arow.near:focus{background:#fef3c7}
+#results .arbadge{display:inline-block;font-size:.68rem;font-weight:800;padding:1px 7px;border-radius:10px;border:1px solid #cbd5e1;vertical-align:1px}
+#results a.arow.exact .arbadge{background:#dcfce7;color:#166534;border-color:#86efac}
+#results a.arow.near .arbadge{background:#fef3c7;color:#92400e;border-color:#fcd34d}
 .cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;text-decoration:none;font-weight:800;font-size:.9rem;border:1px solid var(--line);background:#fff;color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -62,7 +73,7 @@ footer a{color:var(--accent);text-decoration:none;display:inline-flex;align-item
 <header class="hero"><div class="hero-in">
   <h1>대한민국 3D 지도 <span class="badge">오픈 프리뷰</span></h1>
   <p>전국 <span id="nReg">256</span>개 시군구를 입체로 둘러보고, 명소를 검색해 바로 날아가 보세요.</p>
-  <div class="search"><input id="q" type="search" placeholder="동네·명소·역 검색 (예: 강남역, 서울시청, 남산타워)" aria-label="동네나 명소 검색" autocomplete="off"><div id="results" role="listbox"></div></div>
+  <div class="search"><input id="q" type="search" placeholder="동네·명소·역·주소 검색 (예: 강남역, 신탄진로 811)" aria-label="동네·명소·역·주소 검색" autocomplete="off"><div id="results" role="listbox"></div></div>
   <div class="cta"><a class="btn primary" href="#regionSelect">지역 골라 들어가기</a><a class="btn" id="today" href="b/11140/">서울 도심 둘러보기</a><a class="btn" href="mobile/app.html">📱 모바일 앱 화면</a></div>
 </div></header>
 <main id="main">
@@ -78,6 +89,7 @@ footer a{color:var(--accent);text-decoration:none;display:inline-flex;align-item
 </footer>
 </div>
 <script src="vendor/searchmatch.js?v=1"></script>
+<script src="vendor/addrsearch.js?v=1"></script>
 <script>
 function regionUrl(code){var m=window.matchMedia&&matchMedia('(max-width: 820px)').matches&&location.search.indexOf('desktop=1')<0;return m?('mobile/app.html?r='+code):('b/'+code+'/');}
 /* 1210_PM_03: 종로구(11110)만 mobile/app.html로 고정하던 예외를 없앤다.
@@ -95,10 +107,75 @@ $('today').href=regionUrl('11140');
 function loadPoi(){if(!poiP)poiP=fetch('data/poi_index.json').then(function(r){return r.json();}).then(function(j){POI=j.items;}).catch(function(){poiP=null;});return poiP;}
 /* 1206_PM_51: 지하철역·시청/구청·터미널·대학·대형병원 색인 (OSM ODbL, data/poi_osm.json) */
 function loadOsm(){if(!poiOP)poiOP=fetch('data/poi_osm.json').then(function(r){return r.json();}).then(function(j){POIO=j.items;}).catch(function(){poiOP=null;});return poiOP;}
+function addrHref(e,exact){
+  /* 명소 블록(no 있음)도 주소 결과는 좌표+주소 카드(?at=…&ad=)로 연다 — 카드에 '일치'/'인근 후보'가 그대로 보이게 */
+  var nm=e.name||(e.road+' '+e.num+(e.sub?'-'+e.sub:''));
+  var cat=(exact?'주소 일치':'인근 후보')+(e.kind?' · '+e.kind:'');
+  return spotUrl(e.region,e.lon,e.lat,nm,cat)+'&ad='+encodeURIComponent(ADDR.fullAddr(e));
+}
+function addrRow(box,e,exact){
+  var a=document.createElement('a');a.className='arow '+(exact?'exact':'near');a.href=addrHref(e,exact);
+  /* Enter 자동 이동은 정확 일치 행에만 허용한다(인근 후보로 잘못 이동하지 않게) */
+  if(exact)a.setAttribute('data-go','1');
+  var b=document.createElement('span');b.className='arbadge';b.textContent=exact?'일치':'인근 후보';a.appendChild(b);
+  var nm=e.name||(e.road+' '+e.num+(e.sub?'-'+e.sub:''));
+  a.appendChild(document.createTextNode(' '+nm));
+  var s=document.createElement('small');
+  s.textContent=ADDR.fullAddr(e)+(e.kind?' · '+e.kind:'');
+  a.appendChild(s);box.appendChild(a);
+}
+function renderAddr(r,box){
+  box.innerHTML='';box.style.display='block';
+  var q=r.q;
+  if(r.exact.length){
+    var h=document.createElement('div');h.className='arhead';h.setAttribute('role','status');
+    h.textContent='일치하는 주소 '+r.exact.length+'곳';box.appendChild(h);
+    r.exact.forEach(function(e){addrRow(box,e,true);});
+    return;
+  }
+  /* 핵심 규칙: 도로명·건물번호가 모두 같은 건물이 없으면 '일치하는 주소 없음'을 먼저, 명확히 표시한다 */
+  var n=document.createElement('div');n.className='arhead none';n.setAttribute('role','status');
+  n.textContent='일치하는 주소 없음';box.appendChild(n);
+  var t=document.createElement('div');t.className='arnote';
+  t.textContent='‘'+q.road+' '+q.numText+'’과 도로명·건물번호가 모두 맞는 주소가 색인에 없어요.'+(r.nearby.length?' 아래는 같은 도로의 인근 후보이며 정확 일치가 아닙니다.':'');
+  box.appendChild(t);
+  if(r.nearby.length){
+    var nh=document.createElement('div');nh.className='arhead near';
+    nh.textContent='인근 후보 '+r.nearby.length+'곳'+(r.uncapped>r.nearby.length?' ('+r.uncapped+'곳 중 번호가 가까운 순)':'');box.appendChild(nh);
+    r.nearby.forEach(function(e){
+      var a=document.createElement('a');a.className='arow near';a.href=addrHref(e,false);
+      var b=document.createElement('span');b.className='arbadge';b.textContent='인근 후보';a.appendChild(b);
+      var nm=e.name||(e.road+' '+e.num+(e.sub?'-'+e.sub:''));
+      a.appendChild(document.createTextNode(' '+nm));
+      var s=document.createElement('small');
+      s.textContent=ADDR.fullAddr(e)+' · '+ADDR.diffLabel(q,e)+(e.kind?' · '+e.kind:'');
+      a.appendChild(s);box.appendChild(a);
+    });
+  }else{
+    var e2=document.createElement('div');e2.className='arnote';e2.textContent='같은 도로의 인근 후보도 없어요.';box.appendChild(e2);
+  }
+}
 function search(){
-  var q=$('q').value.trim().toLowerCase(),box=$('results');
+  var raw=$('q').value.trim(),q=raw.toLowerCase(),box=$('results');
   if(!q){box.style.display='none';return;}
-  function row(href,name,sub){var a=document.createElement('a');a.href=href;a.textContent=name;var s=document.createElement('small');s.textContent=sub;a.appendChild(s);box.appendChild(a);}
+  /* 1221_PM_02: "도로명 + 건물번호" 모양이면 이름 검색을 하지 않고 주소 색인으로만 찾는다.
+     (이름 포함 규칙으로 '신탄진로 811'이 신탄진역으로 이어지던 오작동을 없앤다) */
+  var A=(window.ADDR&&ADDR.parse(raw))||null;
+  if(A){
+    box.innerHTML='';box.style.display='block';
+    var w=document.createElement('a');w.setAttribute('role','status');w.textContent='🔎 주소를 찾는 중…';box.appendChild(w);
+    ADDR.find(raw,{region:'',nearLimit:8}).then(function(r){
+      if($('q').value.trim()!==raw)return;
+      if(!r){searchByName(raw,q);return;}
+      renderAddr(r,box);
+    }).catch(function(){if($('q').value.trim()===raw)searchByName(raw,q);});
+    return;
+  }
+  searchByName(raw,q);
+}
+function searchByName(raw,q){
+  var box=$('results');
+  function row(href,name,sub){var a=document.createElement('a');a.href=href;a.setAttribute('data-go','1');a.textContent=name;var s=document.createElement('small');s.textContent=sub;a.appendChild(s);box.appendChild(a);}
   function render(){
     if($('q').value.trim().toLowerCase()!==q)return;
     box.innerHTML='';box.style.display='block';
@@ -126,7 +203,7 @@ function search(){
   Promise.all([loadPoi(),loadOsm()]).then(render);
 }
 $('q').addEventListener('input',search);
-$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){var a=$('results').querySelector('a[href]');if(a)location.href=a.href;}});
+$('q').addEventListener('keydown',function(e){if(e.key==='Enter'){/* 1221_PM_02: 정확 일치·일반 이름 결과(data-go=1)만 Enter로 연다. 인근 후보는 Enter로 열지 않는다 */var a=$('results').querySelector('a[data-go="1"]');if(a)location.href=a.href;}});
 window.regionDataPromise.then(function(d){
   REG=(d.regions||[]).filter(function(r){return r.status==='open';});REG.forEach(function(r){BY[r.code]=r;});$('nReg').textContent=REG.length;
 }).catch(function(){$('nReg').textContent='?';});

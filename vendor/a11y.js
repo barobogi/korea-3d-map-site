@@ -190,9 +190,13 @@
         three: (typeof THREE !== 'undefined') ? THREE : null
       };
     }
+    /* 1221_PM_04: 모바일 앱(mobile/app.html)에는 targetCam·targetLook 전역이 없고 카메라 상태가
+       tgt·dist·yaw·pitch 라서, 여기서 targetCam 에 그대로 대입하면 strict 모드 ReferenceError 가
+       나고 호출부의 tgt·dist 폴백까지 가지 못했다(방향키·+/− 키 무반응). 없으면 false 로 넘긴다. */
     function panRegion(dx, dz) {
       var v = V();
       if (!v.cam || !v.three) return false;
+      if (typeof targetCam === 'undefined' || typeof targetLook === 'undefined') return false;
       var tc = (v.tc && v.tc.clone) ? v.tc.clone() : v.cam.position.clone();
       var tl = (v.tl && v.tl.clone) ? v.tl.clone() : (v.look ? v.look.clone() : tc.clone());
       tc.x += dx; tc.z += dz; tl.x += dx; tl.z += dz;
@@ -202,6 +206,7 @@
     function zoomRegion(k) {
       var v = V();
       if (!v.cam || !v.three) return false;
+      if (typeof targetCam === 'undefined' || typeof targetLook === 'undefined') return false;
       var tc = (v.tc && v.tc.clone) ? v.tc.clone() : v.cam.position.clone();
       var tl = (v.tl && v.tl.clone) ? v.tl.clone() : (v.look ? v.look.clone() : tc.clone());
       var nv = tc.sub(tl).multiplyScalar(k);
@@ -217,6 +222,7 @@
           var dz = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0;
           msg = '지도 시점 ' + (dx < 0 ? '왼쪽' : dx > 0 ? '오른쪽' : dz < 0 ? '위' : '아래') + '으로 이동';
           if (!panRegion(dx * step, dz * step) && typeof tgt !== 'undefined' && tgt) {
+            if (typeof goal !== 'undefined' && goal) goal = null;   /* 이동 중이던 비행 목표는 접는다 */
             tgt.x += dx * appStep; tgt.z += dz * appStep;
           }
         } else if (e.key === '+' || e.key === '=' || e.key === '-') {
@@ -224,7 +230,7 @@
           msg = zin ? '지도 확대' : '지도 축소';
           var k = zin ? 0.78 : 1.28;
           if (!zoomRegion(k)) {
-            if (typeof dist === 'number') dist = Math.max(120, Math.min(6000, dist * k));
+            if (typeof dist === 'number') { if (typeof goal !== 'undefined' && goal) goal = null; dist = Math.max(120, Math.min(6000, dist * k)); }
           }
         } else if (e.key === '0' || e.key === 'Home') {
           msg = '처음 시점으로 복귀';
