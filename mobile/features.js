@@ -166,8 +166,9 @@ renderList=function(f){
     var hit=found.slice(0,40).map(function(h){return h.item;});
     if(!found.length){box.innerHTML=WAIT;}
     else{
-    box.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">다른 지역 '+found.length+'곳'+(found.length>40?' (40곳 표시)':'')+'</div>'+hit.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-i="'+i+'"><div><div class="nm">'+esc(x[2])+'</div><div class="mt">'+esc(R[x[0]]||x[0])+(x[3]?' · '+esc(x[3]):'')+'</div></div></div>';}).join('');
-    if(noLocal&&hit.length){dropEmpty();$('sh-title').textContent='검색 결과';$('sh-sub').textContent='다른 지역에서 '+found.length+'곳';}
+    var sameN=found.filter(function(h){return h.item[0]===CODE;}).length,lbl=sameN===found.length?'이 지역':(sameN?'전국':'다른 지역');
+    box.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">'+lbl+' '+found.length+'곳'+(found.length>40?' (40곳 표시)':'')+'</div>'+hit.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-i="'+i+'"><div><div class="nm">'+esc(x[2])+'</div><div class="mt">'+esc(R[x[0]]||x[0])+(x[3]?' · '+esc(x[3]):'')+'</div></div></div>';}).join('');
+    if(noLocal&&hit.length){dropEmpty();$('sh-title').textContent='검색 결과';$('sh-sub').textContent=lbl+'에서 '+found.length+'곳';}
     Array.prototype.forEach.call(box.querySelectorAll('.item'),function(e){e.onclick=function(){var x=hit[+e.getAttribute('data-i')];stopTour();group='all';$('q').value='';goPlace(x[0],x[1]);};});
     }
     loadOsmIdx().then(function(){
