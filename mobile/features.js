@@ -160,6 +160,8 @@ renderList=function(f){
     /* 1206_PM_51 보완: 공백 무시·검색어가 저장명 포함·대표 별칭(남산타워=N서울타워)·영문 별칭 매칭.
        PC(index.html)와 같은 규칙(vendor/searchmatch.js)을 쓴다. */
     var found=POI_MATCH.search(IDX.filter(function(x){return x[0]!==CODE;}),function(x){return [x[2],R[x[0]]||'',x[4]||''];},qp);
+    /* 현재 지역의 장소는 지역 목록이 이름으로 찾으므로, 별칭으로만 맞는 곳만 더한다(공식명·옛 이름 검색이 같은 지역에서도 되도록) */
+    found=found.concat(POI_MATCH.search(IDX.filter(function(x){return x[0]===CODE&&x[4];}),function(x){return [x[4]];},qp).filter(function(h){return !POI_MATCH.search([h.item],function(x){return [x[2]];},qp).length;}));
     if(qp.q.length===1)found.sort(function(a,b){var na=String(a.item[2]||''),nb=String(b.item[2]||'');return (na.length>1&&na.slice(-1)===qp.q?0:1)-(nb.length>1&&nb.slice(-1)===qp.q?0:1)||a.s-b.s||na.length-nb.length;});
     var hit=found.slice(0,40).map(function(h){return h.item;});
     if(!found.length){box.innerHTML=WAIT;}
