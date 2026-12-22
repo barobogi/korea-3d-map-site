@@ -80,12 +80,18 @@ function find(q,opts){
     /* 검색어에 시군구 이름이 들어 있으면 그 지역으로 좁힌다 (예: "인천 계양구 오조산공원로 14") */
     var entries=all, hinted=false;
     if(A.prefix){
-      var ph=provHint(A.prefix), nm=[];
-      Object.keys(RNAME).forEach(function(c){var rn=RNAME[c];if(rn&&A.prefix.indexOf(rn)>=0&&(!ph.length||ph.indexOf(RPROV[c])>=0))nm.push(c);});
-      /* 시·도나 시군구가 입력에 있으면 그 범위 안에서만 찾는다. 범위 안에 없으면 전국으로 되돌아가지 않고 '일치 없음'(C03~C05) */
-      if(nm.length||ph.length){
+      var ph=provHint(A.prefix), nm=[], nm2=[], ptoks=A.prefix.split(' ');
+      /* 시군구는 낱말 단위로 맞춘다('강남구' 안의 '남구'가 걸리지 않게, 제미나이 GM_01b 반례2) */
+      Object.keys(RNAME).forEach(function(c){var rn=RNAME[c];if(!rn)return;
+        if(ptoks.indexOf(rn)>=0&&(!ph.length||ph.indexOf(RPROV[c])>=0))nm.push(c);
+        else if(rn.length>2&&/[시군구]$/.test(rn)&&ptoks.indexOf(rn.slice(0,-1))>=0)nm2.push(c);});
+      /* 시·도나 시군구가 입력에 있으면 그 범위 안에서만 찾는다. 범위 안에 없으면 전국으로 되돌아가지 않고 '일치 없음'(C03~C05).
+         '광주'처럼 시·도 약칭이 시 이름(경기 광주시)과 겹치면 둘 다 범위에 둔다(GM_01b 반례1) */
+      if(nm.length||ph.length||nm2.length){
         hinted=true;
-        entries=all.filter(function(e){return nm.length?nm.indexOf(e.region)>=0:ph.indexOf(RPROV[e.region])>=0;});
+        entries=all.filter(function(e){
+          if(nm.length)return nm.indexOf(e.region)>=0;
+          return nm2.indexOf(e.region)>=0||ph.indexOf(RPROV[e.region])>=0;});
       }
     }
     var exact=[],rest=[];
