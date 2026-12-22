@@ -2154,8 +2154,8 @@ async function loadRegion(code){
   if(seq!==LOAD_SEQ)return;
   if(window.__hideSplash)window.__hideSplash();
   if(res.n>0){
-    ldDone('3D 건물 '+res.n.toLocaleString()+'동을 표시했어요');
-    var msg=(recovered?'다시 연결됐어요 · ':'')+'3D 건물 '+res.n.toLocaleString()+'동 표시 중';setState(msg);setTimeout(function(){if(seq===LOAD_SEQ&&$('state').textContent===msg)setState('');},3500);
+    ldDone(window.__noWebGL?'목록과 검색을 이용할 수 있어요':'3D 건물 '+res.n.toLocaleString()+'동을 표시했어요');
+    var msg=window.__noWebGL?'이 기기에선 3D를 볼 수 없어요. 목록과 검색은 이용할 수 있어요.':(recovered?'다시 연결됐어요 · ':'')+'3D 건물 '+res.n.toLocaleString()+'동 표시 중';setState(msg);setTimeout(function(){if(seq===LOAD_SEQ&&$('state').textContent===msg)setState('');},3500);
   }
   else if(res.reason==='missing'||res.reason==='empty'){ldEmpty('noTiles');}
   else if(res.reason==='tiles'){ldError('tiles',res.failed);}
