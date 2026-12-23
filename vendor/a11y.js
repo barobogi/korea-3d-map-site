@@ -61,10 +61,18 @@
     var a = document.createElement('a');
     a.className = 'a11y-skip';
     a.href = '#' + t.id;
-    a.textContent = '본문으로 건너뛰기';
+    /* 1224_MB(루 #4187 G09): 모바일은 본문이 명소 목록(바닥 시트)이라 목록을 열고 초점을 준다 */
+    var mobileList = !!($('sheet') && $('sh-body'));
+    a.textContent = mobileList ? '명소 목록으로 건너뛰기' : '본문으로 건너뛰기';
     a.addEventListener('click', function (ev) {
       ev.preventDefault();
       safe(function () {
+        if (mobileList) {
+          if (typeof window.sheet === 'function' && $('sheet').getAttribute('data-s') === 'peek') window.sheet('half');
+          var f2 = q('#sh-body .item, #sh-body button, #sh-body input') || $('sh-head');
+          setTimeout(function () { (f2 || $('sh-head')).focus(); }, 160);
+          return;
+        }
         var sb = $('sidebar');
         if (sb && sb.getBoundingClientRect().right <= 4 && typeof window.toggleSidebar === 'function') {
           window.toggleSidebar();
