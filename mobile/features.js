@@ -162,6 +162,8 @@ renderList=function(f){
     var found=POI_MATCH.search(IDX.filter(function(x){return x[0]!==CODE&&!GENERIC_NAME.test(String(x[2]||''));}),function(x){return [x[2],R[x[0]]||'',x[4]||''];},qp);
     /* 현재 지역의 장소는 지역 목록이 이름으로 찾으므로, 별칭으로만 맞는 곳만 더한다(공식명·옛 이름 검색이 같은 지역에서도 되도록) */
     found=found.concat(POI_MATCH.search(IDX.filter(function(x){return x[0]===CODE&&x[4];}),function(x){return [x[4]];},qp).filter(function(h){return !POI_MATCH.search([h.item],function(x){return [x[2]];},qp).length;}));
+    /* 1223 AN_09: 검색어 맨 앞에 시·도 또는 시군구 낱말이 있으면('대구 남문시장') 그 지역의 장소만 남긴다. 같은 이름의 다른 지역 장소가 1위에 뜨지 않게 한다. */
+    var rh=regionWordHint(q);if(rh){var _rest=POI_MATCH.prepare(q.split(/\s+/).slice(1).join(' ')),_seen={};found=found.filter(function(h){return rh[h.item[0]];});found.forEach(function(h){_seen[h.item[0]+'/'+h.item[1]]=1;});POI_MATCH.search(IDX.filter(function(x){return rh[x[0]]&&x[0]!==CODE;}),function(x){return [x[2],x[4]||''];},_rest).forEach(function(h){var k=h.item[0]+'/'+h.item[1];if(!_seen[k]){_seen[k]=1;found.push(h);}});}
     if(qp.q.length===1)found.sort(function(a,b){var na=String(a.item[2]||''),nb=String(b.item[2]||'');return (na.length>1&&na.slice(-1)===qp.q?0:1)-(nb.length>1&&nb.slice(-1)===qp.q?0:1)||a.s-b.s||na.length-nb.length;});
     var hit=found.slice(0,40).map(function(h){return h.item;});
     if(!found.length){box.innerHTML=WAIT;}
@@ -275,6 +277,9 @@ function libSet(k,a){try{localStorage.setItem(k,JSON.stringify(a));return true;}
 function regName(c){var r=REGIONS.filter(function(x){return x.code===c;})[0];return r?r.name:c;}
 function placeOf(l){return {r:CODE,rn:(REG&&REG.name)||CODE,no:String(l.no),name:l.name,cat:l.cat||'',addr:l.addr||'',c:(l.c&&l.c.length===2)?[l.c[0],l.c[1]]:null,ts:Date.now()};}
 /* 1223 R61·R62: 전국 검색에서 이름이 종류 낱말뿐인 자료('도서관'·'근린공원' 등, 정식 시설명이 없는 일반 카드)는 결과에서 뺀다 */
+/* 검색어 첫 낱말이 시·도 이름·약칭 또는 시군구 이름이면 해당 지역 코드 집합을 돌려준다(아니면 null) */
+var PROV_SHORT={'강원특별자치도':['강원'],'경기도':['경기'],'경상남도':['경남'],'경상북도':['경북'],'대구광역시':['대구'],'대전광역시':['대전'],'부산광역시':['부산'],'서울특별시':['서울'],'세종특별자치시':['세종'],'울산광역시':['울산'],'인천광역시':['인천'],'전남광주통합특별시':['광주','전남','전남광주'],'전북특별자치도':['전북'],'제주특별자치도':['제주'],'충청남도':['충남'],'충청북도':['충북']};
+function regionWordHint(q){var t=String(q||'').split(/\s+/);if(t.length<2||!t[0])return null;var w=t[0],set={},n=0;REGIONS.forEach(function(r){var ps=PROV_SHORT[r.province]||[],ok=(ps.indexOf(w)>=0||r.province===w)||r.name===w||(r.name.length>2&&/[시군구]$/.test(r.name)&&r.name.slice(0,-1)===w);if(ok){set[r.code]=1;n++;}});return n?set:null;}
 var GENERIC_NAME=/^(도서관|공원|근린공원|어린이공원|소공원|정자|자판기|운동기구집합소|쉼터|화장실|공중화장실|주차장)$/;
 function samePlace(x,l){
   if(!x||!l||String(x.r)!==String(l.r!=null?l.r:CODE))return false;
