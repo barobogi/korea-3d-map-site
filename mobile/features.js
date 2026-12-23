@@ -163,7 +163,7 @@ renderList=function(f){
     /* 현재 지역의 장소는 지역 목록이 이름으로 찾으므로, 별칭으로만 맞는 곳만 더한다(공식명·옛 이름 검색이 같은 지역에서도 되도록) */
     found=found.concat(POI_MATCH.search(IDX.filter(function(x){return x[0]===CODE&&x[4];}),function(x){return [x[4]];},qp).filter(function(h){return !POI_MATCH.search([h.item],function(x){return [x[2]];},qp).length;}));
     /* 1223 AN_09: 검색어 맨 앞에 시·도 또는 시군구 낱말이 있으면('대구 남문시장') 그 지역의 장소만 남긴다. 같은 이름의 다른 지역 장소가 1위에 뜨지 않게 한다. */
-    var rh=regionWordHint(q);if(rh){var _rest=POI_MATCH.prepare(q.split(/\s+/).slice(1).join(' ')),_seen={};found=found.filter(function(h){return rh[h.item[0]];});found.forEach(function(h){_seen[h.item[0]+'/'+h.item[1]]=1;});POI_MATCH.search(IDX.filter(function(x){return rh[x[0]]&&x[0]!==CODE;}),function(x){return [x[2],x[4]||''];},_rest).forEach(function(h){var k=h.item[0]+'/'+h.item[1];if(!_seen[k]){_seen[k]=1;found.push(h);}});}
+    var rh=regionWordHint(q);if(rh){var _rest=POI_MATCH.prepare(q.split(/\s+/).slice(1).join(' ')),_seen={};found=found.filter(function(h){return rh[h.item[0]];});found.forEach(function(h){_seen[h.item[0]+'/'+h.item[1]]=1;});POI_MATCH.search(IDX.filter(function(x){return rh[x[0]]&&x[0]!==CODE&&(gq||!GENERIC_NAME.test(String(x[2]||'')));}),function(x){return [x[2],x[4]||''];},_rest).forEach(function(h){var k=h.item[0]+'/'+h.item[1];if(!_seen[k]){_seen[k]=1;found.push(h);}});}
     if(qp.q.length===1)found.sort(function(a,b){var na=String(a.item[2]||''),nb=String(b.item[2]||'');return (na.length>1&&na.slice(-1)===qp.q?0:1)-(nb.length>1&&nb.slice(-1)===qp.q?0:1)||a.s-b.s||na.length-nb.length;});
     var hit=found.slice(0,40).map(function(h){return h.item;});
     if(!found.length){box.innerHTML=WAIT;}
