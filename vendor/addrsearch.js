@@ -87,7 +87,11 @@ function find(q,opts){
         else if(rn.length>2&&/[시군구]$/.test(rn)&&ptoks.indexOf(rn.slice(0,-1))>=0)nm2.push(c);});
       /* 시·도나 시군구가 입력에 있으면 그 범위 안에서만 찾는다. 범위 안에 없으면 전국으로 되돌아가지 않고 '일치 없음'(C03~C05).
          '광주'처럼 시·도 약칭이 시 이름(경기 광주시)과 겹치면 둘 다 범위에 둔다(GM_01b 반례1) */
-      if(nm.length||ph.length||nm2.length){
+      /* 1223 R61: '경북 영천'처럼 시·도와 시군구가 따로 들어오면 시군구 범위로만 좁힌다(시·도 전체 외지 후보가 섞이지 않게).
+         시군구 낱말이 시·도 약칭('광주' 등)과 겹치면 기존처럼 둘 다 범위에 둔다. */
+      var nm2s=nm2.filter(function(c){var t=RNAME[c].slice(0,-1);return !Object.keys(PROV_ALIAS).some(function(p){return PROV_ALIAS[p].indexOf(t)>=0||p===t;});});
+      var narrowed=false;if(!nm.length&&ph.length&&nm2s.length){narrowed=true;nm2=nm2s.filter(function(c){return ph.indexOf(RPROV[c])>=0;});ph=[];}
+      if(nm.length||ph.length||nm2.length||narrowed){
         hinted=true;
         entries=all.filter(function(e){
           if(nm.length)return nm.indexOf(e.region)>=0;
