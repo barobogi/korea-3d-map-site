@@ -159,7 +159,7 @@ renderList=function(f){
     var R={};REGIONS.forEach(function(r){R[r.code]=r.name;});
     /* 1206_PM_51 보완: 공백 무시·검색어가 저장명 포함·대표 별칭(남산타워=N서울타워)·영문 별칭 매칭.
        PC(index.html)와 같은 규칙(vendor/searchmatch.js)을 쓴다. */
-    var found=POI_MATCH.search(IDX.filter(function(x){return x[0]!==CODE;}),function(x){return [x[2],R[x[0]]||'',x[4]||''];},qp);
+    var found=POI_MATCH.search(IDX.filter(function(x){return x[0]!==CODE&&!GENERIC_NAME.test(String(x[2]||''));}),function(x){return [x[2],R[x[0]]||'',x[4]||''];},qp);
     /* 현재 지역의 장소는 지역 목록이 이름으로 찾으므로, 별칭으로만 맞는 곳만 더한다(공식명·옛 이름 검색이 같은 지역에서도 되도록) */
     found=found.concat(POI_MATCH.search(IDX.filter(function(x){return x[0]===CODE&&x[4];}),function(x){return [x[4]];},qp).filter(function(h){return !POI_MATCH.search([h.item],function(x){return [x[2]];},qp).length;}));
     if(qp.q.length===1)found.sort(function(a,b){var na=String(a.item[2]||''),nb=String(b.item[2]||'');return (na.length>1&&na.slice(-1)===qp.q?0:1)-(nb.length>1&&nb.slice(-1)===qp.q?0:1)||a.s-b.s||na.length-nb.length;});
@@ -274,6 +274,8 @@ function libGet(k){var a;try{a=JSON.parse(localStorage.getItem(k)||'[]');}catch(
 function libSet(k,a){try{localStorage.setItem(k,JSON.stringify(a));return true;}catch(e){return false;}}
 function regName(c){var r=REGIONS.filter(function(x){return x.code===c;})[0];return r?r.name:c;}
 function placeOf(l){return {r:CODE,rn:(REG&&REG.name)||CODE,no:String(l.no),name:l.name,cat:l.cat||'',addr:l.addr||'',c:(l.c&&l.c.length===2)?[l.c[0],l.c[1]]:null,ts:Date.now()};}
+/* 1223 R61·R62: 전국 검색에서 이름이 종류 낱말뿐인 자료('도서관'·'근린공원' 등, 정식 시설명이 없는 일반 카드)는 결과에서 뺀다 */
+var GENERIC_NAME=/^(도서관|공원|근린공원|어린이공원|소공원|정자|자판기|운동기구집합소|쉼터|화장실|공중화장실|주차장)$/;
 function samePlace(x,l){
   if(!x||!l||String(x.r)!==String(CODE))return false;
   if(String(l.no)!=='-'&&String(x.no)!=='-')return String(x.no)===String(l.no);
