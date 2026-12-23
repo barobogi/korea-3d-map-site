@@ -176,7 +176,7 @@ renderList=function(f){
     loadOsmIdx().then(function(){
       if(!IDXO||($('q').value||'').trim().toLowerCase()!==q)return;
       if(!found.length&&box.parentNode)box.parentNode.removeChild(box);
-      var foundO=POI_MATCH.search(IDXO,osmNames,qp);if(rh)foundO=foundO.filter(function(h){return rh[h.item[0]];});
+      var foundO=POI_MATCH.search(IDXO,osmNames,qp);if(rh)foundO=foundO.filter(function(h){return rh[h.item[0]];});/* 역을 찾는 검색어('…역')는 청사('시청·구청')를 역 결과로 돌려주지 않는다(대구에는 시청역이 없음) */if(/역$/.test(qp.q))foundO=foundO.filter(function(h){return h.item[2]!=='시청·구청';});
       if(qp.q.length===1)foundO.sort(function(a,b){var na=String(a.item[1]||''),nb=String(b.item[1]||'');return (na.length>1&&na.slice(-1)===qp.q?0:1)-(nb.length>1&&nb.slice(-1)===qp.q?0:1)||a.s-b.s||na.length-nb.length;});
       if(!foundO.length){if(!found.length&&emp)emp.style.display='';return;}
       var hitO=foundO.slice(0,30).map(function(h){return h.item;});
