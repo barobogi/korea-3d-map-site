@@ -33,7 +33,7 @@ function toast(t){setState(t);setTimeout(function(){if($('state').textContent===
 
 /* ── 장소 선택 + 공유 ── */
 var current=null,_fly=fly;
-fly=function(l){current=l;_fly(l);shareBtn.style.display='inline-block';walkBtn.style.display='inline-block';syncFav(l);pushRecent(l);try{history.replaceState(null,'','?r='+CODE+'&p='+encodeURIComponent(l.no)+(LINKVIEW?'&'+LINKVIEW:''));}catch(e){}};
+fly=function(l){current=l;_fly(l);if(l&&l.no==='-'&&l.osm)try{placeDetail(l);}catch(e){}shareBtn.style.display='inline-block';walkBtn.style.display='inline-block';syncFav(l);pushRecent(l);try{history.replaceState(null,'','?r='+CODE+'&p='+encodeURIComponent(l.no)+(LINKVIEW?'&'+LINKVIEW:''));}catch(e){}};
 var shareBtn=document.createElement('button');shareBtn.type='button';shareBtn.id='bShare';shareBtn.textContent='🔗';shareBtn.setAttribute('aria-label','공유');
 shareBtn.style.cssText='display:none;min-height:44px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--accent2);font-weight:800;padding:0 12px;margin-right:8px;white-space:nowrap;flex-shrink:0';
 shareBtn.title='지금 보는 시점(각도·거리)까지 담아 공유';
@@ -126,7 +126,7 @@ function loadIdx(){if(!idxP)idxP=jget('../data/poi_index.json').then(function(j)
 var IDXO=null,idxOP=null;
 function loadOsmIdx(){if(!idxOP)idxOP=jget('../data/poi_osm.json').then(function(j){IDXO=j.items;}).catch(function(){idxOP=null;});return idxOP;}
 function osmNames(x){return [x[1],x[5],x[7],x[2]];}
-function goOsm(x){stopTour();group='all';$('q').value='';var go=function(){fly({no:'-',name:x[1],cat:x[2],addr:'',c:[x[3],x[4]]});};if(x[0]===CODE&&window.__ready===CODE){go();return;}switchRegion(x[0]);whenReady(x[0],go);}
+function goOsm(x){stopTour();group='all';$('q').value='';var go=function(){fly({no:'-',name:x[1],cat:x[2],addr:rdup(x[0]),osm:1,c:[x[3],x[4]]});};if(x[0]===CODE&&window.__ready===CODE){go();return;}switchRegion(x[0]);whenReady(x[0],go);}
 /* 지역 로딩(첫 화면 시점 적용)이 끝난 뒤에 이동한다 — 느린 기기에서 기본 시점에 덮이던 문제 */
 function whenReady(code,fn){var t=setInterval(function(){if(CODE===code&&window.__ready===code){clearInterval(t);setTimeout(fn,300);}},200);setTimeout(function(){clearInterval(t);},60000);}
 (function(){var Q=new URLSearchParams(location.search),c=Q.get('r'),a=(Q.get('at')||'').split(',').map(parseFloat);
@@ -169,7 +169,7 @@ renderList=function(f){
     if(!found.length){box.innerHTML=WAIT;}
     else{
     var sameN=found.filter(function(h){return h.item[0]===CODE;}).length,lbl=sameN===found.length?'이 지역':(sameN?'전국':'다른 지역');
-    box.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">'+lbl+' '+found.length+'곳'+(found.length>40?' (40곳 표시)':'')+'</div>'+hit.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-i="'+i+'"><div><div class="nm">'+esc(x[2])+'</div><div class="mt">'+esc(R[x[0]]||x[0])+(x[3]?' · '+esc(x[3]):'')+'</div></div></div>';}).join('');
+    box.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">'+lbl+' '+found.length+'곳'+(found.length>40?' (40곳 표시)':'')+'</div>'+hit.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-i="'+i+'"><div><div class="nm">'+esc(x[2])+'</div><div class="mt">'+esc(rlab(x[0]))+(x[3]?' · '+esc(x[3]):'')+'</div></div></div>';}).join('');
     if(noLocal&&hit.length){dropEmpty();$('sh-title').textContent='검색 결과';$('sh-sub').textContent=lbl+'에서 '+found.length+'곳';}
     Array.prototype.forEach.call(box.querySelectorAll('.item'),function(e){e.onclick=function(){var x=hit[+e.getAttribute('data-i')];stopTour();group='all';$('q').value='';goPlace(x[0],x[1]);};});
     }
@@ -182,7 +182,7 @@ renderList=function(f){
       var hitO=foundO.slice(0,30).map(function(h){return h.item;});
       var R2={};REGIONS.forEach(function(r){R2[r.code]=r.name;});
       var boxO=document.createElement('div');boxO.id='nation-osm';var oldO=document.getElementById('nation-osm');if(oldO)oldO.parentNode.removeChild(oldO);
-      boxO.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">장소·교통·기관 '+foundO.length+'곳'+(foundO.length>30?' (30곳 표시)':'')+'</div>'+hitO.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-o="'+i+'"><div><div class="nm">'+esc(x[1])+'</div><div class="mt">'+esc(R2[x[0]]||x[0])+' · '+esc(x[2])+'</div></div></div>';}).join('');
+      boxO.innerHTML='<div style="margin:10px 2px 6px;font-weight:800;font-size:13px">장소·교통·기관 '+foundO.length+'곳'+(foundO.length>30?' (30곳 표시)':'')+'</div>'+hitO.map(function(x,i){return '<div class="item" role="button" tabindex="0" data-o="'+i+'"><div><div class="nm">'+esc(x[1])+'</div><div class="mt">'+esc(rlab(x[0]))+' · '+esc(x[2])+'</div></div></div>';}).join('');
       $('sh-body').appendChild(boxO);
       /* 1211_RU_01: 이름이 검색어와 똑같은 곳이 아래 칸에만 있으면 그 칸을 위로 (경포대 → 금릉경포대보다 먼저) */
       var same=function(n){return String(n||'').replace(/\s/g,'').toLowerCase()===q.replace(/\s/g,'');};
@@ -283,6 +283,14 @@ function regionWordHint(q){var t=String(q||'').split(/\s+/);if(t.length<2||!t[0]
 /* 검색어가 종류 낱말 자체('근린공원'·'시흥 도서관')면 일반 자료를 숨기지 않는다 — 특정 시설명 검색일 때만 숨김 */
 function isGenericQuery(q){var t=String(q||'').trim().split(/\s+/);if(t.length>1&&regionWordHint(q))t=t.slice(1);return GENERIC_NAME.test(t.join(''));}
 /* 역을 찾는 검색어('…역')에서 청사 이름(…시청·구청·군청·도청·청사)은 역 결과가 아니다 */
+/* 1224_MB: 같은 이름의 시군구(대구 중구·대전 중구)는 시·도를 앞에 붙여 구분한다 */
+var _dupN=null;
+function rlab(code){if(!_dupN){_dupN={};REGIONS.forEach(function(r){_dupN[r.name]=(_dupN[r.name]||0)+1;});}var r=REGIONS.filter(function(x){return x.code===code;})[0];if(!r)return code;if(_dupN[r.name]>1){var ps=PROV_SHORT[r.province];return ((ps&&ps[0])||r.province)+' '+r.name;}return r.name;}
+function rdup(code){var l=rlab(code);var r=REGIONS.filter(function(x){return x.code===code;})[0];return r&&l!==r.name?l:'';}
+/* 1224_MB(루 #4187 E18): 이름·좌표만 있는 장소(교통·병원·주소 결과)는 카드를 펼치면 그 장소 상세를 보이고, 지역 목록은 별도 버튼으로 연다 */
+function placeDetail(l){var b=$('sh-body');if(!b)return;var rn=window.REG?rlab(CODE):'';var meta=[rn,l.cat,l.addr].filter(function(v,i,a){return v&&a.indexOf(v)===i;}).join(' · ');
+  b.innerHTML='<div class="pdet" style="padding:6px 4px"><div style="font-weight:800;font-size:15px">'+esc(l.name)+'</div><div class="mt" style="margin:4px 0 10px;color:#475569">'+esc(meta)+'</div><button type="button" data-a="region" style="padding:10px 14px;border-radius:12px;border:1px solid #cbd5e1;background:#fff;font-weight:700">이 지역 명소 목록 보기</button></div>';
+  var bt=b.querySelector('[data-a=region]');if(bt)bt.onclick=function(){renderList('');};}
 var HALL_NAME=/(시청|구청|군청|도청|청사)$/;
 function stationQuery(q){return /역$/.test(String(q||'').replace(/\s+/g,''));}
 var GENERIC_NAME=/^(도서관|공원|근린공원|어린이공원|소공원|정자|자판기|운동기구집합소|쉼터|화장실|공중화장실|주차장)$/;
