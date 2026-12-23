@@ -277,7 +277,7 @@ function placeOf(l){return {r:CODE,rn:(REG&&REG.name)||CODE,no:String(l.no),name
 /* 1223 R61·R62: 전국 검색에서 이름이 종류 낱말뿐인 자료('도서관'·'근린공원' 등, 정식 시설명이 없는 일반 카드)는 결과에서 뺀다 */
 var GENERIC_NAME=/^(도서관|공원|근린공원|어린이공원|소공원|정자|자판기|운동기구집합소|쉼터|화장실|공중화장실|주차장)$/;
 function samePlace(x,l){
-  if(!x||!l||String(x.r)!==String(CODE))return false;
+  if(!x||!l||String(x.r)!==String(l.r!=null?l.r:CODE))return false;
   if(String(l.no)!=='-'&&String(x.no)!=='-')return String(x.no)===String(l.no);
   if(String(x.no)!==String(l.no))return false;
   var sc=!!(x.c&&l.c&&Math.abs(x.c[0]-l.c[0])<1e-5&&Math.abs(x.c[1]-l.c[1])<1e-5);
