@@ -278,8 +278,14 @@ function samePlace(x,l){
   if(!x||!l||String(x.r)!==String(CODE))return false;
   if(String(l.no)!=='-'&&String(x.no)!=='-')return String(x.no)===String(l.no);
   if(String(x.no)!==String(l.no))return false;
-  if(x.name&&l.name)return x.name===l.name;
-  return !!(x.c&&l.c&&x.c[0]===l.c[0]&&x.c[1]===l.c[1]);
+  var sc=!!(x.c&&l.c&&Math.abs(x.c[0]-l.c[0])<1e-5&&Math.abs(x.c[1]-l.c[1])<1e-5);
+  if(x.name&&l.name){
+    if(x.name!==l.name)return false;
+    /* 번호 없는('-') 항목은 이름이 같아도 좌표가 다르면 다른 장소로 구분(루 4550: 같은 구 동명 2곳이 함께 삭제되던 문제) */
+    if(x.c&&l.c)return sc;
+    return true;
+  }
+  return sc;
 }
 function isFav(l){return libGet(FAV_KEY).some(function(x){return samePlace(x,l);});}
 function pushRecent(l){if(!l)return;var a=libGet(REC_KEY).filter(function(x){return !samePlace(x,l);});a.unshift(placeOf(l));libSet(REC_KEY,a.slice(0,REC_MAX));}
