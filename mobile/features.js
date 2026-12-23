@@ -316,7 +316,7 @@ function renderSaved(){
     e.onclick=function(){goPlace(e.getAttribute('data-r'),e.getAttribute('data-n'));};
     e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();e.onclick();}};
   });
-  Array.prototype.forEach.call($('sh-body').querySelectorAll('.hm-x'),function(b){b.onclick=function(ev){ev.stopPropagation();var x=favs[+b.getAttribute('data-x')];if(!x)return;libSet(FAV_KEY,libGet(FAV_KEY).filter(function(y){return !(String(y.r)===String(x.r)&&String(y.no)===String(x.no));}));renderSaved();syncFav(current);toast('즐겨찾기에서 뺐어요');};});
+  Array.prototype.forEach.call($('sh-body').querySelectorAll('.hm-x'),function(b){b.onclick=function(ev){ev.stopPropagation();var x=favs[+b.getAttribute('data-x')];if(!x)return;libSet(FAV_KEY,libGet(FAV_KEY).filter(function(y){return !samePlace(y,x);}));renderSaved();syncFav(current);toast('즐겨찾기에서 뺐어요');};});
   var cl=$('hmRecClear');if(cl)cl.onclick=function(){libSet(REC_KEY,[]);renderSaved();toast('최근 본 곳을 지웠어요');};
 }
 var tabsEl=$('tabs');
