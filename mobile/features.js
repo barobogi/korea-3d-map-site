@@ -133,7 +133,7 @@ function whenReady(code,fn){var t=setInterval(function(){if(CODE===code&&window.
   if(c&&a.length===2&&isFinite(a[0])&&isFinite(a[1]))whenReady(c,function(){/* 1221_PM_02: 주소 검색 결과 링크(?at=…&ad=주소)의 주소를 카드에 그대로 쓴다 */fly({no:'-',name:Q.get('an')||'',cat:Q.get('ac')||'',addr:Q.get('ad')||'',c:a});});})();
 var _list=renderList;
 renderList=function(f){
-  var all=LM;LM=all.filter(inGroup);try{_list(f);}finally{LM=all;}
+  var all=LM,sq=String(($('q')&&$('q').value)||'').trim();LM=all.filter(function(l){return inGroup(l)&&!(sq&&GENERIC_NAME.test(String(l.name||'')));});try{_list(f);}finally{LM=all;}
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.item'),function(e){e.onclick=function(){var l=all.filter(function(x){return String(x.no)===e.getAttribute('data-n');})[0];if(l){stopTour();fly(l);}};});
   /* 1221_PM_02: "도로명 + 건물번호" 모양이면 이름 기반 전국 검색(아래)을 돌리지 않고 주소 결과 상자만 그린다 */
   var _rawq=(f||'').trim();
