@@ -39,7 +39,7 @@ function t3seg(n){var low=false;try{low=!!(window.LowPower&&window.LowPower.isLo
   var s=document.createElement('script');s.src=base+'sky.js?v=1';s.onload=boot;s.onerror=function(){};document.head.appendChild(s);})();
 /* 1205_PM_36 PC·휴대폰 기능 통일 모듈(검색·분류·투어·정보): 표준 지역 페이지 255곳에 같은 UI 를 한 번만 붙인다 */
 (function(){if(window.__pcParityLoaded)return;var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
-  var s=document.createElement('script');s.src=base+'pc_parity.js?v=5';s.onerror=function(){};document.head.appendChild(s);})();
+  var s=document.createElement('script');s.src=base+'pc_parity.js?v=6';s.onerror=function(){};document.head.appendChild(s);})();
 /* 1205_PM_38 교통 표지 모듈(지하철 출입구·버스정류장): 지역 페이지 공용 로더 */
 (function(){var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
   if(window.addTransit)return;

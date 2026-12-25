@@ -202,7 +202,8 @@ function renderResults(localList,q){
     var seen={};localList.forEach(function(b){seen[String((b&&b.name)||'').replace(/\s/g,'').toLowerCase()]=1;});hit.forEach(function(x){seen[String(x[2]||'').replace(/\s/g,'').toLowerCase()]=1;});
     var oh=(state.osm||[]).filter(function(x){return (String(x[1]||'')+' '+String(x[5]||'')+' '+String(x[7]||'')).toLowerCase().indexOf(q)>=0&&!seen[String(x[1]||'').replace(/\s/g,'').toLowerCase()];}).sort(function(a,b){return (a[0]===here?0:1)-(b[0]===here?0:1);}).slice(0,30);
     if(oh.length){var em=list.querySelector('.ls55-empty');if(em){var b0=em.querySelector('b'),s0=em.querySelector('span');var qq=(($('searchInput')||{}).value||'').trim();if(b0)b0.textContent='\u2018'+qq+'\u2019 시설·역 '+oh.length+'곳이 있어요';if(s0)s0.textContent='아래 시설·역 결과를 눌러 보세요.';}
-      var sm=h2.querySelector('small');if(sm)sm.textContent=sm.textContent+' · 시설·역 '+oh.length;}
+      var sm=h2.querySelector('small');if(sm)sm.textContent=sm.textContent+' · 시설·역 '+oh.length;
+      var bc2=$('blockCount');if(bc2){bc2.textContent=localList.length+' +'+oh.length;var lb='명소 '+localList.length+'곳, 시설·역 '+oh.length+'곳';bc2.setAttribute('aria-label',lb);bc2.title=lb;}}
     if(oh.length&&!localList.length){var nn=box.querySelector('.none');if(nn)nn.textContent='이 지역 명소 목록에는 없지만, 아래 시설·역 결과가 있어요.';}
     if(oh.length){box.appendChild(el('div','sec','시설·역 '+oh.length+'곳'));oh.forEach(function(x){var a=el('a','res');a.href=(x[0]===here?location.pathname:'../'+x[0]+'/')+'?at='+x[3]+','+x[4]+'&an='+encodeURIComponent(x[1])+'&ac='+encodeURIComponent(x[2])+(x[8]?'&ad='+encodeURIComponent(x[8]):'');a.setAttribute('data-kind','facility');a.innerHTML='🚉 '+esc(x[1])+'<div class="m">'+esc(regionName(x[0]))+' · '+esc(x[2])+'</div>';box.appendChild(a);});}
     box.appendChild(el('div','sec','다른 지역 명소 '+hit.length+'곳'+(hit.length>40?' (40곳 표시)':'')));
