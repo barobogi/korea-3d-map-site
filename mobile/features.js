@@ -126,7 +126,7 @@ function loadIdx(){if(!idxP)idxP=jget('../data/poi_index.json').then(function(j)
 var IDXO=null,idxOP=null;
 function loadOsmIdx(){if(!idxOP)idxOP=jget('../data/poi_osm.json').then(function(j){IDXO=j.items;}).catch(function(){idxOP=null;});return idxOP;}
 function osmNames(x){return [x[1],x[5],x[7],x[2]];}
-function goOsm(x){stopTour();group='all';$('q').value='';var go=function(){fly({no:'-',name:x[1],cat:x[2],addr:rdup(x[0]),osm:1,c:[x[3],x[4]]});};if(x[0]===CODE&&window.__ready===CODE){go();return;}switchRegion(x[0]);whenReady(x[0],go);}
+function goOsm(x){stopTour();group='all';$('q').value='';var go=function(){fly({no:'-',name:x[1],cat:x[2],addr:x[8]||rdup(x[0]),osm:1,c:[x[3],x[4]]});};if(x[0]===CODE&&window.__ready===CODE){go();return;}switchRegion(x[0]);whenReady(x[0],go);}
 /* 지역 로딩(첫 화면 시점 적용)이 끝난 뒤에 이동한다 — 느린 기기에서 기본 시점에 덮이던 문제 */
 function whenReady(code,fn){var t=setInterval(function(){if(CODE===code&&window.__ready===code){clearInterval(t);setTimeout(fn,300);}},200);setTimeout(function(){clearInterval(t);},60000);}
 (function(){var Q=new URLSearchParams(location.search),c=Q.get('r'),a=(Q.get('at')||'').split(',').map(parseFloat);
