@@ -371,7 +371,7 @@
       "name": "해운대구",
       "province": "부산광역시",
       "status": "open",
-      "blocks": 30,
+      "blocks": 29,
       "tiles": 53,
       "center": [
         129.1635,
@@ -388,7 +388,7 @@
       ],
       "province": "제주특별자치도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 31,
       "tiles": 189,
       "center": [
         126.5312,
@@ -1850,7 +1850,7 @@
       ],
       "province": "강원특별자치도",
       "status": "open",
-      "blocks": 30,
+      "blocks": 31,
       "tiles": 46,
       "center": [
         128.5972,
@@ -2007,7 +2007,7 @@
       ],
       "province": "강원특별자치도",
       "status": "open",
-      "blocks": 27,
+      "blocks": 28,
       "tiles": 84,
       "center": [
         128.4018,
@@ -2976,7 +2976,7 @@
       ],
       "province": "경상북도",
       "status": "open",
-      "blocks": 29,
+      "blocks": 30,
       "tiles": 32,
       "center": [
         130.9081,
