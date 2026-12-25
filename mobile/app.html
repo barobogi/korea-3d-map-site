@@ -2030,6 +2030,7 @@ function renderRegions(f){
     b.onclick=function(){REG_FLT='all';$('q').value='';renderRegions('');};
   });
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.rg'),function(a){
+    if(a.getAttribute('data-code')==='seoul-all')return;/* 1225: 서울 전체 보기 카드는 링크 그대로 이동 */
     a.onclick=function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();switchRegion(a.getAttribute('data-code'));};
   });
   var imgs=$('sh-body').querySelectorAll('img.rg-th[data-src]');
