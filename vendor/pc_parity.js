@@ -116,8 +116,9 @@ function loadData(){
   var base=new URL('../data/',SELF||location.href);
   state.load=Promise.all([
     j(new URL('poi_index.json',base).href).catch(function(){return {items:[]};}),
-    j(new URL('regions.json',base).href).catch(function(){return {regions:[]};})
-  ]).then(function(a){state.idx=(a[0]&&a[0].items)||[];state.regions=(a[1]&&a[1].regions)||[];return state;})
+    j(new URL('regions.json',base).href).catch(function(){return {regions:[]};}),
+    j(new URL('poi_osm.json',base).href).catch(function(){return {items:[]};})
+  ]).then(function(a){state.idx=(a[0]&&a[0].items)||[];state.regions=(a[1]&&a[1].regions)||[];state.osm=(a[2]&&a[2].items)||[];return state;})
    .catch(function(){state.idx=[];state.regions=[];return state;});
   return state.load;
 }
@@ -197,6 +198,10 @@ function renderResults(localList,q){
         box.appendChild(a);
       });
     }
+    /* 1225 루 #5159: 역·시설(OSM)도 이 화면 결과에 보이게 한다. 이 지역 것도 포함, 이름·별칭·영문명이 같은 곳은 위 목록과 겹치지 않게 뺀다 */
+    var seen={};localList.forEach(function(b){seen[String((b&&b.name)||'').replace(/\s/g,'').toLowerCase()]=1;});hit.forEach(function(x){seen[String(x[2]||'').replace(/\s/g,'').toLowerCase()]=1;});
+    var oh=(state.osm||[]).filter(function(x){return (String(x[1]||'')+' '+String(x[5]||'')+' '+String(x[7]||'')).toLowerCase().indexOf(q)>=0&&!seen[String(x[1]||'').replace(/\s/g,'').toLowerCase()];}).sort(function(a,b){return (a[0]===here?0:1)-(b[0]===here?0:1);}).slice(0,30);
+    if(oh.length){box.appendChild(el('div','sec','시설·역 '+oh.length+'곳'));oh.forEach(function(x){var a=el('a','res');a.href=(x[0]===here?location.pathname:'../'+x[0]+'/')+'?at='+x[3]+','+x[4]+'&an='+encodeURIComponent(x[1])+'&ac='+encodeURIComponent(x[2])+(x[8]?'&ad='+encodeURIComponent(x[8]):'');a.setAttribute('data-kind','facility');a.innerHTML='🚉 '+esc(x[1])+'<div class="m">'+esc(regionName(x[0]))+' · '+esc(x[2])+'</div>';box.appendChild(a);});}
     box.appendChild(el('div','sec','다른 지역 명소 '+hit.length+'곳'+(hit.length>40?' (40곳 표시)':'')));
     if(!hit.length) box.appendChild(el('div','none','다른 지역에도 없어요.'));
     hit.slice(0,40).forEach(function(x){
