@@ -2020,7 +2020,8 @@ function renderRegions(f){
       +'<span class="rg-info"><b>'+esc(r.name)+(ren?'<span class="en">'+esc(ren)+'</span>':'')+'</b><div class="mt">'+sub+'</div></span>'
       +'<span class="tag '+(r.status==='open'?'open':'soon')+'">'+(r.status==='open'?'3D 지원':'준비 중')+'</span></a>';
   }).join(''):'<div class="item-empty"><b>조건에 맞는 지역이 없어요.</b>전체 지역에서 다시 찾아보세요.<div class="emptyAct"><button type="button" data-a="reset">전체 지역 보기</button></div></div>';
-  $('sh-body').innerHTML=flt+cards;
+  var seoulAll=(!q&&(!REG_FLT||REG_FLT==='all'||REG_FLT==='open'))?'<a class="rg" href="../seoul/" data-code="seoul-all"><span class="rg-info"><b>서울 전체 한 화면으로 보기</b><div class="mt">25개 구를 3D로 · 구를 누르면 상세 지도</div></span><span class="tag open">개요</span></a>':'';
+  $('sh-body').innerHTML=flt+seoulAll+cards;
   $('sh-body').scrollTop=0;
   Array.prototype.forEach.call($('sh-body').querySelectorAll('.rg-flt button'),function(b){
     b.onclick=function(){REG_FLT=b.getAttribute('data-f');renderRegions($('q').value);};
