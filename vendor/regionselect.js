@@ -401,6 +401,15 @@
       '<div class="rs-region-grid" role="group" aria-label="' + p + ' 시군구 목록"></div>'
     ].join('');
     var grid = el.province.querySelector('.rs-region-grid');
+    if (p === '서울특별시') {
+      /* 1225: 서울 25개 구를 한 화면에서 보는 개요 지도 */
+      var all = document.createElement('a');
+      all.className = 'rs-region';
+      all.href = 'seoul/';
+      all.style.gridColumn = '1 / -1';
+      all.innerHTML = '<span class="nm">서울 전체 한 화면으로 보기</span><span class="mt">25개 구를 3D로 · 구를 누르면 상세 지도</span><span class="tg">개요</span>';
+      grid.appendChild(all);
+    }
     list.forEach(function (r) {
       var a = document.createElement('a');
       a.className = 'rs-region';
