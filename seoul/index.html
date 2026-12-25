@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>서울 전체 3D 지도 · 대한민국 3D 지도</title>
+<meta name="description" content="서울 25개 구를 한 화면에서 3D로 둘러보고, 구를 누르면 그 구의 상세 지도로 이동합니다. 대한민국 3D 지도.">
+<style>
+  html,body{margin:0;height:100%;background:#eaf2f8;font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;color:#0f172a;overflow:hidden}
+  #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  #top{position:fixed;left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-top)) 12px 8px;display:flex;gap:8px;align-items:center;pointer-events:none}
+  #top h1{margin:0;font-size:16px;font-weight:800;background:rgba(255,255,255,.92);padding:8px 12px;border-radius:12px;pointer-events:auto}
+  #top a{pointer-events:auto;background:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:#0f172a;text-decoration:none;border:1px solid rgba(15,23,42,.12)}
+  #status{position:fixed;left:12px;right:12px;top:58px;font-size:12.5px;font-weight:700;color:#334155;background:rgba(255,255,255,.92);padding:8px 12px;border-radius:10px;pointer-events:none}
+  #chips{position:fixed;left:0;right:0;bottom:0;padding:8px 10px max(10px,env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto;background:linear-gradient(to top,rgba(234,242,248,.97),rgba(234,242,248,0))}
+  #chips a{flex:0 0 auto;background:#fff;border:1px solid rgba(15,23,42,.14);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;color:#0f172a;text-decoration:none}
+  #chips a.on{background:#0b6b9c;color:#fff;border-color:#0b6b9c}
+  #info{position:fixed;left:12px;right:12px;bottom:64px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(15,23,42,.18);display:none;font-size:14px}
+  #info b{font-size:16px}
+  #info a{display:inline-block;margin-top:8px;background:#0b6b9c;color:#fff;border-radius:10px;padding:9px 14px;font-weight:800;text-decoration:none}
+  #src{position:fixed;right:8px;top:100px;font-size:10.5px;color:#475569;background:rgba(255,255,255,.8);padding:2px 6px;border-radius:6px;pointer-events:none}
+  #err{position:fixed;inset:30% 12px auto;background:#fff;border-radius:14px;padding:16px;display:none;font-weight:700}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="서울 25개 구 3D 개요 지도. 아래 구 이름 버튼으로 각 구의 상세 지도로 이동할 수 있습니다."></canvas>
+<div id="top"><h1>서울 전체</h1><a href="../">전국 지도</a></div>
+<div id="status" role="status">불러오는 중…</div>
+<div id="src">건물 윤곽 © OpenStreetMap contributors (ODbL 1.0)</div>
+<div id="info"></div>
+<div id="chips" aria-label="서울 구 목록"></div>
+<div id="err"></div>
+<script src="../vendor/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+var SEOUL=['11110','11140','11170','11200','11215','11230','11260','11290','11305','11320','11350','11380','11410','11440','11470','11500','11530','11545','11560','11590','11620','11650','11680','11710','11740'];
+var LON0=126.98,LAT0=37.55,KX=111320*Math.cos(LAT0*Math.PI/180),KZ=110574;
+function px(lon){return (lon-LON0)*KX;} function pz(lat){return -(lat-LAT0)*KZ;}
+var small=window.matchMedia('(max-width:820px)').matches;
+var BUDGET=small?22000:70000;           /* 그릴 건물 수 상한: 넓이 큰 건물부터 */
+var $=function(i){return document.getElementById(i);};
+var st=$('status');
+function fail(m){var e=$('err');e.style.display='block';e.textContent=m;st.style.display='none';}
+if(typeof DecompressionStream==='undefined'){fail('이 브라우저는 서울 전체 보기를 지원하지 않습니다. 구별 지도를 이용해 주세요.');return;}
+
+var canvas=$('c'),renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!small});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+var scene=new THREE.Scene();scene.background=new THREE.Color(0xeaf2f8);
+var camera=new THREE.PerspectiveCamera(45,1,50,200000);
+scene.add(new THREE.HemisphereLight(0xffffff,0x9fb4c4,0.95));
+var sun=new THREE.DirectionalLight(0xffffff,0.8);sun.position.set(-8000,14000,6000);scene.add(sun);
+var ground=new THREE.Mesh(new THREE.PlaneGeometry(90000,90000),new THREE.MeshBasicMaterial({color:0xdfeadb}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-2;scene.add(ground);
+
+/* ── 카메라(구면 좌표 조작): 한 손가락=회전, 두 손가락/휠=확대·이동 ── */
+var tgt=new THREE.Vector3(0,0,0),yaw=0.0,pitch=0.9,dist=36000;
+function place(){var cp=Math.cos(pitch);camera.position.set(tgt.x+dist*cp*Math.sin(yaw),tgt.y+dist*Math.sin(pitch),tgt.z+dist*cp*Math.cos(yaw));camera.lookAt(tgt);need=true;}
+var need=true;
+function resize(){var w=window.innerWidth,h=window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();need=true;}
+window.addEventListener('resize',resize);resize();if(camera.aspect<1)dist=Math.min(70000,36000/camera.aspect*0.85);place();
+var ptrs={},lastD=0,moved=0,downAt=null;
+canvas.addEventListener('pointerdown',function(e){canvas.setPointerCapture(e.pointerId);ptrs[e.pointerId]={x:e.clientX,y:e.clientY};moved=0;downAt={x:e.clientX,y:e.clientY};lastD=0;});
+canvas.addEventListener('pointermove',function(e){var p=ptrs[e.pointerId];if(!p)return;var ids=Object.keys(ptrs);
+  if(ids.length===1){var dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);
+    if(e.shiftKey||e.buttons===2){pan(dx,dy);}else{yaw-=dx*0.006;pitch=Math.max(0.15,Math.min(1.45,pitch+dy*0.006));place();}}
+  else if(ids.length===2){var q=ptrs[ids[0]===String(e.pointerId)?ids[1]:ids[0]];var d=Math.hypot(e.clientX-q.x,e.clientY-q.y);
+    if(lastD){dist=Math.max(600,Math.min(70000,dist*lastD/d));}lastD=d;
+    pan((e.clientX-p.x)/2,(e.clientY-p.y)/2);moved+=5;place();}
+  p.x=e.clientX;p.y=e.clientY;});
+function endp(e){var was=Object.keys(ptrs).length;delete ptrs[e.pointerId];lastD=0;
+  if(was===1&&moved<8&&downAt)pick(e.clientX,e.clientY);}
+canvas.addEventListener('pointerup',endp);canvas.addEventListener('pointercancel',function(e){delete ptrs[e.pointerId];});
+canvas.addEventListener('contextmenu',function(e){e.preventDefault();});
+canvas.addEventListener('wheel',function(e){e.preventDefault();dist=Math.max(600,Math.min(70000,dist*(e.deltaY>0?1.12:0.89)));place();},{passive:false});
+function pan(dx,dy){var k=dist/900,rx=Math.cos(yaw),rz=-Math.sin(yaw),fx=-Math.sin(yaw),fz=-Math.cos(yaw);
+  tgt.x+=-dx*rx*k+dy*fx*k;tgt.z+=-dx*rz*k+dy*fz*k;place();}
+
+/* ── 데이터 ── */
+var names={},rings={},counts={},cur=null,info=$('info');
+function inPoly(x,z,r){var c=false;for(var i=0,j=r.length-1;i<r.length;j=i++){var xi=r[i][0],zi=r[i][1],xj=r[j][0],zj=r[j][1];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c;}return c;}
+var rayc=new THREE.Raycaster(),mouse=new THREE.Vector2();
+function pick(cx,cy){mouse.set(cx/window.innerWidth*2-1,-(cy/window.innerHeight)*2+1);rayc.setFromCamera(mouse,camera);
+  var t=-rayc.ray.origin.y/rayc.ray.direction.y;if(!(t>0))return;var p=rayc.ray.origin.clone().add(rayc.ray.direction.clone().multiplyScalar(t));
+  for(var i=0;i<SEOUL.length;i++){var c=SEOUL[i],rs=rings[c]||[];for(var k=0;k<rs.length;k++){if(inPoly(p.x,p.z,rs[k])){choose(c);return;}}}
+  info.style.display='none';cur=null;mark();}
+function choose(c){cur=c;mark();var href=small?'../mobile/app.html?r='+c:'../b/'+c+'/';
+  info.innerHTML='<b>'+names[c]+'</b><div style="color:#475569;margin-top:2px">건물 '+(counts[c]||0).toLocaleString('ko-KR')+'동 표시</div><a href="'+href+'">'+names[c]+' 상세 지도 보기</a>';info.style.display='block';}
+function mark(){[].forEach.call($('chips').children,function(a){a.className=(a.getAttribute('data-c')===cur)?'on':'';});}
+SEOUL.forEach(function(c){var a=document.createElement('a');a.setAttribute('data-c',c);a.href='#'+c;a.textContent=c;a.onclick=function(ev){ev.preventDefault();choose(c);var r=rings[c];if(r&&r[0]){var sx=0,sz=0;r[0].forEach(function(p){sx+=p[0];sz+=p[1];});tgt.set(sx/r[0].length,0,sz/r[0].length);dist=9000;place();}};$('chips').appendChild(a);});
+
+function gunzipJson(buf){var ds=new DecompressionStream('gzip');var s=new Blob([buf]).stream().pipeThrough(ds);return new Response(s).json();}
+function getJson(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.json();});}
+function getGz(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.arrayBuffer();}).then(gunzipJson);}
+
+var B=[];                                                     /* 건물: [x,z,w,d,h,구] */
+function addFeat(f,c){var g=f.geometry;if(!g)return;var co=g.coordinates,polys=(g.type==='MultiPolygon')?co:[co];
+  polys.forEach(function(pl){var r=pl&&pl[0];if(!r||r.length<4)return;var mnx=1e9,mxx=-1e9,mnz=1e9,mxz=-1e9;
+    for(var i=0;i<r.length;i++){var x=px(r[i][0]),z=pz(r[i][1]);if(x<mnx)mnx=x;if(x>mxx)mxx=x;if(z<mnz)mnz=z;if(z>mxz)mxz=z;}
+    var w=mxx-mnx,d=mxz-mnz;if(w<3||d<3)return;var h=+((f.properties&&f.properties.h)||0);if(!(h>0))h=6;
+    B.push([(mnx+mxx)/2,(mnz+mxz)/2,w,d,Math.min(h,320),c]);});}
+
+function loadRegion(c){return getGz('../b/'+c+'/tiles_1000m/tiles_manifest.json.gz').then(function(m){var tiles=m.tiles||[],idx=0,run=0,done=0;
+  return new Promise(function(res){function next(){while(run<6&&idx<tiles.length){(function(t){run++;
+      getGz('../b/'+c+'/tiles_1000m/tile_'+t.ti+'_'+t.tj+'_lod1.json.gz').then(function(j){(j.features||[]).forEach(function(f){addFeat(f,c);});}).catch(function(){}).then(function(){run--;done++;if(done===tiles.length)res();else next();});})(tiles[idx++]);}}
+    if(!tiles.length)res();else next();});});}
+
+Promise.all([getJson('../data/regions.json'),getJson('../data/sgg.json')]).then(function(r){
+  r[0].regions.forEach(function(x){names[x.code]=x.name;});
+  r[1].regions.forEach(function(x){if(SEOUL.indexOf(x.code)<0)return;
+    rings[x.code]=(x.rings?[x.rings[0]]:[]).map(function(rg){return rg.map(function(p){return [px(p[0]),pz(p[1])];});});});
+  [].forEach.call($('chips').children,function(a){a.textContent=names[a.getAttribute('data-c')]||a.textContent;});
+  /* 구 경계선 */
+  SEOUL.forEach(function(c){(rings[c]||[]).forEach(function(rg){var pts=rg.map(function(p){return new THREE.Vector3(p[0],3,p[1]);});
+    var ln=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x0b6b9c}));scene.add(ln);});});
+  st.textContent='서울 25개 구 경계를 그렸어요. 건물을 불러오는 중…';
+  var n=0,q=SEOUL.slice();
+  function worker(){var c=q.shift();if(!c)return Promise.resolve();return loadRegion(c).then(function(){n++;st.textContent='건물을 불러오는 중… '+n+'/'+SEOUL.length+'개 구 · '+B.length.toLocaleString('ko-KR')+'동';return worker();});}
+  return Promise.all([worker(),worker(),worker()]);
+}).then(function(){
+  B.sort(function(a,b){return b[2]*b[3]-a[2]*a[3];});var use=B.slice(0,BUDGET);
+  use.forEach(function(b){counts[b[5]]=(counts[b[5]]||0)+1;});
+  var geo=new THREE.BoxGeometry(1,1,1);geo.translate(0,0.5,0);
+  var mat=new THREE.MeshLambertMaterial({color:0xffffff});
+  var mesh=new THREE.InstancedMesh(geo,mat,use.length),m4=new THREE.Matrix4(),col=new THREE.Color(),sc=new THREE.Vector3(),pos=new THREE.Vector3(),q0=new THREE.Quaternion();
+  use.forEach(function(b,i){pos.set(b[0],0,b[1]);sc.set(b[2],b[4],b[3]);m4.compose(pos,q0,sc);mesh.setMatrixAt(i,m4);
+    var t=Math.min(1,b[4]/90);col.setRGB(0.78-0.30*t,0.82-0.22*t,0.86-0.10*t);mesh.setColorAt(i,col);});
+  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;scene.add(mesh);need=true;
+  st.textContent='건물 '+B.length.toLocaleString('ko-KR')+'동 중 큰 건물 '+use.length.toLocaleString('ko-KR')+'동을 그렸어요. 구를 누르면 상세 지도로 이동합니다.';
+  setTimeout(function(){st.style.opacity=0.0;st.style.transition='opacity .8s';},6000);
+}).catch(function(e){fail('서울 전체 지도를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요. ('+(e&&e.message||e)+')');});
+
+(function loop(){requestAnimationFrame(loop);if(need){renderer.render(scene,camera);need=false;}})();
+})();
+</script>
+</body>
+</html>
