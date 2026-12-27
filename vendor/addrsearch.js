@@ -130,6 +130,10 @@ function find(q,opts){
     /* 현재 보고 있는 구(cur)가 있으면, 그 구의 후보를 먼저 두고 다른 구 후보는 e.other=true 로 표시해 뒤로 보낸다
        (번호가 더 가까워도 다른 구 후보가 같은 구 후보보다 앞서면 '같은 곳 근처'로 오해하기 때문) */
     rest.forEach(function(e){e.other=!!(cur&&e.region!==cur);});
+    /* 1228 R147: 다른 시·도 후보는 '인근'이 아니다(상주시 왕산로 219-11 검색에 서울 동대문구 왕산로가 나온 사례).
+       현재 보는 구가 있으면 같은 시·도 안의 다른 구 후보만 남기고, 시·도가 다른 후보는 인근 후보에서 뺀다.
+       시·도 정보를 모르면(RPROV 없음) 기존처럼 둔다. */
+    if(cur&&RPROV[cur]){var pv=RPROV[cur];rest=rest.filter(function(e){return !e.other||!RPROV[e.region]||RPROV[e.region]===pv;});}
     rest.sort(function(a,b){
       if(a.other!==b.other)return a.other?1:-1;
       var da=Math.abs(numInt(a.num)-tn), db=Math.abs(numInt(b.num)-tn);
