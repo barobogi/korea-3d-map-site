@@ -61,6 +61,32 @@ function provHint(prefix){
 function regionName(code){return RNAME[code]||'';}
 function regionFull(code){return RFULL[code]||RNAME[code]||code||'';}
 
+
+function hav(a,b){var R=6371000,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,
+  x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)*Math.sin(dn/2);
+  return 2*R*Math.asin(Math.sqrt(x));}
+function estPoint(near,entries,tn,sub){
+  if(!near.length||!tn)return;
+  var reg=near[0].region, lo=null, up=null;
+  entries.forEach(function(e){
+    if(e.region!==reg||!isFinite(e.lon)||!isFinite(e.lat))return;
+    var n=numInt(e.num); if(!n||n===tn||(n%2)!==(tn%2))return;
+    if(n<tn&&(!lo||n>numInt(lo.num)))lo=e;
+    if(n>tn&&(!up||n<numInt(up.num)))up=e;
+  });
+  if(!lo||!up)return;
+  var a=[lo.lon,lo.lat], b=[up.lon,up.lat];
+  if(hav(a,b)>800)return;
+  var t=(tn-numInt(lo.num))/(numInt(up.num)-numInt(lo.num)), p=[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t];
+  near.forEach(function(e){if(e.region===reg&&isFinite(e.lon)&&isFinite(e.lat))e.dist=Math.round(hav(p,[e.lon,e.lat]));});
+}
+/* 거리 표시: ' · 약 120 m (추정)'. 보간이 불가능하면 빈 문자열 */
+function distLabel(e){
+  if(!e||e.dist==null)return '';
+  var d=e.dist>=1000?(Math.round(e.dist/100)/10)+' km':(Math.round(e.dist/10)*10)+' m';
+  return ' · 약 '+d+' (추정)';
+}
+
 /* 색인에서 주소를 찾는다. resolve → null(주소 모양 아님) 또는
    {q, exact:[], nearby:[], uncapped, total, regionHint, foundRoad} */
 function find(q,opts){
@@ -113,6 +139,10 @@ function find(q,opts){
       return String(a.num).localeCompare(String(b.num));
     });
     var near=rest.slice(0,opts.nearLimit||8);
+    /* 거리 추정: 검색한 번호 자체의 좌표는 색인에 없으므로, 같은 구·같은 쪽(홀짝) 번호 중 바로 아래·위 두 점 사이를
+       번호 비율로 보간한 지점을 '추정 위치'로 보고 각 후보까지 거리를 잰다. 두 점이 모두 있고 서로 800m 이내일 때만 계산하며
+       그렇지 않으면 e.dist 를 비워 둔다(번호 차이만 표시). 추정이므로 화면에는 '약 N m (추정)'으로만 쓴다. */
+    estPoint(near,entries,tn,numInt(A.sub||'0'));
     var nOther=near.filter(function(e){return e.other;}).length;
     return {q:A, exact:exact, nearby:near, uncapped:rest.length, total:entries.length,
             regionHint:hinted, foundRoad:bucket.length>0, nearSame:near.length-nOther, nearOther:nOther};
@@ -146,7 +176,7 @@ function place(e,exact){
 
 /* 다른 구 후보 표시 문구: "다른 구 · 팔달구" (색이 아니라 글자로 구분한다) */
 function otherLabel(e){return e&&e.other?'다른 구 · '+(regionName(e.region)||e.region):'';}
-g.ADDR={otherLabel:otherLabel, parse:parse, load:load, find:find, fullAddr:fullAddr, diffLabel:diffLabel, place:place,
+g.ADDR={distLabel:distLabel, otherLabel:otherLabel, parse:parse, load:load, find:find, fullAddr:fullAddr, diffLabel:diffLabel, place:place,
   regionName:regionName, regionFull:regionFull, indexUrl:INDEX_URL,
   _state:function(){return {loaded:!!IDX, roads:IDX&&IDX.roads?Object.keys(IDX.roads).length:0, err:IP===null};}};
 })(window);

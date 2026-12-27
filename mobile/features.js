@@ -230,7 +230,7 @@ var _sw=switchRegion;switchRegion=function(c){stopTour();current=null;shareBtn.s
 })();
 function addrRowHtml(e,exact,i,r){
   var nm=e.name||(e.road+' '+e.num+(e.sub?'-'+e.sub:''));
-  var sub=ADDR.fullAddr(e)+(exact?'':' · '+ADDR.diffLabel(r.q,e))+(e.kind?' · '+e.kind:'');
+  var sub=ADDR.fullAddr(e)+(exact?'':' · '+ADDR.diffLabel(r.q,e)+ADDR.distLabel(e))+(e.kind?' · '+e.kind:'');
   return '<div class="arow '+(exact?'exact':'near')+(e.other?' other':'')+'" role="button" tabindex="0" data-ex="'+(exact?1:0)+'" data-i="'+i+'">'+
     '<span class="arbadge">'+esc(exact?'일치':(e.other?ADDR.otherLabel(e):'인근 후보'))+'</span> <b>'+esc(nm)+'</b>'+
     '<div class="mt">'+esc(sub)+'</div></div>';
