@@ -95,6 +95,7 @@
     };
 
     let allItems = [];
+    let regionMap = new Map();
     let lastPickedKey = null;
     let currentFiltered = [];
 
@@ -161,13 +162,14 @@
 
       lastPickedKey = itemKey(chosen);
       const [region, no, name, category] = chosen;
+      const regionName = regionMap.get(String(region)) || `지역 ${region}`;
       const mapUrl = `./app.html?r=${encodeURIComponent(region)}&p=${encodeURIComponent(no)}`;
-      const shareLine = `[오늘의 랜덤 콕] ${name} (${category} · 지역 ${region})`;
+      const shareLine = `[오늘의 랜덤 콕] ${name} (${category} · ${regionName})`;
 
       resultBox.style.display = "block";
       resultBox.innerHTML = `
         <div class="card">
-          <div><span class="badge">${category}</span><span class="badge">지역 ${region}</span></div>
+          <div><span class="badge">${category}</span><span class="badge">${regionName}</span></div>
           <div class="title">${name}</div>
           <div class="meta">검증 명소 #${no} · 추첨: ${modeEl.value === "region" ? "권역별" : "명소별"}</div>
           <a class="link-btn" href="${mapUrl}">🗺️ 3D 지도·카드 바로 열기</a>
@@ -190,10 +192,18 @@
     regionEl.addEventListener("change", () => { lastPickedKey = null; applyFilter(); });
     pickBtn.addEventListener("click", pickOne);
 
-    fetch("../data/poi_index.json")
-      .then(r => r.json())
-      .then(d => {
-        allItems = d.items || [];
+    Promise.all([
+      fetch("../data/poi_index.json").then(r => r.json()),
+      fetch("../data/regions.json").then(r => r.json())
+    ])
+      .then(([poiData, regData]) => {
+        const regs = Array.isArray(regData) ? regData : (regData.regions || []);
+        for (const r of regs) {
+          const code = String(r.code || "");
+          const label = [r.province, r.name].filter(Boolean).join(" ").trim();
+          if (code && label) regionMap.set(code, label);
+        }
+        allItems = poiData.items || [];
         applyFilter();
       })
       .catch(err => {
