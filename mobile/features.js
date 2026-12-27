@@ -223,14 +223,16 @@ var _sw=switchRegion;switchRegion=function(c){stopTour();current=null;shareBtn.s
     '#sh-body .arbadge{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:10px;border:1px solid #cbd5e1;vertical-align:1px}'+
     '#sh-body .arow.exact .arbadge{background:#dcfce7;color:#166534;border-color:#86efac}'+
     '#sh-body .arow.near .arbadge{background:#fef3c7;color:#92400e;border-color:#fcd34d}'+
+    '#sh-body .arow.other .arbadge{background:#e0e7ff;color:#3730a3;border-color:#a5b4fc}'+
+    '#sh-body .arother{display:block;width:100%;margin:8px 0;padding:9px 12px;font-size:12.5px;font-weight:700;text-align:left;border:1px dashed #a5b4fc;border-radius:10px;background:#eef2ff;color:#3730a3;cursor:pointer;min-height:40px}'+
     '#sh-body .addrwait{padding:14px;text-align:center;color:#64748b;font-size:12.5px}';
   document.head.appendChild(st);
 })();
 function addrRowHtml(e,exact,i,r){
   var nm=e.name||(e.road+' '+e.num+(e.sub?'-'+e.sub:''));
   var sub=ADDR.fullAddr(e)+(exact?'':' · '+ADDR.diffLabel(r.q,e))+(e.kind?' · '+e.kind:'');
-  return '<div class="arow '+(exact?'exact':'near')+'" role="button" tabindex="0" data-ex="'+(exact?1:0)+'" data-i="'+i+'">'+
-    '<span class="arbadge">'+(exact?'일치':'인근 후보')+'</span> <b>'+esc(nm)+'</b>'+
+  return '<div class="arow '+(exact?'exact':'near')+(e.other?' other':'')+'" role="button" tabindex="0" data-ex="'+(exact?1:0)+'" data-i="'+i+'">'+
+    '<span class="arbadge">'+esc(exact?'일치':(e.other?ADDR.otherLabel(e):'인근 후보'))+'</span> <b>'+esc(nm)+'</b>'+
     '<div class="mt">'+esc(sub)+'</div></div>';
 }
 function addrGo(e,exact){
@@ -255,13 +257,20 @@ function addrMobile(raw){
     }else{
       $('sh-title').textContent='주소 검색';$('sh-sub').textContent='일치하는 주소 없음';
       h+='<div class="arhead none" role="status">일치하는 주소 없음</div>';
-      h+='<div class="arnote">‘'+esc(r.q.road+' '+r.q.numText)+'’과 도로명·건물번호가 모두 맞는 주소가 없어요.'+(r.nearby.length?' 아래는 같은 도로의 인근 후보이며 정확 일치가 아닙니다.':'')+'</div>';
+      h+='<div class="arnote">‘'+esc(r.q.road+' '+r.q.numText)+'’과 도로명·건물번호가 모두 맞는 주소가 없어요.'+(r.nearby.length?' 아래는 같은 도로의 인근 후보이며 정확 일치가 아닙니다.'+(r.nearSame===0&&r.nearOther>0?' 지금 보는 구에는 이 도로의 후보가 없어, 다른 구의 후보만 보여요.':''):'')+'</div>';
       if(r.nearby.length){
-        h+='<div class="arhead near">인근 후보 '+r.nearby.length+'곳'+(r.uncapped>r.nearby.length?' ('+r.uncapped+'곳 중 번호가 가까운 순)':'')+'</div>';
-        r.nearby.forEach(function(e,i){h+=addrRowHtml(e,false,i,r);});
+        var grp=r.nearSame>0&&r.nearOther>0;   /* 같은 구 후보가 있고 다른 구 후보도 있으면 다른 구 후보는 접힌 묶음으로 */
+        h+='<div class="arhead near">인근 후보 '+(grp?r.nearSame:r.nearby.length)+'곳'+(r.uncapped>r.nearby.length?' ('+r.uncapped+'곳 중 번호가 가까운 순)':'')+'</div>';
+        r.nearby.forEach(function(e,i){
+          if(grp&&i===r.nearSame)h+='<button type="button" class="arother" aria-expanded="false" aria-controls="ar-other">다른 구 후보 '+r.nearOther+'곳 (펼치기)</button><div id="ar-other" hidden>';
+          h+=addrRowHtml(e,false,i,r);
+        });
+        if(grp)h+='</div>';
       }else h+='<div class="arnote">같은 도로의 인근 후보도 없어요.</div>';
     }
     $('sh-body').innerHTML=h;$('sh-body').scrollTop=0;
+    var tg=$('sh-body').querySelector('.arother');
+    if(tg)tg.onclick=function(){var open=tg.getAttribute('aria-expanded')==='true',box=document.getElementById('ar-other');tg.setAttribute('aria-expanded',open?'false':'true');if(box)box.hidden=open;tg.textContent='다른 구 후보 '+r.nearOther+'곳 ('+(open?'펼치기':'접기')+')';};
     Array.prototype.forEach.call($('sh-body').querySelectorAll('.arow'),function(el){
       var go=function(){var ex=el.getAttribute('data-ex')==='1',list=ex?r.exact:r.nearby,e=list[+el.getAttribute('data-i')];if(e)addrGo(e,ex);};
       el.onclick=go;el.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}};

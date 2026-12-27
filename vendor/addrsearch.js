@@ -101,18 +101,21 @@ function find(q,opts){
     var exact=[],rest=[];
     entries.forEach(function(e){if(e.num===A.num&&e.sub===A.sub)exact.push(e);else rest.push(e);});
     var tn=numInt(A.num), cur=opts.region||'';
+    /* 현재 보고 있는 구(cur)가 있으면, 그 구의 후보를 먼저 두고 다른 구 후보는 e.other=true 로 표시해 뒤로 보낸다
+       (번호가 더 가까워도 다른 구 후보가 같은 구 후보보다 앞서면 '같은 곳 근처'로 오해하기 때문) */
+    rest.forEach(function(e){e.other=!!(cur&&e.region!==cur);});
     rest.sort(function(a,b){
-      if(cur){var xa=(a.region===cur?0:1), xb=(b.region===cur?0:1);if(xa!==xb)return xa-xb;}
+      if(a.other!==b.other)return a.other?1:-1;
       var da=Math.abs(numInt(a.num)-tn), db=Math.abs(numInt(b.num)-tn);
       if(da!==db)return da-db;
       var sa=numInt(a.sub||'0'), sb=numInt(b.sub||'0');
       if(sa!==sb)return sa-sb;
-      var ra=(a.region===cur?0:1), rb=(b.region===cur?0:1);
-      return ra-rb||String(a.num).localeCompare(String(b.num));
+      return String(a.num).localeCompare(String(b.num));
     });
     var near=rest.slice(0,opts.nearLimit||8);
+    var nOther=near.filter(function(e){return e.other;}).length;
     return {q:A, exact:exact, nearby:near, uncapped:rest.length, total:entries.length,
-            regionHint:hinted, foundRoad:bucket.length>0};
+            regionHint:hinted, foundRoad:bucket.length>0, nearSame:near.length-nOther, nearOther:nOther};
   });
 }
 
@@ -141,7 +144,9 @@ function place(e,exact){
     addr:fullAddr(e), c:[e.lon,e.lat], _addr:true, _exact:!!exact, _region:e.region, _raw:e};
 }
 
-g.ADDR={parse:parse, load:load, find:find, fullAddr:fullAddr, diffLabel:diffLabel, place:place,
+/* 다른 구 후보 표시 문구: "다른 구 · 팔달구" (색이 아니라 글자로 구분한다) */
+function otherLabel(e){return e&&e.other?'다른 구 · '+(regionName(e.region)||e.region):'';}
+g.ADDR={otherLabel:otherLabel, parse:parse, load:load, find:find, fullAddr:fullAddr, diffLabel:diffLabel, place:place,
   regionName:regionName, regionFull:regionFull, indexUrl:INDEX_URL,
   _state:function(){return {loaded:!!IDX, roads:IDX&&IDX.roads?Object.keys(IDX.roads).length:0, err:IP===null};}};
 })(window);
