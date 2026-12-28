@@ -260,7 +260,7 @@ function applyAddrFilter(A,q){
       if(r.nearby.length){
         box.appendChild(el('div','sec','인근 후보 '+r.nearby.length+'곳'+(r.uncapped>r.nearby.length?' ('+r.uncapped+'곳 중 번호가 가까운 순)':'')));
         r.nearby.forEach(function(e){row(e,false);});
-      }else box.appendChild(el('div','arnote','같은 도로의 인근 후보도 없어요.'));
+      }else box.appendChild(el('div','arnote','‘'+A.road+'’ 도로 자료가 이 지역 지도 색인에 아직 없어요. 실제 주소는 있어도 색인에 없을 수 있어요.'));
     }
     try{box.scrollIntoView({block:'start'});}catch(e){}
   }).catch(function(){if(seq===window.__pcAddrSeq)box.innerHTML='<div class="none">주소 색인을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>';});

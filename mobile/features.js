@@ -266,7 +266,7 @@ function addrMobile(raw){
           h+=addrRowHtml(e,false,i,r);
         });
         if(grp)h+='</div>';
-      }else h+='<div class="arnote">같은 도로의 인근 후보도 없어요.</div>';
+      }else h+='<div class="arnote">‘'+esc(r.q.road)+'’ 도로 자료가 이 지역 지도 색인에 아직 없어요. 실제 주소는 있어도 색인에 없을 수 있어요.</div>';
     }
     $('sh-body').innerHTML=h;$('sh-body').scrollTop=0;
     var tg=$('sh-body').querySelector('.arother');
