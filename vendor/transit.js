@@ -237,7 +237,8 @@ function update(){
     var hp=sp.userData.hpx||30,sc=pxScale(hp,cam),hpx=sc*FPX,wpx=Math.min(W*0.5,sc*sp.userData.w*FPX),cy=sy-hpx/2;
     sp.scale.set(sc*sp.userData.w,sc,1);
     /* 1228_R336: 칩 사각형이 화면 밖으로 걸치면(중심만 안쪽이어도) 글자가 잘려 보이므로(예: '…로3가역 9번 출구') 숨긴다 */
-    if(sx-wpx/2<2||sx+wpx/2>W-2||cy-hpx/2<2||cy+hpx/2>H-2){sp.visible=false;L.why='edge';return;}
+    var wdraw=sc*sp.userData.w*FPX; /* 실제로 그려지는 폭(충돌 판정용 wpx 는 W/2 로 잘려 더 좁을 수 있다 — 도트 R336 반례) */
+    if(sx-wdraw/2<2||sx+wdraw/2>W-2||cy-hpx/2<2||cy+hpx/2>H-2){sp.visible=false;L.why='edge';return;}
     /* 앱 UI 뒤로는 칩을 두지 않는다(uiRects 좌표는 좌상단 기준 → 중심으로 바꿔 비교) */
     var uh=false;
     for(var q=0;q<ui.length;q++){var u2=ui[q];

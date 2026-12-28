@@ -43,7 +43,7 @@ function t3seg(n){var low=false;try{low=!!(window.LowPower&&window.LowPower.isLo
 /* 1205_PM_38 교통 표지 모듈(지하철 출입구·버스정류장): 지역 페이지 공용 로더 */
 (function(){var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
   if(window.addTransit)return;
-  var s=document.createElement('script');s.src=base+'transit.js?v=2';s.onerror=function(){};document.head.appendChild(s);})();
+  var s=document.createElement('script');s.src=base+'transit.js?v=3';s.onerror=function(){};document.head.appendChild(s);})();
 /* 1205_PM_25 주요 도로명·지하철역 이름표 모듈: 지역 페이지 공용 로더 */
 (function(){var base=(SELF||'').replace(/k3d_style\.js.*$/,'');
   if(window.addRoadLabels)return;
