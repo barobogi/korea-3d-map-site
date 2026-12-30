@@ -11,7 +11,7 @@
  */
 'use strict';
 
-var SW_VERSION = '2026.12.30.1';   /* 형식 YYYY.MM.DD.n — 지도 코드(주소·화면·데이터 파일 등)를 배포하는 커밋마다 올린다(12/28 R154-B: 12/27 배포 3건에서 누락됨) */
+var SW_VERSION = '2026.12.31.1';   /* 형식 YYYY.MM.DD.n — 지도 코드(주소·화면·데이터 파일 등)를 배포하는 커밋마다 올린다(12/28 R154-B: 12/27 배포 3건에서 누락됨) */
 var CACHE_NAME = 'k3d-' + SW_VERSION;
 var CACHE_PREFIX = 'k3d-';
 var LEGACY_PREFIXES = ['k3dmap-'];          /* 구형 mobile/service-worker.js 캐시 */
