@@ -28,8 +28,9 @@ var seenKids=-1;setInterval(function(){if(scene&&scene.children.length!==seenKid
 function fab(id,label,text){var b=document.createElement('button');b.id=id;b.type='button';b.setAttribute('aria-label',label);b.textContent=text;b.style.fontSize='19px';$('fab').appendChild(b);return b;}
 var bTime=fab('bTime','낮 노을 밤 전환','☀️');bTime.textContent=MODES[mode].ic;
 setInterval(function(){if(window.__sunShadowRefresh)window.__sunShadowRefresh();},1000);/* 저사양 토글이 바뀌면 그림자도 따라 끄고 켠다 */
-bTime.onclick=function(){var k=['day','dusk','night'];mode=k[(k.indexOf(mode)+1)%3];bTime.textContent=MODES[mode].ic;tintScene();toast(MODES[mode].nm+' 화면');};
-function toast(t){setState(t);setTimeout(function(){if($('state').textContent===t)setState('');},1800);}
+bTime.title='연출용 시간대 표현 — 실제 시각의 태양 위치·일조와 다릅니다';bTime.setAttribute('aria-label','낮 노을 밤 전환(연출용, 실제 태양 위치 아님)');
+bTime.onclick=function(){var k=['day','dusk','night'];mode=k[(k.indexOf(mode)+1)%3];bTime.textContent=MODES[mode].ic;tintScene();toast(MODES[mode].nm+' 화면 · 연출용 표현이며 실제 태양 위치와 다릅니다',3600);};/* H-5 고지 */
+function toast(t,ms){setState(t);setTimeout(function(){if($('state').textContent===t)setState('');},ms||1800);}
 
 /* ── 장소 선택 + 공유 ── */
 var current=null,_fly=fly;
